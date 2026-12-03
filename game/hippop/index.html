@@ -90,69 +90,95 @@
   <img src="./cover.png" alt="Hip-Hop 25 个基础动作动态复盘" width="300" height="300" style="display:none" aria-hidden="true" />
 
   <!-- ==================== TOP GLASS CONTROL BAR ==================== -->
-  <header class="glass-panel sticky top-0 z-40 px-3 sm:px-6 py-3 shadow-2xl">
-    <div class="max-w-[1640px] mx-auto flex flex-col gap-3">
+  <header class="glass-panel sticky top-0 z-40 px-3 sm:px-6 py-2 sm:py-3 shadow-2xl">
+    <div class="max-w-[1640px] mx-auto flex flex-col gap-2 sm:gap-3">
       <!-- Row 1: Title, Progress, Legend & Export -->
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-amber-500 p-[1.5px] shadow-lg shadow-sky-500/20 shrink-0">
-            <div class="w-full h-full bg-[#0b0e14] rounded-[10px] flex items-center justify-center font-black text-sm tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-amber-400">
+      <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-sky-500 to-amber-500 p-[1.5px] shadow-lg shadow-sky-500/20 shrink-0">
+            <div class="w-full h-full bg-[#0b0e14] rounded-[10px] flex items-center justify-center font-black text-xs sm:text-sm tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-amber-400">
               HH25
             </div>
           </div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+              <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-white truncate">
                 HIP-HOP 基础动作复盘全景看板
               </h1>
-              <span class="px-2 py-0.5 text-[11px] font-mono font-bold rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                25 要素全集
+              <span class="px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-mono font-bold rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                25 要素
               </span>
-              <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 shadow-[0_0_10px_rgba(16,185,129,0.2)]">
+              <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 shadow-[0_0_10px_rgba(16,185,129,0.2)]">
                 已按标准规范校准 ✓
               </span>
             </div>
             <!-- Foot Color Legend -->
-            <div class="flex items-center gap-4 text-[11px] text-slate-400 mt-0.5">
-              <span class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#38bdf8] inline-block shadow-[0_0_8px_#38bdf8]"></span>
-                左脚 Left (L) 青蓝
+            <div class="flex items-center gap-3 sm:gap-4 text-[10px] sm:text-[11px] text-slate-400 mt-0.5">
+              <span class="flex items-center gap-1">
+                <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#38bdf8] inline-block shadow-[0_0_8px_#38bdf8]"></span>
+                左脚 L 青蓝
               </span>
-              <span class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b] inline-block shadow-[0_0_8px_#f59e0b]"></span>
-                右脚 Right (R) 琥珀橙
+              <span class="flex items-center gap-1">
+                <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#f59e0b] inline-block shadow-[0_0_8px_#f59e0b]"></span>
+                右脚 R 琥珀橙
               </span>
             </div>
           </div>
         </div>
 
-        <!-- Mastery Progress Bar -->
-        <div class="flex items-center gap-3 bg-[#0b0e14]/80 border border-slate-800 px-3.5 py-1.5 rounded-xl">
-          <div class="text-xs font-medium text-slate-300">
-            已掌握 <span id="masteredCountText" class="font-mono font-bold text-emerald-400 text-sm">0</span> <span class="text-slate-500">/ 25</span>
+        <!-- Mastery Progress & Dual Export Buttons -->
+        <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
+          <!-- Mastery Progress Bar -->
+          <div class="flex items-center gap-2 sm:gap-3 bg-[#0b0e14]/80 border border-slate-800 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl">
+            <div class="text-[11px] sm:text-xs font-medium text-slate-300 whitespace-nowrap">
+              已掌握 <span id="masteredCountText" class="font-mono font-bold text-emerald-400 text-xs sm:text-sm">0</span> <span class="text-slate-500">/ 25</span>
+            </div>
+            <div class="w-14 sm:w-32 h-1.5 sm:h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="masteredProgressBar" class="h-full bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
           </div>
-          <div class="w-24 sm:w-32 h-2 bg-slate-800 rounded-full overflow-hidden">
-            <div id="masteredProgressBar" class="h-full bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 transition-all duration-300" style="width: 0%"></div>
-          </div>
-        </div>
 
-        <!-- Dual Export Buttons -->
-        <div class="flex items-center gap-2">
-          <button id="btnExportVideo" onclick="startFullPanoramaVideoExport()" class="px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
-            <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-            <span>导出全景视频</span>
-          </button>
-          <button id="btnToggleGifSelect" onclick="toggleGifSelectionMode()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-500/20 to-amber-500/20 hover:from-sky-500/30 hover:to-amber-500/30 text-amber-200 border border-amber-500/40 text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
-            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            <span>导出局部精选 GIF</span>
-          </button>
+          <!-- Dual Export Buttons -->
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button id="btnExportVideo" onclick="openExportVideoConfig()" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] sm:text-xs font-semibold flex items-center gap-1 sm:gap-1.5 transition active:scale-95">
+              <svg class="w-3.5 h-3.5 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span class="sm:hidden">导出视频</span>
+              <span class="hidden sm:inline">导出全景视频</span>
+            </button>
+            <button id="btnToggleGifSelect" onclick="toggleGifSelectionMode()" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-gradient-to-r from-sky-500/20 to-amber-500/20 hover:from-sky-500/30 hover:to-amber-500/30 text-amber-200 border border-amber-500/40 text-[11px] sm:text-xs font-semibold flex items-center gap-1 sm:gap-1.5 transition active:scale-95">
+              <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span class="sm:hidden">精选GIF</span>
+              <span class="hidden sm:inline">导出局部精选 GIF</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Row 2: Metronome, BPM, Beat Lights, Playback Speed, Filter -->
-      <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-800/80">
+      <!-- Mobile Quick Bar + Collapsible Filter/Controls Toggle (Visible < md) -->
+      <div class="flex md:hidden items-center justify-between gap-1.5 pt-1.5 border-t border-slate-800/70">
+        <div class="flex items-center gap-1.5">
+          <button onclick="toggleGlobalPause()" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-[11px] font-semibold text-slate-200 flex items-center gap-1 active:scale-95">
+            <span id="mobilePauseIcon">⏸</span>
+            <span id="mobilePauseText">暂停</span>
+          </button>
+          <button id="mobileSpeedBtn" onclick="setGlobalSpeed(state.speed === 1.0 ? 0.5 : 1.0)" class="px-2.5 py-1 rounded-lg bg-[#0b0e14] border border-slate-800 text-[11px] font-mono font-bold text-sky-300 active:scale-95">
+            1.0x
+          </button>
+          <button id="mobileAudioBtn" onclick="toggleMetronomeAudio()" class="px-2 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-[11px] text-slate-300 active:scale-95" aria-label="切换鼓点">
+            <span id="mobileAudioIcon">🔇</span>
+          </button>
+        </div>
+        <button id="btnMobileControlsToggle" onclick="toggleMobileControls()" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-[11px] font-bold text-sky-300 flex items-center gap-1.5 transition active:scale-95">
+          <span>🎛️ 筛选与控制</span>
+          <span id="mobileFilterSummary" class="px-1.5 py-0.2 rounded bg-slate-900/90 text-[10px] text-slate-300 font-normal">全部</span>
+          <span id="mobileControlsChevron" class="text-[10px]">▼</span>
+        </button>
+      </div>
+
+      <!-- Row 2: Metronome, BPM, Beat Lights, Playback Speed, Filter (Collapsible on Mobile) -->
+      <div id="headerControlsPanel" class="hidden md:flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-800/80">
         <!-- Metronome & Beat Lights -->
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="flex flex-wrap items-center justify-between sm:justify-start gap-2 sm:gap-3 w-full md:w-auto">
           <button id="btnAudioToggle" onclick="toggleMetronomeAudio()" class="px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-300 flex items-center gap-1.5 transition">
             <span id="audioIcon">🔇</span>
             <span id="audioLabel">开启鼓点</span>
@@ -176,15 +202,15 @@
         </div>
 
         <!-- 3D Multi-Angle View Switcher -->
-        <div class="flex items-center bg-[#0b0e14] border border-slate-800 rounded-xl p-0.5 text-xs">
+        <div class="flex items-center justify-center bg-[#0b0e14] border border-slate-800 rounded-xl p-0.5 text-xs w-full sm:w-auto">
           <span class="px-2 text-[11px] text-slate-500 hidden xl:inline">视角</span>
-          <button onclick="setViewAngle(0)" data-yaw="0" class="view-angle-btn px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 font-bold transition">正面 Front</button>
-          <button onclick="setViewAngle(0.7854)" data-yaw="0.7854" class="view-angle-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">45° 斜侧</button>
-          <button onclick="setViewAngle(1.5708)" data-yaw="1.5708" class="view-angle-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">纯侧面 Side</button>
+          <button onclick="setViewAngle(0)" data-yaw="0" class="view-angle-btn flex-1 sm:flex-none px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 font-bold transition">正面 Front</button>
+          <button onclick="setViewAngle(0.7854)" data-yaw="0.7854" class="view-angle-btn flex-1 sm:flex-none px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">45° 斜侧</button>
+          <button onclick="setViewAngle(1.5708)" data-yaw="1.5708" class="view-angle-btn flex-1 sm:flex-none px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">纯侧面 Side</button>
         </div>
 
         <!-- Global Speed & Pause -->
-        <div class="flex items-center gap-2">
+        <div class="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
           <div class="flex items-center bg-[#0b0e14] border border-slate-800 rounded-xl p-0.5 text-xs font-mono">
             <button id="btnSpeed1x" onclick="setGlobalSpeed(1.0)" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 font-bold transition">1.0x</button>
             <button id="btnSpeed05x" onclick="setGlobalSpeed(0.5)" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">0.5x 慢放</button>
@@ -197,30 +223,38 @@
         </div>
 
         <!-- Mastery Filter -->
-        <div class="flex items-center bg-[#0b0e14] border border-slate-800 rounded-xl p-0.5 text-xs">
-          <button onclick="setFilter('all')" data-filter="all" class="filter-btn px-2.5 py-1 rounded-lg bg-slate-800 text-white font-semibold transition">全部 (25)</button>
-          <button onclick="setFilter('todo')" data-filter="todo" class="filter-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">待巩固</button>
-          <button onclick="setFilter('done')" data-filter="done" class="filter-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">已掌握</button>
+        <div class="flex items-center bg-[#0b0e14] border border-slate-800 rounded-xl p-0.5 text-xs w-full sm:w-auto">
+          <button onclick="setFilter('all')" data-filter="all" class="filter-btn flex-1 sm:flex-none px-2.5 py-1 rounded-lg bg-slate-800 text-white font-semibold transition">全部 (25)</button>
+          <button onclick="setFilter('todo')" data-filter="todo" class="filter-btn flex-1 sm:flex-none px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">待巩固</button>
+          <button onclick="setFilter('done')" data-filter="done" class="filter-btn flex-1 sm:flex-none px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">已掌握</button>
         </div>
       </div>
 
       <!-- GIF Multi-Select Action Banner (Hidden by default) -->
-      <div id="gifSelectBanner" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-xl px-4 py-2 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2 text-xs text-amber-200">
+      <div id="gifSelectBanner" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-xl px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-amber-200">
           <span class="px-2 py-0.5 rounded bg-amber-500/20 font-bold text-amber-300">局部 GIF 框选模式</span>
-          <span>已选择 <strong id="gifSelectedCount" class="font-mono text-sm text-white">0</strong> / 9 个动作（点击卡片勾选，自动控制体积 &lt; 15MB）</span>
+          <span>已选择 <strong id="gifSelectedCount" class="font-mono text-sm text-white">0</strong> / 9 个动作（&lt; 15MB）</span>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="selectUnmasteredForGif()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700">自动选“待巩固”</button>
-          <button onclick="generateSelectedGif()" class="px-3.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-lg shadow-amber-500/20 transition">生成并下载 GIF</button>
-          <button onclick="toggleGifSelectionMode(false)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-400">取消</button>
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+          <div class="flex items-center bg-[#0b0e14] border border-slate-800 rounded-lg p-0.5 text-[11px] font-mono">
+            <span class="px-1.5 text-slate-500">倍速</span>
+            <button onclick="setExportSpeed(1.0)" data-export-speed="1" class="export-speed-btn px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold transition">1.0x</button>
+            <button onclick="setExportSpeed(0.75)" data-export-speed="0.75" class="export-speed-btn px-2 py-0.5 rounded text-slate-400 hover:text-white transition">0.75x</button>
+            <button onclick="setExportSpeed(0.5)" data-export-speed="0.5" class="export-speed-btn px-2 py-0.5 rounded text-slate-400 hover:text-white transition">0.5x 慢放</button>
+          </div>
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <button onclick="selectUnmasteredForGif()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700">自动选“待巩固”</button>
+            <button onclick="generateSelectedGif()" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-lg shadow-amber-500/20 transition">生成并下载 GIF</button>
+            <button onclick="toggleGifSelectionMode(false)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-400">取消</button>
+          </div>
         </div>
       </div>
     </div>
   </header>
 
   <!-- ==================== MAIN 4-SECTION PANORAMA GRID ==================== -->
-  <main class="flex-1 max-w-[1640px] w-full mx-auto px-3 sm:px-6 pt-5 pb-36 space-y-8">
+  <main class="flex-1 max-w-[1640px] w-full mx-auto px-3 sm:px-6 pt-4 sm:pt-5 pb-24 sm:pb-36 space-y-6 sm:space-y-8">
     
     <!-- Section 1: 3 Core Grooves -->
     <section id="sec-grooves" class="space-y-3">
@@ -276,28 +310,28 @@
   <div id="flowDock" class="fixed bottom-0 inset-x-0 z-30 bg-[#0f141e]/95 backdrop-blur-xl border-t border-sky-500/25 shadow-[0_-10px_40px_rgba(0,0,0,0.65)] transition-all duration-300">
     <!-- Dock Header Bar -->
     <div class="max-w-[1640px] mx-auto px-3 sm:px-6 py-2 flex items-center justify-between">
-      <div class="flex items-center gap-3 cursor-pointer" onclick="toggleFlowDock()">
-        <span class="px-2 py-0.5 rounded-md bg-gradient-to-r from-sky-500 to-amber-500 text-slate-950 font-black text-[11px] tracking-wider">FLOW</span>
-        <span class="text-xs sm:text-sm font-bold text-white">8 拍连招编排器（动作重心自动插值衔接）</span>
+      <div class="flex items-center gap-2 sm:gap-3 cursor-pointer min-w-0" onclick="toggleFlowDock()">
+        <span class="px-2 py-0.5 rounded-md bg-gradient-to-r from-sky-500 to-amber-500 text-slate-950 font-black text-[11px] tracking-wider shrink-0">FLOW</span>
+        <span class="text-xs sm:text-sm font-bold text-white truncate">8 拍连招编排器<span class="hidden sm:inline">（动作重心自动插值衔接）</span></span>
         <span id="flowSummaryBadge" class="hidden sm:inline-block text-[11px] font-mono text-sky-300 bg-sky-500/10 border border-sky-500/25 px-2 py-0.5 rounded-full">
           Down → Touch → Reebok → Drop
         </span>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <button onclick="loadFlowPreset(0)" class="hidden md:inline-block px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700">预设1: 律动热身</button>
         <button onclick="loadFlowPreset(1)" class="hidden md:inline-block px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700">预设2: 经典舞步</button>
-        <button id="btnToggleFlowDock" onclick="toggleFlowDock()" class="px-3 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-bold flex items-center gap-1">
+        <button id="btnToggleFlowDock" onclick="toggleFlowDock()" class="px-2.5 sm:px-3 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-bold flex items-center gap-1 whitespace-nowrap">
           <span id="flowDockChevron">▲ 展开预览</span>
         </button>
       </div>
     </div>
 
     <!-- Collapsible Flow Workspace -->
-    <div id="flowDockBody" class="hidden max-w-[1640px] mx-auto px-3 sm:px-6 pb-4 pt-2 border-t border-slate-800/80">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+    <div id="flowDockBody" class="hidden max-w-[1640px] mx-auto px-3 sm:px-6 pb-4 pt-2 border-t border-slate-800/80 max-h-[65vh] overflow-y-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-center">
         <!-- Left: Live Interpolated Flow Canvas -->
         <div class="lg:col-span-4 bg-[#0b0e14] border border-slate-800 rounded-2xl p-2.5 flex items-center gap-3">
-          <canvas id="flowPreviewCanvas" class="w-40 h-36 rounded-xl bg-[#0d1119] border border-slate-800/80 shrink-0"></canvas>
+          <canvas id="flowPreviewCanvas" class="w-28 h-24 sm:w-40 sm:h-36 rounded-xl bg-[#0d1119] border border-slate-800/80 shrink-0"></canvas>
           <div class="space-y-1.5 min-w-0 flex-1">
             <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400">8-Count Continuous Flow</div>
             <div id="flowCurrentMoveName" class="text-sm font-extrabold text-white truncate">1-2 拍: Down 律动</div>
@@ -330,14 +364,14 @@
   <div id="focusModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
     <div class="bg-[#131823] border border-slate-700/80 rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col">
       <!-- Modal Top Header -->
-      <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between sticky top-0 bg-[#131823]/95 backdrop-blur z-10">
-        <div class="flex items-center gap-2.5">
-          <span id="modalMoveIndex" class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 font-mono text-xs font-bold">#01</span>
-          <h3 id="modalMoveTitle" class="text-base sm:text-lg font-extrabold text-white">Down 律动</h3>
-          <span id="modalMoveCategory" class="text-xs text-slate-400 hidden sm:inline">· 三大基础律动</span>
+      <div class="px-3.5 sm:px-5 py-3 sm:py-3.5 border-b border-slate-800 flex items-center justify-between gap-2 sticky top-0 bg-[#131823]/95 backdrop-blur z-10">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="modalMoveIndex" class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 font-mono text-xs font-bold shrink-0">#01</span>
+          <h3 id="modalMoveTitle" class="text-sm sm:text-lg font-extrabold text-white truncate">Down 律动</h3>
+          <span id="modalMoveCategory" class="text-xs text-slate-400 hidden sm:inline shrink-0">· 三大基础律动</span>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="modalMasteryBtn" onclick="toggleModalMastery()" class="px-3 py-1 rounded-xl text-xs font-bold border transition">
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="modalMasteryBtn" onclick="toggleModalMastery()" class="px-2.5 sm:px-3 py-1 rounded-xl text-xs font-bold border transition">
             待巩固
           </button>
           <button onclick="closeFocusModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
@@ -380,7 +414,7 @@
               </div>
             </div>
             <!-- Modal 3D View Angle Bar -->
-            <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/70">
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/70">
               <span class="text-[11px] text-slate-400">观察视角切换：</span>
               <div class="flex items-center bg-slate-900 border border-slate-800 rounded-lg p-0.5 text-[11px]">
                 <button onclick="setViewAngle(0)" data-yaw="0" class="view-angle-btn px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold transition">正面 Front</button>
@@ -444,6 +478,58 @@
             + 将此动作加入底部 8 拍连招编排
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VIDEO EXPORT OPTIONS MODAL ==================== -->
+  <div id="exportConfigModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#131823] border border-slate-700/90 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🎬</span>
+          <h3 class="text-base font-extrabold text-white">导出全景复盘视频设置</h3>
+        </div>
+        <button onclick="closeExportVideoConfig()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-slate-200">选择导出倍速</span>
+          <span id="exportSpeedHint" class="text-[11px] font-mono text-sky-300">92 BPM · 约 6.4 秒</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="setExportSpeed(1.0)" data-export-speed="1" class="export-speed-btn px-2.5 py-2.5 rounded-xl border text-xs font-bold transition text-center bg-sky-500/25 border-sky-400 text-sky-200 shadow-[0_0_14px_rgba(56,189,248,0.2)]">
+            <div>1.0x 原速</div>
+            <div class="text-[10px] font-normal text-slate-200/80 mt-0.5">标准节奏</div>
+          </button>
+          <button onclick="setExportSpeed(0.75)" data-export-speed="0.75" class="export-speed-btn px-2.5 py-2.5 rounded-xl border text-xs font-bold transition text-center bg-slate-800/85 border-slate-600/80 text-slate-100 hover:bg-slate-700/90 hover:border-slate-500">
+            <div>0.75x 稍慢</div>
+            <div class="text-[10px] font-normal text-slate-300 mt-0.5">温和跟练</div>
+          </button>
+          <button onclick="setExportSpeed(0.5)" data-export-speed="0.5" class="export-speed-btn px-2.5 py-2.5 rounded-xl border text-xs font-bold transition text-center bg-slate-800/85 border-slate-600/80 text-slate-100 hover:bg-slate-700/90 hover:border-slate-500">
+            <div>0.5x 慢放</div>
+            <div class="text-[10px] font-normal text-slate-300 mt-0.5">细看重心</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-bold text-slate-200">录制视角（同步全局 3D 机位）</div>
+        <div class="flex items-center bg-slate-800/85 border border-slate-700 rounded-xl p-1 text-xs gap-1">
+          <button onclick="setViewAngle(0)" data-yaw="0" class="view-angle-btn flex-1 px-2.5 py-1.5 rounded-lg bg-sky-500/25 text-sky-200 font-bold transition">正面 Front</button>
+          <button onclick="setViewAngle(0.7854)" data-yaw="0.7854" class="view-angle-btn flex-1 px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-700/70 transition">45° 斜侧</button>
+          <button onclick="setViewAngle(1.5708)" data-yaw="1.5708" class="view-angle-btn flex-1 px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-700/70 transition">纯侧面 Side</button>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3 text-[11px] text-slate-300 leading-relaxed">
+        视频将自动合成 <span class="text-sky-300 font-semibold">cover.png 封面片头</span> + 25 动作完整 8 拍循环（按所选倍速与真实 BPM 时长录制，方便发微信群慢速复盘）。
+      </div>
+
+      <div class="flex items-center gap-2 pt-1">
+        <button onclick="closeExportVideoConfig()" class="flex-1 py-2.5 rounded-xl bg-slate-700/85 hover:bg-slate-600 border border-slate-600 text-slate-100 text-xs font-bold transition">取消</button>
+        <button onclick="confirmAndStartVideoExport()" class="flex-[2] py-2.5 rounded-xl bg-gradient-to-r from-sky-400 via-cyan-400 to-amber-400 hover:opacity-95 text-slate-950 text-xs font-extrabold shadow-lg shadow-sky-500/25 transition">开始录制并下载</button>
       </div>
     </div>
   </div>
@@ -720,6 +806,7 @@ const state = {
   filter: 'all',
   mastered: new Set(JSON.parse(localStorage.getItem('hh25_mastered') || '[]')),
   flowDockOpen: false,
+  mobileControlsOpen: false,
   flowSlots: ['down', 'touch', 'reebok', 'drop'],
   activeFlowSlotIdx: 0,
   modalMoveId: null,
@@ -731,7 +818,8 @@ const state = {
   poseDetector: null,
   mirrorLandmarks: null,
   gifSelectMode: false,
-  gifSelectedIds: new Set()
+  gifSelectedIds: new Set(),
+  exportSpeed: 1.0
 };
 
 const cardCanvases = {};
@@ -827,6 +915,23 @@ function playDrumHit(type) {
   }
 }
 
+function toggleMobileControls(forceVal) {
+  state.mobileControlsOpen = typeof forceVal === 'boolean' ? forceVal : !state.mobileControlsOpen;
+  const panel = document.getElementById('headerControlsPanel');
+  const chev = document.getElementById('mobileControlsChevron');
+  const btn = document.getElementById('btnMobileControlsToggle');
+  if (panel) {
+    panel.classList.toggle('hidden', !state.mobileControlsOpen);
+    panel.classList.toggle('flex', state.mobileControlsOpen);
+  }
+  if (chev) chev.textContent = state.mobileControlsOpen ? '▲' : '▼';
+  if (btn) {
+    btn.className = state.mobileControlsOpen
+      ? 'px-2.5 py-1 rounded-lg bg-sky-500/25 border border-sky-400/60 text-[11px] font-bold text-sky-200 flex items-center gap-1.5 transition active:scale-95'
+      : 'px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-[11px] font-bold text-sky-300 flex items-center gap-1.5 transition active:scale-95';
+  }
+}
+
 function toggleMetronomeAudio() {
   state.audioEnabled = !state.audioEnabled;
   if (state.audioEnabled) {
@@ -839,6 +944,15 @@ function toggleMetronomeAudio() {
   btn.className = state.audioEnabled
     ? 'px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-xs font-bold text-sky-300 flex items-center gap-1.5 transition'
     : 'px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-300 flex items-center gap-1.5 transition';
+
+  const mIcon = document.getElementById('mobileAudioIcon');
+  const mBtn = document.getElementById('mobileAudioBtn');
+  if (mIcon) mIcon.textContent = state.audioEnabled ? '🔊' : '🔇';
+  if (mBtn) {
+    mBtn.className = state.audioEnabled
+      ? 'px-2 py-1 rounded-lg bg-sky-500/20 border border-sky-500/40 text-[11px] text-sky-300 active:scale-95'
+      : 'px-2 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-[11px] text-slate-300 active:scale-95';
+  }
 }
 
 function setBPM(newBpm) {
@@ -851,6 +965,7 @@ function setBPM(newBpm) {
       ? 'bpm-btn px-2 py-1 rounded-lg bg-sky-500/20 text-sky-300 font-bold transition'
       : 'bpm-btn px-2 py-1 rounded-lg text-slate-400 hover:text-white transition';
   });
+  syncExportSpeedUI();
 }
 
 function setGlobalSpeed(spd) {
@@ -861,12 +976,24 @@ function setGlobalSpeed(spd) {
   document.getElementById('btnSpeed05x').className = spd === 0.5
     ? 'px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold transition'
     : 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition';
+
+  const mSpdBtn = document.getElementById('mobileSpeedBtn');
+  if (mSpdBtn) {
+    mSpdBtn.textContent = spd === 0.5 ? '0.5x' : '1.0x';
+    mSpdBtn.className = spd === 0.5
+      ? 'px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/40 text-[11px] font-mono font-bold text-amber-300 active:scale-95'
+      : 'px-2.5 py-1 rounded-lg bg-[#0b0e14] border border-slate-800 text-[11px] font-mono font-bold text-sky-300 active:scale-95';
+  }
 }
 
 function toggleGlobalPause() {
   state.paused = !state.paused;
   document.getElementById('globalPauseIcon').textContent = state.paused ? '▶' : '⏸';
   document.getElementById('globalPauseText').textContent = state.paused ? '继续' : '暂停';
+  const mIcon = document.getElementById('mobilePauseIcon');
+  const mText = document.getElementById('mobilePauseText');
+  if (mIcon) mIcon.textContent = state.paused ? '▶' : '⏸';
+  if (mText) mText.textContent = state.paused ? '继续' : '暂停';
 }
 
 function setViewAngle(yaw) {
@@ -874,9 +1001,14 @@ function setViewAngle(yaw) {
   document.querySelectorAll('.view-angle-btn').forEach(btn => {
     const btnYaw = Number(btn.dataset.yaw);
     const isMatch = Math.abs(btnYaw - yaw) < 0.05;
+    const isInExportModal = Boolean(btn.closest('#exportConfigModal'));
+    const isHeaderBtn = btn.classList.contains('flex-1');
+    const padCls = isInExportModal
+      ? 'flex-1 px-2.5 py-1.5 rounded-lg'
+      : (isHeaderBtn ? 'flex-1 sm:flex-none px-2.5 py-1 rounded-lg' : 'px-2.5 py-0.5 rounded');
     btn.className = isMatch
-      ? 'view-angle-btn px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 font-bold transition'
-      : 'view-angle-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition';
+      ? `view-angle-btn ${padCls} bg-sky-500/25 text-sky-200 font-bold transition`
+      : `view-angle-btn ${padCls} text-slate-300 hover:text-white hover:bg-slate-700/60 transition`;
   });
 }
 
@@ -2629,8 +2761,8 @@ function buildAllCards() {
       <div onclick="onCardCanvasClick('${move.id}')" class="relative cursor-pointer group bg-[#0b0e14] ${move.isStarGrid ? 'aspect-[16/10]' : 'aspect-[4/3]'}">
         <canvas id="canvas-${move.id}" class="w-full h-full block"></canvas>
 
-        <!-- Hover Zoom Hint -->
-        <div class="zoom-hint absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition bg-slate-950/85 border border-slate-700 px-2 py-1 rounded-lg text-[10px] text-sky-300 font-semibold pointer-events-none">
+        <!-- Hover / Mobile Zoom Hint -->
+        <div class="zoom-hint absolute bottom-2 right-2 opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition bg-slate-950/85 border border-slate-700 px-2 py-1 rounded-lg text-[10px] text-sky-300 font-semibold pointer-events-none">
           🔍 点击放大慢放
         </div>
 
@@ -2707,9 +2839,14 @@ function setFilter(filterMode) {
   document.querySelectorAll('.filter-btn').forEach(btn => {
     const active = btn.dataset.filter === filterMode;
     btn.className = active
-      ? 'filter-btn px-2.5 py-1 rounded-lg bg-slate-800 text-white font-semibold transition'
-      : 'filter-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition';
+      ? 'filter-btn flex-1 sm:flex-none px-2.5 py-1 rounded-lg bg-slate-800 text-white font-semibold transition'
+      : 'filter-btn flex-1 sm:flex-none px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition';
   });
+  const summaryEl = document.getElementById('mobileFilterSummary');
+  if (summaryEl) {
+    const labelMap = { all: '全部', todo: '待巩固', done: '已掌握' };
+    summaryEl.textContent = labelMap[filterMode] || '全部';
+  }
   applyFilterVisibility();
 }
 
@@ -3149,13 +3286,76 @@ function drawCoverIntroFrame(ctx, w, h, coverImg, alpha = 1) {
   ctx.restore();
 }
 
-async function startFullPanoramaVideoExport() {
+function setExportSpeed(spd) {
+  state.exportSpeed = spd;
+  syncExportSpeedUI();
+}
+
+function syncExportSpeedUI() {
+  const spd = state.exportSpeed || 1.0;
+  document.querySelectorAll('.export-speed-btn').forEach(btn => {
+    const val = Number(btn.dataset.exportSpeed);
+    const active = Math.abs(val - spd) < 0.01;
+    const isModalBtn = btn.querySelector('div') !== null;
+    if (isModalBtn) {
+      btn.className = active
+        ? (spd < 1
+            ? 'export-speed-btn px-2.5 py-2.5 rounded-xl border text-xs font-bold transition text-center bg-amber-500/25 border-amber-400 text-amber-200 shadow-[0_0_14px_rgba(245,158,11,0.2)]'
+            : 'export-speed-btn px-2.5 py-2.5 rounded-xl border text-xs font-bold transition text-center bg-sky-500/25 border-sky-400 text-sky-200 shadow-[0_0_14px_rgba(56,189,248,0.2)]')
+        : 'export-speed-btn px-2.5 py-2.5 rounded-xl border text-xs font-bold transition text-center bg-slate-800/85 border-slate-600/80 text-slate-100 hover:bg-slate-700/90 hover:border-slate-500';
+      const subEl = btn.querySelectorAll('div')[1];
+      if (subEl) {
+        subEl.className = active ? 'text-[10px] font-normal text-slate-200/90 mt-0.5' : 'text-[10px] font-normal text-slate-300 mt-0.5';
+      }
+    } else {
+      btn.className = active
+        ? (spd < 1
+            ? 'export-speed-btn px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold transition'
+            : 'export-speed-btn px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold transition')
+        : 'export-speed-btn px-2 py-0.5 rounded text-slate-400 hover:text-white transition';
+    }
+  });
+
+  const hintEl = document.getElementById('exportSpeedHint');
+  if (hintEl) {
+    const effBpm = Math.round(state.bpm * spd);
+    const loopSec = 8 / ((state.bpm / 60) * spd);
+    const estTotal = (loopSec + 1.2).toFixed(1);
+    hintEl.textContent = `${effBpm} BPM · 约 ${estTotal} 秒`;
+  }
+}
+
+function openExportVideoConfig() {
+  state.exportSpeed = state.speed || 1.0;
+  syncExportSpeedUI();
+  setViewAngle(state.viewYaw);
+  document.getElementById('exportConfigModal').classList.remove('hidden');
+}
+
+function closeExportVideoConfig() {
+  document.getElementById('exportConfigModal').classList.add('hidden');
+}
+
+function confirmAndStartVideoExport() {
+  closeExportVideoConfig();
+  startFullPanoramaVideoExport(state.exportSpeed);
+}
+
+async function startFullPanoramaVideoExport(exportSpeed = state.exportSpeed || state.speed || 1.0) {
   if (typeof MediaRecorder === 'undefined') {
     showToast('当前浏览器不支持 MediaRecorder 视频导出');
     return;
   }
 
-  showExportModal('正在录制 25 动作全景复盘视频...', '离屏合成封面片头 + 5×5 双语标注网格（2 个完整 8 拍循环），请勿关闭页面');
+  const speedLabel = exportSpeed === 0.5 ? '0.5x 慢放' : (exportSpeed === 0.75 ? '0.75x 稍慢' : '1.0x 原速');
+  const speedFileTag = exportSpeed === 0.5 ? '0.5x慢放' : (exportSpeed === 0.75 ? '0.75x慢速' : '1.0x原速');
+  const effBpm = Math.round(state.bpm * exportSpeed);
+  const viewLabel = Math.abs(state.viewYaw) < 0.05 ? '正面' : (Math.abs(state.viewYaw - 0.7854) < 0.1 ? '45°斜侧' : '纯侧面');
+
+  showExportModal(
+    `正在录制全景复盘视频 (${speedLabel})...`,
+    `离屏合成封面片头 + 5×5 双语网格（${effBpm} BPM · 8 拍完整循环），请勿关闭页面`
+  );
 
   const coverImg = await loadUntaintedCoverImage('./cover.png');
 
@@ -3182,24 +3382,24 @@ async function startFullPanoramaVideoExport() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `HipHop_Basics_Review_街舞基础复盘_${getExportTimestamp()}.${ext}`;
+    a.download = `HipHop_Basics_Review_街舞基础复盘_${speedFileTag}_${getExportTimestamp()}.${ext}`;
     a.click();
     URL.revokeObjectURL(url);
     hideExportModal();
     showToast(coverImg
-      ? `含封面全景复盘视频已导出 (${(blob.size / 1024 / 1024).toFixed(2)} MB)`
-      : `全景双语复盘视频已导出 (${(blob.size / 1024 / 1024).toFixed(2)} MB)`);
+      ? `含封面 ${speedLabel} 视频已导出 (${(blob.size / 1024 / 1024).toFixed(2)} MB)`
+      : `${speedLabel} 全景视频已导出 (${(blob.size / 1024 / 1024).toFixed(2)} MB)`);
   };
 
   recorder.start();
 
-  const coverHoldFrames = coverImg ? 24 : 0;
-  const coverFadeFrames = coverImg ? 8 : 0;
-  const introFrames = coverHoldFrames + coverFadeFrames;
-  // Record intro cover frames + 120 loop frames (2 full 8-beat loops = 16 beats)
-  const loopFrames = 120;
-  const totalFrames = introFrames + loopFrames;
-  let frame = 0;
+  // Real-clock driven recording so exported video plays back at true exportSpeed * BPM
+  const coverHoldMs = coverImg ? 900 : 0;
+  const coverFadeMs = coverImg ? 320 : 0;
+  const introMs = coverHoldMs + coverFadeMs;
+  const totalBeats = 8; // 1 full 8-count loop
+  const loopMs = (totalBeats / ((state.bpm / 60) * exportSpeed)) * 1000;
+  const totalMs = introMs + loopMs;
 
   const renderPanoramaGrid = (simBeat) => {
     offCtx.fillStyle = '#0b0e14';
@@ -3212,6 +3412,21 @@ async function startFullPanoramaVideoExport() {
     offCtx.font = 'bold 16px Inter, system-ui, sans-serif';
     offCtx.textAlign = 'left';
     offCtx.fillText('HIP-HOP 基础动作复盘全景 · 25 Basic Elements Review', 18, 28);
+
+    // Export Speed & View Pill
+    const badgeText = `${speedLabel} · ${effBpm} BPM · ${viewLabel}`;
+    offCtx.font = 'bold 12px Inter, sans-serif';
+    const badgeW = offCtx.measureText(badgeText).width + 20;
+    const badgeX = offCanvas.width - 300 - badgeW;
+    offCtx.fillStyle = exportSpeed < 1 ? 'rgba(245, 158, 11, 0.18)' : 'rgba(56, 189, 248, 0.18)';
+    offCtx.strokeStyle = exportSpeed < 1 ? 'rgba(245, 158, 11, 0.55)' : 'rgba(56, 189, 248, 0.55)';
+    offCtx.lineWidth = 1.2;
+    offCtx.beginPath();
+    offCtx.roundRect(badgeX, 10, badgeW, 24, 8);
+    offCtx.fill();
+    offCtx.stroke();
+    offCtx.fillStyle = exportSpeed < 1 ? '#fcd34d' : '#7dd3fc';
+    offCtx.fillText(badgeText, badgeX + 10, 26);
 
     // Foot color legend in export header
     offCtx.fillStyle = '#38bdf8';
@@ -3241,30 +3456,39 @@ async function startFullPanoramaVideoExport() {
     });
   };
 
+  // Draw frame 0 immediately so MediaRecorder starts on clean cover/first frame
+  if (coverImg) {
+    drawCoverIntroFrame(offCtx, offCanvas.width, offCanvas.height, coverImg, 1);
+  } else {
+    renderPanoramaGrid(0);
+  }
+
+  const startTime = performance.now();
   const renderStep = () => {
-    if (frame >= totalFrames) {
-      recorder.stop();
+    const elapsed = performance.now() - startTime;
+    if (elapsed >= totalMs) {
+      renderPanoramaGrid(totalBeats);
+      updateExportProgress(100);
+      setTimeout(() => recorder.stop(), 80);
       return;
     }
 
-    if (frame < coverHoldFrames) {
+    if (elapsed < coverHoldMs) {
       drawCoverIntroFrame(offCtx, offCanvas.width, offCanvas.height, coverImg, 1);
-    } else if (frame < introFrames) {
-      const fadeProgress = (frame - coverHoldFrames + 1) / coverFadeFrames;
+    } else if (elapsed < introMs) {
+      const fadeProgress = (elapsed - coverHoldMs) / coverFadeMs;
       renderPanoramaGrid(0);
       drawCoverIntroFrame(offCtx, offCanvas.width, offCanvas.height, coverImg, 1 - fadeProgress);
     } else {
-      const animFrame = frame - introFrames;
-      const simBeat = (animFrame / loopFrames) * 16; // 2 full 8-count loops
+      const simBeat = ((elapsed - introMs) / loopMs) * totalBeats;
       renderPanoramaGrid(simBeat);
     }
 
-    frame++;
-    updateExportProgress((frame / totalFrames) * 100);
-    setTimeout(renderStep, 28);
+    updateExportProgress((elapsed / totalMs) * 100);
+    setTimeout(renderStep, 33);
   };
 
-  renderStep();
+  setTimeout(renderStep, 33);
 }
 
 // --- Mode 2: Local Selected Grid GIF Export (Self-Contained Pure JS LZW Encoder) ---
@@ -3272,8 +3496,12 @@ function toggleGifSelectionMode(forceVal) {
   state.gifSelectMode = typeof forceVal === 'boolean' ? forceVal : !state.gifSelectMode;
   document.getElementById('gifSelectBanner').classList.toggle('hidden', !state.gifSelectMode);
 
-  if (state.gifSelectMode && state.gifSelectedIds.size === 0) {
-    selectUnmasteredForGif();
+  if (state.gifSelectMode) {
+    state.exportSpeed = state.speed || 1.0;
+    syncExportSpeedUI();
+    if (state.gifSelectedIds.size === 0) {
+      selectUnmasteredForGif();
+    }
   }
   syncGifSelectionUI();
 }
@@ -3449,14 +3677,16 @@ class SimpleGifEncoder {
   }
 }
 
-async function generateSelectedGif() {
+async function generateSelectedGif(exportSpeed = state.exportSpeed || state.speed || 1.0) {
   const selectedMoves = MOVES_DATA.filter(m => state.gifSelectedIds.has(m.id));
   if (selectedMoves.length === 0) {
     showToast('请至少选择 1 个动作');
     return;
   }
 
-  showExportModal('正在编码局部双语复盘 GIF...', `正在将选中的 ${selectedMoves.length} 个动作（含中英文双语标注）合成循环动图`);
+  const speedLabel = exportSpeed === 0.5 ? '0.5x 慢放' : (exportSpeed === 0.75 ? '0.75x 稍慢' : '1.0x 原速');
+  const speedFileTag = exportSpeed === 0.5 ? '0.5x慢放' : (exportSpeed === 0.75 ? '0.75x慢速' : '1.0x原速');
+  showExportModal(`正在编码局部双语复盘 GIF (${speedLabel})...`, `正在将选中的 ${selectedMoves.length} 个动作按 ${Math.round(state.bpm * exportSpeed)} BPM 合成循环动图`);
 
   const count = selectedMoves.length;
   const cols = count === 1 ? 1 : (count <= 4 ? 2 : 3);
@@ -3469,10 +3699,13 @@ async function generateSelectedGif() {
   offCanvas.height = headerH + rows * cellH;
   const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
 
-  const encoder = new SimpleGifEncoder(offCanvas.width, offCanvas.height);
-  encoder.start(6); // 60ms per frame (~16.6 fps)
+  const totalFrames = exportSpeed <= 0.5 ? 48 : (exportSpeed < 1.0 ? 40 : 32);
+  const loopDurationCs = (4 / ((state.bpm / 60) * exportSpeed)) * 100;
+  const delayCs = Math.max(4, Math.round(loopDurationCs / totalFrames));
 
-  const totalFrames = 32; // 4 full beats loop
+  const encoder = new SimpleGifEncoder(offCanvas.width, offCanvas.height);
+  encoder.start(delayCs);
+
   let frame = 0;
 
   const stepGif = () => {
@@ -3482,12 +3715,12 @@ async function generateSelectedGif() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `HipHop_Selected_Moves_街舞精选动作_${getExportTimestamp()}.gif`;
+      a.download = `HipHop_Selected_Moves_街舞精选动作_${speedFileTag}_${getExportTimestamp()}.gif`;
       a.click();
       URL.revokeObjectURL(url);
       hideExportModal();
       toggleGifSelectionMode(false);
-      showToast(`局部双语 GIF 已导出 (${(blob.size / 1024 / 1024).toFixed(2)} MB)`);
+      showToast(`局部双语 GIF (${speedLabel}) 已导出 (${(blob.size / 1024 / 1024).toFixed(2)} MB)`);
       return;
     }
 
@@ -3498,10 +3731,10 @@ async function generateSelectedGif() {
     // Compact Bilingual Header for GIF
     offCtx.fillStyle = '#111827';
     offCtx.fillRect(0, 0, offCanvas.width, headerH);
-    offCtx.fillStyle = '#f8fafc';
+    offCtx.fillStyle = exportSpeed < 1 ? '#fcd34d' : '#f8fafc';
     offCtx.font = 'bold 11px Inter, system-ui, sans-serif';
     offCtx.textAlign = 'left';
-    offCtx.fillText('Hip-Hop 精选动作复盘 · Selected Moves', 8, 18);
+    offCtx.fillText(`Hip-Hop 精选动作复盘 · ${speedLabel}`, 8, 18);
 
     selectedMoves.forEach((m, idx) => {
       const c = idx % cols;
