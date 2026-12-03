@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>看见中国之美 · 全年54件国宝与数字日晷</title>
+  <!-- 引入衬线展示字体 Noto Serif SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
   <!-- 加载 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- 引入54件国宝专家导览与文字稿数据结构 -->
@@ -14,6 +18,7 @@
         extend: {
           colors: {
             xuan: '#F6F1E7',
+            xuanPaper: '#FAF6EE',
             xuanDark: '#EAE0CE',
             ink: '#1F1B16',
             inkMuted: '#574E43',
@@ -36,27 +41,44 @@
       font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       color: #1F1B16;
       background-color: #F6F1E7;
-      transition: background 0.6s ease;
+      transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       overflow-x: hidden;
     }
 
     .font-classical {
-      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", '"STSong"', '"SimSun"', serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
 
     /* 细微宣纸纤维质感叠加 */
     .xuan-texture {
       background-image:
-        radial-gradient(rgba(156, 122, 64, 0.08) 1px, transparent 0),
-        radial-gradient(rgba(31, 27, 22, 0.04) 1px, transparent 0);
-      background-size: 24px 24px;
-      background-position: 0 0, 12px 12px;
+        radial-gradient(rgba(156, 122, 64, 0.07) 1px, transparent 0),
+        radial-gradient(rgba(31, 27, 22, 0.03) 1px, transparent 0);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
     }
 
-    /* 3D 卡片翻转舞台 */
+    /* 移动端横向滚动右侧渐隐提示 */
+    .scroll-fade-x {
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 20px), transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 20px), transparent 100%);
+    }
+
+    @media (min-width: 1024px) {
+      .scroll-fade-x {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+    }
+
+    /* 3D 卡片翻转舞台（正面自然紧凑高度，背面按需撑开无截断） */
     .perspective-stage {
-      perspective: 1600px;
-      -webkit-perspective: 1600px;
+      perspective: 1800px;
+      -webkit-perspective: 1800px;
     }
 
     .flip-card-inner {
@@ -64,7 +86,7 @@
       width: 100%;
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), min-height 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .flip-card-inner.is-flipped {
@@ -80,6 +102,7 @@
     }
 
     .flip-front {
+      position: relative;
       z-index: 2;
       transform: rotateY(0deg) translate3d(0, 0, 1px);
       -webkit-transform: rotateY(0deg) translate3d(0, 0, 1px);
@@ -87,56 +110,49 @@
 
     .flip-back {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      min-height: 100%;
       z-index: 1;
       transform: rotateY(180deg) translate3d(0, 0, 1px);
       -webkit-transform: rotateY(180deg) translate3d(0, 0, 1px);
     }
 
-    /* iOS Safari 3D 穿透防护：在翻转过半程(0.36s)后切换 visibility，彻底隔离 GPU 独立合成层穿透 */
+    /* iOS Safari 3D 穿透防护：在翻转过半程(0.34s)后切换 visibility */
     .flip-card-inner.is-flipped .flip-front {
       visibility: hidden;
       pointer-events: none;
-      transition: visibility 0s linear 0.36s;
+      transition: visibility 0s linear 0.34s;
     }
 
     .flip-card-inner:not(.is-flipped) .flip-front {
       visibility: visible;
-      transition: visibility 0s linear 0.36s;
+      transition: visibility 0s linear 0.34s;
     }
 
     .flip-card-inner.is-flipped .flip-back {
       visibility: visible;
       z-index: 2;
       pointer-events: auto;
-      transition: visibility 0s linear 0.36s;
+      transition: visibility 0s linear 0.34s;
     }
 
     .flip-card-inner:not(.is-flipped) .flip-back {
       visibility: hidden;
       z-index: 1;
       pointer-events: none;
-      transition: visibility 0s linear 0.36s;
+      transition: visibility 0s linear 0.34s;
     }
 
     /* 朱砂印章落印动画 */
-    @keyframes sealStampDrop {
-      0% {
-        opacity: 0;
-        transform: scale(1.75) rotate(-14deg);
-      }
-      65% {
-        opacity: 1;
-        transform: scale(0.94) rotate(-6deg);
-      }
-      100% {
-        opacity: 0.94;
-        transform: scale(1) rotate(-8deg);
-      }
+    @keyframes bounceStampDynamic {
+      0% { transform: scale(2.1) rotate(-14deg); opacity: 0; }
+      55% { transform: scale(0.92) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-6deg); opacity: 0.94; }
     }
-
-    .animate-seal-drop {
-      animation: sealStampDrop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .animate-bounce-stamp {
+      animation: bounceStampDynamic 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* 语音导览动态声波条 */
@@ -148,29 +164,11 @@
     .wave-bar {
       transform-origin: bottom;
       transform: scaleY(0.35);
-      transition: transform 0.2s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .wave-bar.is-playing {
       animation: soundWavePulse 0.85s ease-in-out infinite;
-    }
-
-    /* 优化1：传统竖排文字排版 */
-    .vertical-rl {
-      writing-mode: vertical-rl;
-      text-orientation: upright;
-      line-height: 2.2;
-      letter-spacing: 0.1em;
-    }
-
-    /* 优化2：专属朱砂印章盖章回弹动画 */
-    @keyframes bounceStampDynamic {
-      0% { transform: scale(2.5) rotate(-15deg); opacity: 0; }
-      40% { transform: scale(0.85) rotate(4deg); opacity: 1; }
-      100% { transform: scale(1) rotate(-6deg); opacity: 0.95; }
-    }
-    .animate-bounce-stamp {
-      animation: bounceStampDynamic 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     }
 
     /* 隐藏横向滚动条但保留滑动功能 */
@@ -186,283 +184,291 @@
     input[type="range"].sundial-slider {
       -webkit-appearance: none;
       appearance: none;
-      background: rgba(156, 122, 64, 0.25);
-      height: 6px;
+      background: rgba(156, 122, 64, 0.28);
+      height: 5px;
       border-radius: 999px;
     }
     input[type="range"].sundial-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: #A83226;
       border: 2px solid #F6F1E7;
-      box-shadow: 0 2px 6px rgba(31, 27, 22, 0.35);
+      box-shadow: 0 2px 6px rgba(31, 27, 22, 0.3);
       cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen selection:bg-cinnabar selection:text-xuan relative overflow-x-hidden">
-  
-  <!-- 优化1：SVG 宣纸纤维纹理滤镜（应用至底层以防干扰文字阅读） -->
-  <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
-    <filter id="paper-texture-filter">
-      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="4" result="noise" />
-      <feColorMatrix type="matrix" values="1 0 0 0 0  0 0.9 0 0 0  0 0.8 0 0 0  0 0 0 0.12 0" in="noise" result="coloredNoise" />
-      <feBlend in="SourceGraphic" in2="coloredNoise" mode="multiply" />
-    </filter>
-  </svg>
-  <div class="fixed inset-0 pointer-events-none -z-10 bg-xuan" style="filter: url(#paper-texture-filter); opacity: 0.65;"></div>
-  
-  <!-- 优化3：氛围粒子物理引擎图层（光影微尘） -->
-  <canvas id="dustCanvas" class="fixed inset-0 pointer-events-none z-10 opacity-70"></canvas>
+<body class="min-h-screen xuan-texture selection:bg-cinnabar selection:text-xuan relative overflow-x-hidden">
+  <!-- 柔和微尘粒子画布 -->
+  <canvas id="dustCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-45"></canvas>
 
   <!-- 全局轻提示容器（替代 alert） -->
   <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
 
-  <!-- 顶部导航栏 -->
-  <header class="sticky top-0 z-30 bg-xuan/90 backdrop-blur-md border-b border-bronze/25">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-cinnabar text-xuan font-classical font-bold text-xs leading-tight flex items-center justify-center text-center shadow-sm border border-bronzeLight/50">
+  <!-- 顶部导航栏：单行克制设计 -->
+  <header class="sticky top-0 z-30 bg-xuan/92 backdrop-blur-md border-b border-bronze/25">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-md bg-cinnabar text-xuan font-classical font-bold text-xs leading-tight flex items-center justify-center text-center shadow-xs border border-bronzeLight/40 shrink-0">
           看见<br>之美
         </div>
-        <div>
-          <h1 class="font-classical font-bold text-base sm:text-lg tracking-wide text-ink">看见中国之美</h1>
-          <p class="text-[11px] text-inkMuted">一年54次与中国之美相遇 · 汉代托克托日晷数字典藏</p>
+        <div class="min-w-0">
+          <h1 class="font-classical font-bold text-lg sm:text-xl tracking-wide text-ink truncate">看见中国之美</h1>
+          <p class="text-xs text-inkMuted truncate hidden sm:block">一年54次与中国之美相遇 · 汉代托克托日晷数字典藏</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button id="openAtlasBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-xuanDark/90 hover:bg-xuanDark border border-bronze/40 text-xs sm:text-sm font-medium text-ink transition cursor-pointer">
-          <span class="w-2 h-2 rounded-full bg-cinnabar"></span>
-          <span>54国宝图鉴</span>
-          <span class="font-classical font-bold text-cinnabar">(<span id="headerStampedCount">0</span>/54)</span>
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <button id="openAtlasBtn" type="button" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg bg-xuanPaper hover:bg-xuanDark border border-bronze/35 text-xs sm:text-sm font-medium text-ink transition-colors duration-200 cursor-pointer whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-cinnabar shrink-0"></span>
+          <span><span class="hidden sm:inline">54国宝</span>图鉴</span>
+          <span class="font-classical font-bold text-cinnabar tabular-nums">(<span id="headerStampedCount">0</span>/54)</span>
         </button>
 
-        <button id="openWallpaperBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ink hover:bg-ink/90 text-bronzeLight border border-bronze/50 text-xs sm:text-sm font-medium shadow-sm transition cursor-pointer">
-          <span>手机壁纸工坊</span>
+        <button id="openWallpaperBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg bg-ink hover:bg-ink/90 text-bronzeLight border border-bronze/40 text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap">
+          <span><span class="hidden sm:inline">手机</span>壁纸<span class="hidden sm:inline">工坊</span></span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- 主内容双栏工作台 -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-    <!-- 左侧：汉代托克托日晷光影引擎（占 5 列） -->
-    <section class="lg:col-span-5 bg-xuan/95 rounded-2xl border border-bronze/35 shadow-sm p-5 sm:p-6 flex flex-col gap-4">
-      <div class="flex items-start justify-between gap-2 border-b border-bronze/20 pb-3">
-        <div>
-          <span class="inline-block px-2 py-0.5 rounded bg-bronze/15 text-bronze font-classical text-[11px] font-semibold mb-1">第00周开篇重器 · 汉代托克托日晷</span>
-          <h2 class="font-classical font-bold text-lg text-ink">光阴流转 · 案头日晷引擎</h2>
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-start relative z-10">
+    <!-- 左侧：汉代托克托日晷光影引擎（桌面占 5 列；移动端默认折叠为紧凑时辰条，让国宝首屏居中） -->
+    <section class="lg:col-span-5 bg-xuanPaper/95 rounded-xl border border-bronze/30 p-4 sm:p-6 flex flex-col gap-4 shadow-xs">
+      <!-- 移动端紧凑日晷控制条（点击可展开完整日晷盘） -->
+      <div class="flex lg:hidden items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-cinnabar shrink-0"></span>
+          <div class="text-sm font-classical font-bold text-ink truncate tabular-nums">
+            <span id="mobileSundialTimeMini">09:30</span>
+            <span class="mx-1 text-bronze">·</span>
+            <span id="mobileSundialShichenMini" class="text-cinnabar">巳时 · 隅中</span>
+          </div>
         </div>
-        <button id="syncNowTimeBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-xuanDark hover:bg-bronze/20 border border-bronze/35 text-xs text-ink font-medium transition cursor-pointer">
-          同步此刻
+        <button id="mobileSundialToggleBtn" type="button" class="px-3 py-1.5 rounded-lg bg-xuanDark/80 hover:bg-bronze/20 border border-bronze/30 text-xs font-medium text-ink transition-colors duration-200 cursor-pointer shrink-0">
+          <span id="mobileSundialToggleText">展开日晷</span>
         </button>
       </div>
 
-      <!-- 原生 Inline SVG 汉代托克托日晷盘面 -->
-      <div class="relative w-full max-w-[300px] mx-auto aspect-square flex items-center justify-center">
-        <svg id="tuoketuoSundialSvg" viewBox="0 0 320 320" class="w-full h-full drop-shadow-md select-none" aria-label="汉代托克托日晷动态光影盘">
-          <defs>
-            <!-- 实木/青石日晷底板渐变 -->
-            <linearGradient id="sundialStoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#DFC9A1"/>
-              <stop offset="55%" stop-color="#C8AC79"/>
-              <stop offset="100%" stop-color="#A88954"/>
-            </linearGradient>
-            <!-- 晷针金属光泽 -->
-            <linearGradient id="gnomonBronzeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#F5DFAC"/>
-              <stop offset="50%" stop-color="#9C7A40"/>
-              <stop offset="100%" stop-color="#4A391E"/>
-            </linearGradient>
-            <!-- 日光高光晕染 -->
-            <radialGradient id="sunGlowOverlay" cx="30%" cy="25%" r="75%">
-              <stop id="sunGlowStop" offset="0%" stop-color="#FFF7DC" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#1F1B16" stop-opacity="0.08"/>
-            </radialGradient>
-          </defs>
-
-          <!-- 汉代方形托克托日晷石座 -->
-          <rect x="18" y="18" width="284" height="284" rx="22" fill="url(#sundialStoneGrad)" stroke="#7D6133" stroke-width="3"/>
-          <rect x="28" y="28" width="264" height="264" rx="16" fill="none" stroke="#6E5329" stroke-width="1.2" stroke-dasharray="4 3"/>
-
-          <!-- 四隅汉代规矩纹饰 -->
-          <path d="M40 58 L40 40 L58 40 M262 40 L280 40 L280 58 M40 262 L40 280 L58 280 M262 280 L280 280 L280 262" fill="none" stroke="#6E5329" stroke-width="2"/>
-
-          <!-- 刻划同心圆环与放射时刻线（由 JS 初始化刻度） -->
-          <circle cx="160" cy="160" r="112" fill="none" stroke="#5E4621" stroke-width="1.5"/>
-          <circle cx="160" cy="160" r="88" fill="none" stroke="#5E4621" stroke-width="1"/>
-          <circle cx="160" cy="160" r="46" fill="none" stroke="#5E4621" stroke-width="1" stroke-dasharray="3 3"/>
-          <g id="sundialTicksLayer"></g>
-
-          <!-- 四方方位铭文 -->
-          <text x="160" y="45" text-anchor="middle" fill="#4E3919" font-size="11" class="font-classical" font-weight="bold">午 · 南</text>
-          <text x="160" y="283" text-anchor="middle" fill="#4E3919" font-size="11" class="font-classical" font-weight="bold">子 · 北</text>
-          <text x="43" y="164" text-anchor="middle" fill="#4E3919" font-size="11" class="font-classical" font-weight="bold">卯</text>
-          <text x="277" y="164" text-anchor="middle" fill="#4E3919" font-size="11" class="font-classical" font-weight="bold">酉</text>
-
-          <!-- 天光罩层 -->
-          <rect x="18" y="18" width="284" height="284" rx="22" fill="url(#sunGlowOverlay)" pointer-events="none"/>
-
-          <!-- 动态金属晷针投影（随时间实时变化角度与长度） -->
-          <g id="gnomonShadowGroup" transform="translate(160, 160) rotate(-45)">
-            <polygon points="-4,0 4,0 1.2,-92 -1.2,-92" fill="rgba(26, 20, 14, 0.42)"/>
-            <polygon points="-7,0 7,0 2.5,-86 -2.5,-86" fill="rgba(26, 20, 14, 0.14)"/>
-          </g>
-
-          <!-- 中央金属晷针底座与针尖 -->
-          <circle cx="160" cy="160" r="11" fill="#5A4320" stroke="#F4E3BC" stroke-width="1.5"/>
-          <circle cx="160" cy="160" r="5.5" fill="url(#gnomonBronzeGrad)"/>
-          <circle cx="158.5" cy="158.5" r="1.6" fill="#FFFDF7"/>
-        </svg>
-      </div>
-
-      <!-- 时辰读数与滑块控制 -->
-      <div class="bg-xuanDark/65 rounded-xl p-3.5 border border-bronze/25 space-y-3">
-        <div class="flex items-center justify-between">
+      <!-- 完整日晷盘体（桌面端常驻显示，移动端按需展开） -->
+      <div id="mobileSundialBody" class="hidden lg:flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-2 border-b border-bronze/20 pb-3">
           <div>
-            <div class="text-[11px] text-inkMuted">当前日晷时刻与天光</div>
-            <div class="font-classical font-bold text-base text-ink">
-              <span id="sundialTimeText">09:30</span>
-              <span class="mx-1.5 text-bronze">·</span>
-              <span id="sundialShichenText" class="text-cinnabar">巳时 · 隅中</span>
+            <h2 class="font-classical font-bold text-lg text-ink">光阴流转 · 托克托日晷</h2>
+            <p class="text-xs text-inkMuted mt-0.5">国家博物馆藏汉代赤道石日晷光影引擎</p>
+          </div>
+          <button id="syncNowTimeBtn" type="button" class="px-3 py-1.5 rounded-lg bg-xuanDark/80 hover:bg-bronze/20 border border-bronze/30 text-xs text-ink font-medium transition-colors duration-200 cursor-pointer shrink-0">
+            同步此刻
+          </button>
+        </div>
+
+        <!-- 原生 Inline SVG 汉代托克托日晷盘面 -->
+        <div class="relative w-full max-w-[290px] mx-auto aspect-square flex items-center justify-center">
+          <svg id="tuoketuoSundialSvg" viewBox="0 0 320 320" class="w-full h-full drop-shadow-md select-none" aria-label="汉代托克托日晷动态光影盘">
+            <defs>
+              <!-- 实木/青石日晷底板渐变 -->
+              <linearGradient id="sundialStoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E2CEA8"/>
+                <stop offset="52%" stop-color="#C9AD7A"/>
+                <stop offset="100%" stop-color="#A68752"/>
+              </linearGradient>
+              <!-- 盘面微凹石刻内环高光 -->
+              <radialGradient id="sundialInnerBevel" cx="50%" cy="50%" r="50%">
+                <stop offset="72%" stop-color="#000000" stop-opacity="0"/>
+                <stop offset="94%" stop-color="#3B2B13" stop-opacity="0.14"/>
+                <stop offset="100%" stop-color="#FFF7E2" stop-opacity="0.22"/>
+              </radialGradient>
+              <!-- 晷针金属光泽 -->
+              <linearGradient id="gnomonBronzeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F7E4B4"/>
+                <stop offset="50%" stop-color="#9C7A40"/>
+                <stop offset="100%" stop-color="#4A391E"/>
+              </linearGradient>
+              <!-- 动态日光高光晕染（cx/cy 随时间东升西落实时偏移） -->
+              <radialGradient id="sunGlowOverlay" cx="30%" cy="25%" r="72%">
+                <stop id="sunGlowStop" offset="0%" stop-color="#FFF7DC" stop-opacity="0.52"/>
+                <stop offset="58%" stop-color="#F6E5BD" stop-opacity="0.12"/>
+                <stop offset="100%" stop-color="#1F1B16" stop-opacity="0.14"/>
+              </radialGradient>
+            </defs>
+
+            <!-- 汉代方形托克托日晷石座 -->
+            <rect x="18" y="18" width="284" height="284" rx="20" fill="url(#sundialStoneGrad)" stroke="#7D6133" stroke-width="2.5"/>
+            <rect x="27" y="27" width="266" height="266" rx="14" fill="none" stroke="#6E5329" stroke-width="1" stroke-dasharray="4 3"/>
+
+            <!-- 四隅汉代规矩纹饰 -->
+            <path d="M40 58 L40 40 L58 40 M262 40 L280 40 L280 58 M40 262 L40 280 L58 280 M262 280 L280 280 L280 262" fill="none" stroke="#6E5329" stroke-width="1.8"/>
+
+            <!-- 刻划同心圆环与放射时刻线（由 JS 初始化刻度） -->
+            <circle cx="160" cy="160" r="112" fill="url(#sundialInnerBevel)" stroke="#5E4621" stroke-width="1.5"/>
+            <circle cx="160" cy="160" r="88" fill="none" stroke="#5E4621" stroke-width="1"/>
+            <circle cx="160" cy="160" r="46" fill="none" stroke="#5E4621" stroke-width="1" stroke-dasharray="3 3"/>
+            <g id="sundialTicksLayer"></g>
+
+            <!-- 四方方位铭文 -->
+            <text x="160" y="45" text-anchor="middle" fill="#4E3919" font-size="11" class="font-classical" font-weight="bold">午 · 南</text>
+            <text x="160" y="283" text-anchor="middle" fill="#4E3919" font-size="11" class="font-classical" font-weight="bold">子 · 北</text>
+            <text x="43" y="164" text-anchor="middle" fill="#4E3919" font-size="11" class="font-classical" font-weight="bold">卯</text>
+            <text x="277" y="164" text-anchor="middle" fill="#4E3919" font-size="11" class="font-classical" font-weight="bold">酉</text>
+
+            <!-- 天光罩层 -->
+            <rect x="18" y="18" width="284" height="284" rx="20" fill="url(#sunGlowOverlay)" pointer-events="none"/>
+
+            <!-- 动态金属晷针投影（本影 + 半影） -->
+            <g id="gnomonShadowGroup" transform="translate(160, 160) rotate(-45)">
+              <polygon points="-7,0 7,0 2.6,-88 -2.6,-88" fill="rgba(26, 20, 14, 0.14)"/>
+              <polygon points="-3.6,0 3.6,0 1.1,-92 -1.1,-92" fill="rgba(26, 20, 14, 0.44)"/>
+            </g>
+
+            <!-- 中央金属晷针底座与针尖 -->
+            <circle cx="160" cy="160" r="11" fill="#5A4320" stroke="#F4E3BC" stroke-width="1.5"/>
+            <circle cx="160" cy="160" r="5.5" fill="url(#gnomonBronzeGrad)"/>
+            <circle cx="158.5" cy="158.5" r="1.6" fill="#FFFDF7"/>
+          </svg>
+        </div>
+
+        <!-- 时辰读数与滑块控制（用 1px 线框替代多层卡片套娃） -->
+        <div class="pt-3 border-t border-bronze/20 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs text-inkMuted">当前时刻与天光</div>
+              <div class="font-classical font-bold text-base text-ink tabular-nums">
+                <span id="sundialTimeText">09:30</span>
+                <span class="mx-1.5 text-bronze">·</span>
+                <span id="sundialShichenText" class="text-cinnabar">巳时 · 隅中</span>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-inkMuted">晷影方位角</div>
+              <div id="sundialAngleText" class="font-classical font-semibold text-sm text-ink tabular-nums">北偏西 38°</div>
             </div>
           </div>
-          <div class="text-right">
-            <div class="text-[11px] text-inkMuted">晷影方位角</div>
-            <div id="sundialAngleText" class="font-classical font-semibold text-xs text-ink">北偏西 38°</div>
+
+          <div>
+            <input id="sundialTimeSlider" type="range" min="300" max="1200" step="5" value="570" aria-label="拨动日晷时间滑块" class="sundial-slider w-full">
+            <div class="flex justify-between text-xs text-inkMuted mt-1 font-classical tabular-nums">
+              <span>05:00 卯初</span>
+              <span>12:00 午正</span>
+              <span>20:00 戌初</span>
+            </div>
+          </div>
+
+          <!-- 五个经典古法时辰分段控制 -->
+          <div class="grid grid-cols-5 divide-x divide-bronze/25 rounded-lg border border-bronze/30 overflow-hidden bg-xuan/70">
+            <button type="button" data-minutes="360" class="shichen-btn py-1.5 hover:bg-cinnabar hover:text-xuan text-xs font-classical transition-colors duration-200 cursor-pointer tabular-nums">卯时<br><span class="text-[11px] opacity-75">06:00</span></button>
+            <button type="button" data-minutes="510" class="shichen-btn py-1.5 hover:bg-cinnabar hover:text-xuan text-xs font-classical transition-colors duration-200 cursor-pointer tabular-nums">辰时<br><span class="text-[11px] opacity-75">08:30</span></button>
+            <button type="button" data-minutes="720" class="shichen-btn py-1.5 hover:bg-cinnabar hover:text-xuan text-xs font-classical transition-colors duration-200 cursor-pointer tabular-nums">午时<br><span class="text-[11px] opacity-75">12:00</span></button>
+            <button type="button" data-minutes="960" class="shichen-btn py-1.5 hover:bg-cinnabar hover:text-xuan text-xs font-classical transition-colors duration-200 cursor-pointer tabular-nums">申时<br><span class="text-[11px] opacity-75">16:00</span></button>
+            <button type="button" data-minutes="1110" class="shichen-btn py-1.5 hover:bg-cinnabar hover:text-xuan text-xs font-classical transition-colors duration-200 cursor-pointer tabular-nums">酉时<br><span class="text-[11px] opacity-75">18:30</span></button>
           </div>
         </div>
 
-        <div>
-          <input id="sundialTimeSlider" type="range" min="300" max="1200" step="5" value="570" aria-label="拨动日晷时间滑块" class="sundial-slider w-full">
-          <div class="flex justify-between text-[10px] text-inkMuted mt-1 font-classical">
-            <span>05:00 卯初</span>
-            <span>12:00 午正</span>
-            <span>20:00 戌初</span>
-          </div>
-        </div>
-
-        <!-- 五个经典古法时辰快捷按钮 -->
-        <div class="grid grid-cols-5 gap-1.5 pt-1">
-          <button type="button" data-minutes="360" class="shichen-btn py-1.5 rounded-lg bg-xuan hover:bg-cinnabar hover:text-xuan border border-bronze/30 text-xs font-classical transition cursor-pointer">卯时<br><span class="text-[10px] opacity-75">06:00</span></button>
-          <button type="button" data-minutes="510" class="shichen-btn py-1.5 rounded-lg bg-xuan hover:bg-cinnabar hover:text-xuan border border-bronze/30 text-xs font-classical transition cursor-pointer">辰时<br><span class="text-[10px] opacity-75">08:30</span></button>
-          <button type="button" data-minutes="720" class="shichen-btn py-1.5 rounded-lg bg-xuan hover:bg-cinnabar hover:text-xuan border border-bronze/30 text-xs font-classical transition cursor-pointer">午时<br><span class="text-[10px] opacity-75">12:00</span></button>
-          <button type="button" data-minutes="960" class="shichen-btn py-1.5 rounded-lg bg-xuan hover:bg-cinnabar hover:text-xuan border border-bronze/30 text-xs font-classical transition cursor-pointer">申时<br><span class="text-[10px] opacity-75">16:00</span></button>
-          <button type="button" data-minutes="1110" class="shichen-btn py-1.5 rounded-lg bg-xuan hover:bg-cinnabar hover:text-xuan border border-bronze/30 text-xs font-classical transition cursor-pointer">酉时<br><span class="text-[10px] opacity-75">18:30</span></button>
-        </div>
+        <p class="text-xs text-inkMuted leading-relaxed">
+          拨动滑块或切换时辰，晷针投影、盘面高光与全站宣纸天光色温随之流转。
+        </p>
       </div>
-
-      <p class="text-xs text-inkMuted leading-relaxed">
-        设计灵感源自中国国家博物馆藏汉代托克托日晷：拨动滑块或切换时辰，金属晷针投影与全站宣纸天光色温随之流转。
-      </p>
     </section>
 
     <!-- 右侧：每周国宝拟物日历卡片工作台（占 7 列） -->
     <section class="lg:col-span-7 flex flex-col gap-4">
-      <!-- 顶部筛选条：门类 + 核心省份地域 + 月份 + 54周直达 -->
-      <div class="bg-xuan/95 rounded-2xl border border-bronze/35 p-3.5 shadow-sm space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <!-- 六大类别快速筛选 -->
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1 min-w-0">
-            <span class="text-[11px] font-classical text-bronze font-bold shrink-0">门类 ·</span>
-            <div id="categoryPillsContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
-          </div>
-
-          <!-- 54周下拉直达 -->
-          <select id="weekDirectSelect" aria-label="选择第00周至第53周国宝" class="px-3 py-1.5 rounded-lg bg-xuanDark/80 border border-bronze/40 text-xs font-medium text-ink focus:outline-none focus:border-cinnabar cursor-pointer shrink-0"></select>
+      <!-- 顶部筛选条：上行七项门类平铺 + 下行三联选择器（地域 / 月份 / 54周直达） -->
+      <div class="bg-xuanPaper/95 rounded-xl border border-bronze/30 px-4 py-3 space-y-2.5 shadow-xs">
+        <!-- 门类分段切换条：桌面端 7 项完整展示，移动端带右侧渐隐提示 -->
+        <div class="flex items-center gap-2.5">
+          <span class="text-xs font-classical text-bronze font-bold shrink-0">门类</span>
+          <div id="categoryPillsContainer" class="flex-1 min-w-0 flex items-center gap-1 overflow-x-auto no-scrollbar scroll-fade-x pr-4 lg:pr-0"></div>
         </div>
 
-        <!-- 核心省份地域标签栏 -->
-        <div class="flex items-center gap-1.5 pt-1 border-t border-bronze/15">
-          <span class="text-[11px] font-classical text-malachite font-bold shrink-0">地域 ·</span>
-          <div id="regionPillsContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1"></div>
-        </div>
-
-        <!-- 1月 - 12月横向导航条 -->
-        <div class="flex items-center gap-1.5 pt-1 border-t border-bronze/15">
-          <span class="text-[11px] font-classical text-cinnabar font-bold shrink-0">月份 ·</span>
-          <div id="monthPillsContainer" class="flex items-center gap-1 overflow-x-auto no-scrollbar flex-1"></div>
+        <!-- 地域 + 月份 + 54周直达 -->
+        <div class="pt-2 border-t border-bronze/15 grid grid-cols-2 sm:grid-cols-12 gap-2 items-center">
+          <select id="regionFilterSelect" aria-label="按核心地域筛选" class="sm:col-span-3 w-full px-2.5 py-1.5 rounded-lg bg-xuan border border-bronze/30 text-xs font-medium text-ink focus:outline-none focus:border-cinnabar cursor-pointer"></select>
+          <select id="monthFilterSelect" aria-label="按月份筛选" class="sm:col-span-3 w-full px-2.5 py-1.5 rounded-lg bg-xuan border border-bronze/30 text-xs font-medium text-ink focus:outline-none focus:border-cinnabar cursor-pointer"></select>
+          <select id="weekDirectSelect" aria-label="选择第00周至第53周国宝" class="col-span-2 sm:col-span-6 w-full px-2.5 py-1.5 rounded-lg bg-xuan border border-bronze/30 text-xs font-medium text-ink focus:outline-none focus:border-cinnabar cursor-pointer"></select>
         </div>
       </div>
 
       <!-- 3D 拟物翻转文物卡片 -->
       <div class="perspective-stage">
         <div id="artifactFlipInner" class="flip-card-inner">
-          <!-- 卡片正面 -->
-          <article id="cardFrontFace" class="flip-face flip-front bg-xuan rounded-2xl border-2 border-bronze/45 shadow-md relative">
+          <!-- 卡片正面：博物馆策展图录版式 -->
+          <article id="cardFrontFace" class="flip-face flip-front bg-xuanPaper rounded-xl border border-bronze/45 shadow-md flex flex-col">
             <!-- 顶部日历历头 -->
-            <div class="px-5 py-4 rounded-t-[14px] bg-gradient-to-r from-xuanDark/90 via-xuan to-xuanDark/70 border-b border-bronze/30 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="px-3 py-1.5 rounded-xl bg-ink text-bronzeLight font-classical font-bold text-lg sm:text-xl tracking-wider shadow-sm">
+            <div class="px-5 py-3.5 rounded-t-[11px] bg-gradient-to-r from-xuanDark/75 via-xuanPaper to-xuanDark/55 border-b border-bronze/25 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="px-3 py-1 rounded-md bg-ink text-bronzeLight font-classical font-bold text-base sm:text-lg tracking-wider whitespace-nowrap tabular-nums shrink-0">
                   第 <span id="cardWeekNum">00</span> 周
                 </div>
-                <div>
-                  <div id="cardMonthAlias" class="font-classical font-bold text-sm text-ink">1月 · 岁首雅集</div>
-                  <div id="cardProgressIndex" class="text-[11px] text-inkMuted">全年54次相遇 · 第 1 / 54 宝</div>
+                <div class="min-w-0">
+                  <div id="cardMonthAlias" class="font-classical font-bold text-sm text-ink truncate">1月 · 岁首雅集</div>
+                  <div id="cardProgressIndex" class="text-xs text-inkMuted truncate tabular-nums">全年54次相遇 · 第 1 / 54 宝</div>
                 </div>
               </div>
 
               <!-- 六艺类别印章 -->
-              <div class="flex items-center gap-2">
-                <span id="cardCategorySeal" class="px-3 py-1 rounded-lg border-2 border-cinnabar text-cinnabar font-classical font-bold text-sm tracking-widest bg-xuan shadow-xs">
-                  百工
-                </span>
+              <span id="cardCategorySeal" class="px-3 py-1 rounded-md border border-cinnabar/80 text-cinnabar font-classical font-bold text-sm tracking-widest bg-xuanPaper whitespace-nowrap shrink-0">
+                百工
+              </span>
+            </div>
+
+            <!-- 中央干净文物画框（移除底部冗余遮挡铭牌，仅保留轻量主/备图切换） -->
+            <div class="px-5 pt-5 pb-3">
+              <div id="artifactSvgStage" class="w-full h-60 sm:h-72 rounded-lg border border-bronze/30 overflow-hidden relative flex items-center justify-center shadow-inner bg-[#15120E]">
+                <!-- 由 JS 注入高清文物展陈 -->
               </div>
             </div>
 
-            <!-- 中央参数化原生 Inline SVG 文物插画展台 -->
-            <div class="relative px-5 pt-5 pb-3">
-              <div id="artifactSvgStage" class="w-full h-56 sm:h-64 rounded-xl border border-bronze/30 overflow-hidden relative flex items-center justify-center shadow-inner bg-ink">
-                <!-- 由 JS 动态注入纯原生 UTF-8 inline SVG -->
+            <!-- 下部文物题名、纯净排版元数据、鉴藏印与金句 -->
+            <div class="px-5 pb-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <p id="cardMetaLine" class="text-xs sm:text-sm font-classical text-inkMuted tracking-wide">
+                  汉代 · 北京 · 中国国家博物馆
+                </p>
+
+                <div class="flex items-start justify-between gap-3 relative">
+                  <div class="min-w-0 flex-1">
+                    <h3 id="cardArtifactName" class="font-classical font-bold text-2xl sm:text-3xl text-ink tracking-wide leading-snug">
+                      托克托日晷(支架)
+                    </h3>
+                    <p id="cardCatalogNote" class="mt-1.5 text-xs text-bronze font-classical leading-relaxed hidden"></p>
+                  </div>
+
+                  <!-- 动态残缺朱砂鉴藏印：落在题名右侧宣纸留白处 -->
+                  <img id="cardCollectorSeal" class="hidden w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] pointer-events-none select-none shrink-0 drop-shadow-sm" alt="鉴藏印" />
+                </div>
+
+                <blockquote id="cardArtifactQuote" class="pl-3.5 border-l-2 border-cinnabar font-classical text-sm sm:text-base text-ink/90 leading-relaxed pt-0.5">
+                  “以表测影，以晷定时刻，将天地运行浓缩于方寸石盘之间。”
+                </blockquote>
               </div>
 
-              <!-- 优化2：动态 Canvas 生成印章载体 -->
-              <img id="cardCollectorSeal" class="hidden absolute top-6 right-6 w-[84px] h-[84px] shadow-md pointer-events-none select-none drop-shadow-lg" alt="鉴藏印" />
-            </div>
-
-            <!-- 下部文物题名、馆藏与金句 -->
-            <div class="px-5 pb-5 space-y-3">
-              <div class="flex flex-wrap items-center gap-2">
-                <span id="cardDynastyBadge" class="px-2.5 py-0.5 rounded-md bg-bronze/20 text-ink font-classical text-xs font-semibold">汉代</span>
-                <span id="cardProvinceBadge" class="px-2.5 py-0.5 rounded-md bg-malachite/15 text-malachite font-classical text-xs font-semibold">北京</span>
-                <span id="cardMuseumBadge" class="px-2.5 py-0.5 rounded-md bg-xuanDark text-inkMuted text-xs">中国国家博物馆</span>
-              </div>
-
-              <div>
-                <h3 id="cardArtifactName" class="font-classical font-bold text-2xl sm:text-3xl text-ink tracking-wide">
-                  托克托日晷(支架)
-                </h3>
-                <div id="cardCatalogNote" class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-bronze/10 border border-bronze/25 text-[11px] text-bronze font-classical hidden"></div>
-              </div>
-
-              <blockquote id="cardArtifactQuote" class="pl-3.5 border-l-2 border-cinnabar font-classical text-sm sm:text-base text-ink/90 leading-relaxed">
-                “以表测影，以晷定时刻，将天地运行浓缩于方寸石盘之间。”
-              </blockquote>
-
-              <!-- 底部核心操作栏 -->
-              <div class="pt-3 border-t border-bronze/20 flex flex-wrap items-center justify-between gap-2">
+              <!-- 底部核心操作栏：去重且突出主动作 -->
+              <div class="pt-3.5 border-t border-bronze/20 flex flex-wrap items-center justify-between gap-2.5">
                 <div class="flex items-center gap-1.5">
-                  <button id="prevWeekBtn" type="button" class="px-3 py-2 rounded-xl bg-xuanDark hover:bg-bronze/20 border border-bronze/35 text-xs font-medium text-ink transition cursor-pointer" title="上一周">
+                  <button id="prevWeekBtn" type="button" class="px-3 py-2 rounded-lg bg-xuanDark/75 hover:bg-bronze/20 border border-bronze/30 text-xs font-medium text-ink transition-colors duration-200 cursor-pointer whitespace-nowrap" title="上一周">
                     ← 上一周
                   </button>
-                  <button id="nextWeekBtn" type="button" class="px-3 py-2 rounded-xl bg-xuanDark hover:bg-bronze/20 border border-bronze/35 text-xs font-medium text-ink transition cursor-pointer" title="下一周">
+                  <button id="nextWeekBtn" type="button" class="px-3 py-2 rounded-lg bg-xuanDark/75 hover:bg-bronze/20 border border-bronze/30 text-xs font-medium text-ink transition-colors duration-200 cursor-pointer whitespace-nowrap" title="下一周">
                     下一周 →
                   </button>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2">
-                  <button id="toggleImageModeBottomBtn" type="button" class="px-3 py-2 rounded-xl bg-xuanDark hover:bg-bronze/20 border border-bronze/35 text-xs font-medium text-ink transition cursor-pointer flex items-center gap-1.5" title="在主图与备选图之间切换">
-                    <svg class="w-3.5 h-3.5 text-cinnabar" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    <span id="bottomImageToggleLabel">切换备选图</span>
-                  </button>
-                  <button id="stampCardBtn" type="button" class="px-3.5 py-2 rounded-xl bg-cinnabar hover:bg-cinnabar/90 text-xuan text-xs sm:text-sm font-medium shadow-sm transition cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <button id="stampCardBtn" type="button" class="px-3.5 py-2 rounded-lg bg-cinnabar hover:bg-cinnabar/90 text-xuan text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap">
                     盖章打卡
                   </button>
-                  <button id="flipToBackBtn" type="button" class="px-3.5 py-2 rounded-xl bg-ink hover:bg-ink/90 text-bronzeLight border border-bronze/40 text-xs sm:text-sm font-medium transition cursor-pointer">
+                  <button id="flipToBackBtn" type="button" class="px-3.5 py-2 rounded-lg bg-ink hover:bg-ink/90 text-bronzeLight border border-bronze/40 text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap">
                     翻转赏析与导览
                   </button>
                 </div>
@@ -470,68 +476,66 @@
             </div>
           </article>
 
-          <!-- 卡片背面：策展赏析与专家语音导览 -->
-          <article id="cardBackFace" class="flip-face flip-back bg-ink text-xuan rounded-2xl border-2 border-bronze/60 shadow-lg p-5 sm:p-6 flex flex-col justify-between gap-4 overflow-y-auto">
+          <!-- 卡片背面：对称策展双栏与舒展的专家语音导览 -->
+          <article id="cardBackFace" class="flip-face flip-back bg-ink text-xuan rounded-xl border border-bronze/55 shadow-lg p-5 sm:p-6 flex flex-col justify-between gap-5">
             <div class="space-y-4">
-              <div class="flex items-start justify-between gap-3 border-b border-bronze/30 pb-3">
-                <div>
-                  <div class="flex items-center gap-2 mb-1">
-                    <span id="backCategoryBadge" class="px-2 py-0.5 rounded bg-cinnabar text-xuan font-classical text-xs font-bold">百工</span>
-                    <span id="backMetaLine" class="text-xs text-bronzeLight">第00周 · 1月 · 汉代 · 中国国家博物馆</span>
+              <div class="flex items-start justify-between gap-3 border-b border-bronze/30 pb-3.5">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+                    <span id="backCategoryBadge" class="px-2 py-0.5 rounded bg-cinnabar text-xuan font-classical text-xs font-bold whitespace-nowrap">百工</span>
+                    <span id="backMetaLine" class="text-xs text-bronzeLight tabular-nums">第00周 · 1月 · 汉代 · 中国国家博物馆</span>
                   </div>
-                  <h3 id="backArtifactName" class="font-classical font-bold text-xl sm:text-2xl text-xuan">托克托日晷(支架)</h3>
+                  <h3 id="backArtifactName" class="font-classical font-bold text-xl sm:text-2xl text-xuan leading-snug">托克托日晷(支架)</h3>
                 </div>
-                <button id="flipToFrontBtn" type="button" class="px-3 py-1.5 rounded-lg bg-xuan/10 hover:bg-xuan/20 border border-bronze/40 text-xs text-bronzeLight transition cursor-pointer">
+                <button id="flipToFrontBtn" type="button" class="px-3 py-1.5 rounded-lg bg-xuan/10 hover:bg-xuan/20 border border-bronze/40 text-xs text-bronzeLight transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap">
                   返回正面
                 </button>
               </div>
 
               <!-- 美之所在 与 带得走的谈资 -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                <div class="p-3 rounded-xl bg-bronze/15 border border-bronze/30 space-y-1">
-                  <div class="flex items-center gap-1.5 text-bronzeLight font-classical font-bold">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div class="p-3.5 rounded-lg bg-bronze/12 border border-bronze/30 space-y-1.5">
+                  <div class="flex items-center gap-1.5 text-bronzeLight font-classical font-bold text-xs">
                     <span class="inline-block w-1.5 h-1.5 rounded-full bg-bronzeLight"></span>
                     <span>美之所在</span>
                   </div>
-                  <p id="backBeautyText" class="text-xuan/85 leading-relaxed font-sans text-[11px] sm:text-xs">
+                  <p id="backBeautyText" class="text-xuan/85 leading-relaxed font-sans text-xs sm:text-[13px]">
                     器形与时代造物精神加载中...
                   </p>
                 </div>
-                <div class="p-3 rounded-xl bg-cinnabar/15 border border-cinnabar/30 space-y-1">
-                  <div class="flex items-center gap-1.5 text-[#ff8b7d] font-classical font-bold">
+                <div class="p-3.5 rounded-lg bg-cinnabar/12 border border-cinnabar/30 space-y-1.5">
+                  <div class="flex items-center gap-1.5 text-[#ff9d91] font-classical font-bold text-xs">
                     <span class="inline-block w-1.5 h-1.5 rounded-full bg-cinnabar"></span>
                     <span>带得走的谈资</span>
                   </div>
-                  <p id="backTriviaText" class="text-xuan/85 leading-relaxed font-sans text-[11px] sm:text-xs">
+                  <p id="backTriviaText" class="text-xuan/85 leading-relaxed font-sans text-xs sm:text-[13px]">
                     文化谈资加载中...
                   </p>
                 </div>
               </div>
 
-              <!-- 策展札记 -->
-              <div class="space-y-1.5 flex flex-col max-h-36 overflow-hidden">
-                <h4 class="font-classical text-xs tracking-widest text-bronzeLight uppercase shrink-0">策展赏析札记</h4>
-                <div class="flex-1 overflow-x-auto no-scrollbar flex justify-end">
-                  <p id="backCuratorialNote" class="text-sm text-xuan/90 font-classical vertical-rl pr-2 border-r-2 border-bronze/30 leading-relaxed">
-                    策展赏析内容加载中...
-                  </p>
-                </div>
+              <!-- 策展赏析札记：横排精读，兼顾清晰度与阅读节奏 -->
+              <div class="space-y-2 pt-1">
+                <h4 class="font-classical text-xs tracking-widest text-bronzeLight">策展赏析札记</h4>
+                <p id="backCuratorialNote" class="text-sm text-xuan/90 font-classical leading-[1.85] pl-3.5 border-l-2 border-bronze/55 max-w-[65ch]">
+                  策展赏析内容加载中...
+                </p>
               </div>
 
               <!-- 专家语音导览播放器 -->
-              <div class="bg-xuan/10 rounded-xl p-4 border border-bronze/35 space-y-3">
+              <div class="bg-xuan/8 rounded-lg p-4 border border-bronze/30 space-y-3">
                 <div class="flex items-center justify-between gap-3">
                   <div class="flex items-center gap-3">
-                    <button id="voicePlayBtn" type="button" aria-label="播放或暂停专家语音导览" class="w-10 h-10 rounded-full bg-cinnabar hover:bg-cinnabar/90 text-xuan flex items-center justify-center shadow-md transition cursor-pointer shrink-0">
+                    <button id="voicePlayBtn" type="button" aria-label="播放或暂停专家语音导览" class="w-10 h-10 rounded-full bg-cinnabar hover:bg-cinnabar/90 text-xuan flex items-center justify-center shadow-md transition-colors duration-200 cursor-pointer shrink-0">
                       <svg id="voicePlayIcon" class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
                       <svg id="voicePauseIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                     </button>
                     <div>
                       <div class="font-classical font-bold text-sm text-bronzeLight">文博专家原声导览</div>
-                      <div class="flex items-center gap-2 text-[11px] text-xuan/65">
+                      <div class="flex items-center gap-2 text-xs text-xuan/70 tabular-nums">
                         <span id="voiceStatusText">专业文博音色</span>
                         <span class="text-bronzeLight/60">·</span>
-                        <span id="voiceTimeDisplay" class="font-mono text-bronzeLight">00:00 / 00:00</span>
+                        <span id="voiceTimeDisplay" class="text-bronzeLight">00:00 / 00:00</span>
                       </div>
                     </div>
                   </div>
@@ -541,26 +545,26 @@
                 </div>
 
                 <!-- 交互进度条 -->
-                <div id="voiceProgressBar" class="w-full h-2 rounded-full bg-xuan/20 overflow-hidden cursor-pointer relative group" title="点击跳转播放进度">
-                  <div id="voiceProgressFill" class="h-full bg-bronzeLight w-0 transition-all duration-150 rounded-full"></div>
+                <div id="voiceProgressBar" class="w-full h-2 rounded-full bg-xuan/20 overflow-hidden cursor-pointer relative" title="点击跳转播放进度">
+                  <div id="voiceProgressFill" class="h-full bg-bronzeLight w-0 transition-[width] duration-150 rounded-full"></div>
                 </div>
 
                 <!-- 导览字幕标题与段落计数 -->
-                <div class="flex items-center justify-between text-[11px] text-bronzeLight/80">
-                  <span>音频文字稿 · 同步高亮（点击段落可跳转播放）</span>
-                  <span id="voiceParagraphCount" class="text-xuan/50 font-mono"></span>
+                <div class="flex items-center justify-between text-xs text-bronzeLight/85 tabular-nums">
+                  <span>音频文字稿（点击段落可跳转播放）</span>
+                  <span id="voiceParagraphCount" class="text-xuan/60"></span>
                 </div>
 
-                <!-- 同步高亮字幕容器 -->
-                <div id="voiceSubtitlesList" class="space-y-2 text-xs max-h-36 overflow-y-auto pr-1"></div>
+                <!-- 同步高亮字幕容器：充足视区高度 -->
+                <div id="voiceSubtitlesList" class="space-y-1.5 text-xs sm:text-[13px] max-h-52 overflow-y-auto pr-1"></div>
               </div>
             </div>
 
-            <div class="pt-3 border-t border-bronze/25 flex flex-wrap items-center justify-between gap-2">
-              <button id="backStampBtn" type="button" class="px-3.5 py-2 rounded-xl bg-cinnabar hover:bg-cinnabar/90 text-xuan text-xs font-medium transition cursor-pointer">
+            <div class="pt-3.5 border-t border-bronze/25 flex flex-wrap items-center justify-between gap-2">
+              <button id="backStampBtn" type="button" class="px-3.5 py-2 rounded-lg bg-cinnabar hover:bg-cinnabar/90 text-xuan text-xs font-medium transition-colors duration-200 cursor-pointer">
                 盖章打卡此宝
               </button>
-              <button id="backWallpaperBtn" type="button" class="px-3.5 py-2 rounded-xl bg-bronze/25 hover:bg-bronze/40 text-bronzeLight border border-bronze/45 text-xs font-medium transition cursor-pointer">
+              <button id="backWallpaperBtn" type="button" class="px-3.5 py-2 rounded-lg bg-bronze/20 hover:bg-bronze/35 text-bronzeLight border border-bronze/40 text-xs font-medium transition-colors duration-200 cursor-pointer">
                 生成 1080×1920 壁纸
               </button>
             </div>
@@ -572,39 +576,37 @@
 
   <!-- 弹窗一：54国宝全年图鉴与筛选面板 -->
   <div id="atlasModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-ink/75 backdrop-blur-xs p-3 sm:p-6">
-    <div class="bg-xuan w-full max-w-5xl max-h-[90vh] rounded-2xl border-2 border-bronze/50 shadow-2xl flex flex-col overflow-hidden">
+    <div class="bg-xuanPaper w-full max-w-5xl max-h-[90vh] rounded-xl border border-bronze/50 shadow-2xl flex flex-col overflow-hidden">
       <!-- 弹窗顶部 -->
-      <div class="px-5 py-4 bg-xuanDark/90 border-b border-bronze/30 flex flex-wrap items-center justify-between gap-3">
+      <div class="px-5 py-4 bg-xuanDark/70 border-b border-bronze/25 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="font-classical font-bold text-lg sm:text-xl text-ink">一年54次与中国之美相遇 · 全年图鉴护照</h2>
-          <p class="text-xs text-inkMuted mt-0.5">已点亮 <span id="atlasStampedCount" class="font-bold text-cinnabar">0</span> / 54 件镇馆国宝 · 点击任意国宝卡片直达浏览</p>
+          <p class="text-xs text-inkMuted mt-0.5 tabular-nums">已点亮 <span id="atlasStampedCount" class="font-bold text-cinnabar">0</span> / 54 件镇馆国宝 · 点击任意国宝卡片直达浏览</p>
         </div>
-        <button id="closeAtlasBtn" type="button" class="px-3 py-1.5 rounded-lg bg-xuan hover:bg-ink hover:text-xuan border border-bronze/40 text-xs font-medium transition cursor-pointer">
+        <button id="closeAtlasBtn" type="button" class="px-3 py-1.5 rounded-lg bg-xuanPaper hover:bg-ink hover:text-xuan border border-bronze/35 text-xs font-medium transition-colors duration-200 cursor-pointer">
           关闭图鉴
         </button>
       </div>
 
       <!-- 筛选与工具栏 -->
-      <div class="px-5 py-3 bg-xuan border-b border-bronze/20 space-y-2.5">
+      <div class="px-5 py-3 bg-xuanPaper border-b border-bronze/20 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <!-- 点亮状态筛选 -->
-          <div class="flex items-center gap-1.5">
-            <button type="button" data-status="all" class="atlas-status-btn px-3 py-1.5 rounded-lg bg-ink text-xuan text-xs font-medium cursor-pointer">全部 54</button>
-            <button type="button" data-status="stamped" class="atlas-status-btn px-3 py-1.5 rounded-lg bg-xuanDark text-ink/80 hover:bg-bronze/20 text-xs font-medium cursor-pointer">已点亮</button>
-            <button type="button" data-status="unstamped" class="atlas-status-btn px-3 py-1.5 rounded-lg bg-xuanDark text-ink/80 hover:bg-bronze/20 text-xs font-medium cursor-pointer">待相遇</button>
+          <div class="inline-flex items-center rounded-lg border border-bronze/30 overflow-hidden bg-xuan/60 divide-x divide-bronze/20">
+            <button type="button" data-status="all" class="atlas-status-btn px-3 py-1.5 bg-ink text-xuan text-xs font-medium cursor-pointer transition-colors duration-200">全部 54</button>
+            <button type="button" data-status="stamped" class="atlas-status-btn px-3 py-1.5 text-ink/80 hover:bg-bronze/15 text-xs font-medium cursor-pointer transition-colors duration-200">已点亮</button>
+            <button type="button" data-status="unstamped" class="atlas-status-btn px-3 py-1.5 text-ink/80 hover:bg-bronze/15 text-xs font-medium cursor-pointer transition-colors duration-200">待相遇</button>
           </div>
 
           <!-- 全局图谱视图切换 -->
-          <div class="flex items-center gap-1 bg-xuanDark/80 p-0.5 rounded-lg border border-bronze/35">
-            <button id="atlasToggleImageModeBtn" type="button" class="px-2.5 py-1 rounded-md text-xs font-classical transition cursor-pointer flex items-center gap-1 bg-ink text-xuan hover:bg-ink/90" title="在主图与备选图之间切换全图谱显示">
-              <svg class="w-3.5 h-3.5 text-cinnabar" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              <span id="atlasImageModeText">图谱视图: 主图 (点击切备选)</span>
-            </button>
-          </div>
+          <button id="atlasToggleImageModeBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-classical transition-colors duration-200 cursor-pointer flex items-center gap-1.5 bg-ink text-xuan hover:bg-ink/90 border border-bronze/30" title="在主图与备选图之间切换全图谱显示">
+            <svg class="w-3.5 h-3.5 text-cinnabar" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span id="atlasImageModeText">图谱视图: 主图 (点击切备选)</span>
+          </button>
 
           <!-- 月份 + 类别 + 关键词搜索 -->
           <div class="flex flex-wrap items-center gap-2 flex-1 sm:justify-end">
-            <select id="atlasMonthFilter" aria-label="图鉴月份筛选" class="px-2.5 py-1.5 rounded-lg bg-xuanDark/70 border border-bronze/35 text-xs text-ink cursor-pointer">
+            <select id="atlasMonthFilter" aria-label="图鉴月份筛选" class="px-2.5 py-1.5 rounded-lg bg-xuan border border-bronze/35 text-xs text-ink cursor-pointer">
               <option value="all">全部月份 (1-12月)</option>
               <option value="1">1月 (第00-05周)</option>
               <option value="2">2月 (第06-09周)</option>
@@ -620,7 +622,7 @@
               <option value="12">12月 (第49-53周)</option>
             </select>
 
-            <select id="atlasCategoryFilter" aria-label="图鉴六艺类别筛选" class="px-2.5 py-1.5 rounded-lg bg-xuanDark/70 border border-bronze/35 text-xs text-ink cursor-pointer">
+            <select id="atlasCategoryFilter" aria-label="图鉴六艺类别筛选" class="px-2.5 py-1.5 rounded-lg bg-xuan border border-bronze/35 text-xs text-ink cursor-pointer">
               <option value="全部">全部六大门类</option>
               <option value="百工">百工 (9件)</option>
               <option value="金石">金石 (9件)</option>
@@ -630,7 +632,7 @@
               <option value="壁画">壁画 (9件)</option>
             </select>
 
-            <select id="atlasRegionFilter" aria-label="图鉴核心省份筛选" class="px-2.5 py-1.5 rounded-lg bg-xuanDark/70 border border-bronze/35 text-xs text-ink cursor-pointer">
+            <select id="atlasRegionFilter" aria-label="图鉴核心省份筛选" class="px-2.5 py-1.5 rounded-lg bg-xuan border border-bronze/35 text-xs text-ink cursor-pointer">
               <option value="全部">全部核心地域 (16省市)</option>
               <option value="山西">山西 (10件)</option>
               <option value="陕西">陕西 (7件)</option>
@@ -650,48 +652,51 @@
               <option value="台湾">台湾 (1件)</option>
             </select>
 
-            <input id="atlasSearchInput" type="search" placeholder="搜索国宝名 / 朝代 / 博物馆..." class="w-full sm:w-48 px-3 py-1.5 rounded-lg bg-xuanDark/50 border border-bronze/35 text-xs text-ink placeholder:text-inkMuted/60 focus:outline-none focus:border-cinnabar">
+            <input id="atlasSearchInput" type="search" placeholder="搜索国宝名 / 朝代 / 博物馆..." class="w-full sm:w-48 px-3 py-1.5 rounded-lg bg-xuan border border-bronze/35 text-xs text-ink placeholder:text-inkMuted/60 focus:outline-none focus:border-cinnabar">
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-bronze/15">
-          <span id="atlasCountSummary" class="text-[11px] text-inkMuted">当前显示 54 / 54 件国宝</span>
+          <span id="atlasCountSummary" class="text-xs text-inkMuted tabular-nums">当前显示 54 / 54 件国宝</span>
           <div class="flex items-center gap-2">
-            <button id="exportJsonBtn" type="button" class="px-3 py-1.5 rounded-lg bg-ink text-bronzeLight hover:bg-ink/90 text-xs font-medium transition cursor-pointer">
+            <button id="exportJsonBtn" type="button" class="px-3 py-1.5 rounded-lg bg-ink text-bronzeLight hover:bg-ink/90 text-xs font-medium transition-colors duration-200 cursor-pointer">
               导出 UTF-8 JSON 数据
             </button>
-            <button id="resetStampsBtn" type="button" class="px-3 py-1.5 rounded-lg bg-cinnabar/10 hover:bg-cinnabar/20 border border-cinnabar/35 text-cinnabar text-xs font-medium transition cursor-pointer">
+            <button id="resetStampsBtn" type="button" class="px-3 py-1.5 rounded-lg bg-cinnabar/10 hover:bg-cinnabar/20 border border-cinnabar/35 text-cinnabar text-xs font-medium transition-colors duration-200 cursor-pointer">
               重置进度
             </button>
           </div>
         </div>
       </div>
 
-      <!-- 优化5：动态 SVG 博物馆巡游打卡足迹地图 -->
-      <div id="museumMapContainer" class="px-5 py-4 border-b border-bronze/20 bg-xuanDark/40">
-        <h3 class="font-classical font-bold text-ink text-sm mb-3 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-cinnabar"></span>
-          八大核心博物院朝圣足迹
-        </h3>
-        <div class="relative w-full h-[180px] bg-ink rounded-xl overflow-hidden shadow-inner flex items-center justify-center border border-bronze/30">
-          <svg id="museumRouteSvg" viewBox="0 0 600 200" class="w-full h-full drop-shadow-sm"></svg>
+      <!-- 优化5：浅宣纸古舆图风格 SVG 博物馆巡游打卡足迹地图 -->
+      <div id="museumMapContainer" class="px-5 py-3.5 border-b border-bronze/20 bg-xuanDark/35">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-classical font-bold text-ink text-sm flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-cinnabar"></span>
+            八大核心博物院朝圣足迹
+          </h3>
+          <span class="text-xs text-inkMuted">朱砂实点为已打卡，空心圈为待访</span>
+        </div>
+        <div class="relative w-full h-[176px] bg-[#EFE6D5] rounded-lg overflow-hidden shadow-inner flex items-center justify-center border border-bronze/35">
+          <svg id="museumRouteSvg" viewBox="0 0 600 200" class="w-full h-full"></svg>
         </div>
       </div>
 
       <!-- 54国宝网格列表 -->
-      <div id="atlasGridContainer" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 bg-xuanDark/25 flex-1"></div>
+      <div id="atlasGridContainer" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 bg-xuan/60 flex-1"></div>
     </div>
   </div>
 
   <!-- 弹窗二：1080×1920 高清手机壁纸工坊 -->
   <div id="wallpaperModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-ink/80 backdrop-blur-xs p-3 sm:p-6">
-    <div class="bg-xuan w-full max-w-4xl max-h-[92vh] rounded-2xl border-2 border-bronze/50 shadow-2xl flex flex-col overflow-hidden">
-      <div class="px-5 py-3.5 bg-xuanDark/90 border-b border-bronze/30 flex items-center justify-between">
+    <div class="bg-xuanPaper w-full max-w-4xl max-h-[92vh] rounded-xl border border-bronze/50 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 bg-xuanDark/70 border-b border-bronze/25 flex items-center justify-between">
         <div>
           <h2 class="font-classical font-bold text-lg text-ink">1080 × 1920 高清手机壁纸工坊</h2>
-          <p class="text-xs text-inkMuted">原生矢量 Canvas 实时渲染 · 支持锁屏时钟安全区预览与无损 PNG 下载</p>
+          <p class="text-xs text-inkMuted">原生矢量 Canvas 实时渲染 · 完整装裱不裁切 · 支持锁屏时钟安全区预览</p>
         </div>
-        <button id="closeWallpaperBtn" type="button" class="px-3 py-1.5 rounded-lg bg-xuan hover:bg-ink hover:text-xuan border border-bronze/40 text-xs font-medium transition cursor-pointer">
+        <button id="closeWallpaperBtn" type="button" class="px-3 py-1.5 rounded-lg bg-xuanPaper hover:bg-ink hover:text-xuan border border-bronze/35 text-xs font-medium transition-colors duration-200 cursor-pointer">
           关闭工坊
         </button>
       </div>
@@ -702,12 +707,12 @@
           <div class="relative w-[240px] sm:w-[270px] aspect-[9/16] rounded-[28px] border-[6px] border-ink shadow-xl overflow-hidden bg-ink">
             <canvas id="wallpaperCanvas" width="1080" height="1920" class="w-full h-full block"></canvas>
 
-            <!-- 锁屏时钟安全区模拟叠加层 -->
-            <div id="lockscreenPreviewOverlay" class="absolute inset-x-0 top-7 flex flex-col items-center text-center pointer-events-none select-none drop-shadow">
-              <div id="lockscreenDateSub" class="text-[11px] font-medium tracking-wider opacity-85 text-white bg-black/25 px-2.5 py-0.5 rounded-full backdrop-blur-xs">
-                看见中国之美 · 锁屏安全区
+            <!-- 锁屏时钟安全区模拟叠加层（仅模拟真实锁屏日期+时钟，不与 Canvas 眉题碰撞） -->
+            <div id="lockscreenPreviewOverlay" class="absolute inset-x-0 top-5 flex flex-col items-center text-center pointer-events-none select-none">
+              <div id="lockscreenDateSub" class="text-[11px] font-medium tracking-wider opacity-90 text-white" style="text-shadow: 0 1px 6px rgba(0,0,0,0.45);">
+                11月29日 星期日
               </div>
-              <div class="text-5xl font-light tracking-tight text-white mt-1" style="text-shadow: 0 2px 10px rgba(0,0,0,0.45);">
+              <div class="text-5xl font-light tracking-tight text-white mt-0.5 tabular-nums" style="text-shadow: 0 2px 10px rgba(0,0,0,0.45);">
                 09:41
               </div>
             </div>
@@ -723,10 +728,10 @@
               <span id="wpImgModeStatus" class="text-xs text-cinnabar font-classical">当前：展陈主图</span>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <button id="wpImgModeMainBtn" type="button" class="p-2 rounded-xl border border-cinnabar bg-cinnabar/10 text-cinnabar font-classical text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+              <button id="wpImgModeMainBtn" type="button" class="p-2 rounded-lg border border-cinnabar bg-cinnabar/10 text-cinnabar font-classical text-xs font-bold transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer">
                 <span>展陈主图</span>
               </button>
-              <button id="wpImgModeAltBtn" type="button" class="p-2 rounded-xl border border-bronze/35 bg-xuan text-ink hover:border-bronze font-classical text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+              <button id="wpImgModeAltBtn" type="button" class="p-2 rounded-lg border border-bronze/35 bg-xuan text-ink hover:border-bronze font-classical text-xs font-bold transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer">
                 <span>备选细节图</span>
               </button>
             </div>
@@ -735,27 +740,27 @@
           <div class="space-y-2">
             <label class="block font-classical font-bold text-sm text-ink">选择馆藏美学板式</label>
             <div class="grid grid-cols-3 gap-2.5">
-              <button type="button" data-style="xuan" class="wp-style-choice p-3 rounded-xl border-2 border-cinnabar bg-xuanDark/50 flex flex-col items-center gap-1.5 cursor-pointer transition">
+              <button type="button" data-style="xuan" class="wp-style-choice p-3 rounded-lg border-2 border-cinnabar bg-xuanDark/50 flex flex-col items-center gap-1.5 cursor-pointer transition-colors duration-200">
                 <span class="w-6 h-6 rounded-full bg-[#F6F1E7] border border-bronze"></span>
                 <span class="font-classical font-bold text-xs text-ink">天光素笺</span>
-                <span class="text-[10px] text-inkMuted">宣纸雅金</span>
+                <span class="text-[11px] text-inkMuted">宣纸雅金</span>
               </button>
 
-              <button type="button" data-style="dark" class="wp-style-choice p-3 rounded-xl border border-bronze/35 bg-xuan hover:border-bronze flex flex-col items-center gap-1.5 cursor-pointer transition">
+              <button type="button" data-style="dark" class="wp-style-choice p-3 rounded-lg border border-bronze/35 bg-xuan hover:border-bronze flex flex-col items-center gap-1.5 cursor-pointer transition-colors duration-200">
                 <span class="w-6 h-6 rounded-full bg-[#171310] border border-bronzeLight"></span>
                 <span class="font-classical font-bold text-xs text-ink">暗夜馆藏</span>
-                <span class="text-[10px] text-inkMuted">聚光鎏金</span>
+                <span class="text-[11px] text-inkMuted">聚光鎏金</span>
               </button>
 
-              <button type="button" data-style="cinnabar" class="wp-style-choice p-3 rounded-xl border border-bronze/35 bg-xuan hover:border-bronze flex flex-col items-center gap-1.5 cursor-pointer transition">
+              <button type="button" data-style="cinnabar" class="wp-style-choice p-3 rounded-lg border border-bronze/35 bg-xuan hover:border-bronze flex flex-col items-center gap-1.5 cursor-pointer transition-colors duration-200">
                 <span class="w-6 h-6 rounded-full bg-[#A83226] border border-bronzeLight"></span>
                 <span class="font-classical font-bold text-xs text-ink">朱砂印谱</span>
-                <span class="text-[10px] text-inkMuted">宫墙朱金</span>
+                <span class="text-[11px] text-inkMuted">宫墙朱金</span>
               </button>
             </div>
           </div>
 
-          <div class="bg-xuanDark/55 rounded-xl p-4 border border-bronze/25 space-y-3">
+          <div class="bg-xuan/80 rounded-lg p-4 border border-bronze/25 space-y-3">
             <label class="flex items-center justify-between text-xs text-ink cursor-pointer">
               <span>显示手机锁屏时钟安全区预览</span>
               <input id="toggleLockscreenGuide" type="checkbox" checked class="accent-cinnabar w-4 h-4 cursor-pointer">
@@ -1238,30 +1243,33 @@
       }
     };
 
-    // 优化3：氛围粒子物理系统
+    // 优化3：氛围粒子物理系统（克制微尘 + 支持 prefers-reduced-motion）
     const DustSystem = {
-      canvas: null, ctx: null, particles: [], color: 'rgba(216, 190, 138, 0.4)',
+      canvas: null, ctx: null, particles: [], color: 'rgba(184, 152, 92, 0.35)', reducedMotion: false,
       init() {
+        this.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         this.canvas = document.getElementById('dustCanvas');
+        if (!this.canvas || this.reducedMotion) return;
         this.ctx = this.canvas.getContext('2d');
         this.resize();
         window.addEventListener('resize', () => this.resize());
-        for (let i = 0; i < 45; i++) {
+        for (let i = 0; i < 24; i++) {
           this.particles.push({
             x: Math.random() * this.canvas.width, y: Math.random() * this.canvas.height,
-            r: Math.random() * 2.5 + 0.5, vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-            alpha: Math.random() * 0.5 + 0.1
+            r: Math.random() * 1.8 + 0.6, vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+            alpha: Math.random() * 0.32 + 0.08
           });
         }
         this.animate();
       },
-      resize() { this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight; },
+      resize() { if (this.canvas) { this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight; } },
       setColor(minutes) {
-        if (minutes < 450 || minutes > 1050) this.color = 'rgba(180, 200, 220, 0.4)'; // 清晨/夜晚偏蓝
-        else if (minutes < 660 || minutes > 840) this.color = 'rgba(216, 190, 138, 0.5)'; // 朝夕偏金
-        else this.color = 'rgba(255, 255, 255, 0.6)'; // 正午偏白
+        if (minutes < 450 || minutes > 1050) this.color = 'rgba(130, 152, 176, 0.32)';
+        else if (minutes < 660 || minutes > 840) this.color = 'rgba(184, 148, 86, 0.38)';
+        else this.color = 'rgba(196, 168, 114, 0.28)';
       },
       animate() {
+        if (this.reducedMotion || !this.ctx) return;
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         this.particles.forEach(p => {
           p.x += p.vx; p.y += p.vy;
@@ -1269,7 +1277,6 @@
           if (p.y < 0) p.y = this.canvas.height; if (p.y > this.canvas.height) p.y = 0;
           this.ctx.beginPath(); this.ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           this.ctx.fillStyle = this.color; this.ctx.globalAlpha = p.alpha;
-          this.ctx.shadowBlur = p.r * 2; this.ctx.shadowColor = this.color;
           this.ctx.fill();
         });
         requestAnimationFrame(() => this.animate());
@@ -1277,7 +1284,7 @@
     };
 
     // 优化2：动态生成残缺汉印 (Canvas)
-    function generateSeal(char = '乐') {
+    function generateSeal(char = '赏') {
       const cvs = document.createElement('canvas');
       cvs.width = 120; cvs.height = 120;
       const ctx = cvs.getContext('2d');
@@ -1302,44 +1309,69 @@
       return cvs.toDataURL();
     }
 
-    // 优化5：博物院核心坐标节点
+    // 优化5：博物院核心坐标节点与古舆图底图渲染
     const MUSEUM_NODES = [
-      { id: '故宫博物院', x: 420, y: 45 }, { id: '中国国家博物馆', x: 435, y: 70 },
-      { id: '陕西历史博物馆', x: 260, y: 100 }, { id: '河南博物院', x: 330, y: 110 },
-      { id: '山西博物院', x: 310, y: 65 }, { id: '湖北省博物馆', x: 340, y: 150 },
-      { id: '上海博物馆', x: 480, y: 140 }, { id: '四川博物院', x: 160, y: 130 }
+      { id: '故宫博物院', label: '故宫', x: 416, y: 46 },
+      { id: '中国国家博物馆', label: '国博', x: 446, y: 74 },
+      { id: '山西博物院', label: '晋博', x: 318, y: 70 },
+      { id: '陕西历史博物馆', label: '陕历博', x: 248, y: 108 },
+      { id: '河南博物院', label: '豫博', x: 342, y: 112 },
+      { id: '湖北省博物馆', label: '鄂博', x: 355, y: 152 },
+      { id: '上海博物馆', label: '上博', x: 486, y: 136 },
+      { id: '四川博物院', label: '川博', x: 162, y: 142 }
     ];
 
     function renderMuseumMap() {
       const svg = document.getElementById('museumRouteSvg');
+      if (!svg) return;
       const stampedNames = Array.from(state.stampedWeeks).map(w => {
         const t = TREASURES_54.find(x => x.week === w);
         return t ? t.museum : '';
       });
-      
-      let svgHtml = '';
+
       const activeNodes = MUSEUM_NODES.filter(n => stampedNames.some(sn => sn.includes(n.id)));
-      
-      // 绘制相连的动态路线
+
+      // 经纬线网格 + 简笔山河海岸轮廓
+      let svgHtml = `
+        <g stroke="#9C7A40" stroke-opacity="0.18" stroke-width="0.8">
+          <line x1="0" y1="50" x2="600" y2="50" stroke-dasharray="3 4"/>
+          <line x1="0" y1="100" x2="600" y2="100" stroke-dasharray="3 4"/>
+          <line x1="0" y1="150" x2="600" y2="150" stroke-dasharray="3 4"/>
+          <line x1="150" y1="0" x2="150" y2="200" stroke-dasharray="3 4"/>
+          <line x1="300" y1="0" x2="300" y2="200" stroke-dasharray="3 4"/>
+          <line x1="450" y1="0" x2="450" y2="200" stroke-dasharray="3 4"/>
+        </g>
+        <!-- 疆域与黄河/长江示意水脉 -->
+        <path d="M90 85 Q160 40 280 35 Q410 22 505 42 Q535 72 496 105 Q525 135 492 162 Q435 186 355 184 Q245 182 140 166 Q78 140 90 85 Z"
+              fill="#F8F3E8" fill-opacity="0.6" stroke="#9C7A40" stroke-opacity="0.32" stroke-width="1.2"/>
+        <path d="M148 92 Q228 62 298 84 T435 88" fill="none" stroke="#9C7A40" stroke-opacity="0.28" stroke-width="1.3"/>
+        <path d="M128 140 Q235 128 345 148 T488 134" fill="none" stroke="#2C5E53" stroke-opacity="0.24" stroke-width="1.4"/>
+      `;
+
+      // 绘制相连的动态朝圣路线
       if (activeNodes.length > 1) {
         let d = `M ${activeNodes[0].x} ${activeNodes[0].y}`;
         for (let i = 1; i < activeNodes.length; i++) {
           d += ` L ${activeNodes[i].x} ${activeNodes[i].y}`;
         }
-        svgHtml += `<path d="${d}" fill="none" stroke="#A83226" stroke-width="2.5" stroke-dasharray="1500" stroke-dashoffset="1500" opacity="0.7">
-          <animate attributeName="stroke-dashoffset" from="1500" to="0" dur="2.5s" fill="freeze" />
+        svgHtml += `<path d="${d}" fill="none" stroke="#A83226" stroke-width="2" stroke-dasharray="1500" stroke-dashoffset="1500" opacity="0.82">
+          <animate attributeName="stroke-dashoffset" from="1500" to="0" dur="2s" fill="freeze" />
         </path>`;
       }
 
-      // 绘制节点
+      // 绘制高对比度节点
       MUSEUM_NODES.forEach(n => {
         const isActive = activeNodes.some(an => an.id === n.id);
-        const color = isActive ? '#A83226' : '#574E43';
-        const r = isActive ? 5 : 3;
-        svgHtml += `<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${color}" stroke="#1F1B16" stroke-width="1.5" />`;
-        svgHtml += `<text x="${n.x}" y="${n.y - 12}" text-anchor="middle" fill="${color}" font-size="10" font-weight="${isActive ? 'bold' : 'normal'}" class="font-classical">${n.id}</text>`;
+        if (isActive) {
+          svgHtml += `<circle cx="${n.x}" cy="${n.y}" r="8" fill="#A83226" fill-opacity="0.18"/>`;
+          svgHtml += `<circle cx="${n.x}" cy="${n.y}" r="4.5" fill="#A83226" stroke="#FAF6EE" stroke-width="1.5"/>`;
+          svgHtml += `<text x="${n.x}" y="${n.y - 11}" text-anchor="middle" fill="#A83226" font-size="10.5" font-weight="bold" class="font-classical">${n.id}</text>`;
+        } else {
+          svgHtml += `<circle cx="${n.x}" cy="${n.y}" r="3.5" fill="#FAF6EE" stroke="#574E43" stroke-width="1.5"/>`;
+          svgHtml += `<text x="${n.x}" y="${n.y - 10}" text-anchor="middle" fill="#574E43" font-size="10" class="font-classical">${n.id}</text>`;
+        }
       });
-      
+
       svg.innerHTML = svgHtml;
     }
 
@@ -1416,7 +1448,7 @@
     function showToast(msg) {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      toast.className = 'px-4 py-2 rounded-full bg-ink/95 text-xuan border border-bronze/50 shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 opacity-0 -translate-y-2';
+      toast.className = 'px-4 py-2 rounded-full bg-ink/95 text-xuan border border-bronze/50 shadow-lg text-xs sm:text-sm font-medium transition-[opacity,transform] duration-300 opacity-0 -translate-y-2';
       toast.textContent = msg;
       container.appendChild(toast);
       requestAnimationFrame(() => toast.classList.remove('opacity-0', '-translate-y-2'));
@@ -1473,8 +1505,14 @@
 
       const hh = String(Math.floor(minutes / 60)).padStart(2, '0');
       const mm = String(minutes % 60).padStart(2, '0');
-      document.getElementById('sundialTimeText').textContent = `${hh}:${mm}`;
-      document.getElementById('sundialShichenText').textContent = getShichenLabel(minutes);
+      const timeStr = `${hh}:${mm}`;
+      const shichenStr = getShichenLabel(minutes);
+      document.getElementById('sundialTimeText').textContent = timeStr;
+      document.getElementById('sundialShichenText').textContent = shichenStr;
+      const miniTime = document.getElementById('mobileSundialTimeMini');
+      const miniShichen = document.getElementById('mobileSundialShichenMini');
+      if (miniTime) miniTime.textContent = timeStr;
+      if (miniShichen) miniShichen.textContent = shichenStr;
 
       // 以正午 12:00 (720分钟) 为太阳正南基准，每小时晷影偏转约 15 度
       const offsetHours = (minutes - 720) / 60;
@@ -1489,31 +1527,35 @@
       const dirText = absDeg < 3 ? '正北 · 日中无影' : (shadowAngle < 0 ? `北偏西 ${absDeg}°` : `北偏东 ${absDeg}°`);
       document.getElementById('sundialAngleText').textContent = dirText;
 
+      // 盘面太阳高光位置随东升西落实时偏移
+      const glowOverlay = document.getElementById('sunGlowOverlay');
+      if (glowOverlay) {
+        const dayRatio = Math.max(0, Math.min(1, (minutes - 300) / 900));
+        const sunCx = (20 + (1 - dayRatio) * 60).toFixed(1) + '%'; // 早晨偏东(右)，傍晚偏西(左)
+        const sunCy = (18 + Math.abs(dayRatio - 0.5) * 32).toFixed(1) + '%';
+        glowOverlay.setAttribute('cx', sunCx);
+        glowOverlay.setAttribute('cy', sunCy);
+      }
+
       // 全站宣纸背景天光色温实时渐变
       const sunGlowStop = document.getElementById('sunGlowStop');
       if (minutes < 450) {
-        // 清晓冷雾
         document.body.style.backgroundColor = '#ECEAE4';
         sunGlowStop.setAttribute('stop-color', '#DCE8F2');
       } else if (minutes < 660) {
-        // 上午暖阳宣纸
         document.body.style.backgroundColor = '#F6F1E7';
         sunGlowStop.setAttribute('stop-color', '#FFF6D6');
       } else if (minutes < 840) {
-        // 正午朗照
         document.body.style.backgroundColor = '#FAF5EB';
         sunGlowStop.setAttribute('stop-color', '#FFFDF2');
       } else if (minutes < 1050) {
-        // 午后琥珀金
         document.body.style.backgroundColor = '#F2E7D3';
         sunGlowStop.setAttribute('stop-color', '#F7D89C');
       } else {
-        // 暮色霞光
         document.body.style.backgroundColor = '#E6D8C5';
         sunGlowStop.setAttribute('stop-color', '#E8A87C');
       }
-      
-      // 同步粒子物理系统的色温
+
       DustSystem.setColor(minutes);
     }
 
@@ -1656,7 +1698,7 @@
     }
 
     function renderFilterBars() {
-      // 1. 门类标签
+      // 1. 门类分段切换条（7 项桌面端完整平铺）
       const catContainer = document.getElementById('categoryPillsContainer');
       catContainer.innerHTML = '';
       CATEGORIES.forEach((cat) => {
@@ -1665,8 +1707,8 @@
         btn.type = 'button';
         btn.textContent = cat;
         btn.className = active
-          ? 'shrink-0 px-3 py-1 rounded-lg bg-ink text-bronzeLight font-classical font-bold text-xs shadow-xs cursor-pointer transition'
-          : 'shrink-0 px-2.5 py-1 rounded-lg bg-xuanDark/70 hover:bg-xuanDark text-ink/80 text-xs cursor-pointer transition';
+          ? 'shrink-0 px-3 py-1.5 rounded-md bg-ink text-bronzeLight font-classical font-bold text-xs cursor-pointer transition-colors duration-200 whitespace-nowrap'
+          : 'shrink-0 px-2.5 py-1.5 rounded-md bg-transparent hover:bg-xuanDark/80 text-ink/80 hover:text-ink text-xs cursor-pointer transition-colors duration-200 whitespace-nowrap';
         btn.addEventListener('click', () => {
           state.selectedCategory = cat;
           let filtered = getFilteredMainList();
@@ -1684,27 +1726,33 @@
         catContainer.appendChild(btn);
       });
 
-      // 2. 核心省份地域标签
-      const regionContainer = document.getElementById('regionPillsContainer');
-      regionContainer.innerHTML = '';
-      REGIONS_CONFIG.forEach(({ name, count }) => {
-        const active = state.selectedRegion === name;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.innerHTML = name === '全部'
-          ? `全国 <span class="text-[10px] opacity-80">54</span>`
-          : `${name} <span class="text-[10px] opacity-80">${count}</span>`;
-        btn.className = active
-          ? 'shrink-0 px-2.5 py-1 rounded-lg bg-malachite text-xuan font-classical font-bold text-xs shadow-xs cursor-pointer transition'
-          : 'shrink-0 px-2 py-1 rounded-lg bg-xuanDark/70 hover:bg-xuanDark text-ink/80 text-xs cursor-pointer transition';
-        btn.addEventListener('click', () => {
-          state.selectedRegion = name;
+      // 2. 同步地域与月份选择器状态
+      const regionSel = document.getElementById('regionFilterSelect');
+      if (regionSel) regionSel.value = state.selectedRegion;
+
+      const monthSel = document.getElementById('monthFilterSelect');
+      if (monthSel) monthSel.value = String(state.selectedMonth);
+    }
+
+    function initWeekDropdown() {
+      // 初始化地域下拉框
+      const regionSel = document.getElementById('regionFilterSelect');
+      if (regionSel) {
+        regionSel.innerHTML = '';
+        REGIONS_CONFIG.forEach(({ name, count }) => {
+          const opt = document.createElement('option');
+          opt.value = name;
+          opt.textContent = name === '全部' ? `全部地域 (54)` : `${name} (${count}件)`;
+          regionSel.appendChild(opt);
+        });
+        regionSel.addEventListener('change', (e) => {
+          state.selectedRegion = e.target.value;
           let filtered = getFilteredMainList();
           if (filtered.length === 0) {
             state.selectedMonth = 'all';
             state.selectedCategory = '全部';
             filtered = getFilteredMainList();
-            showToast(`已切换至「${name}」全部国宝 (${filtered.length}件)`);
+            showToast(`已切换至「${state.selectedRegion}」全部国宝 (${filtered.length}件)`);
           }
           if (filtered.length > 0 && !filtered.some((t) => t.week === state.currentWeek)) {
             selectWeek(filtered[0].week);
@@ -1712,30 +1760,26 @@
             renderFilterBars();
           }
         });
-        regionContainer.appendChild(btn);
-      });
+      }
 
-      // 3. 月份标签
-      const monthContainer = document.getElementById('monthPillsContainer');
-      monthContainer.innerHTML = '';
-      const months = [{ val: 'all', label: '全年54' }];
-      for (let m = 1; m <= 12; m++) months.push({ val: m, label: `${m}月` });
-
-      months.forEach(({ val, label }) => {
-        const active = state.selectedMonth === val;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = label;
-        btn.className = active
-          ? 'shrink-0 px-2.5 py-1 rounded-full bg-cinnabar text-xuan font-classical font-bold text-xs cursor-pointer transition'
-          : 'shrink-0 px-2 py-1 rounded-full text-inkMuted hover:text-ink hover:bg-xuanDark/60 text-xs cursor-pointer transition';
-        btn.addEventListener('click', () => {
-          state.selectedMonth = val;
+      // 初始化月份下拉框
+      const monthSel = document.getElementById('monthFilterSelect');
+      if (monthSel) {
+        monthSel.innerHTML = '<option value="all">全年 1-12 月</option>';
+        for (let m = 1; m <= 12; m++) {
+          const opt = document.createElement('option');
+          opt.value = String(m);
+          opt.textContent = `${m}月 · ${MONTH_POETIC_TITLES[m]}`;
+          monthSel.appendChild(opt);
+        }
+        monthSel.addEventListener('change', (e) => {
+          const val = e.target.value;
+          state.selectedMonth = val === 'all' ? 'all' : parseInt(val, 10);
           let filtered = getFilteredMainList();
           if (filtered.length === 0) {
             state.selectedRegion = '全部';
             filtered = getFilteredMainList();
-            showToast(`已放宽地域，切换至「${label}」全部国宝 (${filtered.length}件)`);
+            showToast(`已放宽地域，切换至「${val === 'all' ? '全年' : val + '月'}」(${filtered.length}件)`);
           }
           if (filtered.length > 0 && !filtered.some((t) => t.week === state.currentWeek)) {
             selectWeek(filtered[0].week);
@@ -1743,11 +1787,9 @@
             renderFilterBars();
           }
         });
-        monthContainer.appendChild(btn);
-      });
-    }
+      }
 
-    function initWeekDropdown() {
+      // 初始化 54 周直达下拉框
       const sel = document.getElementById('weekDirectSelect');
       sel.innerHTML = '';
       TREASURES_54.forEach((item) => {
@@ -1838,8 +1880,8 @@
 
         this.sentences.forEach((text, idx) => {
           const p = document.createElement('div');
-          p.className = 'p-1.5 rounded-lg text-xuan/70 hover:text-xuan hover:bg-xuan/10 transition cursor-pointer leading-relaxed text-xs';
-          p.innerHTML = `<span class="inline-block text-[10px] font-mono text-bronzeLight opacity-70 mr-1.5">§${String(idx + 1).padStart(2, '0')}</span><span>${text}</span>`;
+          p.className = 'p-2 rounded-md text-xuan/75 hover:text-xuan hover:bg-xuan/10 transition-colors duration-200 cursor-pointer leading-relaxed text-xs sm:text-[13px]';
+          p.innerHTML = `<span class="inline-block text-xs tabular-nums text-bronzeLight opacity-75 mr-1.5">§${String(idx + 1).padStart(2, '0')}</span><span>${text}</span>`;
           
           p.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1859,12 +1901,12 @@
         this.subElements.forEach((el, idx) => {
           const isActive = idx === activeIndex;
           if (isActive) {
-            el.className = 'p-2 rounded-lg bg-cinnabar/25 border-l-3 border-cinnabar text-xuan font-medium transition cursor-pointer shadow-xs leading-relaxed text-xs';
+            el.className = 'p-2 rounded-md bg-cinnabar/25 border-l-2 border-cinnabar text-xuan font-medium transition-colors duration-200 cursor-pointer leading-relaxed text-xs sm:text-[13px]';
             if (autoScroll) {
               el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
           } else {
-            el.className = 'p-1.5 rounded-lg text-xuan/70 hover:text-xuan hover:bg-xuan/10 transition cursor-pointer leading-relaxed text-xs';
+            el.className = 'p-2 rounded-md text-xuan/75 hover:text-xuan hover:bg-xuan/10 transition-colors duration-200 cursor-pointer leading-relaxed text-xs sm:text-[13px]';
           }
         });
       },
@@ -2236,11 +2278,11 @@
 
       if (mainBtn && altBtn) {
         if (!isAlt) {
-          mainBtn.className = 'p-2 rounded-xl border border-cinnabar bg-cinnabar/10 text-cinnabar font-classical text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer';
-          altBtn.className = 'p-2 rounded-xl border border-bronze/35 bg-xuan text-ink hover:border-bronze font-classical text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer';
+          mainBtn.className = 'p-2 rounded-lg border border-cinnabar bg-cinnabar/10 text-cinnabar font-classical text-xs font-bold transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer';
+          altBtn.className = 'p-2 rounded-lg border border-bronze/35 bg-xuan text-ink hover:border-bronze font-classical text-xs font-bold transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer';
         } else {
-          altBtn.className = 'p-2 rounded-xl border border-cinnabar bg-cinnabar/10 text-cinnabar font-classical text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer';
-          mainBtn.className = 'p-2 rounded-xl border border-bronze/35 bg-xuan text-ink hover:border-bronze font-classical text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer';
+          altBtn.className = 'p-2 rounded-lg border border-cinnabar bg-cinnabar/10 text-cinnabar font-classical text-xs font-bold transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer';
+          mainBtn.className = 'p-2 rounded-lg border border-bronze/35 bg-xuan text-ink hover:border-bronze font-classical text-xs font-bold transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer';
         }
       }
     }
@@ -2249,45 +2291,24 @@
       const stage = document.getElementById('artifactSvgStage');
       const isAlt = state.imageMode === 'alt';
       const activeImg = isAlt ? (item.altImage || item.image) : (item.mainImage || item.image);
-      const toggleLabel = isAlt ? '切回主图' : '切换备选图';
-      const badgeText = isAlt ? '备选图' : '主图';
-      const badgeClass = isAlt ? 'bg-bronze/90 text-xuan' : 'bg-cinnabar/90 text-xuan';
-
-      // 同步底部操作栏按钮文本
-      const bottomLabel = document.getElementById('bottomImageToggleLabel');
-      if (bottomLabel) bottomLabel.textContent = isAlt ? '切回主图' : '切换备选图';
+      const toggleLabel = isAlt ? '切回主图' : '切换细节图';
 
       stage.innerHTML = `
         <div class="relative w-full h-full overflow-hidden flex items-center justify-center bg-[#15120E] group select-none">
           <!-- 底层同色温氛围模糊扩散，消除生硬边缘 -->
-          <img src="${activeImg}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center filter blur-2xl opacity-40 scale-110 pointer-events-none transition-all duration-500" />
+          <img src="${activeImg}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center filter blur-2xl opacity-38 scale-110 pointer-events-none transition-opacity duration-500" />
           
-          <!-- 雅致宣纸纹理暗角遮罩 -->
-          <div class="absolute inset-0 bg-ink/35 pointer-events-none"></div>
+          <!-- 克制的博物馆展柜暗角聚光 -->
+          <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 48%, rgba(21,18,14,0.12) 0%, rgba(16,13,10,0.58) 100%);"></div>
 
           <!-- 前景完整无裁切文物大图 (object-fit: contain) -->
-          <img src="${activeImg}" alt="${item.name}" style="object-fit: contain;" class="relative z-10 max-w-full max-h-full w-auto h-auto object-contain object-center drop-shadow-2xl transition-all duration-500 ease-out group-hover:scale-105 p-2 select-none" onerror="this.onerror=null; this.parentElement.innerHTML=buildInlineArtifactSvg(TREASURES_54[${item.week}]);" />
+          <img src="${activeImg}" alt="${item.name}" style="object-fit: contain;" class="relative z-10 max-w-full max-h-full w-auto h-auto object-contain object-center drop-shadow-2xl transition-transform duration-500 ease-out group-hover:scale-[1.03] p-3 sm:p-4 select-none" onerror="this.onerror=null; this.parentElement.innerHTML=buildInlineArtifactSvg(TREASURES_54[${item.week}]);" />
 
-          <!-- 底部渐变防护遮罩 -->
-          <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-ink/85 via-ink/40 to-transparent pointer-events-none z-20"></div>
-
-          <!-- 左下角文博馆藏展签铭牌 -->
-          <div class="absolute bottom-2.5 left-3 flex items-center gap-1.5 bg-ink/90 px-2.5 py-1 rounded-md border border-bronze/40 pointer-events-none z-30 shadow-md">
-            <span class="w-1.5 h-1.5 rounded-full bg-cinnabar"></span>
-            <span class="text-xs font-classical text-xuan font-semibold">${item.dynasty} · ${item.name}</span>
-          </div>
-
-          <!-- 右下角馆藏地标识 -->
-          <div class="absolute bottom-2.5 right-3 text-[10px] font-classical text-bronzeLight bg-black/80 px-2 py-0.5 rounded border border-bronze/35 pointer-events-none z-30 shadow-md">
-            ${item.museum}
-          </div>
-
-          <!-- 右上角：主图/备选图 快速切换浮标按钮 -->
-          <div class="absolute top-2.5 right-2.5 z-30">
-            <button id="stageImageToggleBtn" type="button" class="group/btn flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink/90 hover:bg-ink border border-bronze/50 hover:border-bronze text-xs font-classical text-xuan shadow-md transition-all cursor-pointer" title="点击在主图与备选图之间切换">
-              <svg class="w-3.5 h-3.5 text-cinnabar group-hover/btn:rotate-180 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              <span class="font-medium">${toggleLabel}</span>
-              <span class="text-[9px] px-1.5 py-0.2 rounded font-sans font-bold ${badgeClass}">${badgeText}</span>
+          <!-- 右上角：轻量主图/细节图切换控件 -->
+          <div class="absolute top-3 right-3 z-30">
+            <button id="stageImageToggleBtn" type="button" class="group/btn flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink/85 hover:bg-ink border border-bronze/45 text-xs font-classical text-xuan shadow-md transition-colors duration-200 cursor-pointer" title="点击在展陈主图与细节图之间切换">
+              <svg class="w-3.5 h-3.5 text-bronzeLight group-hover/btn:rotate-180 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span>${toggleLabel}</span>
             </button>
           </div>
         </div>
@@ -2303,6 +2324,17 @@
       }
     }
 
+    function syncFlipCardHeight(flipped) {
+      const inner = document.getElementById('artifactFlipInner');
+      const backFace = document.getElementById('cardBackFace');
+      if (!inner) return;
+      if (flipped && backFace) {
+        inner.style.minHeight = `${backFace.scrollHeight}px`;
+      } else {
+        inner.style.minHeight = '';
+      }
+    }
+
     function selectWeek(weekNum) {
       const item = TREASURES_54.find((t) => t.week === weekNum) || TREASURES_54[0];
       state.currentWeek = item.week;
@@ -2312,6 +2344,7 @@
       if (state.isFlipped) {
         state.isFlipped = false;
         document.getElementById('artifactFlipInner').classList.remove('is-flipped');
+        syncFlipCardHeight(false);
       }
 
       // 更新正面信息
@@ -2320,16 +2353,17 @@
       document.getElementById('cardProgressIndex').textContent = `全年54次相遇 · 第 ${item.week + 1} / 54 宝`;
       document.getElementById('cardCategorySeal').textContent = item.category;
       renderArtifactStage(item);
-      document.getElementById('cardDynastyBadge').textContent = item.dynasty;
-      document.getElementById('cardProvinceBadge').textContent = item.province;
-      document.getElementById('cardMuseumBadge').textContent = item.museum;
+
+      const metaEl = document.getElementById('cardMetaLine');
+      if (metaEl) metaEl.textContent = `${item.dynasty} · ${item.province} · ${item.museum}`;
+
       document.getElementById('cardArtifactName').textContent = item.name;
       document.getElementById('cardArtifactQuote').textContent = `“${item.quote}”`;
       
       const noteEl = document.getElementById('cardCatalogNote');
       if (noteEl) {
         if (item.catalogNote) {
-          noteEl.innerHTML = `<svg class="w-3 h-3 text-cinnabar shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>考据：${item.catalogNote}</span>`;
+          noteEl.textContent = `考据注：${item.catalogNote}`;
           noteEl.classList.remove('hidden');
         } else {
           noteEl.textContent = '';
@@ -2353,23 +2387,33 @@
       renderFilterBars();
     }
 
+    const SEAL_CHAR_MAP = {
+      '百工': '器',
+      '金石': '铭',
+      '古建': '构',
+      '书画': '墨',
+      '造像': '相',
+      '壁画': '彩'
+    };
+
     function syncStampUI(weekNum, animate = false) {
       const stamped = state.stampedWeeks.has(weekNum);
       const seal = document.getElementById('cardCollectorSeal');
       const frontBtn = document.getElementById('stampCardBtn');
       const backBtn = document.getElementById('backStampBtn');
+      const item = TREASURES_54.find((t) => t.week === weekNum);
+      const sealChar = (item && SEAL_CHAR_MAP[item.category]) || '赏';
 
       if (stamped) {
-        // 触发动态印章生成与音频
-        seal.src = generateSeal('赏'); 
+        seal.src = generateSeal(sealChar);
         seal.classList.remove('hidden');
         if (animate) {
           SoundFX.playStamp();
           seal.classList.remove('animate-bounce-stamp');
-          void seal.offsetWidth; // trigger reflow
+          void seal.offsetWidth;
           seal.classList.add('animate-bounce-stamp');
         }
-        frontBtn.textContent = '已盖章 · 取消印记';
+        frontBtn.textContent = '已盖章 · 取消';
         backBtn.textContent = '✓ 已落朱砂鉴藏印';
       } else {
         seal.classList.add('hidden');
@@ -2443,28 +2487,28 @@
         const isCurrent = item.week === state.currentWeek;
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = `text-left p-3.5 rounded-xl border transition flex items-start justify-between gap-2.5 cursor-pointer ${
+        card.className = `text-left p-3.5 rounded-lg border transition-colors duration-200 flex items-start justify-between gap-2.5 cursor-pointer ${
           stamped
-            ? 'bg-gradient-to-br from-xuan to-cinnabar/[0.07] border-cinnabar/45 shadow-xs'
-            : 'bg-xuan hover:bg-xuanDark/60 border-bronze/30'
+            ? 'bg-gradient-to-br from-xuanPaper to-cinnabar/[0.06] border-cinnabar/45 shadow-xs'
+            : 'bg-xuanPaper hover:bg-xuanDark/50 border-bronze/30'
         } ${isCurrent ? 'ring-2 ring-bronze' : ''}`;
 
         card.innerHTML = `
-          <div class="w-16 h-16 rounded-lg overflow-hidden border border-bronze/35 bg-[#171310] shrink-0 relative flex items-center justify-center p-0.5">
+          <div class="w-16 h-16 rounded-md overflow-hidden border border-bronze/30 bg-[#171310] shrink-0 relative flex items-center justify-center p-1">
             <img src="${state.imageMode === 'alt' ? (item.altImage || item.image) : (item.mainImage || item.image)}" alt="${item.name}" style="object-fit: contain;" class="max-w-full max-h-full w-auto h-auto object-contain object-center" loading="lazy" onerror="this.style.display='none'" />
           </div>
           <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-1.5 mb-1">
-              <span class="px-1.5 py-0.5 rounded bg-ink text-bronzeLight font-classical text-[11px] font-bold">第${padWeek(item.week)}周</span>
-              <span class="px-1.5 py-0.5 rounded bg-bronze/20 text-ink font-classical text-[11px] font-semibold">${item.month}月 · ${item.category}</span>
+            <div class="flex items-center gap-1.5 mb-1 flex-wrap">
+              <span class="px-1.5 py-0.5 rounded bg-ink text-bronzeLight font-classical text-[11px] font-bold whitespace-nowrap tabular-nums">第${padWeek(item.week)}周</span>
+              <span class="text-[11px] text-inkMuted font-classical whitespace-nowrap">${item.month}月 · ${item.category}</span>
             </div>
             <div class="font-classical font-bold text-sm text-ink truncate">${item.name}</div>
-            <div class="text-[11px] text-inkMuted truncate mt-0.5">${item.province} · ${item.dynasty} · ${item.museum}</div>
+            <div class="text-xs text-inkMuted truncate mt-0.5">${item.province} · ${item.dynasty} · ${item.museum}</div>
           </div>
-          <div class="shrink-0 flex flex-col items-end justify-between self-stretch">
+          <div class="shrink-0 flex flex-col items-end justify-center self-stretch">
             ${stamped
-              ? '<span class="w-9 h-9 rounded-lg border-2 border-cinnabar bg-xuan text-cinnabar font-classical font-bold text-[10px] leading-tight flex items-center justify-center text-center -rotate-6 shadow-xs">看见<br>之美</span>'
-              : '<span class="w-9 h-9 rounded-lg border border-dashed border-bronze/45 text-inkMuted/50 text-[10px] flex items-center justify-center">待相遇</span>'
+              ? '<span class="w-9 h-9 rounded-md border border-cinnabar bg-xuanPaper text-cinnabar font-classical font-bold text-[10px] leading-tight flex items-center justify-center text-center -rotate-6 shadow-xs">看见<br>之美</span>'
+              : '<span class="w-9 h-9 rounded-md border border-dashed border-bronze/40 text-inkMuted/65 text-[10px] flex items-center justify-center">待逢</span>'
             }
           </div>
         `;
@@ -2478,7 +2522,6 @@
         grid.appendChild(card);
       });
       
-      // 更新图鉴时同步更新博物馆巡游地图
       renderMuseumMap();
     }
 
@@ -2513,44 +2556,44 @@
       let palette = {
         bgTop: '#F6F1E7',
         bgBottom: '#E6DAC3',
-        frameOuter: 'rgba(156, 122, 64, 0.6)',
-        frameInner: 'rgba(168, 50, 38, 0.35)',
+        frameOuter: 'rgba(156, 122, 64, 0.55)',
+        frameInner: 'rgba(168, 50, 38, 0.3)',
         title: '#1F1B16',
         sub: '#574E43',
         quote: '#2E2821',
         gold: '#9C7A40',
         sealBg: '#A83226',
         sealFg: '#F6F1E7',
-        artCardBg: '#1C1712'
+        artCardBg: '#181410'
       };
 
       if (state.wpStyle === 'dark') {
         palette = {
           bgTop: '#1A1612',
           bgBottom: '#0E0B09',
-          frameOuter: 'rgba(216, 190, 138, 0.6)',
-          frameInner: 'rgba(216, 190, 138, 0.25)',
+          frameOuter: 'rgba(216, 190, 138, 0.58)',
+          frameInner: 'rgba(216, 190, 138, 0.24)',
           title: '#F6F1E7',
           sub: '#D8BE8A',
           quote: 'rgba(246, 241, 231, 0.85)',
           gold: '#D8BE8A',
           sealBg: '#A83226',
           sealFg: '#F6F1E7',
-          artCardBg: '#241E18'
+          artCardBg: '#221C16'
         };
       } else if (state.wpStyle === 'cinnabar') {
         palette = {
           bgTop: '#9E2D22',
           bgBottom: '#6B1A12',
-          frameOuter: 'rgba(235, 204, 142, 0.75)',
-          frameInner: 'rgba(235, 204, 142, 0.38)',
+          frameOuter: 'rgba(235, 204, 142, 0.72)',
+          frameInner: 'rgba(235, 204, 142, 0.35)',
           title: '#FFF8EA',
           sub: '#F0D59B',
           quote: 'rgba(255, 248, 234, 0.88)',
           gold: '#E8C67D',
           sealBg: '#F6F1E7',
           sealFg: '#9E2D22',
-          artCardBg: '#4A120D'
+          artCardBg: '#3D100C'
         };
       }
 
@@ -2563,6 +2606,16 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
+      // 细腻宣纸肌理微粒
+      ctx.fillStyle = state.wpStyle === 'xuan' ? 'rgba(130, 102, 54, 0.05)' : 'rgba(246, 241, 231, 0.04)';
+      for (let py = 80; py < H - 80; py += 28) {
+        for (let px = 80; px < W - 80; px += 28) {
+          if (((px * 13 + py * 7) % 11) === 0) {
+            ctx.fillRect(px, py, 2, 2);
+          }
+        }
+      }
+
       // 宋明双线装裱边框
       ctx.strokeStyle = palette.frameOuter;
       ctx.lineWidth = 3;
@@ -2571,7 +2624,7 @@
       ctx.lineWidth = 1.5;
       ctx.strokeRect(70, 70, W - 140, H - 140);
 
-      // 顶部留出 0 ~ 430px 锁屏时钟安全区；眉题置于 Y = 465
+      // 顶部留出 0 ~ 430px 锁屏时钟安全区；眉题置于 Y = 468
       if (state.wpShowSeal) {
         ctx.fillStyle = palette.sub;
         ctx.font = 'bold 28px "Noto Serif SC", "Songti SC", serif';
@@ -2594,31 +2647,55 @@
 
       ctx.fillStyle = palette.artCardBg;
       ctx.beginPath();
-      ctx.roundRect(boxX, boxY, boxW, boxH, 24);
+      ctx.roundRect(boxX, boxY, boxW, boxH, 20);
       ctx.fill();
 
-      // 真实高清文物真迹照片渲染
+      // 真实高清文物照片渲染：装裱留白 + 完整 contain 展示，绝不粗暴裁切主体
       const activeImgSrc = state.imageMode === 'alt' ? (item.altImage || item.image) : (item.mainImage || item.image);
       if (item._activeImgObj && item._activeImgSrc === activeImgSrc && item._activeImgObj.complete && item._activeImgObj.naturalWidth > 0) {
         ctx.save();
         ctx.beginPath();
-        ctx.roundRect(boxX, boxY, boxW, boxH, 24);
+        ctx.roundRect(boxX, boxY, boxW, boxH, 20);
         ctx.clip();
-        
+
         const img = item._activeImgObj;
-        const scale = Math.max(boxW / img.naturalWidth, boxH / img.naturalHeight);
+        // 1. 底层柔光铺底
+        const bgScale = Math.max(boxW / img.naturalWidth, boxH / img.naturalHeight);
+        ctx.globalAlpha = 0.24;
+        ctx.drawImage(
+          img,
+          boxX + (boxW - img.naturalWidth * bgScale) / 2,
+          boxY + (boxH - img.naturalHeight * bgScale) / 2,
+          img.naturalWidth * bgScale,
+          img.naturalHeight * bgScale
+        );
+        ctx.globalAlpha = 1;
+
+        const dimGrad = ctx.createRadialGradient(W / 2, boxY + boxH / 2, 60, W / 2, boxY + boxH / 2, 480);
+        dimGrad.addColorStop(0, 'rgba(18, 14, 10, 0.25)');
+        dimGrad.addColorStop(1, 'rgba(12, 10, 8, 0.72)');
+        ctx.fillStyle = dimGrad;
+        ctx.fillRect(boxX, boxY, boxW, boxH);
+
+        // 2. 前景完整无裁切文物 (留出内衬边)
+        const pad = 28;
+        const scale = Math.min((boxW - pad * 2) / img.naturalWidth, (boxH - pad * 2) / img.naturalHeight);
         const dw = img.naturalWidth * scale;
         const dh = img.naturalHeight * scale;
         const dx = boxX + (boxW - dw) / 2;
         const dy = boxY + (boxH - dh) / 2;
-        ctx.drawImage(img, dx, dy, dw, dh);
 
-        const overlayGrad = ctx.createLinearGradient(0, boxY, 0, boxY + boxH);
-        overlayGrad.addColorStop(0, 'rgba(0,0,0,0.15)');
-        overlayGrad.addColorStop(0.65, 'rgba(0,0,0,0.0)');
-        overlayGrad.addColorStop(1, 'rgba(0,0,0,0.72)');
-        ctx.fillStyle = overlayGrad;
-        ctx.fillRect(boxX, boxY, boxW, boxH);
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+        ctx.shadowBlur = 28;
+        ctx.shadowOffsetY = 10;
+        ctx.drawImage(img, dx, dy, dw, dh);
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+
+        // 内嵌细金衬线
+        ctx.strokeStyle = 'rgba(216, 190, 138, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(dx, dy, dw, dh);
         ctx.restore();
       } else {
         if (!item._activeImgObj || item._activeImgSrc !== activeImgSrc) {
@@ -2668,7 +2745,7 @@
       ctx.strokeStyle = palette.gold;
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.roundRect(boxX, boxY, boxW, boxH, 24);
+      ctx.roundRect(boxX, boxY, boxW, boxH, 20);
       ctx.stroke();
 
       // 下部文物题名
@@ -2688,7 +2765,7 @@
         const sy = 1368;
         ctx.fillStyle = palette.sealBg;
         ctx.beginPath();
-        ctx.roundRect(sx, sy, sSize, sSize, 12);
+        ctx.roundRect(sx, sy, sSize, sSize, 10);
         ctx.fill();
         ctx.strokeStyle = palette.gold;
         ctx.lineWidth = 2;
@@ -2737,6 +2814,19 @@
         updateSundialEngine(570); // 夜间保持 09:30 晨光典雅基准
       }
 
+      // 移动端日晷折叠开关
+      const mobileToggleBtn = document.getElementById('mobileSundialToggleBtn');
+      const mobileSundialBody = document.getElementById('mobileSundialBody');
+      const mobileToggleText = document.getElementById('mobileSundialToggleText');
+      if (mobileToggleBtn && mobileSundialBody) {
+        mobileToggleBtn.addEventListener('click', () => {
+          const isHidden = mobileSundialBody.classList.contains('hidden');
+          mobileSundialBody.classList.toggle('hidden', !isHidden);
+          mobileSundialBody.classList.toggle('flex', isHidden);
+          if (mobileToggleText) mobileToggleText.textContent = isHidden ? '收起日晷' : '展开日晷';
+        });
+      }
+
       document.getElementById('sundialTimeSlider').addEventListener('input', (e) => {
         updateSundialEngine(parseInt(e.target.value, 10));
       });
@@ -2776,7 +2866,6 @@
         selectWeek(next.week);
       });
 
-      document.getElementById('toggleImageModeBottomBtn').addEventListener('click', () => toggleImageMode());
       const atlasToggleBtn = document.getElementById('atlasToggleImageModeBtn');
       if (atlasToggleBtn) {
         atlasToggleBtn.addEventListener('click', () => toggleImageMode());
@@ -2796,6 +2885,7 @@
         SoundFX.playFlip(); // 播放翻书音效
         state.isFlipped = true;
         document.getElementById('artifactFlipInner').classList.add('is-flipped');
+        syncFlipCardHeight(true);
         if (!voiceGuide.audioObj) {
           voiceGuide.audioObj = new Audio();
           voiceGuide.bindAudioEvents();
@@ -2806,6 +2896,7 @@
         SoundFX.playFlip(); // 播放翻书音效
         state.isFlipped = false;
         document.getElementById('artifactFlipInner').classList.remove('is-flipped');
+        syncFlipCardHeight(false);
       });
 
       document.getElementById('voiceProgressBar').addEventListener('click', (e) => {
@@ -2849,8 +2940,8 @@
           state.atlasStatus = btn.dataset.status;
           document.querySelectorAll('.atlas-status-btn').forEach((b) => {
             b.className = b === btn
-              ? 'atlas-status-btn px-3 py-1.5 rounded-lg bg-ink text-xuan text-xs font-medium cursor-pointer'
-              : 'atlas-status-btn px-3 py-1.5 rounded-lg bg-xuanDark text-ink/80 hover:bg-bronze/20 text-xs font-medium cursor-pointer';
+              ? 'atlas-status-btn px-3 py-1.5 bg-ink text-xuan text-xs font-medium cursor-pointer transition-colors duration-200'
+              : 'atlas-status-btn px-3 py-1.5 text-ink/80 hover:bg-bronze/15 text-xs font-medium cursor-pointer transition-colors duration-200';
           });
           renderAtlasModalGrid();
         });
@@ -2928,8 +3019,12 @@
       // 4. 1080×1920 手机壁纸工坊绑定
       const wallpaperModal = document.getElementById('wallpaperModal');
       function openWallpaperStudio() {
-        const item = TREASURES_54.find((t) => t.week === state.currentWeek) || TREASURES_54[0];
-        document.getElementById('lockscreenDateSub').textContent = `看见中国之美 · ${item.month}月 · 第${padWeek(item.week)}周`;
+        const now = new Date();
+        const weekDays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+        const dateEl = document.getElementById('lockscreenDateSub');
+        if (dateEl) {
+          dateEl.textContent = `${now.getMonth() + 1}月${now.getDate()}日 ${weekDays[now.getDay()]}`;
+        }
         syncWallpaperImageModeUI();
         wallpaperModal.classList.remove('hidden');
         wallpaperModal.classList.add('flex');
@@ -2955,8 +3050,8 @@
           state.wpStyle = btn.dataset.style;
           document.querySelectorAll('.wp-style-choice').forEach((b) => {
             b.className = b === btn
-              ? 'wp-style-choice p-3 rounded-xl border-2 border-cinnabar bg-xuanDark/50 flex flex-col items-center gap-1.5 cursor-pointer transition'
-              : 'wp-style-choice p-3 rounded-xl border border-bronze/35 bg-xuan hover:border-bronze flex flex-col items-center gap-1.5 cursor-pointer transition';
+              ? 'wp-style-choice p-3 rounded-lg border-2 border-cinnabar bg-xuanDark/50 flex flex-col items-center gap-1.5 cursor-pointer transition-colors duration-200'
+              : 'wp-style-choice p-3 rounded-lg border border-bronze/35 bg-xuan hover:border-bronze flex flex-col items-center gap-1.5 cursor-pointer transition-colors duration-200';
           });
           renderWallpaper1080x1920();
         });
@@ -3008,6 +3103,7 @@
           state.isFlipped = !state.isFlipped;
           const inner = document.getElementById('artifactFlipInner');
           if (inner) inner.classList.toggle('is-flipped', state.isFlipped);
+          syncFlipCardHeight(state.isFlipped);
           return;
         }
 
