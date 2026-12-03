@@ -13,9 +13,8 @@
   <meta itemprop="description" content="三大律动·九大孤立·米字格·12大舞步｜左青右橙分脚＋0.5x慢放" />
   <meta itemprop="image" content="./cover.png" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- MediaPipe Pose CDN for optional local mirror overlay -->
-  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
@@ -62,6 +61,22 @@
       border-bottom: 1px solid rgba(56, 189, 248, 0.14);
     }
 
+    .card-glow {
+      contain: layout style paint;
+    }
+
+    /* Defer layout/paint for below-the-fold cards while preventing scrollbar jumps */
+    .deferred-card {
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 340px;
+    }
+
+    @supports not (content-visibility: auto) {
+      .deferred-card {
+        contain: layout style paint;
+      }
+    }
+
     .card-glow:hover {
       border-color: rgba(56, 189, 248, 0.45);
       box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.22);
@@ -87,7 +102,7 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-500/30 selection:text-sky-200">
   <!-- WeChat / Built-in Browser Fallback Cover Image -->
-  <img src="./cover.png" alt="Hip-Hop 25 个基础动作动态复盘" width="300" height="300" style="display:none" aria-hidden="true" />
+  <img src="./cover.png" alt="Hip-Hop 25 个基础动作动态复盘" width="300" height="300" fetchpriority="low" decoding="async" style="display:none" aria-hidden="true" />
 
   <!-- ==================== TOP GLASS CONTROL BAR ==================== -->
   <header class="glass-panel sticky top-0 z-40 px-3 sm:px-6 py-2 sm:py-3 shadow-2xl">
@@ -286,7 +301,7 @@
         <div class="flex items-center gap-2.5">
           <span class="w-2 h-5 rounded-full bg-purple-400"></span>
           <h2 class="text-sm sm:text-base font-extrabold tracking-wide text-white">模块三 · 脚步方位训练（1 格）</h2>
-          <span class="hidden sm:inline text-xs text-slate-400">重心守中，左右脚交替点触八方位靶点</span>
+          <span class="hidden sm:inline text-xs text-slate-400">重心守中，先十字（前→后→左→右）再 Z 字（左前→右前→左后→右后）</span>
         </div>
       </div>
       <div id="grid-footwork" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
@@ -360,7 +375,7 @@
     </div>
   </div>
 
-  <!-- ==================== SINGLE CARD FOCUS MODAL + MEDIAPIPE MIRROR ==================== -->
+  <!-- ==================== SINGLE CARD FOCUS MODAL ==================== -->
   <div id="focusModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
     <div class="bg-[#131823] border border-slate-700/80 rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col">
       <!-- Modal Top Header -->
@@ -380,18 +395,11 @@
 
       <!-- Modal Body -->
       <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-        <!-- Left/Top: Large HD Canvas + Mirror Overlay -->
+        <!-- Left/Top: Large HD Canvas -->
         <div class="md:col-span-7 space-y-3">
           <div class="relative rounded-2xl overflow-hidden border border-slate-800 bg-[#0b0e14] aspect-[4/3]">
-            <!-- Hidden webcam video source -->
-            <video id="mirrorVideo" class="hidden" playsinline muted></video>
             <!-- High-res Focus Canvas -->
             <canvas id="focusCanvas" class="w-full h-full block"></canvas>
-            <!-- Top-right Mirror Status Pill -->
-            <div id="mirrorHudBadge" class="hidden absolute top-3 left-3 bg-emerald-950/85 border border-emerald-500/40 backdrop-blur px-2.5 py-1 rounded-lg text-[11px] text-emerald-300 font-mono flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-              <span id="mirrorMatchScore">镜面叠影已开启 · 膝角匹配度 --%</span>
-            </div>
           </div>
 
           <!-- Frame Scrubber & Local Speed Controls -->
@@ -431,7 +439,7 @@
           </div>
         </div>
 
-        <!-- Right/Bottom: Detailed Formula, Breakdown & MediaPipe Mirror Toggle -->
+        <!-- Right/Bottom: Detailed Formula & Breakdown -->
         <div class="md:col-span-5 space-y-4">
           <div class="bg-[#0b0e14] border border-slate-800 rounded-2xl p-4 space-y-2">
             <div class="text-xs font-bold text-amber-400 uppercase tracking-wider">核心发力口诀</div>
@@ -456,22 +464,6 @@
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#38bdf8]"></span>左脚 L 青蓝</span>
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span>右脚 R 琥珀橙</span>
             </div>
-          </div>
-
-          <!-- MediaPipe Pose Mirror Overlay Card -->
-          <div class="bg-gradient-to-br from-emerald-950/30 to-slate-900 border border-emerald-500/30 rounded-2xl p-4 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="text-base">🪞</span>
-                <span class="text-xs font-extrabold text-emerald-300">MediaPipe 镜面叠影校准</span>
-              </div>
-              <button id="btnToggleMirror" onclick="toggleMirrorCamera()" class="px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition">
-                开启摄像头叠影
-              </button>
-            </div>
-            <p id="mirrorHelpText" class="text-[11px] text-slate-400 leading-relaxed">
-              完全在本地浏览器运行姿态估计（不上传任何画面），将你的实时骨架半透明叠加在虚拟小人身后，方便实时对比膝盖弯曲度与身体倾斜角。
-            </p>
           </div>
 
           <button onclick="addCurrentModalMoveToFlow()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-amber-500 hover:opacity-95 text-slate-950 font-extrabold text-xs shadow-lg shadow-sky-500/20 transition active:scale-98">
@@ -680,10 +672,10 @@ const MOVES_DATA = [
   {
     id: 'star_grid', num: 13, category: 'footwork', catLabel: '脚步方位训练',
     en: '8-Direction Grid', shortZh: '脚的米字格', zh: '脚的米字格（八方位点地）',
-    mantra: '重心留在中心圆，出脚点地即回中，膝盖微屈保持随时可换向。',
-    detail: '地面绘制标准透视“米”字八方位发光靶点（前、右前、右、右后、后、左后、左、左前）与中心圆；骨盆重心稳留中心圆，前点放大、后点微缩并由深度遮挡排序区分前后空间。',
-    weightNote: '支撑腿微屈承担 100% 重心稳留中心圆，出脚仅做轻触点地',
-    timingNote: '整拍出脚精准点触米字格靶点，反拍迅速弹回中心圆准备换向',
+    mantra: '重心稳留中心圆，先十字（前后左右）再 Z 字（四斜角），脚尖轻点即回中。',
+    detail: '地面绘制标准透视“米”字八方位靶点与中心圆（y=0 地面对齐）：第 1~4 拍先走“十”字正四方（前→后→左→右），第 5~8 拍再走“Z”字四斜角（左前→右前→左后→右后）；同侧分工且前后交替，支撑腿微屈承载 100% 重心，出脚仅用脚尖虚点靶心。',
+    weightNote: '支撑腿微屈 Down 律动承担 100% 重心稳留中心圆，出脚脚尖 0% 虚点靶心',
+    timingNote: '1~4 拍十字、5~8 拍 Z 字；整拍脚尖精准点触靶点，反拍（&）弹回中心圆准备换向',
     isStarGrid: true
   },
 
@@ -813,17 +805,64 @@ const state = {
   modalPaused: false,
   modalSpeed: 1.0,
   modalManualPhase: 0,
-  mirrorActive: false,
-  cameraStream: null,
-  poseDetector: null,
-  mirrorLandmarks: null,
   gifSelectMode: false,
   gifSelectedIds: new Set(),
-  exportSpeed: 1.0
+  exportSpeed: 1.0,
+  isExporting: false,
+  pageVisible: !document.hidden,
+  cardsNeedRender: true,
+  flowNeedRender: true,
+  modalNeedRender: true
 };
 
 const cardCanvases = {};
+const canvasContexts = new WeakMap();
+const canvasTargetSizes = new WeakMap();
+const visibleCardIds = new Set();
+const supportsContentVisibility = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('content-visibility', 'auto');
+let canvasResizeObserver = null;
+let cardIntersectionObserver = null;
 let toastTimer = null;
+
+function markRenderDirty() {
+  state.cardsNeedRender = true;
+  state.flowNeedRender = true;
+  state.modalNeedRender = true;
+}
+
+function getOpaque2DContext(canvas) {
+  let ctx = canvasContexts.get(canvas);
+  if (!ctx) {
+    ctx = canvas.getContext('2d', { alpha: false }) || canvas.getContext('2d');
+    canvasContexts.set(canvas, ctx);
+  }
+  return ctx;
+}
+
+function observeCanvasSize(canvas) {
+  if (!canvas) return;
+  if (!canvasResizeObserver && typeof ResizeObserver !== 'undefined') {
+    canvasResizeObserver = new ResizeObserver((entries) => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      for (const entry of entries) {
+        const target = entry.target;
+        const box = entry.contentBoxSize?.[0];
+        const w = box ? box.inlineSize : entry.contentRect.width;
+        const h = box ? box.blockSize : entry.contentRect.height;
+        if (w > 0 && h > 0) {
+          canvasTargetSizes.set(target, {
+            w: Math.round(w * dpr),
+            h: Math.round(h * dpr)
+          });
+          markRenderDirty();
+        }
+      }
+    });
+  }
+  if (canvasResizeObserver) {
+    canvasResizeObserver.observe(canvas);
+  }
+}
 
 function showToast(msg) {
   const box = document.getElementById('toastBox');
@@ -845,7 +884,19 @@ function showToast(msg) {
 function initAudio() {
   if (!state.audioCtx) {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (AudioCtx) state.audioCtx = new AudioCtx();
+    if (AudioCtx) {
+      state.audioCtx = new AudioCtx();
+      // Pre-generate reusable white noise buffers to avoid per-hit allocations
+      const makeNoiseBuffer = (durationSec) => {
+        const len = Math.max(1, Math.floor(state.audioCtx.sampleRate * durationSec));
+        const buf = state.audioCtx.createBuffer(1, len, state.audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        return buf;
+      };
+      state.snareNoiseBuffer = makeNoiseBuffer(0.14);
+      state.hatNoiseBuffer = makeNoiseBuffer(0.045);
+    }
   }
   if (state.audioCtx && state.audioCtx.state === 'suspended') {
     state.audioCtx.resume();
@@ -872,12 +923,8 @@ function playDrumHit(type) {
     osc.start(now);
     osc.stop(now + 0.23);
   } else if (type === 'snare') {
-    const bufferSize = ctx.sampleRate * 0.14;
-    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
     const noise = ctx.createBufferSource();
-    noise.buffer = buffer;
+    noise.buffer = state.snareNoiseBuffer;
 
     const filter = ctx.createBiquadFilter();
     filter.type = 'highpass';
@@ -893,12 +940,8 @@ function playDrumHit(type) {
     noise.start(now);
   } else {
     // Crisp closed hi-hat
-    const bufferSize = ctx.sampleRate * 0.045;
-    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
     const noise = ctx.createBufferSource();
-    noise.buffer = buffer;
+    noise.buffer = state.hatNoiseBuffer;
 
     const filter = ctx.createBiquadFilter();
     filter.type = 'highpass';
@@ -988,6 +1031,7 @@ function setGlobalSpeed(spd) {
 
 function toggleGlobalPause() {
   state.paused = !state.paused;
+  markRenderDirty();
   document.getElementById('globalPauseIcon').textContent = state.paused ? '▶' : '⏸';
   document.getElementById('globalPauseText').textContent = state.paused ? '继续' : '暂停';
   const mIcon = document.getElementById('mobilePauseIcon');
@@ -998,6 +1042,7 @@ function toggleGlobalPause() {
 
 function setViewAngle(yaw) {
   state.viewYaw = yaw;
+  markRenderDirty();
   document.querySelectorAll('.view-angle-btn').forEach(btn => {
     const btnYaw = Number(btn.dataset.yaw);
     const isMatch = Math.abs(btnYaw - yaw) < 0.05;
@@ -1017,6 +1062,19 @@ function setViewAngle(yaw) {
  * 4. PROCEDURAL 2D SKELETAL KINEMATICS ENGINE (ALL 25 UNIQUE MOVES)
  * ============================================================================
  */
+const STAR_GRID_TARGETS = [
+  // Phase 1 (Beats 1-4): Cross axis (Front -> Back -> Left -> Right)
+  { step: 1, phase: 'cross', foot: 'R', x:  0.00, y: 0, z:  0.36, label: '前' },
+  { step: 2, phase: 'cross', foot: 'L', x:  0.00, y: 0, z: -0.36, label: '后' },
+  { step: 3, phase: 'cross', foot: 'L', x: -0.45, y: 0, z:  0.00, label: '左' },
+  { step: 4, phase: 'cross', foot: 'R', x:  0.45, y: 0, z:  0.00, label: '右' },
+  // Phase 2 (Beats 5-8): Z-pattern diagonals (Front-Left -> Front-Right -> Back-Left -> Back-Right)
+  { step: 5, phase: 'z',     foot: 'L', x: -0.32, y: 0, z:  0.25, label: '左前' },
+  { step: 6, phase: 'z',     foot: 'R', x:  0.32, y: 0, z:  0.25, label: '右前' },
+  { step: 7, phase: 'z',     foot: 'L', x: -0.32, y: 0, z: -0.25, label: '左后' },
+  { step: 8, phase: 'z',     foot: 'R', x:  0.32, y: 0, z: -0.25, label: '右后' }
+];
+
 function computePoseForMove(moveId, beat) {
   const b1 = ((beat % 1) + 1) % 1; // 0..1 per beat
   const b2 = ((beat % 2) + 2) % 2; // 0..2 per 2 beats
@@ -1340,52 +1398,105 @@ function computePoseForMove(moveId, beat) {
 
     // ==================== 13. 8-DIRECTION FOOTWORK GRID ====================
     case 'star_grid': {
-      // Clockwise 8 targets around center circle with true Z-depth (positive z = FRONT, negative z = BACK)
-      const targets = [
-        { foot: 'L', x: -0.09, y:  0.11, z:  0.34, label: '前' },
-        { foot: 'R', x:  0.32, y:  0.08, z:  0.24, label: '右前' },
-        { foot: 'R', x:  0.45, y: -0.02, z:  0.00, label: '右' },
-        { foot: 'R', x:  0.31, y: -0.10, z: -0.24, label: '右后' },
-        { foot: 'L', x:  0.09, y: -0.12, z: -0.34, label: '后' },
-        { foot: 'L', x: -0.31, y: -0.10, z: -0.24, label: '左后' },
-        { foot: 'L', x: -0.45, y: -0.02, z:  0.00, label: '左' },
-        { foot: 'R', x: -0.32, y:  0.08, z:  0.24, label: '左前' }
-      ];
+      // Cross first (Beats 1-4: 前->后->左->右), then Z-pattern (Beats 5-8: 左前->右前->左后->右后)
       const stepIdx = Math.floor(b8);
-      targets.forEach((t, idx) => {
+      const t = STAR_GRID_TARGETS[stepIdx];
+      const curPhase = t.phase;
+
+      STAR_GRID_TARGETS.forEach((tgt, idx) => {
+        const isCurrent = stepIdx === idx;
+        const isPastInPhase = tgt.phase === curPhase && idx < stepIdx;
         p.floorDots.push({
-          x: t.x, y: t.y, z: t.z,
-          color: t.foot === 'L' ? '#38bdf8' : '#f59e0b',
-          active: stepIdx === idx,
-          label: t.label
+          x: tgt.x, y: 0, z: tgt.z,
+          color: tgt.foot === 'L' ? '#38bdf8' : '#f59e0b',
+          active: isCurrent,
+          visited: isPastInPhase,
+          stepNum: tgt.step,
+          label: `${tgt.step}${tgt.label}`
         });
       });
 
-      const t = targets[stepIdx];
-      const extend = Math.sin(b1 * Math.PI);
-      const bounce = downEnv * 0.09;
-      // Pelvis stays anchored over center circle!
-      shiftUpper(0, bounce, 0, 0, 0, 0);
+      // Crisp Hip-Hop tap envelope: snap out on beat (0..0.16), hold touch (0.16..0.42), rebound on '&' (0.42..0.80)
+      let extend = 0;
+      if (b1 < 0.16) {
+        extend = Math.sin((b1 / 0.16) * (Math.PI / 2));
+      } else if (b1 < 0.42) {
+        extend = 1.0 - 0.06 * ((b1 - 0.16) / 0.26);
+      } else if (b1 < 0.80) {
+        const r = (b1 - 0.42) / 0.38;
+        extend = 0.94 * 0.5 * (1 + Math.cos(r * Math.PI));
+      }
 
-      if (t.foot === 'L') {
+      const bounce = downEnv * 0.09;
+      const isLeftTap = t.foot === 'L';
+      // Pelvis stays anchored inside the center circle with subtle natural weight shift toward the standing leg
+      const shiftX = (isLeftTap ? 0.032 : -0.032) * extend;
+      shiftUpper(shiftX, bounce, shiftX * 0.45, 0, 0, 0);
+
+      // Compute unit horizontal vector from center to target so toe points cleanly onto the target with heel slightly lifted
+      const dist = Math.hypot(t.x, t.z) || 1;
+      const ux = t.x / dist;
+      const uz = t.z / dist;
+      const arcLift = Math.sin(extend * Math.PI) * 0.045;
+      const lerpVal = (a, b, k) => a + (b - a) * k;
+
+      const tapToe   = { x: t.x,            y: -0.015, z: t.z };
+      const tapAnkle = { x: t.x - ux * 0.075, y: -0.10,  z: t.z - uz * 0.075 };
+      const tapHeel  = { x: t.x - ux * 0.115, y: -0.065, z: t.z - uz * 0.115 };
+
+      if (isLeftTap) {
         p.lWeight = 0.0; p.rWeight = 1.0;
-        p.lAnkle.x = -0.14 + (t.x + 0.14) * extend;
-        p.lAnkle.y = -0.07 + (t.y + 0.02) * extend - Math.sin(b1 * Math.PI) * 0.035;
-        p.lAnkle.z = t.z * extend;
-        p.lToe.x = p.lAnkle.x - 0.08; p.lToe.y = p.lAnkle.y + 0.05; p.lToe.z = p.lAnkle.z + 0.06;
-        p.lHeel.x = p.lAnkle.x + 0.04; p.lHeel.y = p.lAnkle.y + 0.05; p.lHeel.z = p.lAnkle.z - 0.04;
-        p.trails.push({ x1: -0.14, y1: -0.02, z1: 0, x2: t.x, y2: t.y, z2: t.z, color: '#38bdf8' });
+        // Right support foot stays grounded inside center circle
+        p.rAnkle.x =  0.13; p.rAnkle.y = -0.07; p.rAnkle.z = 0.00;
+        p.rToe.x   =  0.20; p.rToe.y   = -0.02; p.rToe.z   = 0.07;
+        p.rHeel.x  =  0.10; p.rHeel.y  = -0.02; p.rHeel.z  = -0.04;
+
+        p.lAnkle.x = lerpVal(-0.13, tapAnkle.x, extend);
+        p.lAnkle.y = lerpVal(-0.07, tapAnkle.y, extend) - arcLift;
+        p.lAnkle.z = lerpVal( 0.00, tapAnkle.z, extend);
+        p.lToe.x   = lerpVal(-0.20, tapToe.x,   extend);
+        p.lToe.y   = lerpVal(-0.02, tapToe.y,   extend) - arcLift * 0.85;
+        p.lToe.z   = lerpVal( 0.07, tapToe.z,   extend);
+        p.lHeel.x  = lerpVal(-0.10, tapHeel.x,  extend);
+        p.lHeel.y  = lerpVal(-0.02, tapHeel.y,  extend) - arcLift * 0.95;
+        p.lHeel.z  = lerpVal(-0.04, tapHeel.z,  extend);
+
+        p.trails.push({ x1: -0.13, y1: 0, z1: 0, x2: t.x, y2: 0, z2: t.z, color: '#38bdf8' });
+        p.rElbow.x += 0.03 * extend; p.rHand.x += 0.05 * extend;
       } else {
         p.lWeight = 1.0; p.rWeight = 0.0;
-        p.rAnkle.x = 0.14 + (t.x - 0.14) * extend;
-        p.rAnkle.y = -0.07 + (t.y + 0.02) * extend - Math.sin(b1 * Math.PI) * 0.035;
-        p.rAnkle.z = t.z * extend;
-        p.rToe.x = p.rAnkle.x + 0.08; p.rToe.y = p.rAnkle.y + 0.05; p.rToe.z = p.rAnkle.z + 0.06;
-        p.rHeel.x = p.rAnkle.x - 0.04; p.rHeel.y = p.rAnkle.y + 0.05; p.rHeel.z = p.rAnkle.z - 0.04;
-        p.trails.push({ x1: 0.14, y1: -0.02, z1: 0, x2: t.x, y2: t.y, z2: t.z, color: '#f59e0b' });
+        // Left support foot stays grounded inside center circle
+        p.lAnkle.x = -0.13; p.lAnkle.y = -0.07; p.lAnkle.z = 0.00;
+        p.lToe.x   = -0.20; p.lToe.y   = -0.02; p.lToe.z   = 0.07;
+        p.lHeel.x  = -0.10; p.lHeel.y  = -0.02; p.lHeel.z  = -0.04;
+
+        p.rAnkle.x = lerpVal( 0.13, tapAnkle.x, extend);
+        p.rAnkle.y = lerpVal(-0.07, tapAnkle.y, extend) - arcLift;
+        p.rAnkle.z = lerpVal( 0.00, tapAnkle.z, extend);
+        p.rToe.x   = lerpVal( 0.20, tapToe.x,   extend);
+        p.rToe.y   = lerpVal(-0.02, tapToe.y,   extend) - arcLift * 0.85;
+        p.rToe.z   = lerpVal( 0.07, tapToe.z,   extend);
+        p.rHeel.x  = lerpVal( 0.10, tapHeel.x,  extend);
+        p.rHeel.y  = lerpVal(-0.02, tapHeel.y,  extend) - arcLift * 0.95;
+        p.rHeel.z  = lerpVal(-0.04, tapHeel.z,  extend);
+
+        p.trails.push({ x1: 0.13, y1: 0, z1: 0, x2: t.x, y2: 0, z2: t.z, color: '#f59e0b' });
+        p.lElbow.x -= 0.03 * extend; p.lHand.x -= 0.05 * extend;
       }
-      if (extend > 0.7) p.accentBadge = { text: `点触「${t.label}」`, color: t.foot === 'L' ? '#38bdf8' : '#f59e0b' };
-      syncLegsToPelvis(0.04);
+
+      if (extend > 0.82) {
+        p.shockwaves.push({
+          x: t.x, y: 0, z: t.z,
+          progress: Math.min(1, Math.max(0, (b1 - 0.12) / 0.35)),
+          color: isLeftTap ? '#38bdf8' : '#f59e0b'
+        });
+      }
+      const phaseName = curPhase === 'cross' ? '十字' : 'Z字';
+      p.accentBadge = {
+        text: `${phaseName} ${t.step}/8 · 「${t.label}」`,
+        color: isLeftTap ? '#38bdf8' : '#f59e0b'
+      };
+      syncLegsToPelvis(0.045 + downEnv * 0.02);
       break;
     }
 
@@ -1986,11 +2097,127 @@ const DYNAMIC_GHOST_MOVES = new Set([
   'down', 'up', 'rock', 'iso_arm', 'drop', 'reebok', 'slide', 'smurf', 'skate', 'stomp', 'charleston', 'yeek'
 ]);
 
+const bgCacheMap = new Map();
+const sineBgCacheMap = new Map();
+const badgeWidthCache = new Map();
+
+function getStudioBgCache(w, h, hasSine) {
+  const key = `${w}|${h}|${hasSine ? 1 : 0}`;
+  let cached = bgCacheMap.get(key);
+  if (cached) return cached;
+
+  if (bgCacheMap.size >= 16) {
+    bgCacheMap.delete(bgCacheMap.keys().next().value);
+  }
+  const off = document.createElement('canvas');
+  off.width = w;
+  off.height = h;
+  const octx = off.getContext('2d', { alpha: false }) || off.getContext('2d');
+
+  // 1. Dark Studio Background
+  octx.fillStyle = '#0c1018';
+  octx.fillRect(0, 0, w, h);
+
+  // Subtle top spotlight gradient
+  const spot = octx.createRadialGradient(w * 0.5, h * 0.12, 5, w * 0.5, h * 0.45, w * 0.65);
+  spot.addColorStop(0, 'rgba(56, 189, 248, 0.08)');
+  spot.addColorStop(1, 'rgba(11, 14, 20, 0)');
+  octx.fillStyle = spot;
+  octx.fillRect(0, 0, w, h);
+
+  // 2. Perspective Dance Studio Floor Grid
+  const floorY = hasSine ? h * 0.72 : h * 0.84;
+  const cx = w * 0.5;
+  const baseScale = Math.min(w * 0.54, (hasSine ? h * 0.42 : h * 0.48));
+  octx.strokeStyle = 'rgba(148, 163, 184, 0.10)';
+  octx.lineWidth = 1;
+  octx.beginPath();
+  for (let i = -2; i <= 2; i++) {
+    const gy = floorY + i * (baseScale * 0.075);
+    octx.moveTo(w * 0.08, gy);
+    octx.lineTo(w * 0.92, gy);
+  }
+  for (let i = -3; i <= 3; i++) {
+    octx.moveTo(cx + i * baseScale * 0.18, floorY - baseScale * 0.15);
+    octx.lineTo(cx + i * baseScale * 0.34, floorY + baseScale * 0.15);
+  }
+  octx.stroke();
+
+  bgCacheMap.set(key, off);
+  return off;
+}
+
+function getSineBgCache(w, h, waveType) {
+  const key = `${w}|${h}|${waveType}`;
+  let cached = sineBgCacheMap.get(key);
+  if (cached) return cached;
+
+  if (sineBgCacheMap.size >= 16) {
+    sineBgCacheMap.delete(sineBgCacheMap.keys().next().value);
+  }
+  const boxX = 10;
+  const boxY = h * 0.77;
+  const boxW = w - 20;
+  const boxH = h * 0.20;
+  const pad = 2;
+
+  const off = document.createElement('canvas');
+  off.width = Math.max(1, Math.ceil(boxW + pad * 2));
+  off.height = Math.max(1, Math.ceil(boxH + pad * 2));
+  const octx = off.getContext('2d');
+
+  octx.fillStyle = 'rgba(11, 14, 20, 0.88)';
+  octx.strokeStyle = 'rgba(51, 65, 85, 0.7)';
+  octx.lineWidth = 1;
+  octx.beginPath();
+  octx.roundRect(pad, pad, boxW, boxH, 8);
+  octx.fill();
+  octx.stroke();
+
+  const midY = pad + boxH * 0.54;
+  const amp = boxH * 0.28;
+  const padX = 16;
+  const plotW = boxW - padX * 2;
+
+  // Center baseline
+  octx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+  octx.beginPath();
+  octx.moveTo(pad + padX, midY);
+  octx.lineTo(pad + padX + plotW, midY);
+  octx.stroke();
+
+  // Plot 4-beat sine wave
+  const waveColor = waveType === 'down' ? '#f43f5e' : (waveType === 'up' ? '#38bdf8' : '#a855f7');
+  octx.strokeStyle = waveColor;
+  octx.lineWidth = 2;
+  octx.beginPath();
+  for (let i = 0; i <= 80; i++) {
+    const t = i / 80;
+    const bVal = t * 4;
+    let yNorm = 0;
+    if (waveType === 'down') {
+      yNorm = Math.cos(bVal * Math.PI * 2);
+    } else if (waveType === 'up') {
+      yNorm = -Math.cos(bVal * Math.PI * 2);
+    } else {
+      yNorm = Math.sin(bVal * Math.PI);
+    }
+    const px = pad + padX + t * plotW;
+    const py = midY + yNorm * amp;
+    if (i === 0) octx.moveTo(px, py);
+    else octx.lineTo(px, py);
+  }
+  octx.stroke();
+
+  cached = { canvas: off, boxX, boxY, boxW, boxH, pad, midY: boxY + boxH * 0.54, amp, padX, plotW, waveColor };
+  sineBgCacheMap.set(key, cached);
+  return cached;
+}
+
 function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
   const {
     compact = false,
     overridePose = null,
-    mirrorLandmarks = null,
     isGhost = false,
     ghostAlpha = 1.0,
     viewYaw = undefined
@@ -2005,71 +2232,35 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
   const cx = w * 0.5;
   const baseScale = Math.min(w * 0.54, (hasSine ? h * 0.42 : h * 0.48));
 
-  // Rotate point around Y-axis by `yaw` (0 = Front, 45° = Oblique, 90° = Pure Side)
-  const rotateY = (pt) => {
-    const x = pt.x || 0;
-    const z = pt.z || 0;
-    if (Math.abs(yaw) < 0.001) {
-      return { x, y: pt.y, z };
-    }
-    const cosY = Math.cos(yaw);
-    const sinY = Math.sin(yaw);
-    return {
-      x: x * cosY + z * sinY,
-      y: pt.y,
-      z: -x * sinY + z * cosY
-    };
-  };
+  // Precompute trig & perspective coefficients once per frame
+  const hasYaw = Math.abs(yaw) >= 0.001;
+  const cosY = hasYaw ? Math.cos(yaw) : 1;
+  const sinY = hasYaw ? Math.sin(yaw) : 0;
+  const frontObliqueFactor = Math.max(0, 1 - yaw / 0.7854);
+  const obliqueCoeffX = 0.15 * frontObliqueFactor;
+  const obliqueCoeffY = 0.17 * frontObliqueFactor;
 
   // True 3D perspective projection (adds subtle oblique offset in pure Front view when sagittalMode is active)
   const project3D = (pt) => {
-    const r = rotateY(pt);
-    const persp = Math.max(0.68, Math.min(1.42, 1 + r.z * 0.32));
-    const frontObliqueFactor = Math.max(0, 1 - yaw / 0.7854);
-    const obliqueX = r.z * 0.15 * frontObliqueFactor;
-    const obliqueY = r.z * 0.17 * frontObliqueFactor;
+    const x = pt.x || 0;
+    const z = pt.z || 0;
+    const rx = hasYaw ? (x * cosY + z * sinY) : x;
+    const rz = hasYaw ? (-x * sinY + z * cosY) : z;
+    const persp = Math.max(0.68, Math.min(1.42, 1 + rz * 0.32));
     return {
-      x: cx + (r.x + obliqueX) * baseScale * persp,
-      y: floorY + (r.y + obliqueY) * baseScale * persp,
+      x: cx + (rx + rz * obliqueCoeffX) * baseScale * persp,
+      y: floorY + (pt.y + rz * obliqueCoeffY) * baseScale * persp,
       persp,
-      z: r.z
+      z: rz
     };
   };
 
   if (!isGhost) {
-    // 1. Dark Studio Background
-    ctx.fillStyle = '#0c1018';
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle top spotlight gradient
-    const spot = ctx.createRadialGradient(w * 0.5, h * 0.12, 5, w * 0.5, h * 0.45, w * 0.65);
-    spot.addColorStop(0, 'rgba(56, 189, 248, 0.08)');
-    spot.addColorStop(1, 'rgba(11, 14, 20, 0)');
-    ctx.fillStyle = spot;
-    ctx.fillRect(0, 0, w, h);
-
-    // 2. Perspective Dance Studio Floor Grid
-    ctx.save();
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.10)';
-    ctx.lineWidth = 1;
-    for (let i = -2; i <= 2; i++) {
-      const gy = floorY + i * (baseScale * 0.075);
-      ctx.beginPath();
-      ctx.moveTo(w * 0.08, gy);
-      ctx.lineTo(w * 0.92, gy);
-      ctx.stroke();
-    }
-    for (let i = -3; i <= 3; i++) {
-      ctx.beginPath();
-      ctx.moveTo(cx + i * baseScale * 0.18, floorY - baseScale * 0.15);
-      ctx.lineTo(cx + i * baseScale * 0.34, floorY + baseScale * 0.15);
-      ctx.stroke();
-    }
-    ctx.restore();
+    // 1 & 2. Blit cached Studio Background + Spotlight + Perspective Floor Grid
+    ctx.drawImage(getStudioBgCache(w, h, hasSine), 0, 0);
 
     // 2b. Sagittal Z-Depth Track & FRONT / BACK Floor Markers
     if (pose.sagittalMode || yaw > 0.2) {
-      ctx.save();
       const pBack = project3D({ x: 0, y: 0, z: -0.48 });
       const pFront = project3D({ x: 0, y: 0, z: 0.48 });
       const pCenter = project3D({ x: 0, y: 0, z: 0 });
@@ -2096,151 +2287,168 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
         ctx.fillStyle = 'rgba(56, 189, 248, 0.88)';
         ctx.fillText('FRONT 前', pFront.x + 12, pFront.y + 10);
       }
-      ctx.restore();
     }
 
-    // 3. Star Grid (8-Direction Footwork) Special Floor Diagram
+    // 3. Star Grid (8-Direction Footwork) Special Floor Diagram: Cross (1-4) -> Z-Pattern (5-8)
     if (move.isStarGrid) {
-      ctx.save();
-      ctx.strokeStyle = 'rgba(168, 85, 247, 0.32)';
-      ctx.setLineDash([4, 4]);
-      ctx.lineWidth = 1.5;
+      const b8Local = ((beat % 8) + 8) % 8;
+      const starStepIdx = Math.floor(b8Local);
+      const isZPhase = starStepIdx >= 4;
+
       const rays = [
-        [{ x: -0.45, y: 0, z: 0 },     { x: 0.45, y: 0, z: 0 }],
-        [{ x: -0.09, y: 0, z: 0.34 },  { x: 0.09, y: 0, z: -0.34 }],
-        [{ x: -0.32, y: 0, z: 0.24 },  { x: 0.31, y: 0, z: -0.24 }],
-        [{ x:  0.32, y: 0, z: 0.24 },  { x: -0.31, y: 0, z: -0.24 }]
+        { pts: [STAR_GRID_TARGETS[2], STAR_GRID_TARGETS[3]], isCross: true },
+        { pts: [STAR_GRID_TARGETS[0], STAR_GRID_TARGETS[1]], isCross: true },
+        { pts: [STAR_GRID_TARGETS[4], STAR_GRID_TARGETS[7]], isCross: false },
+        { pts: [STAR_GRID_TARGETS[5], STAR_GRID_TARGETS[6]], isCross: false }
       ];
-      rays.forEach(([pt1, pt2]) => {
+      for (let i = 0; i < rays.length; i++) {
+        const { pts: [pt1, pt2], isCross } = rays[i];
         const p1 = project3D(pt1);
         const p2 = project3D(pt2);
+        ctx.strokeStyle = isCross && !isZPhase
+          ? 'rgba(56, 189, 248, 0.42)'
+          : 'rgba(168, 85, 247, 0.22)';
+        ctx.lineWidth = (isCross && !isZPhase) ? 1.8 : 1.2;
+        ctx.setLineDash((isCross && !isZPhase) ? [] : [4, 4]);
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
         ctx.lineTo(p2.x, p2.y);
         ctx.stroke();
-      });
-      ctx.setLineDash([]);
-      const cPt = project3D({ x: 0, y: 0, z: 0 });
-      ctx.beginPath();
-      ctx.ellipse(cPt.x, cPt.y, baseScale * 0.13, baseScale * 0.055, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(255,255,255,0.32)';
-      ctx.stroke();
-      ctx.restore();
-    }
+      }
 
-    // 4. Optional MediaPipe Live Webcam Mirror Skeleton (40% translucent behind avatar)
-    if (mirrorLandmarks && mirrorLandmarks.length >= 29) {
-      ctx.save();
-      ctx.strokeStyle = 'rgba(52, 211, 153, 0.42)';
-      ctx.fillStyle = 'rgba(52, 211, 153, 0.45)';
-      ctx.lineWidth = 3;
-      const pairs = [
-        [11, 12], [11, 13], [13, 15], [12, 14], [14, 16],
-        [11, 23], [12, 24], [23, 24],
-        [23, 25], [25, 27], [24, 26], [26, 28]
+      const zNodes = [
+        STAR_GRID_TARGETS[4],
+        STAR_GRID_TARGETS[5],
+        STAR_GRID_TARGETS[6],
+        STAR_GRID_TARGETS[7]
       ];
-      const mapLm = (lm) => ({
-        x: cx + ((1 - lm.x) - 0.5) * w * 0.85,
-        y: h * 0.12 + lm.y * (floorY - h * 0.06)
-      });
-      pairs.forEach(([a, b]) => {
-        const pa = mapLm(mirrorLandmarks[a]);
-        const pb = mapLm(mirrorLandmarks[b]);
+      for (let i = 0; i < zNodes.length - 1; i++) {
+        const pA = project3D(zNodes[i]);
+        const pB = project3D(zNodes[i + 1]);
+        const segDone = isZPhase && (starStepIdx - 4) > i;
+        const segActive = isZPhase && (starStepIdx - 4) === i + 1;
+        ctx.strokeStyle = isZPhase
+          ? (segDone || segActive ? 'rgba(245, 158, 11, 0.72)' : 'rgba(168, 85, 247, 0.45)')
+          : 'rgba(148, 163, 184, 0.16)';
+        ctx.lineWidth = isZPhase ? (segDone || segActive ? 2.2 : 1.5) : 1.1;
+        ctx.setLineDash(segDone ? [] : [5, 4]);
         ctx.beginPath();
-        ctx.moveTo(pa.x, pa.y);
-        ctx.lineTo(pb.x, pb.y);
+        ctx.moveTo(pA.x, pA.y);
+        ctx.lineTo(pB.x, pB.y);
         ctx.stroke();
-      });
-      [11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28].forEach(idx => {
-        const pt = mapLm(mirrorLandmarks[idx]);
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      ctx.restore();
+      }
+      ctx.setLineDash([]);
+
+      ctx.beginPath();
+      const segs = 28;
+      for (let i = 0; i <= segs; i++) {
+        const ang = (i / segs) * Math.PI * 2;
+        const cp = project3D({ x: Math.cos(ang) * 0.20, y: 0, z: Math.sin(ang) * 0.15 });
+        if (i === 0) ctx.moveTo(cp.x, cp.y);
+        else ctx.lineTo(cp.x, cp.y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
     }
 
-    // 4b. 2-Frame Motion Afterimages (残影) for Dynamic & Trajectory Moves
+    // 4. 2-Frame Motion Afterimages (残影) for Dynamic & Trajectory Moves
     if (!overridePose && DYNAMIC_GHOST_MOVES.has(move.id) && beat > 0.2) {
       renderMoveFrame(ctx, w, h, move, beat - 0.15, { compact: true, isGhost: true, ghostAlpha: 0.11, viewYaw: yaw });
       renderMoveFrame(ctx, w, h, move, beat - 0.075, { compact: true, isGhost: true, ghostAlpha: 0.20, viewYaw: yaw });
     }
 
     // 5. Floor Dots, Trails & Stomp Shockwaves
-    pose.floorDots.forEach(dot => {
+    for (let i = 0; i < pose.floorDots.length; i++) {
+      const dot = pose.floorDots[i];
       const sp = project3D(dot);
-      ctx.save();
       ctx.beginPath();
       ctx.ellipse(
         sp.x, sp.y,
-        baseScale * sp.persp * (dot.active ? 0.07 : 0.045),
-        baseScale * sp.persp * (dot.active ? 0.032 : 0.02),
+        baseScale * sp.persp * (dot.active ? 0.072 : (dot.visited ? 0.052 : 0.044)),
+        baseScale * sp.persp * (dot.active ? 0.033 : (dot.visited ? 0.023 : 0.020)),
         0, 0, Math.PI * 2
       );
-      ctx.fillStyle = dot.active ? dot.color : 'rgba(148, 163, 184, 0.25)';
+      if (dot.active) {
+        ctx.fillStyle = dot.color;
+        ctx.globalAlpha = 1;
+      } else if (dot.visited) {
+        ctx.fillStyle = dot.color;
+        ctx.globalAlpha = 0.42;
+      } else {
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.25)';
+        ctx.globalAlpha = 1;
+      }
       ctx.fill();
+      ctx.globalAlpha = 1;
 
       if (dot.active) {
         ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      } else if (dot.visited) {
+        ctx.strokeStyle = dot.color;
+        ctx.lineWidth = 1;
         ctx.stroke();
       }
       if (!compact && dot.label) {
-        ctx.fillStyle = dot.active ? '#f8fafc' : 'rgba(148, 163, 184, 0.55)';
-        ctx.font = dot.active ? 'bold 9px Inter, sans-serif' : '8px Inter, sans-serif';
+        ctx.fillStyle = dot.active ? '#f8fafc' : (dot.visited ? 'rgba(226, 232, 240, 0.8)' : 'rgba(148, 163, 184, 0.58)');
+        ctx.font = dot.active ? 'bold 9.5px Inter, sans-serif' : '8px Inter, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(dot.label, sp.x, sp.y + baseScale * sp.persp * 0.075);
+        ctx.fillText(dot.label, sp.x, sp.y + baseScale * sp.persp * 0.08);
       }
-      ctx.restore();
-    });
+    }
 
-    pose.trails.forEach(tr => {
-      const p1 = project3D({ x: tr.x1, y: tr.y1, z: tr.z1 || 0 });
-      const p2 = project3D({ x: tr.x2, y: tr.y2, z: tr.z2 || 0 });
-      ctx.save();
-      ctx.strokeStyle = tr.color;
+    if (pose.trails.length > 0) {
       ctx.globalAlpha = 0.65;
       ctx.lineWidth = 2.2;
       ctx.setLineDash([4, 3]);
-      ctx.beginPath();
-      ctx.moveTo(p1.x, p1.y);
-      ctx.lineTo(p2.x, p2.y);
-      ctx.stroke();
-      ctx.restore();
-    });
+      for (let i = 0; i < pose.trails.length; i++) {
+        const tr = pose.trails[i];
+        const p1 = project3D({ x: tr.x1, y: tr.y1, z: tr.z1 || 0 });
+        const p2 = project3D({ x: tr.x2, y: tr.y2, z: tr.z2 || 0 });
+        ctx.strokeStyle = tr.color;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+    }
 
-    pose.arcs.forEach(arc => {
+    for (let i = 0; i < pose.arcs.length; i++) {
+      const arc = pose.arcs[i];
       const sc = project3D({ x: arc.cx, y: arc.cy, z: arc.z || 0 });
-      ctx.save();
       ctx.strokeStyle = arc.color;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(sc.x, sc.y, arc.r * baseScale * sc.persp, arc.startAngle, arc.endAngle);
       ctx.stroke();
-      ctx.restore();
-    });
+    }
 
-    pose.shockwaves.forEach(sw => {
-      const ss = project3D({ x: sw.x, y: sw.y, z: sw.z || 0 });
-      const r = baseScale * ss.persp * (0.06 + sw.progress * 0.26);
-      ctx.save();
-      ctx.strokeStyle = sw.color;
-      ctx.globalAlpha = Math.max(0, 1 - sw.progress);
+    if (pose.shockwaves.length > 0) {
       ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.ellipse(ss.x, ss.y, r, r * 0.34, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-    });
+      for (let i = 0; i < pose.shockwaves.length; i++) {
+        const sw = pose.shockwaves[i];
+        const ss = project3D({ x: sw.x, y: sw.y, z: sw.z || 0 });
+        const r = baseScale * ss.persp * (0.06 + sw.progress * 0.26);
+        ctx.strokeStyle = sw.color;
+        ctx.globalAlpha = Math.max(0, 1 - sw.progress);
+        ctx.beginPath();
+        ctx.ellipse(ss.x, ss.y, r, r * 0.34, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
 
     // 6. Per-Foot Weight Distribution Rings & Dynamic Ground Shadows
     const shPt = project3D({ x: pose.pelvis.x, y: 0, z: pose.zCenter || 0 });
-    ctx.save();
     ctx.beginPath();
     ctx.ellipse(shPt.x, shPt.y, baseScale * 0.22 * shPt.persp, baseScale * 0.045 * shPt.persp, 0, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
     ctx.fill();
-    ctx.restore();
 
     const drawFootGroundShadow = (ankle, accentColor, weight = 0.5) => {
       const fSh = project3D({ x: ankle.x, y: 0, z: ankle.z || 0 });
@@ -2251,13 +2459,11 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
       const rx = baseScale * 0.13 * fSh.persp * depthBoost * airFactor;
       const ry = baseScale * 0.038 * fSh.persp * depthBoost * airFactor;
 
-      ctx.save();
       ctx.beginPath();
       ctx.ellipse(fSh.x, fSh.y + 2, rx, ry, 0, 0, Math.PI * 2);
       ctx.fillStyle = weight >= 0.7 ? 'rgba(0, 0, 0, 0.72)' : 'rgba(0, 0, 0, 0.38)';
       ctx.fill();
 
-      // Foot Weight Distribution Ring: Solid glowing ring for Support Foot (>= 0.7), Dashed hollow ring for Touch/Free Foot (<= 0.25)
       if (weight >= 0.7) {
         ctx.strokeStyle = accentColor;
         ctx.globalAlpha = 0.88;
@@ -2276,7 +2482,7 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
         ctx.lineWidth = 1.4;
         ctx.stroke();
       }
-      ctx.restore();
+      ctx.globalAlpha = 1;
     };
 
     drawFootGroundShadow(pose.lAnkle, '#38bdf8', pose.lWeight ?? 0.5);
@@ -2291,7 +2497,6 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
     const a = project3D(ptA);
     const b = project3D(ptB);
     const avgPersp = (a.persp + b.persp) * 0.5;
-    ctx.save();
     ctx.globalAlpha = alphaFor(partName);
     ctx.strokeStyle = isGhost ? '#38bdf8' : color;
     ctx.lineWidth = width * avgPersp;
@@ -2300,18 +2505,15 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
     ctx.moveTo(a.x, a.y);
     ctx.lineTo(b.x, b.y);
     ctx.stroke();
-    ctx.restore();
   };
 
   const drawJoint = (pt, r, color, partName) => {
     const s = project3D(pt);
-    ctx.save();
     ctx.globalAlpha = alphaFor(partName);
     ctx.fillStyle = isGhost ? '#38bdf8' : color;
     ctx.beginPath();
     ctx.arc(s.x, s.y, r * s.persp, 0, Math.PI * 2);
     ctx.fill();
-    ctx.restore();
   };
 
   const drawHand = (handPt, elbowPt, color, partName) => {
@@ -2323,7 +2525,6 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
     ctx.globalAlpha = alphaFor(partName);
     ctx.translate(sH.x, sH.y);
     ctx.rotate(ang);
-    // Streetwear wrist cuff + stylized fist/palm capsule
     ctx.fillStyle = isGhost ? '#38bdf8' : '#334155';
     ctx.fillRect(-sc * 0.025, -sc * 0.026, sc * 0.024, sc * 0.052);
     ctx.fillStyle = isGhost ? '#38bdf8' : color;
@@ -2336,13 +2537,11 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
   const LEFT_COLOR = '#38bdf8';
   const RIGHT_COLOR = '#f59e0b';
 
-  const drawSneaker = (ankle, heel, toe, color, label) => {
-    const sA = project3D(ankle);
+  const drawSneaker = (sA, heel, toe, color, label) => {
     const sH = project3D(heel);
     const sT = project3D(toe);
     const isForeground = sA.z > 0.14;
     const sc = baseScale * sA.persp * (isForeground ? 1.08 : 1.0);
-    ctx.save();
     ctx.globalAlpha = isGhost ? ghostAlpha : ((!dim || dim === 'heels' || dim === 'toes') ? 1.0 : 0.45);
     ctx.fillStyle = color;
     ctx.strokeStyle = isForeground ? '#ffffff' : 'rgba(255,255,255,0.75)';
@@ -2358,7 +2557,6 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
     ctx.stroke();
 
     if (!isGhost) {
-      // White sole accent
       ctx.strokeStyle = '#f8fafc';
       ctx.lineWidth = isForeground ? 2.5 : 1.6;
       ctx.beginPath();
@@ -2366,7 +2564,6 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
       ctx.lineTo(sT.x, sT.y);
       ctx.stroke();
 
-      // L / R badge near ankle
       if (!compact) {
         ctx.fillStyle = color;
         ctx.font = 'bold 10px JetBrains Mono, monospace';
@@ -2374,25 +2571,26 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
         ctx.fillText(label, sA.x + (label === 'L' ? -13 : 13), sA.y - 4);
       }
     }
-    ctx.restore();
   };
 
+  // Pre-project ankles once and reuse across depth-sort, leg shading, and sneaker drawing
+  const lAnkleProj = project3D(pose.lAnkle);
+  const rAnkleProj = project3D(pose.rAnkle);
+
   const drawLeftLeg = () => {
-    const pA = project3D(pose.lAnkle);
-    const isFront = pA.z > 0.14;
+    const isFront = lAnkleProj.z > 0.14;
     drawLimb(pose.lHip, pose.lKnee, isFront ? '#3b4c66' : '#2c384b', baseScale * 0.078, 'knees');
     drawLimb(pose.lKnee, pose.lAnkle, isFront ? '#556987' : '#3e4c63', baseScale * 0.062, 'knees');
     drawJoint(pose.lKnee, baseScale * 0.042, LEFT_COLOR, 'knees');
-    drawSneaker(pose.lAnkle, pose.lHeel, pose.lToe, LEFT_COLOR, 'L');
+    drawSneaker(lAnkleProj, pose.lHeel, pose.lToe, LEFT_COLOR, 'L');
   };
 
   const drawRightLeg = () => {
-    const pA = project3D(pose.rAnkle);
-    const isFront = pA.z > 0.14;
+    const isFront = rAnkleProj.z > 0.14;
     drawLimb(pose.rHip, pose.rKnee, isFront ? '#3b4c66' : '#2c384b', baseScale * 0.078, 'knees');
     drawLimb(pose.rKnee, pose.rAnkle, isFront ? '#556987' : '#3e4c63', baseScale * 0.062, 'knees');
     drawJoint(pose.rKnee, baseScale * 0.042, RIGHT_COLOR, 'knees');
-    drawSneaker(pose.rAnkle, pose.rHeel, pose.rToe, RIGHT_COLOR, 'R');
+    drawSneaker(rAnkleProj, pose.rHeel, pose.rToe, RIGHT_COLOR, 'R');
   };
 
   const drawTorsoHoodie = () => {
@@ -2403,12 +2601,15 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
     const sLS = project3D(pose.lShoulder);
     const sRS = project3D(pose.rShoulder);
 
-    ctx.save();
     ctx.globalAlpha = isGhost ? ghostAlpha : ((!dim || dim === 'chest' || dim === 'waist' || dim === 'hips' || dim === 'shoulders') ? 0.96 : 0.28);
-    const torsoGrad = ctx.createLinearGradient(sC.x, sLS.y, sW.x, sLH.y);
-    torsoGrad.addColorStop(0, isGhost ? '#38bdf8' : (sC.z > 0.08 ? '#26354d' : '#1e293b'));
-    torsoGrad.addColorStop(1, isGhost ? '#0ea5e9' : '#0f172a');
-    ctx.fillStyle = torsoGrad;
+    if (isGhost) {
+      ctx.fillStyle = '#38bdf8';
+    } else {
+      const torsoGrad = ctx.createLinearGradient(sC.x, sLS.y, sW.x, sLH.y);
+      torsoGrad.addColorStop(0, sC.z > 0.08 ? '#26354d' : '#1e293b');
+      torsoGrad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = torsoGrad;
+    }
     ctx.strokeStyle = isGhost ? '#38bdf8' : (sC.z > 0.12 ? '#38bdf8' : '#475569');
     ctx.lineWidth = 2 * sC.persp;
 
@@ -2423,8 +2624,6 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
     ctx.stroke();
 
     if (!isGhost) {
-      // 3-Line Torso Alignment Guides for Isolation Clarity:
-      // 1. Clavicle / Collar Alignment Line (shoulders level reference)
       ctx.strokeStyle = (dim === 'head' || dim === 'shoulders' || dim === 'hips') ? 'rgba(56, 189, 248, 0.7)' : 'rgba(148, 163, 184, 0.35)';
       ctx.lineWidth = 1.5 * sC.persp;
       ctx.beginPath();
@@ -2432,7 +2631,6 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
       ctx.lineTo(sRS.x, sRS.y + 3 * sC.persp);
       ctx.stroke();
 
-      // 2. Chest Sternum Center Axis
       ctx.strokeStyle = (dim === 'chest' || pose.sagittalMode) ? '#38bdf8' : 'rgba(148,163,184,0.32)';
       ctx.lineWidth = (dim === 'chest' ? 3 : 1.5) * sC.persp;
       ctx.beginPath();
@@ -2440,7 +2638,6 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
       ctx.lineTo(sC.x, sC.y + baseScale * 0.065 * sC.persp);
       ctx.stroke();
 
-      // 3. Waistband / Hip Hem Reference Line
       ctx.strokeStyle = (dim === 'hips' || dim === 'waist') ? 'rgba(245, 158, 11, 0.8)' : 'rgba(148, 163, 184, 0.35)';
       ctx.lineWidth = 1.8 * sW.persp;
       ctx.beginPath();
@@ -2448,12 +2645,11 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
       ctx.lineTo(sRH.x, sRH.y - 2 * sW.persp);
       ctx.stroke();
     }
-    ctx.restore();
   };
 
-  // 3-Layer Depth Sort using projected Z-coordinates (supports Y-axis view rotation!)
-  const lProjZ = project3D(pose.lAnkle).z;
-  const rProjZ = project3D(pose.rAnkle).z;
+  // 3-Layer Depth Sort using cached projected Z-coordinates
+  const lProjZ = lAnkleProj.z;
+  const rProjZ = rAnkleProj.z;
   if (lProjZ > 0.14 && lProjZ > rProjZ + 0.08) {
     drawRightLeg();
     drawTorsoHoodie();
@@ -2491,18 +2687,15 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
   ctx.translate(sHead.x, sHead.y);
   ctx.rotate(pose.headTilt || 0);
 
-  // Face circle
   ctx.fillStyle = isGhost ? '#38bdf8' : '#e2e8f0';
   ctx.beginPath();
   ctx.arc(0, 0, headSc * 0.105, 0, Math.PI * 2);
   ctx.fill();
 
   if (!isGhost) {
-    // Cool sunglasses visor
     ctx.fillStyle = '#0f172a';
     ctx.fillRect(-headSc * 0.075, -headSc * 0.025, headSc * 0.15, headSc * 0.036);
 
-    // Bucket Hat Crown & Brim
     ctx.fillStyle = '#1e293b';
     ctx.strokeStyle = '#38bdf8';
     ctx.lineWidth = 1.5;
@@ -2511,7 +2704,6 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
     ctx.fill();
     ctx.stroke();
 
-    // Hat Brim
     ctx.beginPath();
     ctx.ellipse(0, -headSc * 0.045, headSc * 0.165, headSc * 0.035, 0, 0, Math.PI * 2);
     ctx.fillStyle = '#0f172a';
@@ -2520,7 +2712,12 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
   }
   ctx.restore();
 
-  if (isGhost) return;
+  if (isGhost) {
+    ctx.globalAlpha = 1;
+    return;
+  }
+
+  ctx.globalAlpha = 1;
 
   // 7b. Overhead Horizontal Reference Line (e.g. Side Glide zero-bounce level guide)
   if (pose.headRefLine) {
@@ -2528,7 +2725,6 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
     const xLeft = cx - baseScale * 0.64;
     const xRight = cx + baseScale * 0.64;
     const refColor = pose.headRefLine.color || '#34d399';
-    ctx.save();
     ctx.strokeStyle = refColor;
     ctx.globalAlpha = 0.78;
     ctx.lineWidth = 1.6;
@@ -2539,7 +2735,6 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // End tick marks & head tracking marker on the line
     ctx.beginPath();
     ctx.moveTo(xLeft, refScreenY - 4);
     ctx.lineTo(xLeft, refScreenY + 4);
@@ -2557,32 +2752,38 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
       ctx.textAlign = 'right';
       ctx.fillText(pose.headRefLine.label, xRight, refScreenY - 6);
     }
-    ctx.restore();
+    ctx.globalAlpha = 1;
   }
 
   // 8. Visual Aid Rings, 3D Directional Force Arrows & Accent Callout Badge
-  pose.rings.forEach(ring => {
-    const sr = project3D(ring);
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(sr.x, sr.y, ring.r * baseScale * sr.persp, 0, Math.PI * 2);
-    ctx.strokeStyle = ring.color;
+  if (pose.rings.length > 0) {
     ctx.lineWidth = 2.5;
-    ctx.stroke();
-    ctx.restore();
-  });
+    for (let i = 0; i < pose.rings.length; i++) {
+      const ring = pose.rings[i];
+      const sr = project3D(ring);
+      ctx.beginPath();
+      ctx.arc(sr.x, sr.y, ring.r * baseScale * sr.persp, 0, Math.PI * 2);
+      ctx.strokeStyle = ring.color;
+      ctx.stroke();
+    }
+  }
 
-  pose.arrows.forEach(arr => {
+  for (let i = 0; i < pose.arrows.length; i++) {
+    const arr = pose.arrows[i];
     const p1 = project3D({ x: arr.x, y: arr.y, z: arr.z || 0 });
     const p2 = project3D({ x: arr.x + arr.dx, y: arr.y + arr.dy, z: (arr.z || 0) + (arr.dz || 0) });
     drawArrow(ctx, p1.x, p1.y, p2.x, p2.y, arr.color);
-  });
+  }
 
   if (pose.accentBadge && !compact) {
-    ctx.save();
     const badgeText = pose.accentBadge.text;
     ctx.font = 'bold 10px Inter, system-ui, sans-serif';
-    const textW = ctx.measureText(badgeText).width;
+    let textW = badgeWidthCache.get(badgeText);
+    if (textW === undefined) {
+      textW = ctx.measureText(badgeText).width;
+      if (badgeWidthCache.size > 128) badgeWidthCache.clear();
+      badgeWidthCache.set(badgeText, textW);
+    }
     const bx = 10;
     const by = 10;
     ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
@@ -2595,7 +2796,6 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
     ctx.fillStyle = pose.accentBadge.color;
     ctx.textAlign = 'left';
     ctx.fillText(badgeText, bx + 7, by + 13.5);
-    ctx.restore();
   }
 
   // 9. Embedded Sine-Wave Groove Indicator (for Module 1: Down, Up, Rock)
@@ -2607,7 +2807,6 @@ function renderMoveFrame(ctx, w, h, move, beat, options = {}) {
 function drawArrow(ctx, x1, y1, x2, y2, color) {
   const angle = Math.atan2(y2 - y1, x2 - x1);
   const headLen = 8;
-  ctx.save();
   ctx.strokeStyle = color;
   ctx.fillStyle = color;
   ctx.lineWidth = 2.8;
@@ -2623,81 +2822,35 @@ function drawArrow(ctx, x1, y1, x2, y2, color) {
   ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
   ctx.closePath();
   ctx.fill();
-  ctx.restore();
 }
 
 /**
  * Sine-Wave Bounce Indicator at the bottom of Down / Up / Rock cards
  */
 function drawSineWaveIndicator(ctx, w, h, waveType, beat) {
-  const boxX = 10;
-  const boxY = h * 0.77;
-  const boxW = w - 20;
-  const boxH = h * 0.20;
+  const cached = getSineBgCache(w, h, waveType);
+  const { canvas: bg, boxX, boxY, pad, midY, amp, padX, plotW, waveColor } = cached;
 
-  ctx.save();
-  ctx.fillStyle = 'rgba(11, 14, 20, 0.88)';
-  ctx.strokeStyle = 'rgba(51, 65, 85, 0.7)';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.roundRect(boxX, boxY, boxW, boxH, 8);
-  ctx.fill();
-  ctx.stroke();
-
-  const midY = boxY + boxH * 0.54;
-  const amp = boxH * 0.28;
-  const padX = 16;
-  const plotW = boxW - padX * 2;
-
-  // Center baseline
-  ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
-  ctx.beginPath();
-  ctx.moveTo(boxX + padX, midY);
-  ctx.lineTo(boxX + padX + plotW, midY);
-  ctx.stroke();
-
-  // Plot 4-beat sine wave
-  const waveColor = waveType === 'down' ? '#f43f5e' : (waveType === 'up' ? '#38bdf8' : '#a855f7');
-  ctx.strokeStyle = waveColor;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  for (let i = 0; i <= 80; i++) {
-    const t = i / 80; // 0..1 across 4 beats
-    const bVal = t * 4;
-    let yNorm = 0;
-    if (waveType === 'down') {
-      // Trough on integers 0, 1, 2, 3
-      yNorm = Math.cos(bVal * Math.PI * 2); // +1 down on beat, -1 up on '&'
-    } else if (waveType === 'up') {
-      // Crest on integers 0, 1, 2, 3
-      yNorm = -Math.cos(bVal * Math.PI * 2); // -1 up on beat, +1 down on '&'
-    } else {
-      // Rock dual-phase continuous wave
-      yNorm = Math.sin(bVal * Math.PI);
-    }
-    const px = boxX + padX + t * plotW;
-    const py = midY + yNorm * amp;
-    if (i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
-  }
-  ctx.stroke();
+  ctx.drawImage(bg, boxX - pad, boxY - pad);
 
   // Beat markers 1, 2, 3, 4
+  const curBeatInt = Math.floor(beat % 4);
+  ctx.font = 'bold 9px JetBrains Mono, monospace';
+  ctx.textAlign = 'center';
   for (let b = 0; b < 4; b++) {
     const bx = boxX + padX + (b / 4) * plotW;
-    ctx.fillStyle = Math.floor(beat % 4) === b ? '#ffffff' : 'rgba(148, 163, 184, 0.6)';
-    ctx.font = 'bold 9px JetBrains Mono, monospace';
-    ctx.textAlign = 'center';
+    ctx.fillStyle = curBeatInt === b ? '#ffffff' : 'rgba(148, 163, 184, 0.6)';
     ctx.fillText(String(b + 1), bx, boxY + 10);
   }
 
   // Moving playhead dot along the wave
-  const curT = (beat % 4) / 4;
+  const curBeat = beat % 4;
+  const curT = curBeat / 4;
   const curX = boxX + padX + curT * plotW;
   let curYNorm = 0;
-  if (waveType === 'down') curYNorm = Math.cos((beat % 4) * Math.PI * 2);
-  else if (waveType === 'up') curYNorm = -Math.cos((beat % 4) * Math.PI * 2);
-  else curYNorm = Math.sin((beat % 4) * Math.PI);
+  if (waveType === 'down') curYNorm = Math.cos(curBeat * Math.PI * 2);
+  else if (waveType === 'up') curYNorm = -Math.cos(curBeat * Math.PI * 2);
+  else curYNorm = Math.sin(curBeat * Math.PI);
 
   const curY = midY + curYNorm * amp;
   ctx.fillStyle = '#ffffff';
@@ -2707,8 +2860,6 @@ function drawSineWaveIndicator(ctx, w, h, waveType, beat) {
   ctx.strokeStyle = waveColor;
   ctx.lineWidth = 2;
   ctx.stroke();
-
-  ctx.restore();
 }
 
 /**
@@ -2733,7 +2884,8 @@ function buildAllCards() {
     const card = document.createElement('article');
     card.id = `card-${move.id}`;
     card.dataset.moveId = move.id;
-    card.className = `card-glow bg-[#131823] border ${isDone ? 'border-emerald-500/35' : 'border-[#222b3d]'} rounded-2xl overflow-hidden flex flex-col transition-all duration-200 relative`;
+    const deferCls = move.category === 'grooves' ? '' : ' deferred-card';
+    card.className = `card-glow${deferCls} bg-[#131823] border ${isDone ? 'border-emerald-500/35' : 'border-[#222b3d]'} rounded-2xl overflow-hidden flex flex-col transition-all duration-200 relative`;
 
     card.innerHTML = `
       <!-- Card Header -->
@@ -2781,7 +2933,7 @@ function buildAllCards() {
         </p>
         <div class="flex items-center justify-between pt-1.5 border-t border-slate-800/70">
           <button onclick="openFocusModal('${move.id}')" class="text-[11px] font-semibold text-slate-400 hover:text-sky-300 transition">
-            细节拆解 / 镜面
+            细节拆解
           </button>
           <button onclick="addMoveToFlow('${move.id}')" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-[11px] font-bold transition active:scale-95">
             + 加入8拍编排
@@ -2791,8 +2943,46 @@ function buildAllCards() {
     `;
 
     containers[move.category].appendChild(card);
-    cardCanvases[move.id] = document.getElementById(`canvas-${move.id}`);
+    const cvs = document.getElementById(`canvas-${move.id}`);
+    cardCanvases[move.id] = cvs;
+    observeCanvasSize(cvs);
+
+    // Track rendering visibility with a single authoritative source per card:
+    // contentvisibilityautostatechange for deferred cards when supported; IntersectionObserver otherwise.
+    if (supportsContentVisibility && card.classList.contains('deferred-card')) {
+      card.addEventListener('contentvisibilityautostatechange', (e) => {
+        if (e.skipped) {
+          visibleCardIds.delete(move.id);
+        } else {
+          visibleCardIds.add(move.id);
+          markRenderDirty();
+        }
+      });
+    } else {
+      if (!cardIntersectionObserver && typeof IntersectionObserver !== 'undefined') {
+        cardIntersectionObserver = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            const id = entry.target.dataset.moveId;
+            if (!id) continue;
+            if (entry.isIntersecting) {
+              visibleCardIds.add(id);
+              markRenderDirty();
+            } else {
+              visibleCardIds.delete(id);
+            }
+          }
+        }, { rootMargin: '150px 0px' });
+      }
+      if (cardIntersectionObserver) {
+        cardIntersectionObserver.observe(card);
+      } else {
+        visibleCardIds.add(move.id);
+      }
+    }
   });
+
+  observeCanvasSize(document.getElementById('flowPreviewCanvas'));
+  observeCanvasSize(document.getElementById('focusCanvas'));
 
   updateMasteryStats();
   applyFilterVisibility();
@@ -2860,6 +3050,7 @@ function applyFilterVisibility() {
     if (state.filter === 'done' && !isDone) show = false;
     card.classList.toggle('hidden', !show);
   });
+  markRenderDirty();
 }
 
 function onCardCanvasClick(moveId) {
@@ -2886,6 +3077,9 @@ function toggleFlowDock() {
   const chev = document.getElementById('flowDockChevron');
   body.classList.toggle('hidden', !state.flowDockOpen);
   chev.textContent = state.flowDockOpen ? '▼ 收起面板' : '▲ 展开预览';
+  if (state.flowDockOpen) {
+    state.flowNeedRender = true;
+  }
 }
 
 function renderFlowSlots() {
@@ -2960,7 +3154,7 @@ function getInterpolatedFlowPose(beat) {
 
 /**
  * ============================================================================
- * 8. SINGLE CARD FOCUS MODAL + MEDIAPIPE POSE MIRROR OVERLAY
+ * 8. SINGLE CARD FOCUS MODAL
  * ============================================================================
  */
 function openFocusModal(moveId) {
@@ -2981,14 +3175,13 @@ function openFocusModal(moveId) {
   syncModalPlaybackUI();
 
   document.getElementById('focusModal').classList.remove('hidden');
+  state.modalNeedRender = true;
 }
 
 function closeFocusModal() {
   document.getElementById('focusModal').classList.add('hidden');
   state.modalMoveId = null;
-  if (state.mirrorActive) {
-    stopMirrorCamera();
-  }
+  markRenderDirty();
 }
 
 function syncModalMasteryButton() {
@@ -3010,23 +3203,27 @@ function toggleModalPause() {
   if (state.modalPaused) {
     state.modalManualPhase = state.beatPhase % 4;
   }
+  state.modalNeedRender = true;
   syncModalPlaybackUI();
 }
 
 function setModalSpeed(spd) {
   state.modalSpeed = spd;
+  state.modalNeedRender = true;
   syncModalPlaybackUI();
 }
 
 function stepModalFrame(deltaBeats) {
   state.modalPaused = true;
   state.modalManualPhase = (state.modalManualPhase + deltaBeats + 4) % 4;
+  state.modalNeedRender = true;
   syncModalPlaybackUI();
 }
 
 function onModalScrub(val) {
   state.modalPaused = true;
   state.modalManualPhase = (Number(val) / 100) * 4;
+  state.modalNeedRender = true;
   syncModalPlaybackUI();
 }
 
@@ -3047,103 +3244,13 @@ function addCurrentModalMoveToFlow() {
   }
 }
 
-// --- MediaPipe Webcam Mirror Overlay ---
-async function toggleMirrorCamera() {
-  if (state.mirrorActive) {
-    stopMirrorCamera();
-    return;
-  }
-
-  const btn = document.getElementById('btnToggleMirror');
-  const helpText = document.getElementById('mirrorHelpText');
-
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    showToast('当前浏览器环境不支持调用摄像头');
-    helpText.textContent = '⚠️ 无法访问摄像头（请检查浏览器 HTTPS 权限或设备连接）。';
-    return;
-  }
-
-  btn.textContent = '正在启动...';
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: { width: 640, height: 480, facingMode: 'user' },
-      audio: false
-    });
-    state.cameraStream = stream;
-    const videoEl = document.getElementById('mirrorVideo');
-    videoEl.srcObject = stream;
-    await videoEl.play();
-
-    if (typeof Pose !== 'undefined' && !state.poseDetector) {
-      state.poseDetector = new Pose({
-        locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/pose/${file}`
-      });
-      state.poseDetector.setOptions({
-        modelComplexity: 0,
-        smoothLandmarks: true,
-        minDetectionConfidence: 0.5,
-        minTrackingConfidence: 0.5
-      });
-      state.poseDetector.onResults((results) => {
-        if (results.poseLandmarks) {
-          state.mirrorLandmarks = results.poseLandmarks;
-          // Calculate approximate knee angle match
-          const hip = results.poseLandmarks[23];
-          const knee = results.poseLandmarks[25];
-          const ankle = results.poseLandmarks[27];
-          if (hip && knee && ankle) {
-            const v1x = hip.x - knee.x, v1y = hip.y - knee.y;
-            const v2x = ankle.x - knee.x, v2y = ankle.y - knee.y;
-            const dot = v1x * v2x + v1y * v2y;
-            const mag = Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1;
-            const deg = Math.round(Math.acos(Math.max(-1, Math.min(1, dot / mag))) * (180 / Math.PI));
-            const match = Math.max(60, Math.min(99, 100 - Math.abs(155 - deg)));
-            document.getElementById('mirrorMatchScore').textContent = `镜面叠影已开启 · 膝角匹配度 ${match}%`;
-          }
-        }
-      });
-    }
-
-    state.mirrorActive = true;
-    btn.textContent = '关闭镜面叠影';
-    btn.className = 'px-3 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-bold transition';
-    document.getElementById('mirrorHudBadge').classList.remove('hidden');
-
-    // Start pose detection loop
-    const detectLoop = async () => {
-      if (!state.mirrorActive) return;
-      if (state.poseDetector && videoEl.readyState >= 2) {
-        try { await state.poseDetector.send({ image: videoEl }); } catch (e) {}
-      }
-      requestAnimationFrame(detectLoop);
-    };
-    detectLoop();
-  } catch (err) {
-    btn.textContent = '开启摄像头叠影';
-    helpText.textContent = '⚠️ 未获取到摄像头权限（可能被用户拒绝或当前 iframe 受限），不影响正常观看动作教学。';
-    showToast('摄像头未授权或不可用');
-  }
-}
-
-function stopMirrorCamera() {
-  state.mirrorActive = false;
-  state.mirrorLandmarks = null;
-  if (state.cameraStream) {
-    state.cameraStream.getTracks().forEach(t => t.stop());
-    state.cameraStream = null;
-  }
-  const btn = document.getElementById('btnToggleMirror');
-  btn.textContent = '开启摄像头叠影';
-  btn.className = 'px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition';
-  document.getElementById('mirrorHudBadge').classList.add('hidden');
-}
-
 /**
  * ============================================================================
  * 9. DUAL EXPORT SYSTEM: FULL PANORAMA VIDEO & INLINE LZW GIF ENCODER
  * ============================================================================
  */
 function showExportModal(title, desc) {
+  state.isExporting = true;
   document.getElementById('exportModalTitle').textContent = title;
   document.getElementById('exportModalDesc').textContent = desc;
   document.getElementById('exportProgressBar').style.width = '5%';
@@ -3158,6 +3265,8 @@ function updateExportProgress(pct) {
 }
 
 function hideExportModal() {
+  state.isExporting = false;
+  markRenderDirty();
   document.getElementById('exportModal').classList.add('hidden');
 }
 
@@ -3768,48 +3877,90 @@ async function generateSelectedGif(exportSpeed = state.exportSpeed || state.spee
  * ============================================================================
  */
 function resizeCanvasIfNeeded(canvas) {
-  const rect = canvas.getBoundingClientRect();
-  if (rect.width === 0 || rect.height === 0) return false;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const targetW = Math.round(rect.width * dpr);
-  const targetH = Math.round(rect.height * dpr);
-  if (canvas.width !== targetW || canvas.height !== targetH) {
-    canvas.width = targetW;
-    canvas.height = targetH;
+  let target = canvasTargetSizes.get(canvas);
+  if (!target) {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return false;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    target = { w: Math.round(rect.width * dpr), h: Math.round(rect.height * dpr) };
+    canvasTargetSizes.set(canvas, target);
+  }
+  if (target.w === 0 || target.h === 0) return false;
+  if (canvas.width !== target.w || canvas.height !== target.h) {
+    canvas.width = target.w;
+    canvas.height = target.h;
   }
   return true;
 }
 
+const uiRenderCache = {
+  beatLights: null,
+  andEl: null,
+  lastLitBeat: -2,
+  lastAndLit: null,
+  flowNameEl: null,
+  flowTipEl: null,
+  flowSlotEls: null,
+  lastFlowSlot: -1,
+  lastFlowMoveId: null,
+  scrubberEl: null,
+  phaseLabelEl: null,
+  lastScrubVal: -1,
+  lastPhaseText: ''
+};
+
 function updateBeatLights(beat) {
+  if (!uiRenderCache.beatLights) {
+    uiRenderCache.beatLights = [0, 1, 2, 3].map(i => document.getElementById(`beatLight${i}`));
+    uiRenderCache.andEl = document.getElementById('andIndicator');
+  }
+
   const beatInBar = Math.floor(beat % 4);
   const frac = beat % 1;
   const isOnBeat = frac < 0.25;
   const isAnd = frac >= 0.45 && frac < 0.72;
+  const litIdx = isOnBeat ? beatInBar : -1;
 
-  for (let i = 0; i < 4; i++) {
-    const el = document.getElementById(`beatLight${i}`);
-    if (!el) continue;
-    el.classList.remove('active-down', 'active-snare');
-    if (i === beatInBar && isOnBeat) {
-      el.classList.add((i === 1 || i === 3) ? 'active-snare' : 'active-down');
+  if (litIdx !== uiRenderCache.lastLitBeat) {
+    const prev = uiRenderCache.lastLitBeat;
+    if (prev >= 0 && uiRenderCache.beatLights[prev]) {
+      uiRenderCache.beatLights[prev].classList.remove('active-down', 'active-snare');
     }
+    if (litIdx >= 0 && uiRenderCache.beatLights[litIdx]) {
+      uiRenderCache.beatLights[litIdx].classList.add((litIdx === 1 || litIdx === 3) ? 'active-snare' : 'active-down');
+    }
+    uiRenderCache.lastLitBeat = litIdx;
   }
 
-  const andEl = document.getElementById('andIndicator');
-  if (andEl) {
-    andEl.className = isAnd
+  if (isAnd !== uiRenderCache.lastAndLit && uiRenderCache.andEl) {
+    uiRenderCache.lastAndLit = isAnd;
+    uiRenderCache.andEl.className = isAnd
       ? 'ml-1 font-mono text-[11px] font-bold text-amber-400 transition-colors'
       : 'ml-1 font-mono text-[11px] font-bold text-slate-600 transition-colors';
   }
 }
 
+let rafScheduled = false;
+function scheduleMainLoop() {
+  if (!rafScheduled && state.pageVisible) {
+    rafScheduled = true;
+    requestAnimationFrame(mainLoop);
+  }
+}
+
 function mainLoop(now) {
+  rafScheduled = false;
+  if (!state.pageVisible) return;
+
   const dt = Math.min(0.1, (now - state.lastFrameTime) / 1000);
   state.lastFrameTime = now;
 
-  if (!state.paused) {
+  if (!state.paused && !state.isExporting) {
     const beatsPerSec = (state.bpm / 60) * state.speed;
     state.beatPhase += dt * beatsPerSec;
+    state.cardsNeedRender = true;
+    state.flowNeedRender = true;
+    state.modalNeedRender = true;
 
     // Trigger Boom-Bap drum hits on 8th-note subdivisions
     const eighthIdx = Math.floor(state.beatPhase * 2);
@@ -3826,80 +3977,123 @@ function mainLoop(now) {
     }
   }
 
-  updateBeatLights(state.beatPhase);
+  if (!state.isExporting) {
+    updateBeatLights(state.beatPhase);
 
-  // 1. Render Visible Panorama Cards
-  for (const move of MOVES_DATA) {
-    const card = document.getElementById(`card-${move.id}`);
-    if (!card || card.classList.contains('hidden')) continue;
-    const canvas = cardCanvases[move.id];
-    if (!canvas || !resizeCanvasIfNeeded(canvas)) continue;
+    // 1. Render Visible Panorama Cards (zero getBoundingClientRect in hot loop)
+    if (state.cardsNeedRender && !state.modalMoveId) {
+      state.cardsNeedRender = false;
+      for (const move of MOVES_DATA) {
+        if (!visibleCardIds.has(move.id)) continue;
+        const card = document.getElementById(`card-${move.id}`);
+        if (!card || card.classList.contains('hidden')) continue;
+        const canvas = cardCanvases[move.id];
+        if (!canvas || !resizeCanvasIfNeeded(canvas)) continue;
 
-    // Skip rendering off-screen cards for ultra-high FPS
-    const rect = canvas.getBoundingClientRect();
-    if (rect.bottom < -100 || rect.top > window.innerHeight + 100) continue;
+        const ctx = getOpaque2DContext(canvas);
+        renderMoveFrame(ctx, canvas.width, canvas.height, move, state.beatPhase, { compact: false });
+      }
+    }
 
-    const ctx = canvas.getContext('2d');
-    renderMoveFrame(ctx, canvas.width, canvas.height, move, state.beatPhase, { compact: false });
-  }
+    // 2. Render 8-Count Flow Preview if Dock is Open
+    if (state.flowDockOpen && state.flowNeedRender) {
+      state.flowNeedRender = false;
+      const flowCanvas = document.getElementById('flowPreviewCanvas');
+      if (flowCanvas && resizeCanvasIfNeeded(flowCanvas)) {
+        const fCtx = getOpaque2DContext(flowCanvas);
+        const { pose, slotIdx, moveId } = getInterpolatedFlowPose(state.beatPhase);
+        const curMove = MOVE_MAP[moveId] || MOVES_DATA[0];
+        renderMoveFrame(fCtx, flowCanvas.width, flowCanvas.height, curMove, state.beatPhase, {
+          compact: true,
+          overridePose: pose
+        });
 
-  // 2. Render 8-Count Flow Preview if Dock is Open
-  if (state.flowDockOpen) {
-    const flowCanvas = document.getElementById('flowPreviewCanvas');
-    if (flowCanvas && resizeCanvasIfNeeded(flowCanvas)) {
-      const fCtx = flowCanvas.getContext('2d');
-      const { pose, slotIdx, moveId } = getInterpolatedFlowPose(state.beatPhase);
-      const curMove = MOVE_MAP[moveId] || MOVES_DATA[0];
-      renderMoveFrame(fCtx, flowCanvas.width, flowCanvas.height, curMove, state.beatPhase, {
-        compact: true,
-        overridePose: pose
-      });
+        if (slotIdx !== uiRenderCache.lastFlowSlot || moveId !== uiRenderCache.lastFlowMoveId) {
+          uiRenderCache.lastFlowSlot = slotIdx;
+          uiRenderCache.lastFlowMoveId = moveId;
+          if (!uiRenderCache.flowNameEl) {
+            uiRenderCache.flowNameEl = document.getElementById('flowCurrentMoveName');
+            uiRenderCache.flowTipEl = document.getElementById('flowCurrentTip');
+            uiRenderCache.flowSlotEls = [0, 1, 2, 3].map(i => document.getElementById(`flow-slot-${i}`));
+          }
+          const slotRanges = ['1-2 拍', '3-4 拍', '5-6 拍', '7-8 拍'];
+          if (uiRenderCache.flowNameEl) uiRenderCache.flowNameEl.textContent = `${slotRanges[slotIdx]}: ${curMove.zh.split('（')[0]}`;
+          if (uiRenderCache.flowTipEl) uiRenderCache.flowTipEl.textContent = curMove.mantra;
 
-      const slotRanges = ['1-2 拍', '3-4 拍', '5-6 拍', '7-8 拍'];
-      document.getElementById('flowCurrentMoveName').textContent = `${slotRanges[slotIdx]}: ${curMove.zh.split('（')[0]}`;
-      document.getElementById('flowCurrentTip').textContent = curMove.mantra;
+          for (let i = 0; i < 4; i++) {
+            const sEl = uiRenderCache.flowSlotEls[i] || document.getElementById(`flow-slot-${i}`);
+            uiRenderCache.flowSlotEls[i] = sEl;
+            if (sEl) {
+              sEl.classList.toggle('ring-2', i === slotIdx);
+              sEl.classList.toggle('ring-amber-400', i === slotIdx);
+            }
+          }
+        }
+      }
+    }
 
-      for (let i = 0; i < 4; i++) {
-        const sEl = document.getElementById(`flow-slot-${i}`);
-        if (sEl) sEl.classList.toggle('ring-2', i === slotIdx);
-        if (sEl) sEl.classList.toggle('ring-amber-400', i === slotIdx);
+    // 3. Render Focus Modal Canvas if Open
+    if (state.modalMoveId && (state.modalNeedRender || !state.modalPaused)) {
+      state.modalNeedRender = false;
+      const focusCanvas = document.getElementById('focusCanvas');
+      const move = MOVE_MAP[state.modalMoveId];
+      if (focusCanvas && move && resizeCanvasIfNeeded(focusCanvas)) {
+        const fCtx = getOpaque2DContext(focusCanvas);
+        let effectiveBeat = state.beatPhase;
+        if (state.modalPaused) {
+          effectiveBeat = state.modalManualPhase;
+        } else if (state.modalSpeed !== state.speed) {
+          effectiveBeat = state.beatPhase * (state.modalSpeed / state.speed);
+        }
+
+        renderMoveFrame(fCtx, focusCanvas.width, focusCanvas.height, move, effectiveBeat, {
+          compact: false
+        });
+
+        const cyclePos = effectiveBeat % 4;
+        const scrubVal = Math.round((cyclePos / 4) * 100);
+        const phaseText = `拍 ${(cyclePos + 1).toFixed(1)}`;
+        if (!uiRenderCache.scrubberEl) {
+          uiRenderCache.scrubberEl = document.getElementById('modalScrubber');
+          uiRenderCache.phaseLabelEl = document.getElementById('modalPhaseLabel');
+        }
+        if (scrubVal !== uiRenderCache.lastScrubVal && uiRenderCache.scrubberEl) {
+          uiRenderCache.lastScrubVal = scrubVal;
+          uiRenderCache.scrubberEl.value = scrubVal;
+        }
+        if (phaseText !== uiRenderCache.lastPhaseText && uiRenderCache.phaseLabelEl) {
+          uiRenderCache.lastPhaseText = phaseText;
+          uiRenderCache.phaseLabelEl.textContent = phaseText;
+        }
       }
     }
   }
 
-  // 3. Render Focus Modal Canvas if Open
-  if (state.modalMoveId) {
-    const focusCanvas = document.getElementById('focusCanvas');
-    const move = MOVE_MAP[state.modalMoveId];
-    if (focusCanvas && move && resizeCanvasIfNeeded(focusCanvas)) {
-      const fCtx = focusCanvas.getContext('2d');
-      let effectiveBeat = state.beatPhase;
-      if (state.modalPaused) {
-        effectiveBeat = state.modalManualPhase;
-      } else if (state.modalSpeed !== state.speed) {
-        effectiveBeat = state.beatPhase * (state.modalSpeed / state.speed);
-      }
-
-      renderMoveFrame(fCtx, focusCanvas.width, focusCanvas.height, move, effectiveBeat, {
-        compact: false,
-        mirrorLandmarks: state.mirrorActive ? state.mirrorLandmarks : null
-      });
-
-      const cyclePos = effectiveBeat % 4;
-      document.getElementById('modalScrubber').value = Math.round((cyclePos / 4) * 100);
-      document.getElementById('modalPhaseLabel').textContent = `拍 ${(cyclePos + 1).toFixed(1)}`;
-    }
-  }
-
-  requestAnimationFrame(mainLoop);
+  scheduleMainLoop();
 }
 
-// Initialize on window load
-window.onload = function () {
+document.addEventListener('visibilitychange', () => {
+  state.pageVisible = !document.hidden;
+  if (state.pageVisible) {
+    state.lastFrameTime = performance.now();
+    markRenderDirty();
+    scheduleMainLoop();
+  }
+});
+
+// Initialize as soon as DOM is ready (do not block on cover.png or external fonts)
+function initApp() {
   buildAllCards();
   renderFlowSlots();
-  requestAnimationFrame(mainLoop);
-};
+  state.lastFrameTime = performance.now();
+  scheduleMainLoop();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp, { once: true });
+} else {
+  initApp();
+}
 </script>
 </body>
 </html>
