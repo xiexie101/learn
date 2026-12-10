@@ -6,29 +6,39 @@
   <title>柿子周报微刊 · VOL.017 造物狂飙</title>
   <style>
     :root {
-      --desk-bg: #EAE3D5;
-      --desk-bg-deep: #DDD4C3;
-      --paper: #F8F4EC;
-      --paper-warm: #F3ECE0;
-      --ink: #1C1917;
-      --ink-soft: #44403C;
-      --ink-muted: #78716C;
-      --ink-faint: rgba(28, 25, 23, 0.14);
+      /* Risograph Paper & Ink Design Tokens */
+      --desk-top: #EFE9DC;
+      --desk-base: #E4DCCB;
+      --desk-edge: #D4C8B4;
+      --paper: #F9F5ED;
+      --paper-warm: #F2EBDD;
+      --paper-edge: #E5DCCB;
+      --ink: #1A1715;
+      --ink-soft: #433E39;
+      --ink-muted: #766E66;
+      --ink-hairline: rgba(26, 23, 21, 0.14);
       --accent: #E86A33;
-      --accent-hover: #D05520;
-      --accent-soft: rgba(232, 106, 51, 0.13);
-      --accent-glow: rgba(232, 106, 51, 0.28);
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
+      --accent-deep: #C9511E;
+      --accent-soft: rgba(232, 106, 51, 0.12);
+      --accent-ring: rgba(232, 106, 51, 0.34);
+
+      /* Tactile Ink Shadows & Depth */
       --ink-shadow: 2px 2px 0 var(--ink);
-      --ink-shadow-lg: 4px 4px 0 var(--ink);
+      --ink-shadow-hover: 3px 3px 0 var(--ink);
+      --ink-shadow-lg: 4px 5px 0 var(--ink);
+      --book-ambient: 0 28px 60px -14px rgba(38, 30, 22, 0.28), 0 10px 22px -8px rgba(38, 30, 22, 0.16);
+
+      /* Typography */
       --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
       --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
-      --page-w: min(calc((100vw - 150px) / 2), calc((100vh - 188px) * 0.75), 460px);
+
+      /* Book Geometry (Exact 3:4 A5 Zine Ratio) */
+      --page-w: min(calc((100vw - 156px) / 2), calc((100vh - 186px) * 0.75), 468px);
       --page-h: calc(var(--page-w) * 4 / 3);
-      --flip-duration: 760ms;
+      --flip-duration: 780ms;
       --flip-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -41,35 +51,51 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      background-color: var(--desk-bg);
+      background-color: var(--desk-base);
       color: var(--ink);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       user-select: none;
     }
 
-    /* Warm drafting desk backdrop + subtle procedural Risograph paper grain */
+    /* Warm Studio Drafting Desk + Soft Overhead Lamp + Subtle Cutting-Mat Grid */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse 80% 70% at 50% 42%, rgba(255, 252, 245, 0.58) 0%, rgba(234, 227, 213, 0.15) 62%, rgba(196, 184, 165, 0.42) 100%);
+        radial-gradient(ellipse 74% 64% at 46% 32%, rgba(255, 253, 247, 0.76) 0%, rgba(239, 233, 220, 0.28) 54%, rgba(190, 177, 156, 0.44) 100%),
+        linear-gradient(to right, rgba(26, 23, 21, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 23, 21, 0.032) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      background-position: center, center, center;
       pointer-events: none;
       z-index: 0;
     }
 
+    /* Risograph Organic Paper Grain Overlay */
     body::after {
       content: "";
       position: fixed;
       inset: 0;
-      opacity: 0.28;
+      opacity: 0.34;
       pointer-events: none;
       z-index: 1;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
     }
 
-    /* App Shell */
+    /* Confetti Canvas for 100% Egg Completion Celebration */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 135;
+    }
+
+    /* ==================== APP SHELL ==================== */
     .app-shell {
       position: relative;
       z-index: 2;
@@ -86,7 +112,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 22px;
+      padding: 13px 24px 10px;
       z-index: 50;
     }
 
@@ -97,19 +123,19 @@
       background: var(--paper);
       border: 1.6px solid var(--ink);
       border-radius: 999px;
-      padding: 6px 14px 6px 9px;
+      padding: 6px 15px 6px 9px;
       box-shadow: var(--ink-shadow);
       cursor: pointer;
       color: var(--ink);
-      font-weight: 700;
-      font-size: 14px;
+      font-weight: 800;
+      font-size: 13.5px;
       letter-spacing: 0.02em;
-      transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+      transition: transform 160ms var(--spring), box-shadow 160ms var(--spring);
     }
 
     .brand-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 var(--ink);
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: var(--ink-shadow-hover);
     }
 
     .brand-btn:active {
@@ -127,31 +153,33 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(248, 244, 236, 0.85);
-      backdrop-filter: blur(8px);
-      border: 1.4px solid rgba(28, 25, 23, 0.22);
+      background: rgba(249, 245, 237, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.4px solid rgba(26, 23, 21, 0.18);
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 6px 16px;
       font-size: 12.5px;
       color: var(--ink-soft);
+      box-shadow: 0 2px 10px rgba(26, 23, 21, 0.05);
     }
 
     .status-vol {
       font-family: var(--font-mono);
-      font-weight: 700;
+      font-weight: 800;
       color: var(--accent);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
 
     .status-sep {
       width: 3px;
       height: 3px;
       border-radius: 50%;
-      background: var(--ink-muted);
+      background: rgba(26, 23, 21, 0.35);
     }
 
     .status-title {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink);
     }
 
@@ -173,15 +201,15 @@
       box-shadow: var(--ink-shadow);
       color: var(--ink);
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease, color 140ms ease;
+      transition: transform 150ms var(--spring), box-shadow 150ms var(--spring), background 160ms ease, color 160ms ease;
     }
 
     .tool-btn:hover {
       transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 var(--ink);
+      box-shadow: var(--ink-shadow-hover);
     }
 
     .tool-btn:active {
@@ -192,21 +220,21 @@
     .tool-btn.is-active {
       background: var(--accent);
       color: #FFFDF9;
-      border-color: var(--ink);
     }
 
     .tool-btn svg {
-      width: 15px;
-      height: 15px;
+      width: 14.5px;
+      height: 14.5px;
       flex-shrink: 0;
     }
 
     .count-pill {
       font-family: var(--font-mono);
       font-size: 11px;
+      font-weight: 700;
       padding: 1px 6px;
       border-radius: 999px;
-      background: rgba(28, 25, 23, 0.08);
+      background: rgba(26, 23, 21, 0.08);
     }
 
     .tool-btn.is-active .count-pill {
@@ -214,7 +242,7 @@
       color: #FFFDF9;
     }
 
-    /* Main Stage Views */
+    /* ==================== MAIN VIEW SWITCHER ==================== */
     .view-container {
       position: relative;
       flex: 1 1 auto;
@@ -231,28 +259,36 @@
       flex-direction: column;
       opacity: 0;
       pointer-events: none;
-      transform: translateY(10px);
-      transition: opacity 260ms ease, transform 280ms ease;
+      transform: translateY(12px) scale(0.99);
+      transition: opacity 280ms ease, transform 340ms var(--spring);
     }
 
     .view-panel.is-visible {
       opacity: 1;
       pointer-events: auto;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
-    /* ==================== READER STAGE ==================== */
+    /* ==================== 3D HARDCOVER READER STAGE ==================== */
     .reader-stage {
       flex: 1 1 auto;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px 56px 12px;
+      padding: 4px 60px 10px;
       min-height: 0;
+      transition: transform 380ms var(--spring);
     }
 
-    /* Floating Side Navigation Arrows */
+    /* When Detail Drawer opens on desktop, smoothly shift the book left for editorial side-by-side framing */
+    @media (min-width: 1120px) {
+      body.drawer-open .reader-stage {
+        transform: translateX(-165px) scale(0.95);
+      }
+    }
+
+    /* Side Navigation Arrows */
     .nav-arrow {
       position: absolute;
       top: 50%;
@@ -269,21 +305,26 @@
       justify-content: center;
       cursor: pointer;
       z-index: 45;
-      transition: transform 150ms ease, box-shadow 150ms ease, opacity 200ms ease, background 150ms ease;
+      transition: transform 160ms var(--spring), box-shadow 160ms var(--spring), opacity 200ms ease, background 150ms ease, color 150ms ease;
     }
 
-    .nav-arrow.prev { left: 18px; }
-    .nav-arrow.next { right: 18px; }
+    .nav-arrow.prev { left: 20px; }
+    .nav-arrow.next { right: 20px; }
 
     .nav-arrow:hover:not(:disabled) {
       background: var(--accent);
       color: #FFFDF9;
-      transform: translateY(calc(-50% - 1px));
-      box-shadow: 3px 3px 0 var(--ink);
+      transform: translateY(calc(-50% - 1.5px));
+      box-shadow: var(--ink-shadow-hover);
+    }
+
+    .nav-arrow:active:not(:disabled) {
+      transform: translateY(calc(-50% + 1px));
+      box-shadow: 1px 1px 0 var(--ink);
     }
 
     .nav-arrow:disabled {
-      opacity: 0.26;
+      opacity: 0.24;
       cursor: not-allowed;
       box-shadow: none;
     }
@@ -296,7 +337,7 @@
     /* 3D Spread Book Container */
     .book-scene {
       position: relative;
-      perspective: 2400px;
+      perspective: 2600px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -312,19 +353,19 @@
       transition: transform var(--flip-duration) var(--flip-ease);
     }
 
-    /* Closed front cover sits dead center */
+    /* Closed front cover sits dead center on the desk */
     .book.is-closed-front {
       transform: translateX(-25%);
     }
 
-    /* Ambient Desk Shadow under book */
+    /* Multi-layered Grounded Desk Shadow */
     .book-shadow {
       position: absolute;
-      bottom: -14px;
-      height: 28px;
+      bottom: -18px;
+      height: 36px;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(28, 25, 23, 0.26) 0%, rgba(28, 25, 23, 0.08) 55%, transparent 78%);
-      filter: blur(6px);
+      background: radial-gradient(ellipse at center, rgba(26, 23, 21, 0.30) 0%, rgba(26, 23, 21, 0.10) 56%, transparent 78%);
+      filter: blur(8px);
       pointer-events: none;
       transition: left var(--flip-duration) var(--flip-ease), width var(--flip-duration) var(--flip-ease);
       left: 2%;
@@ -332,8 +373,69 @@
     }
 
     .book.is-closed-front .book-shadow {
-      left: 51%;
-      width: 48%;
+      left: 50.5%;
+      width: 49%;
+    }
+
+    /* Persimmon Silk Bookmark Ribbon peeking from top of spine */
+    .bookmark-ribbon {
+      position: absolute;
+      top: -12px;
+      left: calc(50% + 26px);
+      width: 15px;
+      height: 28px;
+      background: var(--accent);
+      border: 1.5px solid var(--ink);
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      z-index: 2;
+      pointer-events: none;
+      transform-origin: bottom center;
+      transition: transform 320ms var(--spring), opacity 300ms ease;
+    }
+
+    .book:hover .bookmark-ribbon {
+      transform: translateY(-2px) rotate(2deg);
+    }
+
+    /* Physical Page Stack Thickness on Left & Right Edges */
+    .page-stack-right,
+    .page-stack-left {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      width: 10px;
+      pointer-events: none;
+      border-top: 1.4px solid var(--ink);
+      border-bottom: 1.4px solid var(--ink);
+      background: repeating-linear-gradient(
+        to right,
+        #FAF6EE 0px,
+        #FAF6EE 1.5px,
+        #CFC5B4 1.5px,
+        #CFC5B4 2.5px
+      );
+      transition: opacity 320ms ease, width 320ms ease;
+      z-index: 3;
+    }
+
+    .page-stack-right {
+      right: -8px;
+      border-right: 1.5px solid var(--ink);
+      border-radius: 0 4px 4px 0;
+      box-shadow: 3px 4px 10px rgba(26, 23, 21, 0.14);
+    }
+
+    .page-stack-left {
+      left: -8px;
+      border-left: 1.5px solid var(--ink);
+      border-radius: 4px 0 0 4px;
+      box-shadow: -3px 4px 10px rgba(26, 23, 21, 0.12);
+    }
+
+    .book.is-closed-front .page-stack-left {
+      opacity: 0;
+      width: 0;
     }
 
     /* Hardcover Right Base (Colophon / Back Cover) */
@@ -345,31 +447,33 @@
       height: 100%;
       background: var(--paper);
       border: 1.6px solid var(--ink);
-      border-left: 1px solid rgba(28, 25, 23, 0.25);
+      border-left: 1px solid rgba(26, 23, 21, 0.24);
       border-radius: 2px 12px 12px 2px;
-      box-shadow:
-        4px 4px 0 rgba(28, 25, 23, 0.12),
-        10px 14px 28px rgba(28, 25, 23, 0.14);
+      box-shadow: var(--book-ambient);
       overflow: hidden;
       z-index: 5;
     }
 
-    /* Subtle tactile paper stack on right edge */
-    .book-base-right::after {
-      content: "";
+    /* Hardcover Left Base (Appears beneath flipped pages to give solid board edge) */
+    .book-base-left {
       position: absolute;
-      top: 3px;
-      right: 0;
-      bottom: 3px;
-      width: 4px;
-      background: repeating-linear-gradient(
-        to right,
-        rgba(28, 25, 23, 0.09) 0px,
-        rgba(28, 25, 23, 0.09) 1px,
-        transparent 1px,
-        transparent 2px
-      );
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      background: var(--paper-warm);
+      border: 1.6px solid var(--ink);
+      border-right: 1px solid rgba(26, 23, 21, 0.24);
+      border-radius: 12px 2px 2px 12px;
+      box-shadow: var(--book-ambient);
+      opacity: 0;
       pointer-events: none;
+      transition: opacity 280ms ease;
+      z-index: 4;
+    }
+
+    .book:not(.is-closed-front) .book-base-left {
+      opacity: 1;
     }
 
     /* 3D Flippable Sheets */
@@ -390,10 +494,6 @@
       transform: rotateY(-180deg);
     }
 
-    .sheet.is-flipping {
-      z-index: 40 !important;
-    }
-
     .sheet-face {
       position: absolute;
       inset: 0;
@@ -410,33 +510,50 @@
 
     .sheet-front {
       border: 1.6px solid var(--ink);
-      border-left: 1px solid rgba(28, 25, 23, 0.28);
+      border-left: 1px solid rgba(26, 23, 21, 0.26);
       border-radius: 2px 12px 12px 2px;
-      box-shadow:
-        3px 3px 0 rgba(28, 25, 23, 0.1),
-        8px 12px 24px rgba(28, 25, 23, 0.12);
+      box-shadow: 4px 6px 18px rgba(26, 23, 21, 0.11);
     }
 
     .sheet-back {
       transform: rotateY(180deg);
       border: 1.6px solid var(--ink);
-      border-right: 1px solid rgba(28, 25, 23, 0.28);
+      border-right: 1px solid rgba(26, 23, 21, 0.26);
       border-radius: 12px 2px 2px 12px;
-      box-shadow:
-        -3px 3px 0 rgba(28, 25, 23, 0.08),
-        -8px 12px 24px rgba(28, 25, 23, 0.12);
+      box-shadow: -4px 6px 18px rgba(26, 23, 21, 0.11);
     }
 
-    /* Realistic Book Spine Shadow & Paper Bend Sheen */
+    /* Dynamic Paper-Curl Sheen during Flip */
+    .flip-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 18%,
+        rgba(255, 253, 248, 0.42) 45%,
+        rgba(26, 23, 21, 0.08) 58%,
+        transparent 80%
+      );
+      transition: opacity 280ms ease;
+    }
+
+    .sheet.is-flipping .flip-sheen {
+      opacity: 1;
+    }
+
+    /* Realistic Book Spine Shadow & Paper Bend */
     .spine-shadow-right {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         to right,
-        rgba(28, 25, 23, 0.18) 0%,
-        rgba(28, 25, 23, 0.06) 4.5%,
-        rgba(255, 255, 255, 0.22) 9%,
-        transparent 18%
+        rgba(26, 23, 21, 0.20) 0%,
+        rgba(26, 23, 21, 0.07) 4%,
+        rgba(255, 255, 255, 0.26) 8.5%,
+        transparent 17%
       );
       pointer-events: none;
       z-index: 4;
@@ -447,23 +564,24 @@
       inset: 0;
       background: linear-gradient(
         to left,
-        rgba(28, 25, 23, 0.18) 0%,
-        rgba(28, 25, 23, 0.06) 4.5%,
-        rgba(255, 255, 255, 0.2) 9%,
-        transparent 18%
+        rgba(26, 23, 21, 0.20) 0%,
+        rgba(26, 23, 21, 0.07) 4%,
+        rgba(255, 255, 255, 0.22) 8.5%,
+        transparent 17%
       );
       pointer-events: none;
       z-index: 4;
     }
 
-    /* Closed cover spine groove */
+    /* Hardcover hinge groove on closed cover */
     .book.is-closed-front .sheet[data-sheet="0"] .spine-shadow-right {
       background: linear-gradient(
         to right,
-        rgba(28, 25, 23, 0.22) 0%,
-        rgba(28, 25, 23, 0.05) 3.5%,
-        rgba(255, 255, 255, 0.35) 5.5%,
-        transparent 10%
+        rgba(26, 23, 21, 0.22) 0%,
+        rgba(26, 23, 21, 0.04) 2.6%,
+        rgba(26, 23, 21, 0.16) 3.4%,
+        rgba(255, 255, 255, 0.45) 4.4%,
+        transparent 9%
       );
     }
 
@@ -485,39 +603,90 @@
       user-select: none;
     }
 
-    /* Click-edge turn zones (subtle, underneath hotspots) */
+    .page-art-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 24px;
+      text-align: center;
+      background: var(--paper-warm);
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+
+    /* Tactile Dog-Ear Corner Peek for Intuitive Page Turning */
     .page-turn-zone {
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 14%;
+      width: 13%;
       z-index: 5;
       cursor: pointer;
     }
     .page-turn-zone.left { left: 0; }
     .page-turn-zone.right { right: 0; }
 
+    .corner-curl {
+      position: absolute;
+      bottom: 0;
+      width: 42px;
+      height: 42px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 220ms ease, transform 240ms var(--spring);
+      z-index: 7;
+    }
+
+    .page-turn-zone.right .corner-curl {
+      right: 0;
+      background: linear-gradient(315deg, var(--desk-edge) 45%, rgba(26,23,21,0.18) 49%, var(--paper) 52%, transparent 56%);
+      border-top-left-radius: 10px;
+      transform: translate(6px, 6px);
+    }
+
+    .page-turn-zone.left .corner-curl {
+      left: 0;
+      background: linear-gradient(45deg, var(--desk-edge) 45%, rgba(26,23,21,0.18) 49%, var(--paper) 52%, transparent 56%);
+      border-top-right-radius: 10px;
+      transform: translate(-6px, 6px);
+    }
+
+    .page-turn-zone:hover .corner-curl {
+      opacity: 0.92;
+      transform: translate(0, 0);
+    }
+
+    body.studio-mode .page-turn-zone {
+      pointer-events: none;
+    }
+
     /* ==================== HOTSPOTS (Click-Only, Zero Hover Clutter) ==================== */
     .hotspots-layer {
       position: absolute;
       inset: 0;
-      z-index: 12;
+      z-index: 15;
+      pointer-events: none;
     }
 
     .hotspot-btn {
       position: absolute;
+      pointer-events: auto;
       background: transparent;
-      border: 1.5px dashed transparent;
-      border-radius: 12px;
+      border: 1.6px dashed transparent;
+      border-radius: 14px;
       cursor: pointer;
       padding: 0;
-      transition: background 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+      transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
     }
 
-    /* Pure click mode: hover triggers ONLY a gentle warm Persimmon glow, zero text tooltip occlusion */
+    /* Pure Click Mode: Hover reveals ONLY a gentle Persimmon glow & hand-drawn outline, zero text tooltip */
     .hotspot-btn:hover {
-      background: radial-gradient(circle at center, rgba(232, 106, 51, 0.14) 0%, rgba(232, 106, 51, 0.04) 72%, transparent 100%);
-      border-color: rgba(232, 106, 51, 0.72);
+      background: radial-gradient(circle at center, rgba(232, 106, 51, 0.16) 0%, rgba(232, 106, 51, 0.04) 70%, transparent 100%);
+      border-color: rgba(232, 106, 51, 0.78);
       box-shadow: 0 0 0 3px rgba(232, 106, 51, 0.12);
     }
 
@@ -526,7 +695,7 @@
       outline-offset: 2px;
     }
 
-    /* Subtle breathing Persimmon dot */
+    /* Refined Breathing Persimmon Beacon */
     .hotspot-dot {
       position: absolute;
       top: 50%;
@@ -537,30 +706,31 @@
       border-radius: 50%;
       background: var(--accent);
       border: 2px solid var(--paper);
-      box-shadow: 0 1px 4px rgba(28, 25, 23, 0.35);
+      box-shadow: 0 1px 5px rgba(26, 23, 21, 0.36);
       pointer-events: none;
-      transition: transform 200ms ease, opacity 220ms ease, background 200ms ease;
+      transition: transform 220ms var(--spring), opacity 220ms ease, background 200ms ease;
     }
 
     .hotspot-dot::after {
       content: "";
       position: absolute;
-      inset: -5px;
+      inset: -6px;
       border-radius: 50%;
       border: 1.5px solid var(--accent);
       opacity: 0;
-      animation: persimmonPulse 2.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: persimmonPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .hotspot-btn:hover .hotspot-dot {
-      transform: translate(-50%, -50%) scale(1.22);
+      transform: translate(-50%, -50%) scale(1.28);
+      box-shadow: 0 0 0 4px rgba(232, 106, 51, 0.22);
     }
 
-    /* Discovered state: calm ink-ring checkmark dot */
+    /* Discovered Stamp State */
     .hotspot-btn.is-discovered .hotspot-dot {
       background: var(--ink);
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -573,54 +743,61 @@
 
     .hotspot-btn.is-discovered .hotspot-dot::before {
       content: "";
-      width: 6px;
-      height: 3.5px;
-      border-left: 1.8px solid var(--paper);
-      border-bottom: 1.8px solid var(--paper);
+      width: 6.5px;
+      height: 3.8px;
+      border-left: 1.9px solid var(--paper);
+      border-bottom: 1.9px solid var(--paper);
       transform: rotate(-45deg) translate(0.5px, -0.5px);
     }
 
     body.hints-hidden .hotspot-dot {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.5);
+      transform: translate(-50%, -50%) scale(0.45);
     }
 
     body.hints-hidden .hotspot-btn:hover .hotspot-dot {
-      opacity: 0.9;
-      transform: translate(-50%, -50%) scale(1);
+      opacity: 0.95;
+      transform: translate(-50%, -50%) scale(1.05);
     }
 
-    /* Authoring / Debug Mode Overlays */
-    body.studio-mode .hotspot-btn {
-      border: 1.5px dashed var(--accent);
-      background: rgba(232, 106, 51, 0.14);
-    }
-
-    body.studio-mode .hotspot-btn::after {
-      content: attr(data-studio-tag);
-      position: absolute;
-      top: -19px;
-      left: 0;
-      background: var(--ink);
-      color: var(--paper);
-      font-size: 10px;
-      font-family: var(--font-mono);
-      padding: 2px 5px;
-      border-radius: 4px;
-      white-space: nowrap;
-      pointer-events: none;
-    }
-
+    /* Studio Mode: Draw Layer sits UNDER hotspots so existing hotspots remain clickable! */
     .studio-draw-layer {
       display: none;
       position: absolute;
       inset: 0;
-      z-index: 25;
+      z-index: 10;
       cursor: crosshair;
     }
 
     body.studio-mode .studio-draw-layer {
       display: block;
+    }
+
+    body.studio-mode .hotspot-btn {
+      border: 1.6px dashed var(--accent);
+      background: rgba(232, 106, 51, 0.14);
+      cursor: pointer;
+    }
+
+    body.studio-mode .hotspot-btn.is-studio-selected {
+      border: 2px solid var(--ink);
+      background: rgba(232, 106, 51, 0.28);
+      box-shadow: 0 0 0 3px var(--accent);
+    }
+
+    body.studio-mode .hotspot-btn::after {
+      content: attr(data-studio-tag);
+      position: absolute;
+      top: -20px;
+      left: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 10px;
+      font-family: var(--font-mono);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      pointer-events: none;
     }
 
     .studio-marquee {
@@ -629,12 +806,13 @@
       background: rgba(232, 106, 51, 0.22);
       border-radius: 8px;
       pointer-events: none;
+      z-index: 20;
     }
 
     @keyframes persimmonPulse {
       0% { transform: scale(0.85); opacity: 0.85; }
-      70% { transform: scale(2.1); opacity: 0; }
-      100% { transform: scale(2.1); opacity: 0; }
+      72% { transform: scale(2.2); opacity: 0; }
+      100% { transform: scale(2.2); opacity: 0; }
     }
 
     /* ==================== BESPOKE COLOPHON BACK COVER ==================== */
@@ -642,7 +820,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      padding: 7% 8%;
+      padding: 7.5% 8.5%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -652,7 +830,7 @@
 
     .colophon-header {
       border-bottom: 1.6px solid var(--ink);
-      padding-bottom: 10px;
+      padding-bottom: 9px;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -664,7 +842,7 @@
 
     .colophon-badge {
       color: var(--accent);
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .colophon-body {
@@ -677,19 +855,42 @@
       min-height: 0;
     }
 
+    .colophon-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
     .colophon-title {
-      font-size: clamp(18px, 2.2vw, 24px);
+      font-size: clamp(18px, 2vw, 23px);
       font-weight: 800;
       letter-spacing: -0.01em;
-      line-height: 1.25;
+    }
+
+    .complete-stamp {
+      display: none;
+      padding: 3px 9px;
+      border: 1.8px solid var(--accent);
+      border-radius: 6px;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      transform: rotate(-5deg);
+    }
+
+    .complete-stamp.is-earned {
+      display: inline-block;
     }
 
     .colophon-motto {
-      font-size: 13px;
+      font-family: var(--font-serif);
+      font-size: 14px;
       color: var(--ink-soft);
       border-left: 3px solid var(--accent);
-      padding-left: 10px;
-      line-height: 1.55;
+      padding-left: 11px;
+      line-height: 1.6;
     }
 
     .atlas-card {
@@ -699,7 +900,7 @@
       padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .atlas-top {
@@ -712,7 +913,7 @@
 
     .atlas-bar {
       height: 8px;
-      background: rgba(28, 25, 23, 0.08);
+      background: rgba(26, 23, 21, 0.08);
       border: 1.2px solid var(--ink);
       border-radius: 999px;
       overflow: hidden;
@@ -722,22 +923,23 @@
       height: 100%;
       background: var(--accent);
       border-radius: 999px;
-      transition: width 360ms ease;
+      transition: width 420ms var(--spring);
     }
 
     .atlas-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      max-height: 122px;
+      max-height: 124px;
       overflow-y: auto;
+      padding-right: 2px;
     }
 
     .atlas-chip {
       font-size: 11px;
       padding: 4px 8px;
       border-radius: 999px;
-      border: 1.2px solid rgba(28, 25, 23, 0.28);
+      border: 1.2px solid rgba(26, 23, 21, 0.25);
       background: var(--paper);
       color: var(--ink-soft);
       cursor: pointer;
@@ -759,7 +961,7 @@
       display: flex;
       gap: 10px;
       padding-top: 10px;
-      border-top: 1.4px dashed rgba(28, 25, 23, 0.28);
+      border-top: 1.4px dashed rgba(26, 23, 21, 0.26);
     }
 
     .colophon-btn {
@@ -773,7 +975,7 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+      transition: transform 140ms var(--spring), box-shadow 140ms var(--spring);
     }
 
     .colophon-btn.primary {
@@ -783,7 +985,7 @@
 
     .colophon-btn:hover {
       transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 var(--ink);
+      box-shadow: var(--ink-shadow-hover);
     }
 
     /* ==================== MOBILE SINGLE-PAGE READER ==================== */
@@ -802,21 +1004,19 @@
       border: 1.6px solid var(--ink);
       border-radius: 14px;
       background: var(--paper);
-      box-shadow:
-        4px 4px 0 rgba(28, 25, 23, 0.14),
-        0 16px 36px rgba(28, 25, 23, 0.16);
+      box-shadow: var(--book-ambient);
       overflow: hidden;
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+      transition: transform 260ms var(--spring), opacity 200ms ease;
     }
 
     .mobile-card.flip-out-left {
       transform: rotateY(-18deg) translateX(-24px);
-      opacity: 0.2;
+      opacity: 0.18;
     }
 
     .mobile-card.flip-out-right {
       transform: rotateY(18deg) translateX(24px);
-      opacity: 0.2;
+      opacity: 0.18;
     }
 
     /* Bottom Dock */
@@ -833,7 +1033,7 @@
     .spread-tabs {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: var(--paper);
       border: 1.5px solid var(--ink);
       border-radius: 999px;
@@ -846,8 +1046,8 @@
       background: transparent;
       color: var(--ink-soft);
       font-size: 12px;
-      font-weight: 600;
-      padding: 5px 12px;
+      font-weight: 700;
+      padding: 5px 13px;
       border-radius: 999px;
       cursor: pointer;
       transition: background 160ms ease, color 160ms ease;
@@ -874,17 +1074,17 @@
       font-family: var(--font-mono);
       font-size: 10.5px;
       padding: 1px 5px;
-      border: 1px solid rgba(28, 25, 23, 0.3);
+      border: 1px solid rgba(26, 23, 21, 0.28);
       border-radius: 4px;
-      background: rgba(248, 244, 236, 0.8);
+      background: rgba(249, 245, 237, 0.85);
       color: var(--ink-soft);
     }
 
-    /* ==================== BOOKSHELF VIEW ==================== */
+    /* ==================== GALLERY BOOKSHELF VIEW ==================== */
     .shelf-scroll {
       flex: 1 1 auto;
       overflow-y: auto;
-      padding: 16px 28px 48px;
+      padding: 18px 28px 54px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -895,7 +1095,7 @@
       max-width: 980px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 30px;
     }
 
     .shelf-hero {
@@ -904,7 +1104,7 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      border-bottom: 1.6px solid rgba(28, 25, 23, 0.22);
+      border-bottom: 1.6px solid rgba(26, 23, 21, 0.2);
       padding-bottom: 16px;
     }
 
@@ -920,10 +1120,32 @@
       color: var(--ink-soft);
     }
 
+    .shelf-stage {
+      position: relative;
+      padding-bottom: 22px;
+    }
+
+    /* Subtle Birch Wood Gallery Shelf Rail */
+    .shelf-rail {
+      position: absolute;
+      left: -12px;
+      right: -12px;
+      bottom: 84px;
+      height: 12px;
+      background: linear-gradient(to bottom, #DFD3BF, #CBBCA3);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 0 10px 18px rgba(26, 23, 21, 0.14);
+      pointer-events: none;
+      z-index: 0;
+    }
+
     .shelf-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+      gap: 30px;
       align-items: end;
     }
 
@@ -931,9 +1153,9 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       cursor: pointer;
-      perspective: 1200px;
+      perspective: 1400px;
     }
 
     .book-card-cover-wrap {
@@ -944,19 +1166,19 @@
       background: var(--paper);
       overflow: hidden;
       box-shadow:
-        -6px 0 0 #D8CEBD,
-        -7px 0 0 var(--ink),
-        6px 10px 22px rgba(28, 25, 23, 0.16);
+        -6px 0 0 #DCD1BE,
+        -7.5px 0 0 var(--ink),
+        8px 14px 26px rgba(26, 23, 21, 0.18);
       transform-origin: left center;
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+      transition: transform 320ms var(--spring), box-shadow 320ms var(--spring);
     }
 
     .book-card:hover .book-card-cover-wrap {
-      transform: rotateY(-10deg) translateY(-6px);
+      transform: rotateY(-12deg) translateY(-8px);
       box-shadow:
-        -8px 2px 0 #D8CEBD,
-        -9px 2px 0 var(--ink),
-        14px 18px 30px rgba(28, 25, 23, 0.22);
+        -9px 2px 0 #DCD1BE,
+        -10.5px 2px 0 var(--ink),
+        16px 22px 34px rgba(26, 23, 21, 0.24);
     }
 
     .book-card-cover-wrap img {
@@ -971,8 +1193,8 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: 14px;
-      background: linear-gradient(to right, rgba(28, 25, 23, 0.2), rgba(255, 255, 255, 0.28) 55%, transparent 100%);
+      width: 15px;
+      background: linear-gradient(to right, rgba(26, 23, 21, 0.22), rgba(255, 255, 255, 0.30) 52%, transparent 100%);
       pointer-events: none;
     }
 
@@ -985,7 +1207,7 @@
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       border: 1.4px solid var(--paper);
     }
@@ -994,17 +1216,18 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      padding-top: 4px;
     }
 
     .book-card-vol {
       font-family: var(--font-mono);
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--accent);
     }
 
     .book-card-title {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
     }
 
@@ -1014,12 +1237,11 @@
       line-height: 1.45;
     }
 
-    /* Ghost Add-New-Issue Card */
     .shelf-add-card {
       aspect-ratio: 3 / 4;
-      border: 2px dashed rgba(28, 25, 23, 0.34);
+      border: 2px dashed rgba(26, 23, 21, 0.32);
       border-radius: 14px;
-      background: rgba(248, 244, 236, 0.55);
+      background: rgba(249, 245, 237, 0.62);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1028,12 +1250,13 @@
       padding: 24px 18px;
       gap: 12px;
       color: var(--ink-soft);
+      margin-bottom: 66px;
       transition: border-color 180ms ease, background 180ms ease;
     }
 
     .shelf-add-card:hover {
       border-color: var(--accent);
-      background: rgba(248, 244, 236, 0.85);
+      background: rgba(249, 245, 237, 0.92);
     }
 
     .shelf-add-icon {
@@ -1051,7 +1274,7 @@
 
     .shelf-add-card h3 {
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--ink);
     }
 
@@ -1061,12 +1284,13 @@
       color: var(--ink-muted);
     }
 
-    /* ==================== RICH-MEDIA DETAIL DRAWER ==================== */
+    /* ==================== RISOGRAPH INSERT DETAIL DRAWER ==================== */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(28, 25, 23, 0.32);
-      backdrop-filter: blur(3px);
+      background: rgba(26, 23, 21, 0.24);
+      backdrop-filter: blur(2.5px);
+      -webkit-backdrop-filter: blur(2.5px);
       opacity: 0;
       pointer-events: none;
       z-index: 80;
@@ -1083,17 +1307,17 @@
       top: 16px;
       right: 16px;
       bottom: 16px;
-      width: min(440px, calc(100vw - 32px));
+      width: min(444px, calc(100vw - 32px));
       background: var(--paper);
       border: 2px solid var(--ink);
       border-radius: 18px;
-      box-shadow: 6px 8px 0 rgba(28, 25, 23, 0.16), 0 24px 48px rgba(28, 25, 23, 0.22);
+      box-shadow: 6px 8px 0 rgba(26, 23, 21, 0.16), 0 26px 52px rgba(26, 23, 21, 0.22);
       z-index: 90;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      transform: translateX(calc(100% + 28px));
-      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(calc(100% + 32px));
+      transition: transform 340ms var(--spring);
     }
 
     .detail-drawer.is-open {
@@ -1102,20 +1326,32 @@
 
     .drawer-head {
       padding: 18px 20px 14px;
-      border-bottom: 1.5px solid rgba(28, 25, 23, 0.14);
+      border-bottom: 1.5px solid rgba(26, 23, 21, 0.14);
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
       background: var(--paper-warm);
+      position: relative;
+    }
+
+    /* Decorative Risograph accent top bar */
+    .drawer-head::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--accent);
     }
 
     .drawer-kicker {
       font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--accent);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
     }
 
@@ -1135,10 +1371,10 @@
 
     .media-pill {
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      border: 1.2px solid rgba(28, 25, 23, 0.26);
+      border: 1.2px solid rgba(26, 23, 21, 0.26);
       background: var(--paper);
       color: var(--ink-soft);
     }
@@ -1156,7 +1392,7 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 120ms ease, background 120ms ease;
+      transition: transform 130ms var(--spring), background 130ms ease, color 130ms ease;
     }
 
     .close-btn:hover {
@@ -1167,38 +1403,39 @@
     .drawer-body {
       flex: 1 1 auto;
       overflow-y: auto;
-      padding: 18px 20px 22px;
+      padding: 18px 20px 24px;
       display: flex;
       flex-direction: column;
       gap: 16px;
       user-select: text;
     }
 
-    /* Rich Media Block Styles */
+    /* Rich Media Blocks */
     .block-text {
       font-size: 14.5px;
-      line-height: 1.72;
+      line-height: 1.76;
       color: var(--ink-soft);
     }
 
     .block-quote {
       background: var(--paper-warm);
-      border: 1.4px solid rgba(28, 25, 23, 0.16);
+      border: 1.4px solid rgba(26, 23, 21, 0.16);
       border-left: 4px solid var(--accent);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 13px 15px;
     }
 
     .block-quote p {
-      font-size: 14.5px;
+      font-family: var(--font-serif);
+      font-size: 15px;
       font-weight: 600;
-      line-height: 1.62;
+      line-height: 1.66;
       color: var(--ink);
     }
 
     .block-quote cite {
       display: block;
-      margin-top: 6px;
+      margin-top: 7px;
       font-style: normal;
       font-size: 12px;
       color: var(--ink-muted);
@@ -1214,8 +1451,9 @@
       background: var(--paper-warm);
       border: 1.5px solid var(--ink);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       text-align: center;
+      box-shadow: 2px 2px 0 rgba(26, 23, 21, 0.08);
     }
 
     .metric-val {
@@ -1257,16 +1495,23 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 280ms var(--spring);
+    }
+
+    .block-image-stage:hover img,
+    .block-image-stage:hover canvas {
+      transform: scale(1.03);
     }
 
     .zoom-badge {
       position: absolute;
       right: 8px;
       bottom: 8px;
-      background: rgba(28, 25, 23, 0.82);
+      background: rgba(26, 23, 21, 0.84);
       color: var(--paper);
       font-size: 11px;
-      padding: 3px 8px;
+      font-weight: 600;
+      padding: 3px 9px;
       border-radius: 999px;
     }
 
@@ -1274,15 +1519,15 @@
       padding: 8px 12px;
       font-size: 12px;
       color: var(--ink-muted);
-      border-top: 1px solid rgba(28, 25, 23, 0.12);
+      border-top: 1px solid rgba(26, 23, 21, 0.12);
     }
 
-    /* Video Block (Native MP4, Iframe Embed, or Playable Canvas Motion Demo) */
+    /* Video Block */
     .block-video-card {
       border: 1.5px solid var(--ink);
       border-radius: 12px;
       overflow: hidden;
-      background: #1C1917;
+      background: #1A1715;
       color: var(--paper);
     }
 
@@ -1290,7 +1535,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #1C1917;
+      background: #1A1715;
     }
 
     .video-stage video,
@@ -1306,8 +1551,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 12px;
-      background: #292524;
+      padding: 9px 12px;
+      background: #272320;
       font-size: 12px;
     }
 
@@ -1327,16 +1572,18 @@
 
     .demo-progress {
       flex: 1;
-      height: 5px;
+      height: 6px;
       background: rgba(255, 255, 255, 0.2);
       border-radius: 999px;
       overflow: hidden;
+      cursor: pointer;
     }
 
     .demo-progress-bar {
       height: 100%;
       width: 0%;
       background: var(--accent);
+      pointer-events: none;
     }
 
     .demo-time {
@@ -1349,16 +1596,16 @@
       padding: 8px 12px;
       font-size: 12px;
       color: #D6D3D1;
-      background: #1C1917;
+      background: #1A1715;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     /* Checklist Block */
     .block-checklist {
       background: var(--paper-warm);
-      border: 1.4px solid rgba(28, 25, 23, 0.18);
+      border: 1.4px solid rgba(26, 23, 21, 0.18);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 13px 15px;
     }
 
     .block-checklist h4 {
@@ -1378,7 +1625,7 @@
       position: relative;
       padding-left: 18px;
       font-size: 13.5px;
-      line-height: 1.55;
+      line-height: 1.56;
       color: var(--ink-soft);
     }
 
@@ -1393,7 +1640,7 @@
       background: var(--accent);
     }
 
-    /* External Links Block */
+    /* Ticket-Stub External Link Buttons */
     .block-links {
       display: flex;
       flex-direction: column;
@@ -1401,18 +1648,19 @@
     }
 
     .ext-link-btn {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 11px 14px;
+      padding: 12px 15px;
       border-radius: 12px;
       border: 1.6px solid var(--ink);
       background: var(--paper);
       box-shadow: var(--ink-shadow);
       color: var(--ink);
       text-decoration: none;
-      transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+      transition: transform 150ms var(--spring), box-shadow 150ms var(--spring);
     }
 
     .ext-link-btn.is-primary {
@@ -1421,24 +1669,24 @@
     }
 
     .ext-link-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 var(--ink);
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: var(--ink-shadow-hover);
     }
 
     .ext-link-title {
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .ext-link-meta {
       margin-top: 2px;
       font-size: 11.5px;
-      opacity: 0.78;
+      opacity: 0.82;
     }
 
     .drawer-foot {
       padding: 12px 18px;
-      border-top: 1.5px solid rgba(28, 25, 23, 0.14);
+      border-top: 1.5px solid rgba(26, 23, 21, 0.14);
       background: var(--paper-warm);
       display: flex;
       align-items: center;
@@ -1452,7 +1700,7 @@
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink);
       cursor: pointer;
       transition: background 140ms ease, color 140ms ease;
@@ -1463,12 +1711,12 @@
       color: var(--paper);
     }
 
-    /* ==================== HOTSPOT STUDIO PANEL ==================== */
+    /* ==================== HOTSPOT STUDIO PANEL v2 ==================== */
     .studio-panel {
       position: fixed;
       left: 18px;
       bottom: 18px;
-      width: min(360px, calc(100vw - 36px));
+      width: min(370px, calc(100vw - 36px));
       max-height: calc(100vh - 96px);
       background: var(--paper);
       border: 2px solid var(--ink);
@@ -1485,13 +1733,13 @@
     }
 
     .studio-head {
-      padding: 12px 14px;
+      padding: 11px 14px;
       background: var(--ink);
       color: var(--paper);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
     }
 
@@ -1500,18 +1748,34 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       font-size: 12.5px;
+    }
+
+    .studio-coords {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 8px;
+      background: var(--paper-warm);
+      border-radius: 8px;
+      border: 1px solid rgba(26, 23, 21, 0.18);
+      color: var(--ink-soft);
+    }
+
+    .studio-xywh {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
 
     .studio-field {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .studio-field label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--ink-muted);
     }
@@ -1519,44 +1783,35 @@
     .studio-field input,
     .studio-field textarea {
       width: 100%;
-      padding: 7px 9px;
+      padding: 6px 8px;
       border-radius: 8px;
-      border: 1.4px solid rgba(28, 25, 23, 0.3);
+      border: 1.4px solid rgba(26, 23, 21, 0.28);
       background: #FFFDF9;
       font-family: var(--font-sans);
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink);
     }
 
     .studio-field textarea {
-      min-height: 58px;
+      min-height: 54px;
       resize: vertical;
-    }
-
-    .studio-coords {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      padding: 6px 8px;
-      background: var(--paper-warm);
-      border-radius: 8px;
-      border: 1px solid rgba(28, 25, 23, 0.18);
     }
 
     .studio-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       padding-top: 4px;
     }
 
     .studio-btn {
       flex: 1;
-      min-width: 110px;
-      padding: 7px 10px;
+      min-width: 96px;
+      padding: 7px 9px;
       border-radius: 8px;
       border: 1.4px solid var(--ink);
       background: var(--paper);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -1566,15 +1821,23 @@
       color: #FFFDF9;
     }
 
-    /* Image Lightbox */
+    .studio-btn.danger {
+      color: #B91C1C;
+      border-color: #B91C1C;
+    }
+
+    /* Darkroom Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(20, 18, 16, 0.86);
+      background: rgba(18, 16, 14, 0.88);
+      backdrop-filter: blur(6px);
       z-index: 120;
       display: none;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 14px;
       padding: 24px;
       cursor: zoom-out;
     }
@@ -1585,13 +1848,20 @@
 
     .lightbox img {
       max-width: 92vw;
-      max-height: 88vh;
+      max-height: 82vh;
       border-radius: 12px;
       border: 2px solid var(--paper);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.52);
     }
 
-    /* In-page Toast */
+    .lightbox-cap {
+      color: #E7E5E4;
+      font-size: 13px;
+      text-align: center;
+      max-width: 600px;
+    }
+
+    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
@@ -1599,15 +1869,15 @@
       transform: translate(-50%, 16px);
       background: var(--ink);
       color: var(--paper);
-      padding: 9px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
       z-index: 140;
-      box-shadow: 0 10px 24px rgba(28, 25, 23, 0.24);
-      transition: opacity 200ms ease, transform 220ms ease;
+      box-shadow: 0 10px 26px rgba(26, 23, 21, 0.28);
+      transition: opacity 200ms ease, transform 240ms var(--spring);
     }
 
     .toast.is-show {
@@ -1615,38 +1885,21 @@
       transform: translate(-50%, 0);
     }
 
-    /* Responsive Breakpoint: Switch smoothly to Single-Page Book under 860px */
+    /* ==================== RESPONSIVE MOBILE LAYOUT ==================== */
     @media (max-width: 860px) {
       :root {
         --page-w: min(calc(100vw - 32px), calc((100vh - 178px) * 0.75), 450px);
         --page-h: calc(var(--page-w) * 4 / 3);
       }
 
-      .topbar {
-        padding: 10px 14px;
-      }
-
-      .center-status,
-      .dock-hint,
-      .tool-btn .btn-label {
-        display: none;
-      }
-
-      .tool-btn {
-        padding: 0 10px;
-      }
-
-      .reader-stage {
-        padding: 4px 16px 8px;
-      }
-
-      .book-scene {
-        display: none;
-      }
-
-      .mobile-book {
-        display: block;
-      }
+      .topbar { padding: 10px 14px; }
+      .center-status, .dock-hint, .tool-btn .btn-label { display: none; }
+      .tool-btn { padding: 0 10px; }
+      .reader-stage { padding: 4px 16px 8px; }
+      .book-scene { display: none; }
+      .mobile-book { display: block; }
+      .shelf-rail { display: none; }
+      .shelf-add-card { margin-bottom: 0; }
 
       .nav-arrow.prev { left: 8px; width: 38px; height: 38px; }
       .nav-arrow.next { right: 8px; width: 38px; height: 38px; }
@@ -1658,7 +1911,7 @@
         bottom: 10px;
         width: auto;
         max-height: 78vh;
-        transform: translateY(calc(100% + 24px));
+        transform: translateY(calc(100% + 26px));
       }
 
       .detail-drawer.is-open {
@@ -1668,14 +1921,16 @@
   </style>
 </head>
 <body>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
   <div class="app-shell">
     <!-- Top Bar -->
     <header class="topbar">
       <button class="brand-btn" id="btn-brand" type="button" title="返回个人漫画书架">
         <svg class="brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <circle cx="16" cy="18" r="10.5" fill="#E86A33" stroke="#1C1917" stroke-width="2.2"/>
-          <path d="M11 10.5C12.5 8 15 8.5 16 10.5C17 8.5 19.5 8 21 10.5C19 11.5 17.5 11.5 16 10.8C14.5 11.5 13 11.5 11 10.5Z" fill="#1C1917"/>
-          <path d="M16 6V10" stroke="#1C1917" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="16" cy="18" r="10.5" fill="#E86A33" stroke="#1A1715" stroke-width="2.2"/>
+          <path d="M11 10.5C12.5 8 15 8.5 16 10.5C17 8.5 19.5 8 21 10.5C19 11.5 17.5 11.5 16 10.8C14.5 11.5 13 11.5 11 10.5Z" fill="#1A1715"/>
+          <path d="M16 6V10" stroke="#1A1715" stroke-width="2.2" stroke-linecap="round"/>
           <path d="M11.5 16.5C12.2 14.8 13.8 13.8 15.6 13.8" stroke="#FFFDF9" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
         <span id="brand-name">柿子周报微刊</span>
@@ -1686,7 +1941,7 @@
         <span class="status-sep"></span>
         <span class="status-title" id="status-title">造物狂飙</span>
         <span class="status-sep"></span>
-        <span id="status-page">封面</span>
+        <span id="status-page">起 · 封面</span>
       </div>
 
       <div class="toolbar-actions">
@@ -1701,7 +1956,7 @@
           <span class="btn-label">音效</span>
         </button>
 
-        <button class="tool-btn" id="btn-studio" type="button" title="可视化热区标定模式 (H)">
+        <button class="tool-btn" id="btn-studio" type="button" title="可视化热区标定工作台 (H)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="2.5"/></svg>
           <span class="btn-label">标定</span>
         </button>
@@ -1713,9 +1968,9 @@
       </div>
     </header>
 
-    <!-- Main View Switcher -->
+    <!-- Main Views -->
     <main class="view-container">
-      <!-- 1. 3D FLIPBOOK READER VIEW -->
+      <!-- 1. 3D FLIPBOOK READER -->
       <section class="view-panel is-visible" id="view-reader" aria-label="3D 翻页小书阅读器">
         <div class="reader-stage">
           <button class="nav-arrow prev" id="btn-prev" type="button" aria-label="上一页">
@@ -1726,8 +1981,11 @@
           <div class="book-scene" id="book-scene">
             <div class="book is-closed-front" id="book">
               <div class="book-shadow"></div>
+              <div class="bookmark-ribbon"></div>
+              <div class="page-stack-left"></div>
+              <div class="page-stack-right"></div>
+              <div class="book-base-left"></div>
               <div class="book-base-right" id="book-colophon"></div>
-              <!-- Sheets injected dynamically -->
             </div>
           </div>
 
@@ -1744,12 +2002,12 @@
         <footer class="reader-dock">
           <div class="spread-tabs" id="spread-tabs"></div>
           <span class="dock-hint">
-            <span class="kbd">←</span><span class="kbd">→</span> 翻页 · 点击画中道具展开彩蛋
+            <span class="kbd">←</span><span class="kbd">→</span> 翻页 · 点击道具展开彩蛋
           </span>
         </footer>
       </section>
 
-      <!-- 2. BOOKSHELF VIEW -->
+      <!-- 2. GALLERY BOOKSHELF -->
       <section class="view-panel" id="view-shelf" aria-label="个人漫画书架">
         <div class="shelf-scroll">
           <div class="shelf-inner">
@@ -1764,7 +2022,10 @@
                 <input type="file" id="input-import-json" accept=".json,application/json" style="display:none;" />
               </label>
             </div>
-            <div class="shelf-grid" id="shelf-grid"></div>
+            <div class="shelf-stage">
+              <div class="shelf-rail"></div>
+              <div class="shelf-grid" id="shelf-grid"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -1773,7 +2034,7 @@
 
   <!-- Rich-Media Hotspot Detail Drawer -->
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
-  <aside class="detail-drawer" id="detail-drawer" aria-hidden="true">
+  <aside class="detail-drawer" id="detail-drawer" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="drawer-head">
       <div>
         <div class="drawer-kicker" id="drawer-kicker"></div>
@@ -1792,14 +2053,20 @@
     </div>
   </aside>
 
-  <!-- Visual Hotspot Studio Panel (Toggle with H key or 标定 button) -->
-  <aside class="studio-panel" id="studio-panel" aria-label="热区标定器">
+  <!-- Visual Hotspot Studio v2 (Toggle with H key) -->
+  <aside class="studio-panel" id="studio-panel" aria-label="热区标定工作台">
     <div class="studio-head">
-      <span>热区标定器 · 在画布拖拽画框</span>
+      <span>热区标定工作台 · 拖拽画框或点选修改</span>
       <button type="button" id="btn-studio-close" style="background:none;border:none;color:var(--paper);cursor:pointer;font-weight:700;">退出</button>
     </div>
     <div class="studio-body">
-      <div class="studio-coords" id="studio-coords">提示：在任意漫画页按住拖拽可新建热区，或点击已有热区修改</div>
+      <div class="studio-coords" id="studio-coords">在空白处按住拖拽可新建热区；点击已有热区可直接编辑或删除</div>
+      <div class="studio-xywh">
+        <div class="studio-field"><label>X %</label><input id="st-x" type="number" step="0.5" min="0" max="100" /></div>
+        <div class="studio-field"><label>Y %</label><input id="st-y" type="number" step="0.5" min="0" max="100" /></div>
+        <div class="studio-field"><label>W %</label><input id="st-w" type="number" step="0.5" min="2" max="100" /></div>
+        <div class="studio-field"><label>H %</label><input id="st-h" type="number" step="0.5" min="2" max="100" /></div>
+      </div>
       <div class="studio-field">
         <label>道具标题 (label)</label>
         <input id="st-label" type="text" placeholder="如：复古录音机" />
@@ -1817,7 +2084,7 @@
         <input id="st-img" type="text" placeholder="assets/vol-017/photo.jpg" />
       </div>
       <div class="studio-field">
-        <label>视频地址 (可选 video src / MP4)</label>
+        <label>视频地址 (可选 MP4 / WebM)</label>
         <input id="st-video" type="text" placeholder="assets/vol-017/clip.mp4" />
       </div>
       <div class="studio-field">
@@ -1826,22 +2093,24 @@
       </div>
       <div class="studio-actions">
         <button class="studio-btn primary" id="btn-st-save" type="button">保存热区</button>
+        <button class="studio-btn danger" id="btn-st-del" type="button">删除热区</button>
         <button class="studio-btn" id="btn-st-copy" type="button">复制本页 JSON</button>
         <button class="studio-btn" id="btn-st-export" type="button">导出 issues.json</button>
       </div>
     </div>
   </aside>
 
-  <!-- Image Zoom Lightbox -->
+  <!-- Image Darkroom Lightbox -->
   <div class="lightbox" id="lightbox">
     <img id="lightbox-img" alt="放大预览" />
+    <div class="lightbox-cap" id="lightbox-cap"></div>
   </div>
 
-  <!-- Toast -->
-  <div class="toast" id="toast"></div>
+  <!-- In-page Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    /* ==================== DEFAULT EMBEDDED DATA (file:// & Preview Fallback) ==================== */
+    /* ==================== DEFAULT EMBEDDED DATA ==================== */
     const DEFAULT_ZINE_DATA = {
       schemaVersion: "1.0.0",
       bookshelf: {
@@ -1942,7 +2211,7 @@
                       type: "image",
                       src: "",
                       crop: { pageId: "p1", x: 63, y: 39.5, w: 27, h: 23.5 },
-                      caption: "画面局部放大 · 点击可全屏查看（可在 issues.json 替换为真实产品截图）"
+                      caption: "画面局部放大 · 点击可进入暗房灯箱全屏查看（可替换为产品截图）"
                     },
                     {
                       type: "text",
@@ -2287,7 +2556,7 @@
         if (!this.ctx) return;
 
         const now = this.ctx.currentTime;
-        const duration = 0.24;
+        const duration = 0.25;
         const sampleRate = this.ctx.sampleRate;
         const buffer = this.ctx.createBuffer(1, Math.floor(sampleRate * duration), sampleRate);
         const data = buffer.getChannelData(0);
@@ -2303,15 +2572,13 @@
 
         const filter = this.ctx.createBiquadFilter();
         filter.type = "bandpass";
-        const startFreq = direction > 0 ? 1150 : 920;
-        const endFreq = direction > 0 ? 2350 : 1680;
-        filter.frequency.setValueAtTime(startFreq, now);
-        filter.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+        filter.frequency.setValueAtTime(direction > 0 ? 1150 : 920, now);
+        filter.frequency.exponentialRampToValueAtTime(direction > 0 ? 2350 : 1680, now + duration);
         filter.Q.value = 1.6;
 
         const gain = this.ctx.createGain();
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.24, now + 0.05);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.05);
         gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
         noise.connect(filter);
@@ -2319,19 +2586,18 @@
         gain.connect(this.ctx.destination);
         noise.start(now);
 
-        // Soft paper settle thump
         const osc = this.ctx.createOscillator();
         const thumpGain = this.ctx.createGain();
         osc.type = "sine";
-        osc.frequency.setValueAtTime(145, now + 0.14);
-        osc.frequency.exponentialRampToValueAtTime(62, now + 0.22);
+        osc.frequency.setValueAtTime(140, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(58, now + 0.23);
         thumpGain.gain.setValueAtTime(0.001, now + 0.14);
-        thumpGain.gain.linearRampToValueAtTime(0.05, now + 0.16);
-        thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+        thumpGain.gain.linearRampToValueAtTime(0.045, now + 0.16);
+        thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
         osc.connect(thumpGain);
         thumpGain.connect(this.ctx.destination);
         osc.start(now + 0.14);
-        osc.stop(now + 0.24);
+        osc.stop(now + 0.25);
       }
 
       playEggPop() {
@@ -2344,34 +2610,57 @@
         const gain = this.ctx.createGain();
         osc.type = "triangle";
         osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(760, now + 0.09);
+        osc.frequency.exponentialRampToValueAtTime(780, now + 0.085);
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.08, now + 0.015);
+        gain.gain.linearRampToValueAtTime(0.075, now + 0.015);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(now);
         osc.stop(now + 0.13);
       }
+
+      playCelebrationChime() {
+        if (!this.enabled) return;
+        this.unlock();
+        if (!this.ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const now = this.ctx.currentTime + i * 0.08;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.06, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        });
+      }
     }
 
-    /* ==================== APP STATE ==================== */
-    const STORAGE_KEY = "persimmon_zine_discovered_v1";
+    /* ==================== STATE & NAMESPACED DISCOVERY ==================== */
+    const STORAGE_KEY = "persimmon_zine_discovered_v2";
     const audio = new ZineAudio();
 
     const state = {
       data: structuredClone ? structuredClone(DEFAULT_ZINE_DATA) : JSON.parse(JSON.stringify(DEFAULT_ZINE_DATA)),
-      view: "reader", // "reader" | "shelf"
+      view: "reader",
       currentIssueIndex: 0,
-      spreadIndex: 0, // Desktop spreads: 0=Cover, 1=P2-3, 2=P4-Colophon
-      mobileIndex: 0, // Mobile pages: 0..pages.length (last = Colophon)
+      spreadIndex: 0,
+      mobileIndex: 0,
+      lastIsMobile: window.innerWidth <= 860,
       showHints: true,
       studioMode: false,
       discovered: loadDiscovered(),
+      celebratedIssues: new Set(),
       activeHotspotId: null,
-      studioSelected: null, // { pageId, hotspot }
+      studioSelected: null,
       demoRafId: null,
-      flipTimerId: null
+      flipQueueTimers: []
     };
 
     function loadDiscovered() {
@@ -2387,8 +2676,16 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.discovered]));
       } catch {
-        // Ignore storage restrictions in sandboxed environments
+        // Ignore storage restrictions
       }
+    }
+
+    function eggKey(issueId, hotspotId) {
+      return `${issueId}::${hotspotId}`;
+    }
+
+    function isEggFound(issueId, hotspotId) {
+      return state.discovered.has(eggKey(issueId, hotspotId));
     }
 
     function currentIssue() {
@@ -2402,16 +2699,19 @@
     function getAllHotspots(issue) {
       const list = [];
       (issue.pages || []).forEach((p, idx) => {
-        (p.hotspots || []).forEach(h => {
-          list.push({ page: p, pageIndex: idx, hotspot: h });
-        });
+        (p.hotspots || []).forEach(h => list.push({ page: p, pageIndex: idx, hotspot: h }));
       });
       return list;
     }
 
     function totalSpreads(issue) {
-      // Sheet count = ceil(pages.length / 2); spreads = sheetCount + 1
       return Math.ceil((issue.pages || []).length / 2) + 1;
+    }
+
+    function sanitizeUrl(url) {
+      const raw = String(url || "").trim();
+      if (/^(https?:|mailto:|#)/i.test(raw)) return raw;
+      return "#";
     }
 
     /* ==================== DOM REFS ==================== */
@@ -2441,6 +2741,7 @@
     const elDrawerIndex = document.getElementById("drawer-index");
     const elLightbox = document.getElementById("lightbox");
     const elLightboxImg = document.getElementById("lightbox-img");
+    const elLightboxCap = document.getElementById("lightbox-cap");
     const elToast = document.getElementById("toast");
 
     let toastTimer = null;
@@ -2448,13 +2749,56 @@
       elToast.textContent = msg;
       elToast.classList.add("is-show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => elToast.classList.remove("is-show"), 2200);
+      toastTimer = setTimeout(() => elToast.classList.remove("is-show"), 2300);
     }
 
-    /* ==================== BUILD 3D BOOKSHEETS ==================== */
+    /* ==================== CELEBRATION RISOGRAPH CONFETTI ==================== */
+    function launchRisographConfetti() {
+      const canvas = document.getElementById("celebration-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#E86A33", "#1A1715", "#F9F5ED", "#D97706"];
+      const particles = Array.from({ length: 58 }, () => ({
+        x: canvas.width * (0.25 + Math.random() * 0.5),
+        y: canvas.height * 0.35,
+        vx: (Math.random() - 0.5) * 9,
+        vy: -Math.random() * 8 - 3,
+        size: 5 + Math.random() * 6,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.25,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1
+      }));
+
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach(p => {
+          if (p.life <= 0) return;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.24;
+          p.rot += p.vrot;
+          p.life -= 0.014;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        });
+        if (alive) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* ==================== BUILD 3D HARDCOVER SHEETS ==================== */
     function renderBookStructure() {
       const issue = currentIssue();
-      // Remove existing sheets
       elBook.querySelectorAll(".sheet").forEach(n => n.remove());
 
       const pages = issue.pages || [];
@@ -2471,17 +2815,25 @@
         // Front face (Right-hand page)
         const front = document.createElement("div");
         front.className = "sheet-face sheet-front";
-        front.appendChild(buildPageDOM(frontPage, "right"));
+        if (frontPage) front.appendChild(buildPageDOM(frontPage, "right", issue.id));
+        const sheenF = document.createElement("div");
+        sheenF.className = "flip-sheen";
+        front.appendChild(sheenF);
         const spineR = document.createElement("div");
         spineR.className = "spine-shadow-right";
         front.appendChild(spineR);
 
-        // Back face (Left-hand page after flipping)
+        // Back face (Left-hand page after flipping; graceful blank-note fallback for odd-page issues)
         const back = document.createElement("div");
         back.className = "sheet-face sheet-back";
         if (backPage) {
-          back.appendChild(buildPageDOM(backPage, "left"));
+          back.appendChild(buildPageDOM(backPage, "left", issue.id));
+        } else {
+          back.appendChild(buildOddPageNote(issue));
         }
+        const sheenB = document.createElement("div");
+        sheenB.className = "flip-sheen";
+        back.appendChild(sheenB);
         const spineL = document.createElement("div");
         spineL.className = "spine-shadow-left";
         back.appendChild(spineL);
@@ -2492,13 +2844,32 @@
       }
 
       renderColophon(elBookColophon);
-      updateBookVisualState(false);
+      applyBookSpreadState(state.spreadIndex, -1);
       renderMobilePage();
       renderSpreadTabs();
       updateHeaderMeta();
     }
 
-    function buildPageDOM(page, side) {
+    function buildOddPageNote(issue) {
+      const wrap = document.createElement("div");
+      wrap.className = "colophon-page";
+      wrap.innerHTML = `
+        <div class="colophon-header">
+          <span>${escapeHtml(issue.vol)} · FIELD NOTE</span>
+          <span class="colophon-badge">留白页</span>
+        </div>
+        <div class="colophon-body" style="align-items:center;text-align:center;">
+          <div class="colophon-motto" style="border-left:none;padding-left:0;">「${escapeHtml(issue.colophon?.motto || issue.summary)}」</div>
+        </div>
+        <div class="colophon-header" style="border-bottom:none;border-top:1.2px dashed rgba(26,23,21,0.22);padding-top:10px;">
+          <span>${escapeHtml(issue.dateRange)}</span>
+          <span>RISOGRAPH ARCHIVE</span>
+        </div>
+      `;
+      return wrap;
+    }
+
+    function buildPageDOM(page, side, issueId) {
       const inner = document.createElement("div");
       inner.className = "page-inner";
       inner.dataset.pageId = page.id;
@@ -2508,12 +2879,22 @@
       img.src = page.image;
       img.alt = `${page.act} · ${page.title}`;
       img.draggable = false;
+      img.addEventListener("error", () => {
+        img.style.display = "none";
+        const fb = document.createElement("div");
+        fb.className = "page-art-fallback";
+        fb.innerHTML = `<strong style="color:var(--ink);">${escapeHtml(page.act)}</strong><span>图片未找到：${escapeHtml(page.image)}</span>`;
+        inner.insertBefore(fb, inner.firstChild);
+      });
       inner.appendChild(img);
 
-      // Subtle outer-edge click zone to turn page
+      // Subtle outer-edge turn zone with tactile dog-ear curl peek
       const turnZone = document.createElement("div");
       turnZone.className = `page-turn-zone ${side}`;
-      turnZone.title = side === "right" ? "点击边缘翻到下一页" : "点击边缘翻回上一页";
+      turnZone.title = side === "right" ? "点击页边翻到下一页" : "点击页边翻回上一页";
+      const curl = document.createElement("div");
+      curl.className = "corner-curl";
+      turnZone.appendChild(curl);
       turnZone.addEventListener("click", (e) => {
         if (state.studioMode) return;
         e.stopPropagation();
@@ -2522,13 +2903,22 @@
       });
       inner.appendChild(turnZone);
 
+      // Studio Draw Layer sits UNDER hotspots-layer (z-index 10 vs 15) so existing hotspots remain clickable!
+      const drawLayer = document.createElement("div");
+      drawLayer.className = "studio-draw-layer";
+      attachStudioDrag(drawLayer, page);
+      inner.appendChild(drawLayer);
+
       // Hotspots Layer
       const layer = document.createElement("div");
       layer.className = "hotspots-layer";
       (page.hotspots || []).forEach((h, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "hotspot-btn" + (state.discovered.has(h.id) ? " is-discovered" : "");
+        const isSelected = state.studioSelected && state.studioSelected.hotspot.id === h.id;
+        btn.className = "hotspot-btn"
+          + (isEggFound(issueId, h.id) ? " is-discovered" : "")
+          + (isSelected ? " is-studio-selected" : "");
         btn.dataset.hotspotId = h.id;
         btn.dataset.pageId = page.id;
         btn.dataset.studioTag = `${idx + 1}. ${h.label}`;
@@ -2554,28 +2944,23 @@
       });
       inner.appendChild(layer);
 
-      // Studio Draw Layer for creating new hotspots by dragging
-      const drawLayer = document.createElement("div");
-      drawLayer.className = "studio-draw-layer";
-      attachStudioDrag(drawLayer, page);
-      inner.appendChild(drawLayer);
-
       return inner;
     }
 
     function renderColophon(container) {
       const issue = currentIssue();
       const all = getAllHotspots(issue);
-      const foundCount = all.filter(item => state.discovered.has(item.hotspot.id)).length;
+      const foundCount = all.filter(item => isEggFound(issue.id, item.hotspot.id)).length;
       const pct = all.length ? Math.round((foundCount / all.length) * 100) : 0;
+      const allDone = all.length > 0 && foundCount === all.length;
 
       container.innerHTML = "";
       const wrap = document.createElement("div");
       wrap.className = "colophon-page";
 
       const chipsHtml = all.map(item => {
-        const isFound = state.discovered.has(item.hotspot.id);
-        return `<button type="button" class="atlas-chip ${isFound ? "is-found" : ""}" data-jump-egg="${item.hotspot.id}" data-jump-page="${item.pageIndex}">${isFound ? "✓ " : "○ "}${escapeHtml(item.hotspot.label)}</button>`;
+        const isFound = isEggFound(issue.id, item.hotspot.id);
+        return `<button type="button" class="atlas-chip ${isFound ? "is-found" : ""}" data-jump-egg="${escapeHtml(item.hotspot.id)}" data-jump-page="${item.pageIndex}">${isFound ? "✓ " : "○ "}${escapeHtml(item.hotspot.label)}</button>`;
       }).join("");
 
       wrap.innerHTML = `
@@ -2585,7 +2970,10 @@
         </div>
         <div class="colophon-body">
           <div>
-            <div class="colophon-title">本期翻阅完毕</div>
+            <div class="colophon-title-row">
+              <div class="colophon-title">本期翻阅完毕</div>
+              <span class="complete-stamp ${allDone ? "is-earned" : ""}">ALL COLLECTED</span>
+            </div>
             <div style="font-size:12px;color:var(--ink-muted);margin-top:4px;">${escapeHtml(issue.colophon?.edition || "")}</div>
           </div>
           <div class="colophon-motto">${escapeHtml(issue.colophon?.motto || issue.summary)}</div>
@@ -2609,60 +2997,60 @@
           const eggId = btn.dataset.jumpEgg;
           const pIdx = Number(btn.dataset.jumpPage);
           jumpToPage(pIdx);
-          setTimeout(() => openHotspotDrawer(eggId), 260);
+          setTimeout(() => openHotspotDrawer(eggId), 300);
         });
       });
 
       wrap.querySelector('[data-action="reread"]').addEventListener("click", () => {
-        goToSpread(0);
         if (isMobileLayout()) {
           state.mobileIndex = 0;
-          renderMobilePage();
+          audio.playPageFlip(-1);
+          renderMobilePage("flip-out-right");
+        } else {
+          goToSpread(0);
         }
       });
 
-      wrap.querySelector('[data-action="shelf"]').addEventListener("click", () => {
-        switchView("shelf");
-      });
-
+      wrap.querySelector('[data-action="shelf"]').addEventListener("click", () => switchView("shelf"));
       container.appendChild(wrap);
     }
 
-    function updateBookVisualState(animate = true, flippedSheetIdx = -1) {
+    /* ==================== ROCK-SOLID MULTI-SHEET FLIP CHOREOGRAPHY ==================== */
+    function clearFlipQueue() {
+      state.flipQueueTimers.forEach(id => clearTimeout(id));
+      state.flipQueueTimers = [];
+    }
+
+    function applyBookSpreadState(targetSpread, turningSheetIdx) {
       const issue = currentIssue();
       const sheets = [...elBook.querySelectorAll(".sheet")];
       const maxSpread = totalSpreads(issue) - 1;
-      state.spreadIndex = Math.max(0, Math.min(maxSpread, state.spreadIndex));
+      state.spreadIndex = Math.max(0, Math.min(maxSpread, targetSpread));
 
       elBook.classList.toggle("is-closed-front", state.spreadIndex === 0);
 
-      clearTimeout(state.flipTimerId);
       sheets.forEach((sheet, idx) => {
         const isFlipped = idx < state.spreadIndex;
         sheet.classList.toggle("is-flipped", isFlipped);
-        sheet.classList.toggle("is-flipping", animate && idx === flippedSheetIdx);
 
-        // Stacking order so visible top-left & top-right pages never collide
-        if (isFlipped) {
-          sheet.style.zIndex = String(10 + idx);
+        if (idx === turningSheetIdx) {
+          sheet.classList.add("is-flipping");
+          sheet.style.zIndex = "42";
+          const cleanupId = setTimeout(() => {
+            sheet.classList.remove("is-flipping");
+            sheet.style.zIndex = idx < state.spreadIndex ? String(10 + idx) : String(30 - idx);
+          }, 790);
+          state.flipQueueTimers.push(cleanupId);
         } else {
-          sheet.style.zIndex = String(30 - idx);
+          sheet.classList.remove("is-flipping");
+          sheet.style.zIndex = isFlipped ? String(10 + idx) : String(30 - idx);
         }
 
-        // Only currently exposed faces receive pointer events
         const front = sheet.querySelector(".sheet-front");
         const back = sheet.querySelector(".sheet-back");
-        const frontVisible = idx === state.spreadIndex;
-        const backVisible = idx === state.spreadIndex - 1;
-        front.classList.toggle("is-interactive", frontVisible);
-        back.classList.toggle("is-interactive", backVisible);
+        front.classList.toggle("is-interactive", idx === state.spreadIndex);
+        back.classList.toggle("is-interactive", idx === state.spreadIndex - 1);
       });
-
-      if (animate && flippedSheetIdx >= 0) {
-        state.flipTimerId = setTimeout(() => {
-          sheets.forEach(s => s.classList.remove("is-flipping"));
-        }, 780);
-      }
 
       updateHeaderMeta();
       renderSpreadTabs();
@@ -2671,22 +3059,36 @@
     function goToSpread(targetSpread) {
       const issue = currentIssue();
       const maxSpread = totalSpreads(issue) - 1;
-      const next = Math.max(0, Math.min(maxSpread, targetSpread));
-      if (next === state.spreadIndex) return;
+      const clamped = Math.max(0, Math.min(maxSpread, targetSpread));
+      if (clamped === state.spreadIndex) return;
 
-      const direction = next > state.spreadIndex ? 1 : -1;
-      const turningSheet = direction > 0 ? state.spreadIndex : next;
-      state.spreadIndex = next;
-      // Keep mobile index loosely synced
-      state.mobileIndex = next === 0 ? 0 : Math.min(issue.pages.length, next * 2 - 1);
-      audio.playPageFlip(direction);
-      updateBookVisualState(true, turningSheet);
+      clearFlipQueue();
+      const start = state.spreadIndex;
+      const step = clamped > start ? 1 : -1;
+      const steps = Math.abs(clamped - start);
+
+      // Stagger multi-spread jumps so each sheet flips cleanly without z-index collision!
+      for (let i = 1; i <= steps; i++) {
+        const delay = (i - 1) * 145;
+        const timerId = setTimeout(() => {
+          const prevS = start + step * (i - 1);
+          const nextS = start + step * i;
+          const turningSheet = step > 0 ? prevS : nextS;
+          state.mobileIndex = nextS === 0 ? 0 : Math.min(issue.pages.length, nextS * 2 - 1);
+          audio.playPageFlip(step);
+          applyBookSpreadState(nextS, turningSheet);
+        }, delay);
+        state.flipQueueTimers.push(timerId);
+      }
     }
 
     function jumpToPage(pageIndex) {
       if (isMobileLayout()) {
+        if (state.mobileIndex === pageIndex) return;
+        const dir = pageIndex > state.mobileIndex ? 1 : -1;
         state.mobileIndex = pageIndex;
-        renderMobilePage();
+        audio.playPageFlip(dir);
+        renderMobilePage(dir > 0 ? "flip-out-left" : "flip-out-right");
       } else {
         const targetSpread = pageIndex === 0 ? 0 : Math.ceil(pageIndex / 2);
         goToSpread(targetSpread);
@@ -2696,13 +3098,13 @@
     function renderMobilePage(animClass = "") {
       const issue = currentIssue();
       const pages = issue.pages || [];
-      const maxIdx = pages.length; // last index is colophon
+      const maxIdx = pages.length;
       state.mobileIndex = Math.max(0, Math.min(maxIdx, state.mobileIndex));
 
       const applyContent = () => {
         elMobileCard.innerHTML = "";
         if (state.mobileIndex < pages.length) {
-          elMobileCard.appendChild(buildPageDOM(pages[state.mobileIndex], "right"));
+          elMobileCard.appendChild(buildPageDOM(pages[state.mobileIndex], "right", issue.id));
         } else {
           renderColophon(elMobileCard);
         }
@@ -2713,7 +3115,7 @@
 
       if (animClass) {
         elMobileCard.classList.add(animClass);
-        setTimeout(applyContent, 160);
+        setTimeout(applyContent, 165);
       } else {
         applyContent();
       }
@@ -2755,13 +3157,7 @@
           btn.type = "button";
           btn.className = "spread-tab" + (state.mobileIndex === idx ? " is-active" : "");
           btn.textContent = label;
-          btn.addEventListener("click", () => {
-            if (idx === state.mobileIndex) return;
-            const dir = idx > state.mobileIndex ? 1 : -1;
-            state.mobileIndex = idx;
-            audio.playPageFlip(dir);
-            renderMobilePage(dir > 0 ? "flip-out-left" : "flip-out-right");
-          });
+          btn.addEventListener("click", () => jumpToPage(idx));
           elSpreadTabs.appendChild(btn);
         });
       } else {
@@ -2782,7 +3178,7 @@
     function updateHeaderMeta() {
       const issue = currentIssue();
       const all = getAllHotspots(issue);
-      const found = all.filter(i => state.discovered.has(i.hotspot.id)).length;
+      const found = all.filter(i => isEggFound(issue.id, i.hotspot.id)).length;
 
       elBrandName.textContent = state.data.bookshelf?.title || "柿子周报微刊";
       elStatusVol.textContent = issue.vol;
@@ -2804,7 +3200,7 @@
       }
     }
 
-    /* ==================== BOOKSHELF RENDERING ==================== */
+    /* ==================== GALLERY BOOKSHELF ==================== */
     function renderShelf() {
       elShelfTitle.textContent = state.data.bookshelf?.title || "柿子周报微刊";
       elShelfSubtitle.textContent = state.data.bookshelf?.subtitle || "";
@@ -2812,7 +3208,7 @@
 
       state.data.issues.forEach((issue, idx) => {
         const all = getAllHotspots(issue);
-        const found = all.filter(i => state.discovered.has(i.hotspot.id)).length;
+        const found = all.filter(i => isEggFound(issue.id, i.hotspot.id)).length;
 
         const card = document.createElement("article");
         card.className = "book-card";
@@ -2838,7 +3234,6 @@
         elShelfGrid.appendChild(card);
       });
 
-      // Next-Issue Extensibility Card
       const addCard = document.createElement("div");
       addCard.className = "shelf-add-card";
       addCard.innerHTML = `
@@ -2846,7 +3241,7 @@
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </div>
         <h3>上架下一期（VOL.018+）</h3>
-        <p>只需把新期漫画放入 <code>assets/vol-018/</code>，在 <code>issues.json</code> 追加配置，或按 <strong>H</strong> 键用标定器画框导出。</p>
+        <p>把新期漫画放入 <code>assets/vol-018/</code>，在 <code>issues.json</code> 追加配置，或按 <strong>H</strong> 键用标定工作台画框导出。</p>
       `;
       elShelfGrid.appendChild(addCard);
     }
@@ -2879,46 +3274,71 @@
       const idx = all.findIndex(item => item.hotspot.id === hotspotId);
       if (idx === -1) return;
 
-      stopDemoVideo();
+      stopDrawerMedia();
       const { hotspot } = all[idx];
       state.activeHotspotId = hotspotId;
 
-      if (!state.discovered.has(hotspotId)) {
-        state.discovered.add(hotspotId);
+      const key = eggKey(issue.id, hotspotId);
+      if (!state.discovered.has(key)) {
+        state.discovered.add(key);
         saveDiscovered();
-        // Refresh dot state on both desktop & mobile without rebuilding whole book
         document.querySelectorAll(`[data-hotspot-id="${CSS.escape(hotspotId)}"]`).forEach(el => {
           el.classList.add("is-discovered");
         });
         renderColophon(elBookColophon);
+        if (isMobileLayout() && state.mobileIndex >= issue.pages.length) {
+          renderColophon(elMobileCard);
+        }
         updateHeaderMeta();
-      }
 
-      audio.playEggPop();
+        // Check if 100% of eggs in this issue are now collected!
+        const foundNow = all.filter(i => isEggFound(issue.id, i.hotspot.id)).length;
+        if (foundNow === all.length && !state.celebratedIssues.has(issue.id)) {
+          state.celebratedIssues.add(issue.id);
+          audio.playCelebrationChime();
+          launchRisographConfetti();
+          showToast(`🎉 已集齐 ${issue.vol} 全部 ${all.length} 枚彩蛋！`);
+        } else {
+          audio.playEggPop();
+        }
+      } else {
+        audio.playEggPop();
+      }
 
       elDrawerKicker.textContent = hotspot.kicker || "彩蛋笔记";
       elDrawerTitle.textContent = hotspot.label;
       elDrawerIndex.textContent = `${idx + 1} / ${all.length}`;
 
-      // Media type tags
       const types = hotspot.mediaTypes || [...new Set((hotspot.blocks || []).map(b => b.type === "links" ? "link" : b.type))];
       elDrawerMediaTags.innerHTML = types
         .map(t => `<span class="media-pill">${escapeHtml(MEDIA_TYPE_LABELS[t] || t)}</span>`)
         .join("");
 
-      // Render composable rich-media blocks
       elDrawerBody.innerHTML = "";
       (hotspot.blocks || []).forEach(block => {
         elDrawerBody.appendChild(renderMediaBlock(block));
       });
+      elDrawerBody.scrollTop = 0;
 
+      document.body.classList.add("drawer-open");
       elDrawerBackdrop.classList.add("is-open");
       elDrawer.classList.add("is-open");
       elDrawer.setAttribute("aria-hidden", "false");
     }
 
+    function stopDrawerMedia() {
+      if (state.demoRafId) {
+        cancelAnimationFrame(state.demoRafId);
+        state.demoRafId = null;
+      }
+      elDrawerBody.querySelectorAll("video").forEach(v => {
+        try { v.pause(); } catch {}
+      });
+    }
+
     function closeDrawer() {
-      stopDemoVideo();
+      stopDrawerMedia();
+      document.body.classList.remove("drawer-open");
       elDrawerBackdrop.classList.remove("is-open");
       elDrawer.classList.remove("is-open");
       elDrawer.setAttribute("aria-hidden", "true");
@@ -2970,15 +3390,18 @@
           const img = document.createElement("img");
           img.src = block.src;
           img.alt = block.caption || "彩蛋配图";
+          img.addEventListener("error", () => {
+            stage.innerHTML = `<div class="page-art-fallback">图片无法加载：${escapeHtml(block.src)}</div>`;
+          });
           stage.appendChild(img);
-          stage.addEventListener("click", () => openLightbox(block.src));
+          stage.addEventListener("click", () => openLightbox(block.src, block.caption));
         } else if (block.crop) {
           const canvas = document.createElement("canvas");
           canvas.width = 640;
           canvas.height = 400;
           stage.appendChild(canvas);
           drawCroppedPreview(canvas, block.crop, (dataUrl) => {
-            stage.addEventListener("click", () => openLightbox(dataUrl));
+            stage.addEventListener("click", () => openLightbox(dataUrl, block.caption));
           });
         }
 
@@ -3008,16 +3431,18 @@
           if (block.poster) vid.poster = block.poster;
           vid.controls = true;
           vid.playsInline = true;
+          vid.addEventListener("error", () => {
+            stage.innerHTML = `<div class="page-art-fallback" style="background:#1A1715;color:#D6D3D1;">视频无法加载：${escapeHtml(block.src)}</div>`;
+          });
           stage.appendChild(vid);
           frag.appendChild(stage);
         } else if (block.embedUrl) {
           const iframe = document.createElement("iframe");
-          iframe.src = block.embedUrl;
+          iframe.src = sanitizeUrl(block.embedUrl);
           iframe.allowFullscreen = true;
           stage.appendChild(iframe);
           frag.appendChild(stage);
         } else {
-          // Interactive playable Canvas motion demo
           const canvas = document.createElement("canvas");
           canvas.width = 640;
           canvas.height = 360;
@@ -3028,7 +3453,7 @@
           ctrl.className = "demo-video-controls";
           ctrl.innerHTML = `
             <button type="button" class="demo-play-btn" aria-label="播放或暂停">❚❚</button>
-            <div class="demo-progress"><div class="demo-progress-bar"></div></div>
+            <div class="demo-progress" title="点击跳转进度"><div class="demo-progress-bar"></div></div>
             <span class="demo-time">${escapeHtml(block.duration || "00:12")}</span>
           `;
           frag.appendChild(ctrl);
@@ -3056,7 +3481,7 @@
         (block.items || []).forEach(link => {
           const a = document.createElement("a");
           a.className = "ext-link-btn" + (link.primary ? " is-primary" : "");
-          a.href = link.url || "#";
+          a.href = sanitizeUrl(link.url);
           a.target = "_blank";
           a.rel = "noopener noreferrer";
           a.innerHTML = `
@@ -3081,16 +3506,14 @@
       const img = new Image();
       img.onload = () => {
         const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#F8F4EC";
+        ctx.fillStyle = "#F9F5ED";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        // Add small breathing margin around crop
         const padX = Math.max(0, crop.x - 4);
         const padY = Math.max(0, crop.y - 4);
         const sx = (padX / 100) * img.naturalWidth;
         const sy = (padY / 100) * img.naturalHeight;
         const sw = Math.min(img.naturalWidth - sx, ((crop.w + 8) / 100) * img.naturalWidth);
         const sh = Math.min(img.naturalHeight - sy, ((crop.h + 8) / 100) * img.naturalHeight);
-        // Fit proportionally centered
         const scale = Math.min(canvas.width / sw, canvas.height / sh);
         const dw = sw * scale;
         const dh = sh * scale;
@@ -3102,17 +3525,11 @@
       img.src = page.image;
     }
 
-    function stopDemoVideo() {
-      if (state.demoRafId) {
-        cancelAnimationFrame(state.demoRafId);
-        state.demoRafId = null;
-      }
-    }
-
     function startDemoVideo(canvas, preset, ctrlEl) {
-      stopDemoVideo();
+      stopDrawerMedia();
       const ctx = canvas.getContext("2d");
       const playBtn = ctrlEl.querySelector(".demo-play-btn");
+      const progressWrap = ctrlEl.querySelector(".demo-progress");
       const bar = ctrlEl.querySelector(".demo-progress-bar");
       let playing = true;
       let t = 0;
@@ -3122,16 +3539,21 @@
         playBtn.textContent = playing ? "❚❚" : "▶";
       });
 
+      progressWrap.addEventListener("click", (e) => {
+        const rect = progressWrap.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        t = ratio * 12;
+      });
+
       function frame() {
         if (playing) t += 0.016;
         const loop = (t % 12) / 12;
         bar.style.width = `${(loop * 100).toFixed(1)}%`;
 
-        ctx.fillStyle = "#1C1917";
+        ctx.fillStyle = "#1A1715";
         ctx.fillRect(0, 0, 640, 360);
 
-        // Subtle grid
-        ctx.strokeStyle = "rgba(248, 244, 236, 0.07)";
+        ctx.strokeStyle = "rgba(249, 245, 237, 0.07)";
         ctx.lineWidth = 1;
         for (let x = 0; x < 640; x += 32) {
           ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 360); ctx.stroke();
@@ -3143,69 +3565,65 @@
         if (preset === "beatfreeze") {
           const beat = Math.floor(t * 1.6);
           const isFreeze = (beat % 4) === 3;
-          ctx.fillStyle = isFreeze ? "#E86A33" : "#F8F4EC";
+          ctx.fillStyle = isFreeze ? "#E86A33" : "#F9F5ED";
           ctx.font = "bold 20px ui-monospace, monospace";
           ctx.fillText(isFreeze ? "● FREEZE! PERFECT +980" : "♪ GROOVE · BEAT " + ((beat % 4) + 1) + "/4", 26, 42);
 
-          // Animated stick-dancer silhouette
           const cx = 320;
           const cy = 195 + (isFreeze ? -8 : Math.sin(t * 7.5) * 10);
           const armSwing = isFreeze ? -1.15 : Math.sin(t * 7.5) * 0.7;
-          ctx.strokeStyle = isFreeze ? "#E86A33" : "#F8F4EC";
+          ctx.strokeStyle = isFreeze ? "#E86A33" : "#F9F5ED";
           ctx.lineWidth = 7;
           ctx.lineCap = "round";
-          // Head
           ctx.beginPath(); ctx.arc(cx, cy - 58, 18, 0, Math.PI * 2); ctx.stroke();
-          // Torso
           ctx.beginPath(); ctx.moveTo(cx, cy - 38); ctx.lineTo(cx, cy + 16); ctx.stroke();
-          // Arms
           ctx.beginPath();
           ctx.moveTo(cx - 46, cy - 18 + Math.sin(armSwing) * 28);
           ctx.lineTo(cx, cy - 22);
           ctx.lineTo(cx + 50, cy - 24 - Math.cos(armSwing) * 30);
           ctx.stroke();
-          // Legs
           ctx.beginPath();
           ctx.moveTo(cx - 32, cy + 74);
           ctx.lineTo(cx, cy + 16);
           ctx.lineTo(cx + (isFreeze ? 46 : 28), cy + (isFreeze ? 54 : 74));
           ctx.stroke();
 
-          // Target ring
           ctx.strokeStyle = isFreeze ? "#E86A33" : "rgba(232,106,51,0.4)";
           ctx.lineWidth = 2.5;
           ctx.beginPath();
           ctx.arc(cx, cy + 4, 96 + (isFreeze ? 0 : Math.sin(t * 5) * 6), 0, Math.PI * 2);
           ctx.stroke();
         } else {
-          // Boombox EQ bars
-          ctx.fillStyle = "#F8F4EC";
+          ctx.fillStyle = "#F9F5ED";
           ctx.font = "bold 18px ui-monospace, monospace";
           ctx.fillText("96 BPM · HIP-HOP GROOVE", 26, 42);
-
           const bars = 24;
           const bw = 16;
           const gap = 8;
           const startX = (640 - (bars * (bw + gap) - gap)) / 2;
           for (let i = 0; i < bars; i++) {
             const h = 28 + Math.abs(Math.sin(t * 4.2 + i * 0.52)) * 135;
-            ctx.fillStyle = i % 3 === 0 ? "#E86A33" : "#F8F4EC";
+            ctx.fillStyle = i % 3 === 0 ? "#E86A33" : "#F9F5ED";
             ctx.fillRect(startX + i * (bw + gap), 278 - h, bw, h);
           }
         }
-
         state.demoRafId = requestAnimationFrame(frame);
       }
       state.demoRafId = requestAnimationFrame(frame);
     }
 
-    function openLightbox(src) {
+    function openLightbox(src, caption = "") {
       elLightboxImg.src = src;
+      elLightboxCap.textContent = caption || "";
       elLightbox.classList.add("is-open");
     }
 
-    /* ==================== VISUAL HOTSPOT STUDIO (H KEY) ==================== */
+    /* ==================== VISUAL HOTSPOT STUDIO v2 ==================== */
     const elStudioCoords = document.getElementById("studio-coords");
+    const elStX = document.getElementById("st-x");
+    const elStY = document.getElementById("st-y");
+    const elStW = document.getElementById("st-w");
+    const elStH = document.getElementById("st-h");
     const elStLabel = document.getElementById("st-label");
     const elStKicker = document.getElementById("st-kicker");
     const elStText = document.getElementById("st-text");
@@ -3219,9 +3637,10 @@
       document.getElementById("btn-studio").classList.toggle("is-active", state.studioMode);
       if (state.studioMode) {
         closeDrawer();
-        showToast("已进入热区标定模式：在画面拖拽即可新建热区");
+        showToast("标定工作台已开启：拖拽空白新建，或点选已有热区编辑");
       } else {
         state.studioSelected = null;
+        document.querySelectorAll(".is-studio-selected").forEach(el => el.classList.remove("is-studio-selected"));
       }
     }
 
@@ -3282,15 +3701,23 @@
           blocks: [{ type: "text", body: "在这里填写彩蛋内容。" }]
         };
         page.hotspots.push(newHotspot);
+        state.studioSelected = { pageId: page.id, hotspot: newHotspot };
         renderBookStructure();
         selectStudioHotspot(page.id, newHotspot);
-        showToast("已创建新热区，可在左下角编辑并导出 JSON");
+        showToast("已新建热区，可微调坐标并保存");
       });
     }
 
     function selectStudioHotspot(pageId, hotspot) {
       state.studioSelected = { pageId, hotspot };
-      elStudioCoords.textContent = `${pageId} · x:${hotspot.x}% y:${hotspot.y}% w:${hotspot.w}% h:${hotspot.h}%`;
+      document.querySelectorAll(".is-studio-selected").forEach(el => el.classList.remove("is-studio-selected"));
+      document.querySelectorAll(`[data-hotspot-id="${CSS.escape(hotspot.id)}"]`).forEach(el => el.classList.add("is-studio-selected"));
+
+      elStudioCoords.textContent = `已选中：${pageId} / ${hotspot.id}`;
+      elStX.value = hotspot.x;
+      elStY.value = hotspot.y;
+      elStW.value = hotspot.w;
+      elStH.value = hotspot.h;
       elStLabel.value = hotspot.label || "";
       elStKicker.value = hotspot.kicker || "";
       const tb = (hotspot.blocks || []).find(b => b.type === "text");
@@ -3305,10 +3732,18 @@
 
     document.getElementById("btn-st-save").addEventListener("click", () => {
       if (!state.studioSelected) {
-        showToast("请先在画面拖拽新建或点击一个热区");
+        showToast("请先点选或拖拽新建一个热区");
         return;
       }
       const { hotspot } = state.studioSelected;
+      const clampPct = (v, min, max, fallback) => {
+        const n = Number(v);
+        return Number.isFinite(n) ? Math.max(min, Math.min(max, Number(n.toFixed(1)))) : fallback;
+      };
+      hotspot.x = clampPct(elStX.value, 0, 98, hotspot.x);
+      hotspot.y = clampPct(elStY.value, 0, 98, hotspot.y);
+      hotspot.w = clampPct(elStW.value, 2, 100 - hotspot.x, hotspot.w);
+      hotspot.h = clampPct(elStH.value, 2, 100 - hotspot.y, hotspot.h);
       hotspot.label = elStLabel.value.trim() || "未命名道具";
       hotspot.kicker = elStKicker.value.trim() || "彩蛋";
 
@@ -3338,17 +3773,38 @@
         hotspot.mediaTypes = types;
       }
       renderBookStructure();
-      showToast("热区配置已更新");
+      showToast("热区坐标与内容已更新");
+    });
+
+    document.getElementById("btn-st-del").addEventListener("click", () => {
+      if (!state.studioSelected) {
+        showToast("请先点选要删除的热区");
+        return;
+      }
+      const { pageId, hotspot } = state.studioSelected;
+      const page = currentIssue().pages.find(p => p.id === pageId);
+      if (page) {
+        page.hotspots = page.hotspots.filter(h => h.id !== hotspot.id);
+        state.studioSelected = null;
+        elStudioCoords.textContent = "已删除热区；可继续拖拽新建或点选其它热区";
+        renderBookStructure();
+        showToast("已删除该热区");
+      }
     });
 
     document.getElementById("btn-st-copy").addEventListener("click", () => {
       const issue = currentIssue();
-      const pageIdx = isMobileLayout()
-        ? Math.min(state.mobileIndex, issue.pages.length - 1)
-        : Math.min(state.spreadIndex * 2, issue.pages.length - 1);
-      const page = issue.pages[pageIdx];
-      const json = JSON.stringify(page.hotspots, null, 2);
-      copyText(json, `已复制 ${page.id} 热区 JSON`);
+      let page = null;
+      if (state.studioSelected) {
+        page = issue.pages.find(p => p.id === state.studioSelected.pageId);
+      }
+      if (!page) {
+        const idx = isMobileLayout()
+          ? Math.min(state.mobileIndex, issue.pages.length - 1)
+          : Math.min(state.spreadIndex * 2, issue.pages.length - 1);
+        page = issue.pages[idx];
+      }
+      copyText(JSON.stringify(page.hotspots, null, 2), `已复制 ${page.id} 热区 JSON`);
     });
 
     document.getElementById("btn-st-export").addEventListener("click", () => {
@@ -3383,7 +3839,7 @@
         document.execCommand("copy");
         showToast(okMsg);
       } catch {
-        showToast("复制失败，请使用导出 JSON");
+        showToast("复制失败，请使用导出 issues.json");
       }
       ta.remove();
     }
@@ -3426,7 +3882,6 @@
     document.getElementById("btn-egg-next").addEventListener("click", () => navigateDrawerEgg(1));
     elLightbox.addEventListener("click", () => elLightbox.classList.remove("is-open"));
 
-    // Import local issues.json on bookshelf
     document.getElementById("input-import-json").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -3445,22 +3900,30 @@
           renderBookStructure();
           showToast(`已载入 ${parsed.issues.length} 期配置`);
         } catch {
-          showToast("JSON 格式无效，需包含 issues 数组");
+          showToast("JSON 格式无效，需包含非空 issues 数组");
         }
       };
       reader.readAsText(file);
       e.target.value = "";
     });
 
-    // Keyboard shortcuts
+    // Context-Aware Keyboard Navigation
     window.addEventListener("keydown", (e) => {
       if (e.target && ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+
       if (e.key === "Escape") {
         if (elLightbox.classList.contains("is-open")) elLightbox.classList.remove("is-open");
         else if (elDrawer.classList.contains("is-open")) closeDrawer();
         else if (state.studioMode) toggleStudioMode(false);
         return;
       }
+
+      if (elDrawer.classList.contains("is-open")) {
+        if (e.key === "ArrowRight") navigateDrawerEgg(1);
+        else if (e.key === "ArrowLeft") navigateDrawerEgg(-1);
+        return;
+      }
+
       if (state.view !== "reader") return;
       if (e.key === "ArrowRight") goNext();
       else if (e.key === "ArrowLeft") goPrev();
@@ -3489,12 +3952,26 @@
       }
     }, { passive: true });
 
+    // Responsive Breakpoint Sync (fixes desktop <-> mobile state drift)
     window.addEventListener("resize", () => {
-      renderSpreadTabs();
-      updateHeaderMeta();
+      const nowMobile = isMobileLayout();
+      if (nowMobile !== state.lastIsMobile) {
+        state.lastIsMobile = nowMobile;
+        const issue = currentIssue();
+        if (nowMobile) {
+          state.mobileIndex = state.spreadIndex === 0 ? 0 : Math.min(issue.pages.length, state.spreadIndex * 2 - 1);
+          renderMobilePage();
+        } else {
+          state.spreadIndex = state.mobileIndex === 0 ? 0 : Math.min(totalSpreads(issue) - 1, Math.ceil(state.mobileIndex / 2));
+          applyBookSpreadState(state.spreadIndex, -1);
+        }
+      } else {
+        renderSpreadTabs();
+        updateHeaderMeta();
+      }
     });
 
-    /* ==================== INIT (Auto-load issues.json over HTTP, fallback on file://) ==================== */
+    /* ==================== INIT ==================== */
     async function init() {
       if (location.protocol === "http:" || location.protocol === "https:") {
         try {
