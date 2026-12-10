@@ -10,10 +10,10 @@ persimmon-zine-repo/
 ├── issues.json           # 多期书架与每页热区彩蛋配置（支持纯文本、图片、视频、外链）
 ├── assets/
 │   └── vol-017/
-│       ├── p1.png        # 起・封面
-│       ├── p2.png        # 承・四格
-│       ├── p3.png        # 转・上1下2
-│       └── p4.png        # 合・本期结账
+│       ├── p1.webp        # 起・封面
+│       ├── p2.webp        # 承・四格
+│       ├── p3.webp        # 转・上1下2
+│       └── p4.webp        # 合・本期结账
 └── README.md
 ```
 
@@ -41,6 +41,6 @@ persimmon-zine-repo/
 
 ## 新增一期漫画 & 可视化热区标定
 
-1. 将新期漫画放入 `assets/vol-018/p1.png` ~ `p4.png`。
+1. 将新期漫画放入 `assets/vol-018/p1.webp` ~ `p4.webp`。
 2. 在 `issues.json` 的 `issues` 数组追加一期对象。
 3. 打开页面后按快捷键 **`H`**（或点击顶栏「标定」按钮）进入 **热区标定模式**：直接在漫画道具上拖拽画框即可自动生成百分比坐标，编辑内容后一键导出更新后的 `issues.json`。

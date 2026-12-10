@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="preload" as="image" href="assets/vol-017/p1.webp" fetchpriority="high" />
   <title>柿子周报微刊 · VOL.017 造物狂飙</title>
   <style>
     :root {
@@ -558,13 +559,33 @@
       background: var(--paper);
     }
 
+    .page-lqip {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(12px);
+      transform: scale(1.06);
+      pointer-events: none;
+      z-index: 0;
+    }
+
     .page-art {
+      position: relative;
+      z-index: 1;
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
       pointer-events: none;
       user-select: none;
+      opacity: 0;
+      transition: opacity 220ms ease-out;
+    }
+
+    .page-art.is-loaded {
+      opacity: 1;
     }
 
     .page-art-fallback {
@@ -1684,7 +1705,7 @@
           title: "造物狂飙",
           subtitle: "把热爱做成可玩产品 · 当律动撞上代码脑洞",
           dateRange: "2026.11.16–12.08",
-          cover: "assets/vol-017/p1.png",
+          cover: "assets/vol-017/p1.webp",
           accent: "#E86A33",
           tags: ["体感街机", "防呆设计", "造物复盘", "23/23全勤"],
           summary: "23 天高能造物切片：从把街舞练习改造成体感街机，到用精准词汇驯服代码混沌，再在云端写码与人间包饺子之间寻找微小的物理确定性。",
@@ -1699,7 +1720,8 @@
               pageNumber: 1,
               act: "起 · 封面",
               title: "造物狂飙：当律动撞上代码脑洞",
-              image: "assets/vol-017/p1.png",
+              image: "assets/vol-017/p1.webp",
+              lqip: "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwBACdASoYACAAPu1or1CppaSiqAqpMB2JZwAAkCd67iJv+vsb5fiXiTgqIGGBYUgA/vPD64QmSs2AtG2BOi6Mc0/XMf/jGCZbvO7pm3wM+kJP6SlCb3tvCrKrte+mxgKyBNz5kY3BPeAs3UUQuVsVsbasx82Sq2eJO+irydTi//qIP8KjHsWDWbDdNS2o7yFF+ENcc9xUwYAA",
               hotspots: [
                 {
                   id: "p1-title",
@@ -1755,7 +1777,8 @@
               pageNumber: 2,
               act: "承 · 2×2 四格",
               title: "造物狂飙的四个高光切面",
-              image: "assets/vol-017/p2.png",
+              image: "assets/vol-017/p2.webp",
+              lqip: "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAADQBQCdASoYACAAPu1kqk2ppaQiMAgBMB2JZwDM2HJxSWSjR9bLZB72LahgjTg/Ecip0ROreAAAAP6xYTexYhH8GqxyzddKdbsgZaIxk4cYFmikswCR3u2Q/eDjwo168LypoeZHIWTnffL+uodpZkrRT7EWSwbtYuA1cFw9KdCiui27Of0fnIw4Bi1H/NV1McHcRi4dau/m+p9O7j6PGo5WcroX3CknUr0yfb8AAAA=",
               hotspots: [
                 {
                   id: "p2-beatfreeze",
@@ -1812,7 +1835,8 @@
               pageNumber: 3,
               act: "转 · 上1下2",
               title: "云端与人间、微小耗电与自我觉察",
-              image: "assets/vol-017/p3.png",
+              image: "assets/vol-017/p3.webp",
+              lqip: "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBACdASoYACAAPu1qr1CppaQiqAqpMB2JZwDLpDTval+JO7xC27Y+xbLSN5iNeAD+88jrVOv+82Pm21CKhIQ3kah+O5rnjUTmr7zAbgu4t8QWUjSkCF/ywu2lmoLjivizeBtAN6+OMCREEIvISuPXNDvPWOhYwvC3r3vdNUX/berXLttUEVa+mecx2eO627EhXzxErIAAAA==",
               hotspots: [
                 {
                   id: "p3-dumplings",
@@ -1855,7 +1879,8 @@
               pageNumber: 4,
               act: "合 · 本期结账",
               title: "23/23 全勤结账与三枚勋章",
-              image: "assets/vol-017/p4.png",
+              image: "assets/vol-017/p4.webp",
+              lqip: "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBQCdASoYACAAPu1qqE8ppiOiMBgIATAdiWcAxNg1f2bDujg+7/OUEhc5RSwz4wMAAP7t6q2JJ+s7GkDTvm91P9jjy4pn1cZp0qnYyBKIPCbnasuqwlce8uuzwy6r3qo9bG4shp6KM/rpt9tC9maLibXJLSPE+Z6RDKto0WBsa6utsk8+7gEugAA=",
               hotspots: [
                 {
                   id: "p4-flag",
@@ -2129,11 +2154,30 @@
     }
 
     /* ==================== BUILD DESKTOP 3D BOOK + PRE-MOUNTED MOBILE TRACK ==================== */
-    function renderBookStructure() {
-      const issue = currentIssue();
-      const pages = issue.pages || [];
+    let mountedDesktop = false;
+    let mountedMobile = false;
 
-      // 1. Build Desktop 3D Sheets
+    function hydrateDeferredImages() {
+      document.querySelectorAll("img.page-art[data-src]").forEach((img, idx) => {
+        setTimeout(() => {
+          if (img.dataset.src && !img.getAttribute("src")) {
+            img.src = img.dataset.src;
+            delete img.dataset.src;
+          }
+        }, idx * 70);
+      });
+    }
+
+    function ensureVisiblePageHydrated(pageId) {
+      if (!pageId) return;
+      document.querySelectorAll(`.page-inner[data-page-id="${CSS.escape(pageId)}"] img.page-art[data-src]`).forEach(img => {
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+      });
+    }
+
+    function mountDesktopBook(issue) {
+      const pages = issue.pages || [];
       elBook.querySelectorAll(".sheet").forEach(n => n.remove());
       const sheetCount = Math.ceil(pages.length / 2);
 
@@ -2160,10 +2204,12 @@
         sheet.appendChild(back);
         elBook.appendChild(sheet);
       }
-
       renderColophon(elBookColophon);
+      mountedDesktop = true;
+    }
 
-      // 2. Pre-mount Mobile Slides ONCE (Zero DOM teardown on swipe!)
+    function mountMobileTrack(issue) {
+      const pages = issue.pages || [];
       elMobileTrack.innerHTML = "";
       pages.forEach((p, idx) => {
         const slide = document.createElement("div");
@@ -2185,27 +2231,25 @@
       renderColophon(colShell);
       colSlide.appendChild(colShell);
       elMobileTrack.appendChild(colSlide);
-
-      // Background decode upcoming images on idle for 0-jank flips
-      predecodePages(pages);
-
-      applyBookSpreadState(state.spreadIndex, -1);
-      syncMobileTrack(false);
-      renderSpreadTabs();
-      updateHeaderMeta();
+      mountedMobile = true;
     }
 
-    function predecodePages(pages) {
-      const run = () => {
-        pages.forEach(p => {
-          const im = new Image();
-          im.decoding = "async";
-          im.src = p.image;
-          if (im.decode) im.decode().catch(() => {});
-        });
-      };
-      if ("requestIdleCallback" in window) requestIdleCallback(run, { timeout: 1200 });
-      else setTimeout(run, 180);
+    function renderBookStructure() {
+      const issue = currentIssue();
+      mountedDesktop = false;
+      mountedMobile = false;
+
+      // Only mount the active viewport layout on initial load (zero wasted double image fetches!)
+      if (isMobileLayout()) {
+        mountMobileTrack(issue);
+        syncMobileTrack(false);
+      } else {
+        mountDesktopBook(issue);
+        applyBookSpreadState(state.spreadIndex, -1);
+      }
+
+      renderSpreadTabs();
+      updateHeaderMeta();
     }
 
     function buildOddPageNote(issue) {
@@ -2224,13 +2268,34 @@
       inner.className = "page-inner";
       inner.dataset.pageId = page.id;
 
+      if (page.lqip) {
+        const lqipImg = document.createElement("img");
+        lqipImg.className = "page-lqip";
+        lqipImg.src = page.lqip;
+        lqipImg.alt = "";
+        lqipImg.setAttribute("aria-hidden", "true");
+        inner.appendChild(lqipImg);
+      }
+
       const img = document.createElement("img");
       img.className = "page-art";
-      img.src = page.image;
       img.alt = `${page.act} · ${page.title}`;
-      img.decoding = "async";
-      if (isPriority) img.fetchPriority = "high";
+      img.decoding = isPriority ? "sync" : "async";
       img.draggable = false;
+      const markReady = () => {
+        img.classList.add("is-loaded");
+        if (isPriority) hydrateDeferredImages();
+      };
+      img.addEventListener("load", markReady, { once: true });
+      if (isPriority) {
+        img.fetchPriority = "high";
+        img.src = page.image;
+        if (img.complete && img.naturalWidth > 0) markReady();
+      } else {
+        // Defer non-cover pages until cover finishes painting so Page 1 gets 100% bandwidth
+        img.loading = "lazy";
+        img.dataset.src = page.image;
+      }
       img.addEventListener("error", () => {
         img.style.display = "none";
         const fb = document.createElement("div");
@@ -2387,6 +2452,7 @@
       const issue = currentIssue();
       const maxSpread = totalSpreads(issue) - 1;
       const clamped = Math.max(0, Math.min(maxSpread, targetSpread));
+      hydrateDeferredImages();
       if (clamped === state.spreadIndex) return;
 
       clearFlipQueue();
@@ -2410,6 +2476,8 @@
       const issue = currentIssue();
       const maxIdx = (issue.pages || []).length;
       state.mobileIndex = Math.max(0, Math.min(maxIdx, state.mobileIndex));
+      if (issue.pages[state.mobileIndex]) ensureVisiblePageHydrated(issue.pages[state.mobileIndex].id);
+      if (issue.pages[state.mobileIndex + 1]) ensureVisiblePageHydrated(issue.pages[state.mobileIndex + 1].id);
       elMobileTrack.classList.remove("is-dragging");
       elMobileTrack.style.transform = `translate3d(${-state.mobileIndex * 100}%, 0, 0)`;
 
@@ -3213,11 +3281,15 @@
         state.lastIsMobile = nowMobile;
         const issue = currentIssue();
         if (nowMobile) {
+          if (!mountedMobile) mountMobileTrack(issue);
           state.mobileIndex = state.spreadIndex === 0 ? 0 : Math.min(issue.pages.length, state.spreadIndex * 2 - 1);
           syncMobileTrack(false);
+          hydrateDeferredImages();
         } else {
+          if (!mountedDesktop) mountDesktopBook(issue);
           state.spreadIndex = state.mobileIndex === 0 ? 0 : Math.min(totalSpreads(issue) - 1, Math.ceil(state.mobileIndex / 2));
           applyBookSpreadState(state.spreadIndex, -1);
+          hydrateDeferredImages();
         }
       } else {
         renderSpreadTabs();

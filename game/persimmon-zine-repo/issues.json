@@ -12,9 +12,14 @@
       "title": "造物狂飙",
       "subtitle": "把热爱做成可玩产品 · 当律动撞上代码脑洞",
       "dateRange": "2026.11.16–12.08",
-      "cover": "assets/vol-017/p1.png",
+      "cover": "assets/vol-017/p1.webp",
       "accent": "#E86A33",
-      "tags": ["体感街机", "防呆设计", "造物复盘", "23/23全勤"],
+      "tags": [
+        "体感街机",
+        "防呆设计",
+        "造物复盘",
+        "23/23全勤"
+      ],
       "summary": "23 天高能造物切片：从把街舞练习改造成体感街机，到用精准词汇驯服代码混沌，再在云端写码与人间包饺子之间寻找微小的物理确定性。",
       "colophon": {
         "motto": "在有限处创造表达，生活别忘即兴",
@@ -27,7 +32,7 @@
           "pageNumber": 1,
           "act": "起 · 封面",
           "title": "造物狂飙：当律动撞上代码脑洞",
-          "image": "assets/vol-017/p1.png",
+          "image": "assets/vol-017/p1.webp",
           "hotspots": [
             {
               "id": "p1-title",
@@ -37,7 +42,10 @@
               "h": 17,
               "label": "VOL.017 本期总览",
               "kicker": "卷首语 · 2026.11.16–12.08",
-              "mediaTypes": ["text", "metrics"],
+              "mediaTypes": [
+                "text",
+                "metrics"
+              ],
               "blocks": [
                 {
                   "type": "text",
@@ -46,9 +54,19 @@
                 {
                   "type": "metrics",
                   "items": [
-                    { "label": "跨度天数", "value": "23 天", "accent": true },
-                    { "label": "节律打卡", "value": "23 / 23" },
-                    { "label": "核心切片", "value": "4 幕 · 13 彩蛋" }
+                    {
+                      "label": "跨度天数",
+                      "value": "23 天",
+                      "accent": true
+                    },
+                    {
+                      "label": "节律打卡",
+                      "value": "23 / 23"
+                    },
+                    {
+                      "label": "核心切片",
+                      "value": "4 幕 · 13 彩蛋"
+                    }
                   ]
                 },
                 {
@@ -66,7 +84,11 @@
               "h": 17.5,
               "label": "复古录音机与律动歌单",
               "kicker": "视频 · 律动切片",
-              "mediaTypes": ["video", "text", "link"],
+              "mediaTypes": [
+                "video",
+                "text",
+                "link"
+              ],
               "blocks": [
                 {
                   "type": "text",
@@ -101,12 +123,22 @@
               "h": 23.5,
               "label": "代码窗与造物工作台",
               "kicker": "外链 · 开源实验",
-              "mediaTypes": ["image", "text", "link"],
+              "mediaTypes": [
+                "image",
+                "text",
+                "link"
+              ],
               "blocks": [
                 {
                   "type": "image",
                   "src": "",
-                  "crop": { "pageId": "p1", "x": 63, "y": 39.5, "w": 27, "h": 23.5 },
+                  "crop": {
+                    "pageId": "p1",
+                    "x": 63,
+                    "y": 39.5,
+                    "w": 27,
+                    "h": 23.5
+                  },
                   "caption": "画面局部放大 · 代码与笔记本（可在 issues.json 替换为真实产品截图）"
                 },
                 {
@@ -134,7 +166,10 @@
               "h": 17,
               "label": "毛线球与折纸鹤",
               "kicker": "图文 · 线下手作",
-              "mediaTypes": ["text", "quote"],
+              "mediaTypes": [
+                "text",
+                "quote"
+              ],
               "blocks": [
                 {
                   "type": "text",
@@ -147,14 +182,15 @@
                 }
               ]
             }
-          ]
+          ],
+          "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwBACdASoYACAAPu1or1CppaSiqAqpMB2JZwAAkCd67iJv+vsb5fiXiTgqIGGBYUgA/vPD64QmSs2AtG2BOi6Mc0/XMf/jGCZbvO7pm3wM+kJP6SlCb3tvCrKrte+mxgKyBNz5kY3BPeAs3UUQuVsVsbasx82Sq2eJO+irydTi//qIP8KjHsWDWbDdNS2o7yFF+ENcc9xUwYAA"
         },
         {
           "id": "p2",
           "pageNumber": 2,
           "act": "承 · 2×2 四格",
           "title": "造物狂飙的四个高光切面",
-          "image": "assets/vol-017/p2.png",
+          "image": "assets/vol-017/p2.webp",
           "hotspots": [
             {
               "id": "p2-beatfreeze",
@@ -164,7 +200,11 @@
               "h": 13,
               "label": "街舞变体感街机 · BeatFreeze",
               "kicker": "视频 + 外链 · 互动游戏",
-              "mediaTypes": ["video", "text", "link"],
+              "mediaTypes": [
+                "video",
+                "text",
+                "link"
+              ],
               "blocks": [
                 {
                   "type": "text",
@@ -204,7 +244,11 @@
               "h": 31,
               "label": "精准词汇驯服混沌",
               "kicker": "金句 · 工程表达",
-              "mediaTypes": ["quote", "text", "checklist"],
+              "mediaTypes": [
+                "quote",
+                "text",
+                "checklist"
+              ],
               "blocks": [
                 {
                   "type": "quote",
@@ -234,12 +278,22 @@
               "h": 16.5,
               "label": "设计零挫败手作",
               "kicker": "图文 · 防烂尾心法",
-              "mediaTypes": ["image", "text", "checklist"],
+              "mediaTypes": [
+                "image",
+                "text",
+                "checklist"
+              ],
               "blocks": [
                 {
                   "type": "image",
                   "src": "",
-                  "crop": { "pageId": "p2", "x": 7.5, "y": 73.5, "w": 38, "h": 16.5 },
+                  "crop": {
+                    "pageId": "p2",
+                    "x": 7.5,
+                    "y": 73.5,
+                    "w": 38,
+                    "h": 16.5
+                  },
                   "caption": "毛线与折纸工作台细节 · 可替换为实拍成品图"
                 },
                 {
@@ -265,14 +319,28 @@
               "h": 21.5,
               "label": "23 天高能造物清单",
               "kicker": "数据 + 外链 · 阶段产出",
-              "mediaTypes": ["metrics", "text", "link"],
+              "mediaTypes": [
+                "metrics",
+                "text",
+                "link"
+              ],
               "blocks": [
                 {
                   "type": "metrics",
                   "items": [
-                    { "label": "可玩原型", "value": "4 个", "accent": true },
-                    { "label": "设计方案", "value": "6 份" },
-                    { "label": "连续推进", "value": "23 天" }
+                    {
+                      "label": "可玩原型",
+                      "value": "4 个",
+                      "accent": true
+                    },
+                    {
+                      "label": "设计方案",
+                      "value": "6 份"
+                    },
+                    {
+                      "label": "连续推进",
+                      "value": "23 天"
+                    }
                   ]
                 },
                 {
@@ -292,14 +360,15 @@
                 }
               ]
             }
-          ]
+          ],
+          "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAADQBQCdASoYACAAPu1kqk2ppaQiMAgBMB2JZwDM2HJxSWSjR9bLZB72LahgjTg/Ecip0ROreAAAAP6xYTexYhH8GqxyzddKdbsgZaIxk4cYFmikswCR3u2Q/eDjwo168LypoeZHIWTnffL+uodpZkrRT7EWSwbtYuA1cFw9KdCiui27Of0fnIw4Bi1H/NV1McHcRi4dau/m+p9O7j6PGo5WcroX3CknUr0yfb8AAAA="
         },
         {
           "id": "p3",
           "pageNumber": 3,
           "act": "转 · 上1下2",
           "title": "云端与人间、微小耗电与自我觉察",
-          "image": "assets/vol-017/p3.png",
+          "image": "assets/vol-017/p3.webp",
           "hotspots": [
             {
               "id": "p3-dumplings",
@@ -309,12 +378,22 @@
               "h": 11,
               "label": "云端写码，人间包饺子",
               "kicker": "日记 · 脱敏节选",
-              "mediaTypes": ["image", "text", "quote"],
+              "mediaTypes": [
+                "image",
+                "text",
+                "quote"
+              ],
               "blocks": [
                 {
                   "type": "image",
                   "src": "",
-                  "crop": { "pageId": "p3", "x": 50.5, "y": 37.5, "w": 28, "h": 11 },
+                  "crop": {
+                    "pageId": "p3",
+                    "x": 50.5,
+                    "y": 37.5,
+                    "w": 28,
+                    "h": 11
+                  },
                   "caption": "一盘刚出锅的饺子与两颗橙子 · 物理世界的锚点"
                 },
                 {
@@ -336,7 +415,10 @@
               "h": 10.5,
               "label": "洗牙与风控的微小耗电",
               "kicker": "心智带宽 · 脱敏记录",
-              "mediaTypes": ["text", "quote"],
+              "mediaTypes": [
+                "text",
+                "quote"
+              ],
               "blocks": [
                 {
                   "type": "text",
@@ -357,7 +439,10 @@
               "h": 11,
               "label": "窗外飘走的聚会门票",
               "kicker": "自省 · 真实在场",
-              "mediaTypes": ["text", "checklist"],
+              "mediaTypes": [
+                "text",
+                "checklist"
+              ],
               "blocks": [
                 {
                   "type": "text",
@@ -373,14 +458,15 @@
                 }
               ]
             }
-          ]
+          ],
+          "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBACdASoYACAAPu1qr1CppaQiqAqpMB2JZwDLpDTval+JO7xC27Y+xbLSN5iNeAD+88jrVOv+82Pm21CKhIQ3kah+O5rnjUTmr7zAbgu4t8QWUjSkCF/ywu2lmoLjivizeBtAN6+OMCREEIvISuPXNDvPWOhYwvC3r3vdNUX/berXLttUEVa+mecx2eO627EhXzxErIAAAA=="
         },
         {
           "id": "p4",
           "pageNumber": 4,
           "act": "合 · 本期结账",
           "title": "23/23 全勤结账与三枚勋章",
-          "image": "assets/vol-017/p4.png",
+          "image": "assets/vol-017/p4.webp",
           "hotspots": [
             {
               "id": "p4-flag",
@@ -390,14 +476,27 @@
               "h": 13.5,
               "label": "23 / 23 全勤小红旗",
               "kicker": "数据 · 日常节律",
-              "mediaTypes": ["metrics", "text"],
+              "mediaTypes": [
+                "metrics",
+                "text"
+              ],
               "blocks": [
                 {
                   "type": "metrics",
                   "items": [
-                    { "label": "连续记录", "value": "23 / 23 天", "accent": true },
-                    { "label": "中断次数", "value": "0 次" },
-                    { "label": "复盘完成度", "value": "100%" }
+                    {
+                      "label": "连续记录",
+                      "value": "23 / 23 天",
+                      "accent": true
+                    },
+                    {
+                      "label": "中断次数",
+                      "value": "0 次"
+                    },
+                    {
+                      "label": "复盘完成度",
+                      "value": "100%"
+                    }
                   ]
                 },
                 {
@@ -414,13 +513,23 @@
               "h": 21.5,
               "label": "本期能量收支账单",
               "kicker": "复盘 · 充放电比例",
-              "mediaTypes": ["metrics", "text"],
+              "mediaTypes": [
+                "metrics",
+                "text"
+              ],
               "blocks": [
                 {
                   "type": "metrics",
                   "items": [
-                    { "label": "跳舞造物充电", "value": "94%", "accent": true },
-                    { "label": "琐事风控耗电", "value": "46%" }
+                    {
+                      "label": "跳舞造物充电",
+                      "value": "94%",
+                      "accent": true
+                    },
+                    {
+                      "label": "琐事风控耗电",
+                      "value": "46%"
+                    }
                   ]
                 },
                 {
@@ -437,7 +546,10 @@
               "h": 21.5,
               "label": "本期三枚人格勋章",
               "kicker": "画像 · 本期关键词",
-              "mediaTypes": ["checklist", "quote"],
+              "mediaTypes": [
+                "checklist",
+                "quote"
+              ],
               "blocks": [
                 {
                   "type": "checklist",
@@ -455,7 +567,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBQCdASoYACAAPu1qqE8ppiOiMBgIATAdiWcAxNg1f2bDujg+7/OUEhc5RSwz4wMAAP7t6q2JJ+s7GkDTvm91P9jjy4pn1cZp0qnYyBKIPCbnasuqwlce8uuzwy6r3qo9bG4shp6KM/rpt9tC9maLibXJLSPE+Z6RDKto0WBsa6utsk8+7gEugAA="
         }
       ]
     }
