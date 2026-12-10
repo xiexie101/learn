@@ -1,0 +1,3524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>柿子周报微刊 · VOL.017 造物狂飙</title>
+  <style>
+    :root {
+      --desk-bg: #EAE3D5;
+      --desk-bg-deep: #DDD4C3;
+      --paper: #F8F4EC;
+      --paper-warm: #F3ECE0;
+      --ink: #1C1917;
+      --ink-soft: #44403C;
+      --ink-muted: #78716C;
+      --ink-faint: rgba(28, 25, 23, 0.14);
+      --accent: #E86A33;
+      --accent-hover: #D05520;
+      --accent-soft: rgba(232, 106, 51, 0.13);
+      --accent-glow: rgba(232, 106, 51, 0.28);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --ink-shadow: 2px 2px 0 var(--ink);
+      --ink-shadow-lg: 4px 4px 0 var(--ink);
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      --page-w: min(calc((100vw - 150px) / 2), calc((100vh - 188px) * 0.75), 460px);
+      --page-h: calc(var(--page-w) * 4 / 3);
+      --flip-duration: 760ms;
+      --flip-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--desk-bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Warm drafting desk backdrop + subtle procedural Risograph paper grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 42%, rgba(255, 252, 245, 0.58) 0%, rgba(234, 227, 213, 0.15) 62%, rgba(196, 184, 165, 0.42) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+    }
+
+    /* App Shell */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+    }
+
+    /* Top Bar */
+    .topbar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 22px;
+      z-index: 50;
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--paper);
+      border: 1.6px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px 6px 9px;
+      box-shadow: var(--ink-shadow);
+      cursor: pointer;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+    }
+
+    .brand-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .brand-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .brand-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .center-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(248, 244, 236, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1.4px solid rgba(28, 25, 23, 0.22);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    .status-vol {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .status-sep {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+    }
+
+    .status-title {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: var(--ink-shadow);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease, color 140ms ease;
+    }
+
+    .tool-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .tool-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .tool-btn.is-active {
+      background: var(--accent);
+      color: #FFFDF9;
+      border-color: var(--ink);
+    }
+
+    .tool-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .count-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(28, 25, 23, 0.08);
+    }
+
+    .tool-btn.is-active .count-pill {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFDF9;
+    }
+
+    /* Main Stage Views */
+    .view-container {
+      position: relative;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .view-panel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 260ms ease, transform 280ms ease;
+    }
+
+    .view-panel.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* ==================== READER STAGE ==================== */
+    .reader-stage {
+      flex: 1 1 auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 56px 12px;
+      min-height: 0;
+    }
+
+    /* Floating Side Navigation Arrows */
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 1.6px solid var(--ink);
+      box-shadow: var(--ink-shadow);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 45;
+      transition: transform 150ms ease, box-shadow 150ms ease, opacity 200ms ease, background 150ms ease;
+    }
+
+    .nav-arrow.prev { left: 18px; }
+    .nav-arrow.next { right: 18px; }
+
+    .nav-arrow:hover:not(:disabled) {
+      background: var(--accent);
+      color: #FFFDF9;
+      transform: translateY(calc(-50% - 1px));
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .nav-arrow:disabled {
+      opacity: 0.26;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .nav-arrow svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* 3D Spread Book Container */
+    .book-scene {
+      position: relative;
+      perspective: 2400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: calc(var(--page-w) * 2);
+      height: var(--page-h);
+    }
+
+    .book {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform var(--flip-duration) var(--flip-ease);
+    }
+
+    /* Closed front cover sits dead center */
+    .book.is-closed-front {
+      transform: translateX(-25%);
+    }
+
+    /* Ambient Desk Shadow under book */
+    .book-shadow {
+      position: absolute;
+      bottom: -14px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(28, 25, 23, 0.26) 0%, rgba(28, 25, 23, 0.08) 55%, transparent 78%);
+      filter: blur(6px);
+      pointer-events: none;
+      transition: left var(--flip-duration) var(--flip-ease), width var(--flip-duration) var(--flip-ease);
+      left: 2%;
+      width: 96%;
+    }
+
+    .book.is-closed-front .book-shadow {
+      left: 51%;
+      width: 48%;
+    }
+
+    /* Hardcover Right Base (Colophon / Back Cover) */
+    .book-base-right {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 50%;
+      height: 100%;
+      background: var(--paper);
+      border: 1.6px solid var(--ink);
+      border-left: 1px solid rgba(28, 25, 23, 0.25);
+      border-radius: 2px 12px 12px 2px;
+      box-shadow:
+        4px 4px 0 rgba(28, 25, 23, 0.12),
+        10px 14px 28px rgba(28, 25, 23, 0.14);
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    /* Subtle tactile paper stack on right edge */
+    .book-base-right::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 0;
+      bottom: 3px;
+      width: 4px;
+      background: repeating-linear-gradient(
+        to right,
+        rgba(28, 25, 23, 0.09) 0px,
+        rgba(28, 25, 23, 0.09) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+      pointer-events: none;
+    }
+
+    /* 3D Flippable Sheets */
+    .sheet {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 50%;
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform var(--flip-duration) var(--flip-ease);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .sheet.is-flipped {
+      transform: rotateY(-180deg);
+    }
+
+    .sheet.is-flipping {
+      z-index: 40 !important;
+    }
+
+    .sheet-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--paper);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .sheet-face.is-interactive {
+      pointer-events: auto;
+    }
+
+    .sheet-front {
+      border: 1.6px solid var(--ink);
+      border-left: 1px solid rgba(28, 25, 23, 0.28);
+      border-radius: 2px 12px 12px 2px;
+      box-shadow:
+        3px 3px 0 rgba(28, 25, 23, 0.1),
+        8px 12px 24px rgba(28, 25, 23, 0.12);
+    }
+
+    .sheet-back {
+      transform: rotateY(180deg);
+      border: 1.6px solid var(--ink);
+      border-right: 1px solid rgba(28, 25, 23, 0.28);
+      border-radius: 12px 2px 2px 12px;
+      box-shadow:
+        -3px 3px 0 rgba(28, 25, 23, 0.08),
+        -8px 12px 24px rgba(28, 25, 23, 0.12);
+    }
+
+    /* Realistic Book Spine Shadow & Paper Bend Sheen */
+    .spine-shadow-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        rgba(28, 25, 23, 0.18) 0%,
+        rgba(28, 25, 23, 0.06) 4.5%,
+        rgba(255, 255, 255, 0.22) 9%,
+        transparent 18%
+      );
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .spine-shadow-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to left,
+        rgba(28, 25, 23, 0.18) 0%,
+        rgba(28, 25, 23, 0.06) 4.5%,
+        rgba(255, 255, 255, 0.2) 9%,
+        transparent 18%
+      );
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Closed cover spine groove */
+    .book.is-closed-front .sheet[data-sheet="0"] .spine-shadow-right {
+      background: linear-gradient(
+        to right,
+        rgba(28, 25, 23, 0.22) 0%,
+        rgba(28, 25, 23, 0.05) 3.5%,
+        rgba(255, 255, 255, 0.35) 5.5%,
+        transparent 10%
+      );
+    }
+
+    /* Page Art + Hotspot Coordinate Frame */
+    .page-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .page-art {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Click-edge turn zones (subtle, underneath hotspots) */
+    .page-turn-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 14%;
+      z-index: 5;
+      cursor: pointer;
+    }
+    .page-turn-zone.left { left: 0; }
+    .page-turn-zone.right { right: 0; }
+
+    /* ==================== HOTSPOTS (Click-Only, Zero Hover Clutter) ==================== */
+    .hotspots-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+    }
+
+    .hotspot-btn {
+      position: absolute;
+      background: transparent;
+      border: 1.5px dashed transparent;
+      border-radius: 12px;
+      cursor: pointer;
+      padding: 0;
+      transition: background 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+    }
+
+    /* Pure click mode: hover triggers ONLY a gentle warm Persimmon glow, zero text tooltip occlusion */
+    .hotspot-btn:hover {
+      background: radial-gradient(circle at center, rgba(232, 106, 51, 0.14) 0%, rgba(232, 106, 51, 0.04) 72%, transparent 100%);
+      border-color: rgba(232, 106, 51, 0.72);
+      box-shadow: 0 0 0 3px rgba(232, 106, 51, 0.12);
+    }
+
+    .hotspot-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Subtle breathing Persimmon dot */
+    .hotspot-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 13px;
+      height: 13px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--paper);
+      box-shadow: 0 1px 4px rgba(28, 25, 23, 0.35);
+      pointer-events: none;
+      transition: transform 200ms ease, opacity 220ms ease, background 200ms ease;
+    }
+
+    .hotspot-dot::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      opacity: 0;
+      animation: persimmonPulse 2.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .hotspot-btn:hover .hotspot-dot {
+      transform: translate(-50%, -50%) scale(1.22);
+    }
+
+    /* Discovered state: calm ink-ring checkmark dot */
+    .hotspot-btn.is-discovered .hotspot-dot {
+      background: var(--ink);
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hotspot-btn.is-discovered .hotspot-dot::after {
+      animation: none;
+      opacity: 0;
+    }
+
+    .hotspot-btn.is-discovered .hotspot-dot::before {
+      content: "";
+      width: 6px;
+      height: 3.5px;
+      border-left: 1.8px solid var(--paper);
+      border-bottom: 1.8px solid var(--paper);
+      transform: rotate(-45deg) translate(0.5px, -0.5px);
+    }
+
+    body.hints-hidden .hotspot-dot {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    body.hints-hidden .hotspot-btn:hover .hotspot-dot {
+      opacity: 0.9;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Authoring / Debug Mode Overlays */
+    body.studio-mode .hotspot-btn {
+      border: 1.5px dashed var(--accent);
+      background: rgba(232, 106, 51, 0.14);
+    }
+
+    body.studio-mode .hotspot-btn::after {
+      content: attr(data-studio-tag);
+      position: absolute;
+      top: -19px;
+      left: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 10px;
+      font-family: var(--font-mono);
+      padding: 2px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .studio-draw-layer {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      cursor: crosshair;
+    }
+
+    body.studio-mode .studio-draw-layer {
+      display: block;
+    }
+
+    .studio-marquee {
+      position: absolute;
+      border: 2px solid var(--accent);
+      background: rgba(232, 106, 51, 0.22);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    @keyframes persimmonPulse {
+      0% { transform: scale(0.85); opacity: 0.85; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    /* ==================== BESPOKE COLOPHON BACK COVER ==================== */
+    .colophon-page {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 7% 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .colophon-header {
+      border-bottom: 1.6px solid var(--ink);
+      padding-bottom: 10px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+    }
+
+    .colophon-badge {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .colophon-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 0;
+      min-height: 0;
+    }
+
+    .colophon-title {
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .colophon-motto {
+      font-size: 13px;
+      color: var(--ink-soft);
+      border-left: 3px solid var(--accent);
+      padding-left: 10px;
+      line-height: 1.55;
+    }
+
+    .atlas-card {
+      background: var(--paper-warm);
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .atlas-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .atlas-bar {
+      height: 8px;
+      background: rgba(28, 25, 23, 0.08);
+      border: 1.2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .atlas-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 360ms ease;
+    }
+
+    .atlas-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 122px;
+      overflow-y: auto;
+    }
+
+    .atlas-chip {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1.2px solid rgba(28, 25, 23, 0.28);
+      background: var(--paper);
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .atlas-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .atlas-chip.is-found {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .colophon-actions {
+      display: flex;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1.4px dashed rgba(28, 25, 23, 0.28);
+    }
+
+    .colophon-btn {
+      flex: 1;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      box-shadow: var(--ink-shadow);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+    }
+
+    .colophon-btn.primary {
+      background: var(--accent);
+      color: #FFFDF9;
+    }
+
+    .colophon-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    /* ==================== MOBILE SINGLE-PAGE READER ==================== */
+    .mobile-book {
+      display: none;
+      position: relative;
+      width: var(--page-w);
+      height: var(--page-h);
+      perspective: 1800px;
+    }
+
+    .mobile-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 1.6px solid var(--ink);
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow:
+        4px 4px 0 rgba(28, 25, 23, 0.14),
+        0 16px 36px rgba(28, 25, 23, 0.16);
+      overflow: hidden;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+    }
+
+    .mobile-card.flip-out-left {
+      transform: rotateY(-18deg) translateX(-24px);
+      opacity: 0.2;
+    }
+
+    .mobile-card.flip-out-right {
+      transform: rotateY(18deg) translateX(24px);
+      opacity: 0.2;
+    }
+
+    /* Bottom Dock */
+    .reader-dock {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 6px 20px 16px;
+      z-index: 40;
+    }
+
+    .spread-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: var(--ink-shadow);
+    }
+
+    .spread-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 160ms ease, color 160ms ease;
+    }
+
+    .spread-tab:hover {
+      color: var(--ink);
+    }
+
+    .spread-tab.is-active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .dock-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border: 1px solid rgba(28, 25, 23, 0.3);
+      border-radius: 4px;
+      background: rgba(248, 244, 236, 0.8);
+      color: var(--ink-soft);
+    }
+
+    /* ==================== BOOKSHELF VIEW ==================== */
+    .shelf-scroll {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 16px 28px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .shelf-inner {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .shelf-hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 1.6px solid rgba(28, 25, 23, 0.22);
+      padding-bottom: 16px;
+    }
+
+    .shelf-hero h1 {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .shelf-hero p {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 28px;
+      align-items: end;
+    }
+
+    .book-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      perspective: 1200px;
+    }
+
+    .book-card-cover-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 4px 12px 12px 4px;
+      border: 1.8px solid var(--ink);
+      background: var(--paper);
+      overflow: hidden;
+      box-shadow:
+        -6px 0 0 #D8CEBD,
+        -7px 0 0 var(--ink),
+        6px 10px 22px rgba(28, 25, 23, 0.16);
+      transform-origin: left center;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+    }
+
+    .book-card:hover .book-card-cover-wrap {
+      transform: rotateY(-10deg) translateY(-6px);
+      box-shadow:
+        -8px 2px 0 #D8CEBD,
+        -9px 2px 0 var(--ink),
+        14px 18px 30px rgba(28, 25, 23, 0.22);
+    }
+
+    .book-card-cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .book-card-spine {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 14px;
+      background: linear-gradient(to right, rgba(28, 25, 23, 0.2), rgba(255, 255, 255, 0.28) 55%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .book-card-egg-pill {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1.4px solid var(--paper);
+    }
+
+    .book-card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .book-card-vol {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .book-card-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .book-card-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Ghost Add-New-Issue Card */
+    .shelf-add-card {
+      aspect-ratio: 3 / 4;
+      border: 2px dashed rgba(28, 25, 23, 0.34);
+      border-radius: 14px;
+      background: rgba(248, 244, 236, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 18px;
+      gap: 12px;
+      color: var(--ink-soft);
+      transition: border-color 180ms ease, background 180ms ease;
+    }
+
+    .shelf-add-card:hover {
+      border-color: var(--accent);
+      background: rgba(248, 244, 236, 0.85);
+    }
+
+    .shelf-add-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.6px solid var(--ink);
+      background: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      box-shadow: var(--ink-shadow);
+    }
+
+    .shelf-add-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .shelf-add-card p {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    /* ==================== RICH-MEDIA DETAIL DRAWER ==================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.32);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 80;
+      transition: opacity 240ms ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .detail-drawer {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      bottom: 16px;
+      width: min(440px, calc(100vw - 32px));
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 6px 8px 0 rgba(28, 25, 23, 0.16), 0 24px 48px rgba(28, 25, 23, 0.22);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateX(calc(100% + 28px));
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .detail-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 18px 20px 14px;
+      border-bottom: 1.5px solid rgba(28, 25, 23, 0.14);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--paper-warm);
+    }
+
+    .drawer-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .drawer-title {
+      margin-top: 4px;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .drawer-media-tags {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .media-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1.2px solid rgba(28, 25, 23, 0.26);
+      background: var(--paper);
+      color: var(--ink-soft);
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      box-shadow: var(--ink-shadow);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 120ms ease, background 120ms ease;
+    }
+
+    .close-btn:hover {
+      background: var(--accent);
+      color: #FFFDF9;
+    }
+
+    .drawer-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      user-select: text;
+    }
+
+    /* Rich Media Block Styles */
+    .block-text {
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--ink-soft);
+    }
+
+    .block-quote {
+      background: var(--paper-warm);
+      border: 1.4px solid rgba(28, 25, 23, 0.16);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .block-quote p {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+
+    .block-quote cite {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .block-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 10px;
+    }
+
+    .metric-tile {
+      background: var(--paper-warm);
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .metric-tile.is-accent .metric-val {
+      color: var(--accent);
+    }
+
+    .metric-label {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .block-image-card {
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--paper-warm);
+    }
+
+    .block-image-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      cursor: zoom-in;
+      background: var(--paper);
+    }
+
+    .block-image-stage img,
+    .block-image-stage canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .zoom-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(28, 25, 23, 0.82);
+      color: var(--paper);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .block-caption {
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      border-top: 1px solid rgba(28, 25, 23, 0.12);
+    }
+
+    /* Video Block (Native MP4, Iframe Embed, or Playable Canvas Motion Demo) */
+    .block-video-card {
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1C1917;
+      color: var(--paper);
+    }
+
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #1C1917;
+    }
+
+    .video-stage video,
+    .video-stage iframe,
+    .video-stage canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: none;
+    }
+
+    .demo-video-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: #292524;
+      font-size: 12px;
+    }
+
+    .demo-play-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #FFFDF9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .demo-progress {
+      flex: 1;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .demo-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+    }
+
+    .demo-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #D6D3D1;
+    }
+
+    .video-caption {
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #D6D3D1;
+      background: #1C1917;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Checklist Block */
+    .block-checklist {
+      background: var(--paper-warm);
+      border: 1.4px solid rgba(28, 25, 23, 0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .block-checklist h4 {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .block-checklist ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .block-checklist li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .block-checklist li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* External Links Block */
+    .block-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ext-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.6px solid var(--ink);
+      background: var(--paper);
+      box-shadow: var(--ink-shadow);
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+    }
+
+    .ext-link-btn.is-primary {
+      background: var(--accent);
+      color: #FFFDF9;
+    }
+
+    .ext-link-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .ext-link-title {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .ext-link-meta {
+      margin-top: 2px;
+      font-size: 11.5px;
+      opacity: 0.78;
+    }
+
+    .drawer-foot {
+      padding: 12px 18px;
+      border-top: 1.5px solid rgba(28, 25, 23, 0.14);
+      background: var(--paper-warm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-nav-btn {
+      border: 1.4px solid var(--ink);
+      background: var(--paper);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    .drawer-nav-btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* ==================== HOTSPOT STUDIO PANEL ==================== */
+    .studio-panel {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      width: min(360px, calc(100vw - 36px));
+      max-height: calc(100vh - 96px);
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: var(--ink-shadow-lg);
+      z-index: 95;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    body.studio-mode .studio-panel {
+      display: flex;
+    }
+
+    .studio-head {
+      padding: 12px 14px;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .studio-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .studio-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .studio-field label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .studio-field input,
+    .studio-field textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1.4px solid rgba(28, 25, 23, 0.3);
+      background: #FFFDF9;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .studio-field textarea {
+      min-height: 58px;
+      resize: vertical;
+    }
+
+    .studio-coords {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 6px 8px;
+      background: var(--paper-warm);
+      border-radius: 8px;
+      border: 1px solid rgba(28, 25, 23, 0.18);
+    }
+
+    .studio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .studio-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1.4px solid var(--ink);
+      background: var(--paper);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .studio-btn.primary {
+      background: var(--accent);
+      color: #FFFDF9;
+    }
+
+    /* Image Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 18, 16, 0.86);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      border: 2px solid var(--paper);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    /* In-page Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 140;
+      box-shadow: 0 10px 24px rgba(28, 25, 23, 0.24);
+      transition: opacity 200ms ease, transform 220ms ease;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Responsive Breakpoint: Switch smoothly to Single-Page Book under 860px */
+    @media (max-width: 860px) {
+      :root {
+        --page-w: min(calc(100vw - 32px), calc((100vh - 178px) * 0.75), 450px);
+        --page-h: calc(var(--page-w) * 4 / 3);
+      }
+
+      .topbar {
+        padding: 10px 14px;
+      }
+
+      .center-status,
+      .dock-hint,
+      .tool-btn .btn-label {
+        display: none;
+      }
+
+      .tool-btn {
+        padding: 0 10px;
+      }
+
+      .reader-stage {
+        padding: 4px 16px 8px;
+      }
+
+      .book-scene {
+        display: none;
+      }
+
+      .mobile-book {
+        display: block;
+      }
+
+      .nav-arrow.prev { left: 8px; width: 38px; height: 38px; }
+      .nav-arrow.next { right: 8px; width: 38px; height: 38px; }
+
+      .detail-drawer {
+        top: auto;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        width: auto;
+        max-height: 78vh;
+        transform: translateY(calc(100% + 24px));
+      }
+
+      .detail-drawer.is-open {
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="brand-btn" id="btn-brand" type="button" title="返回个人漫画书架">
+        <svg class="brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="18" r="10.5" fill="#E86A33" stroke="#1C1917" stroke-width="2.2"/>
+          <path d="M11 10.5C12.5 8 15 8.5 16 10.5C17 8.5 19.5 8 21 10.5C19 11.5 17.5 11.5 16 10.8C14.5 11.5 13 11.5 11 10.5Z" fill="#1C1917"/>
+          <path d="M16 6V10" stroke="#1C1917" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M11.5 16.5C12.2 14.8 13.8 13.8 15.6 13.8" stroke="#FFFDF9" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span id="brand-name">柿子周报微刊</span>
+      </button>
+
+      <div class="center-status" id="center-status">
+        <span class="status-vol" id="status-vol">VOL.017</span>
+        <span class="status-sep"></span>
+        <span class="status-title" id="status-title">造物狂飙</span>
+        <span class="status-sep"></span>
+        <span id="status-page">封面</span>
+      </div>
+
+      <div class="toolbar-actions">
+        <button class="tool-btn is-active" id="btn-hints" type="button" title="显示或隐藏彩蛋提示点 (E)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg>
+          <span class="btn-label">彩蛋</span>
+          <span class="count-pill" id="egg-counter">0/14</span>
+        </button>
+
+        <button class="tool-btn is-active" id="btn-sound" type="button" title="开关翻页纸张音效 (M)">
+          <svg id="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span class="btn-label">音效</span>
+        </button>
+
+        <button class="tool-btn" id="btn-studio" type="button" title="可视化热区标定模式 (H)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="2.5"/></svg>
+          <span class="btn-label">标定</span>
+        </button>
+
+        <button class="tool-btn" id="btn-shelf-toggle" type="button" title="切换个人漫画书架">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="btn-label" id="shelf-toggle-label">书架</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main View Switcher -->
+    <main class="view-container">
+      <!-- 1. 3D FLIPBOOK READER VIEW -->
+      <section class="view-panel is-visible" id="view-reader" aria-label="3D 翻页小书阅读器">
+        <div class="reader-stage">
+          <button class="nav-arrow prev" id="btn-prev" type="button" aria-label="上一页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+
+          <!-- Desktop 3D Double-Page Hardcover Spread -->
+          <div class="book-scene" id="book-scene">
+            <div class="book is-closed-front" id="book">
+              <div class="book-shadow"></div>
+              <div class="book-base-right" id="book-colophon"></div>
+              <!-- Sheets injected dynamically -->
+            </div>
+          </div>
+
+          <!-- Mobile Single-Page Card Flipbook -->
+          <div class="mobile-book" id="mobile-book">
+            <div class="mobile-card" id="mobile-card"></div>
+          </div>
+
+          <button class="nav-arrow next" id="btn-next" type="button" aria-label="下一页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <footer class="reader-dock">
+          <div class="spread-tabs" id="spread-tabs"></div>
+          <span class="dock-hint">
+            <span class="kbd">←</span><span class="kbd">→</span> 翻页 · 点击画中道具展开彩蛋
+          </span>
+        </footer>
+      </section>
+
+      <!-- 2. BOOKSHELF VIEW -->
+      <section class="view-panel" id="view-shelf" aria-label="个人漫画书架">
+        <div class="shelf-scroll">
+          <div class="shelf-inner">
+            <div class="shelf-hero">
+              <div>
+                <h1 id="shelf-title">柿子周报微刊</h1>
+                <p id="shelf-subtitle">把日常造物、律动与心智切片装订成可翻阅的纸本小书</p>
+              </div>
+              <label class="tool-btn" style="cursor:pointer;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>导入 issues.json</span>
+                <input type="file" id="input-import-json" accept=".json,application/json" style="display:none;" />
+              </label>
+            </div>
+            <div class="shelf-grid" id="shelf-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Rich-Media Hotspot Detail Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="detail-drawer" id="detail-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-kicker" id="drawer-kicker"></div>
+        <h2 class="drawer-title" id="drawer-title"></h2>
+        <div class="drawer-media-tags" id="drawer-media-tags"></div>
+      </div>
+      <button class="close-btn" id="btn-drawer-close" type="button" aria-label="关闭彩蛋详情">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-foot">
+      <button class="drawer-nav-btn" id="btn-egg-prev" type="button">← 上一个彩蛋</button>
+      <span style="font-size:12px;color:var(--ink-muted);font-family:var(--font-mono);" id="drawer-index">1 / 14</span>
+      <button class="drawer-nav-btn" id="btn-egg-next" type="button">下一个彩蛋 →</button>
+    </div>
+  </aside>
+
+  <!-- Visual Hotspot Studio Panel (Toggle with H key or 标定 button) -->
+  <aside class="studio-panel" id="studio-panel" aria-label="热区标定器">
+    <div class="studio-head">
+      <span>热区标定器 · 在画布拖拽画框</span>
+      <button type="button" id="btn-studio-close" style="background:none;border:none;color:var(--paper);cursor:pointer;font-weight:700;">退出</button>
+    </div>
+    <div class="studio-body">
+      <div class="studio-coords" id="studio-coords">提示：在任意漫画页按住拖拽可新建热区，或点击已有热区修改</div>
+      <div class="studio-field">
+        <label>道具标题 (label)</label>
+        <input id="st-label" type="text" placeholder="如：复古录音机" />
+      </div>
+      <div class="studio-field">
+        <label>分类角标 (kicker)</label>
+        <input id="st-kicker" type="text" placeholder="如：视频 · 律动切片" />
+      </div>
+      <div class="studio-field">
+        <label>正文内容 (text)</label>
+        <textarea id="st-text" placeholder="输入彩蛋纯文本说明..."></textarea>
+      </div>
+      <div class="studio-field">
+        <label>图片地址 (可选 image src)</label>
+        <input id="st-img" type="text" placeholder="assets/vol-017/photo.jpg" />
+      </div>
+      <div class="studio-field">
+        <label>视频地址 (可选 video src / MP4)</label>
+        <input id="st-video" type="text" placeholder="assets/vol-017/clip.mp4" />
+      </div>
+      <div class="studio-field">
+        <label>外部作品链接 (可选 URL)</label>
+        <input id="st-url" type="text" placeholder="https://..." />
+      </div>
+      <div class="studio-actions">
+        <button class="studio-btn primary" id="btn-st-save" type="button">保存热区</button>
+        <button class="studio-btn" id="btn-st-copy" type="button">复制本页 JSON</button>
+        <button class="studio-btn" id="btn-st-export" type="button">导出 issues.json</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Image Zoom Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <img id="lightbox-img" alt="放大预览" />
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ==================== DEFAULT EMBEDDED DATA (file:// & Preview Fallback) ==================== */
+    const DEFAULT_ZINE_DATA = {
+      schemaVersion: "1.0.0",
+      bookshelf: {
+        title: "柿子周报微刊",
+        subtitle: "把日常造物、律动与心智切片装订成可翻阅的纸本小书",
+        author: "柿子君"
+      },
+      issues: [
+        {
+          id: "vol-017",
+          vol: "VOL.017",
+          title: "造物狂飙",
+          subtitle: "把热爱做成可玩产品 · 当律动撞上代码脑洞",
+          dateRange: "2026.11.16–12.08",
+          cover: "assets/vol-017/p1.png",
+          accent: "#E86A33",
+          tags: ["体感街机", "防呆设计", "造物复盘", "23/23全勤"],
+          summary: "23 天高能造物切片：从把街舞练习改造成体感街机，到用精准词汇驯服代码混沌，再在云端写码与人间包饺子之间寻找微小的物理确定性。",
+          colophon: {
+            motto: "在有限处创造表达，生活别忘即兴",
+            edition: "第 17 期 · 四幕手绘 Risograph 微刊",
+            note: "所有外部作品链接与多媒体素材均可在 issues.json 中一键替换为真实地址。"
+          },
+          pages: [
+            {
+              id: "p1",
+              pageNumber: 1,
+              act: "起 · 封面",
+              title: "造物狂飙：当律动撞上代码脑洞",
+              image: "assets/vol-017/p1.png",
+              hotspots: [
+                {
+                  id: "p1-title",
+                  x: 22, y: 11.5, w: 63, h: 17,
+                  label: "VOL.017 本期总览",
+                  kicker: "卷首语 · 2026.11.16–12.08",
+                  mediaTypes: ["text", "metrics"],
+                  blocks: [
+                    {
+                      type: "text",
+                      body: "这一期横跨 23 天，主题只有一个：把「觉得好玩」的瞬间立刻做成能摸、能玩、能跑起来的小产品。从体感街舞游戏到防烂尾手作工坊，代码与手工在桌面上奇妙地汇流了。"
+                    },
+                    {
+                      type: "metrics",
+                      items: [
+                        { label: "跨度天数", value: "23 天", accent: true },
+                        { label: "节律打卡", value: "23 / 23" },
+                        { label: "核心切片", value: "4 幕 · 14 彩蛋" }
+                      ]
+                    },
+                    {
+                      type: "quote",
+                      text: "把热爱做成可玩产品，而不是停留在收藏夹里的灵感截图。",
+                      cite: "VOL.017 卷首笔记"
+                    }
+                  ]
+                },
+                {
+                  id: "p1-boombox",
+                  x: 11, y: 60.5, w: 24, h: 17.5,
+                  label: "复古录音机与律动歌单",
+                  kicker: "视频 · 律动切片",
+                  mediaTypes: ["video", "text", "link"],
+                  blocks: [
+                    {
+                      type: "text",
+                      body: "街舞训练与写代码其实共享同一种底层快乐——在固定节拍（BPM / 架构约束）里玩出即兴切分。点击下方播放器预览律动节拍动效，或在 issues.json 中填入你的练舞短视频路径。"
+                    },
+                    {
+                      type: "video",
+                      src: "",
+                      demoPreset: "boombox",
+                      title: "96 BPM Hip-Hop Groove 律动节拍演示",
+                      duration: "00:12",
+                      caption: "示例动态演示（在 issues.json 填入 src: \"assets/vol-017/dance.mp4\" 即可播放本地实拍视频）"
+                    },
+                    {
+                      type: "links",
+                      items: [
+                        {
+                          label: "打开 Hip-Hop 训练复盘看板",
+                          url: "https://example.com/hiphop-board",
+                          meta: "外部作品链接 · 可在 issues.json 替换",
+                          primary: true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  id: "p1-laptop",
+                  x: 63, y: 39.5, w: 27, h: 23.5,
+                  label: "代码窗与造物工作台",
+                  kicker: "外链 · 开源实验",
+                  mediaTypes: ["image", "text", "link"],
+                  blocks: [
+                    {
+                      type: "image",
+                      src: "",
+                      crop: { pageId: "p1", x: 63, y: 39.5, w: 27, h: 23.5 },
+                      caption: "画面局部放大 · 点击可全屏查看（可在 issues.json 替换为真实产品截图）"
+                    },
+                    {
+                      type: "text",
+                      body: "本期把多个零散点子收束成了轻量化单页工具：坚持零重型依赖、打开即玩、把复杂度藏在背后，只把爽感留给第一次点开的人。"
+                    },
+                    {
+                      type: "links",
+                      items: [
+                        {
+                          label: "访问个人造物实验仓库",
+                          url: "https://github.com/example/maker-lab",
+                          meta: "GitHub · 代码与在线 Demo",
+                          primary: true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  id: "p1-craft",
+                  x: 62.5, y: 62.5, w: 28, h: 17,
+                  label: "毛线球与折纸鹤",
+                  kicker: "图文 · 线下手作",
+                  mediaTypes: ["text", "quote"],
+                  blocks: [
+                    {
+                      type: "text",
+                      body: "在长时间屏幕工作之后，触碰毛线、纸张与折痕带来了极佳的感官复位。这一期系统梳理了「为什么成年人学手作容易半途而废」，并反推出一套防烂尾结构。"
+                    },
+                    {
+                      type: "quote",
+                      text: "好的手作教程不是炫技，而是把第一次正反馈压缩到 15 分钟以内。",
+                      cite: "零挫败手作笔记"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "p2",
+              pageNumber: 2,
+              act: "承 · 2×2 四格",
+              title: "造物狂飙的四个高光切面",
+              image: "assets/vol-017/p2.png",
+              hotspots: [
+                {
+                  id: "p2-beatfreeze",
+                  x: 6.5, y: 29, w: 21.5, h: 13,
+                  label: "街舞变体感街机 · BeatFreeze",
+                  kicker: "视频 + 外链 · 互动游戏",
+                  mediaTypes: ["video", "text", "link"],
+                  blocks: [
+                    {
+                      type: "text",
+                      body: "把日常练舞时最枯燥的「卡点定格（Freeze）」训练，改造成了打开摄像头就能玩的浏览器体感街机：音乐停顿瞬间锁定骨骼姿态，实时打分并生成剪影海报。"
+                    },
+                    {
+                      type: "video",
+                      src: "",
+                      demoPreset: "beatfreeze",
+                      title: "BeatFreeze 体感卡点判定回放演示",
+                      duration: "00:15",
+                      caption: "交互式画面演示（在 issues.json 填入真实录屏 MP4 链接即可直接播放）"
+                    },
+                    {
+                      type: "links",
+                      items: [
+                        {
+                          label: "试玩 BeatFreeze 线上版",
+                          url: "https://example.com/beatfreeze",
+                          meta: "Web 体感游戏 · 外部作品链接",
+                          primary: true
+                        },
+                        {
+                          label: "查看 Hip-Hop 复盘看板",
+                          url: "https://example.com/hiphop-dashboard",
+                          meta: "训练数据与动作拆解"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  id: "p2-words",
+                  x: 69, y: 14, w: 24, h: 31,
+                  label: "精准词汇驯服混沌",
+                  kicker: "金句 · 工程表达",
+                  mediaTypes: ["quote", "text", "checklist"],
+                  blocks: [
+                    {
+                      type: "quote",
+                      text: "知道正确的词语非常有力量——当你准确叫出一个结构或设计模式的名字，一团乱麻瞬间就变成了可拼接的积木。",
+                      cite: "VOL.017 心智笔记"
+                    },
+                    {
+                      type: "text",
+                      body: "无论是和 AI 协作写架构，还是做视觉微调，从模糊的「看起来更舒服一点」升级为精确的「负空间呼吸感、状态机不变量、Risograph 网点质感」，返工率直接减半。"
+                    },
+                    {
+                      type: "checklist",
+                      title: "本期沉淀的 3 个高频驯服词",
+                      items: [
+                        "不变量（Invariant）：先锁死不可能出现的非法状态",
+                        "首屏正反馈（Time to First Delight）：让用户 10 秒内摸到核心乐趣",
+                        "渐进式披露（Progressive Disclosure）：默认干净，点开再深展"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  id: "p2-craft",
+                  x: 7.5, y: 73.5, w: 38, h: 16.5,
+                  label: "设计零挫败手作",
+                  kicker: "图文 · 防烂尾心法",
+                  mediaTypes: ["image", "text", "checklist"],
+                  blocks: [
+                    {
+                      type: "image",
+                      src: "",
+                      crop: { pageId: "p2", x: 7.5, y: 73.5, w: 38, h: 16.5 },
+                      caption: "毛线与折纸工作台细节 · 点击放大（可替换为实拍成品图）"
+                    },
+                    {
+                      type: "text",
+                      body: "在构思纸翻花与成人棒针工坊时，把软件工程里的「防呆设计（Poka-yoke）」搬进了手作流程：预裁剪起步件、色标区分正反针、每 10 分钟一个可见小里程碑。"
+                    },
+                    {
+                      type: "checklist",
+                      title: "防烂尾三原则",
+                      items: [
+                        "容错率优先：允许轻微歪斜依然好看的造型结构",
+                        "材料极简：桌面同时不超过 3 种工具，降低启动阻力",
+                        "即刻可带走：单次体验结束时一定拥有完整成品"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  id: "p2-output",
+                  x: 72, y: 68, w: 21.5, h: 21.5,
+                  label: "23 天高能造物清单",
+                  kicker: "数据 + 外链 · 阶段产出",
+                  mediaTypes: ["metrics", "text", "link"],
+                  blocks: [
+                    {
+                      type: "metrics",
+                      items: [
+                        { label: "可玩原型", value: "4 个", accent: true },
+                        { label: "设计方案", value: "6 份" },
+                        { label: "连续推进", value: "23 天" }
+                      ]
+                    },
+                    {
+                      type: "text",
+                      body: "把 23 天的零散提交摊在桌面上才发现：每天看似只推进一步的小实验，连起来已经摞成了厚厚一叠可复用的作品卡片。"
+                    },
+                    {
+                      type: "links",
+                      items: [
+                        {
+                          label: "查看 VOL.017 全部作品索引",
+                          url: "https://example.com/vol-017-index",
+                          meta: "作品归档页 · 外部链接",
+                          primary: true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "p3",
+              pageNumber: 3,
+              act: "转 · 上1下2",
+              title: "云端与人间、微小耗电与自我觉察",
+              image: "assets/vol-017/p3.png",
+              hotspots: [
+                {
+                  id: "p3-dumplings",
+                  x: 50.5, y: 37.5, w: 28, h: 11,
+                  label: "云端写码，人间包饺子",
+                  kicker: "日记 · 脱敏节选",
+                  mediaTypes: ["image", "text", "quote"],
+                  blocks: [
+                    {
+                      type: "image",
+                      src: "",
+                      crop: { pageId: "p3", x: 50.5, y: 37.5, w: 28, h: 11 },
+                      caption: "一盘刚出锅的饺子与两颗橙子 · 物理世界的锚点"
+                    },
+                    {
+                      type: "text",
+                      body: "一整天都在云端调参、改代码、追异步任务，大脑容易产生一种轻飘飘的「数字悬浮感」。直到晚上站在桌前擀皮、捏褶、听锅里水开，手感与香气把人稳稳拉回地面。"
+                    },
+                    {
+                      type: "quote",
+                      text: "用物理世界的微观确定性，去对冲数字世界里的无限悬浮感。",
+                      cite: "11 月末厨房随笔（已脱敏）"
+                    }
+                  ]
+                },
+                {
+                  id: "p3-risk",
+                  x: 33.5, y: 62.5, w: 12, h: 10.5,
+                  label: "洗牙与风控的微小耗电",
+                  kicker: "心智带宽 · 脱敏记录",
+                  mediaTypes: ["text", "quote"],
+                  blocks: [
+                    {
+                      type: "text",
+                      body: "真正消耗能量的往往不是宏大难题，而是接连冒出来的琐碎「小弹窗」：洗牙时的酸胀紧绷、账号偶发的风控校验。把它们标记为「微小耗电」而不是「糟糕的一天」，情绪就能很快回正。"
+                    },
+                    {
+                      type: "quote",
+                      text: "承认小事也会耗电，允许自己按一下暂停键，比硬扛更能保护创造力带宽。",
+                      cite: "能量账本备注"
+                    }
+                  ]
+                },
+                {
+                  id: "p3-ticket",
+                  x: 80.5, y: 64, w: 12.5, h: 11,
+                  label: "窗外飘走的聚会门票",
+                  kicker: "自省 · 真实在场",
+                  mediaTypes: ["text", "checklist"],
+                  blocks: [
+                    {
+                      type: "text",
+                      body: "当造物进入心流状态时，屏幕里的世界太可控、太温柔，以至于很容易下意识用「手头正好做到一半」作为借口，推掉一场本来可以和真实朋友大笑的聚会。"
+                    },
+                    {
+                      type: "checklist",
+                      title: "下期给自己的 2 个校准提醒",
+                      items: [
+                        "警惕用「造物避风港」替代真实的线下在场",
+                        "代码随时可以 commit，但朋友间的即兴夜晚不可复现"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "p4",
+              pageNumber: 4,
+              act: "合 · 本期结账",
+              title: "23/23 全勤结账与三枚勋章",
+              image: "assets/vol-017/p4.png",
+              hotspots: [
+                {
+                  id: "p4-flag",
+                  x: 66.5, y: 29.5, w: 15.5, h: 13.5,
+                  label: "23 / 23 全勤小红旗",
+                  kicker: "数据 · 日常节律",
+                  mediaTypes: ["metrics", "text"],
+                  blocks: [
+                    {
+                      type: "metrics",
+                      items: [
+                        { label: "连续记录", value: "23 / 23 天", accent: true },
+                        { label: "中断次数", value: "0 次" },
+                        { label: "复盘完成度", value: "100%" }
+                      ]
+                    },
+                    {
+                      type: "text",
+                      body: "全勤的秘诀不是意志力爆发，而是把最低门槛降到「就算很累，也能写下三行事实」。稳定的微节奏，才托得住偶尔的造物狂飙。"
+                    }
+                  ]
+                },
+                {
+                  id: "p4-energy",
+                  x: 6.5, y: 59.5, w: 42.5, h: 21.5,
+                  label: "本期能量收支账单",
+                  kicker: "复盘 · 充放电比例",
+                  mediaTypes: ["metrics", "text"],
+                  blocks: [
+                    {
+                      type: "metrics",
+                      items: [
+                        { label: "跳舞造物充电", value: "94%", accent: true },
+                        { label: "琐事风控耗电", value: "46%" }
+                      ]
+                    },
+                    {
+                      type: "text",
+                      body: "净能量盈余依然很充沛！高密度创造并没有掏空自己，反而是因为把兴趣直接转化成了可交互的作品，形成了持续的正向回血循环。"
+                    }
+                  ]
+                },
+                {
+                  id: "p4-badges",
+                  x: 51, y: 59.5, w: 42.5, h: 21.5,
+                  label: "本期三枚人格勋章",
+                  kicker: "画像 · 本期关键词",
+                  mediaTypes: ["checklist", "quote"],
+                  blocks: [
+                    {
+                      type: "checklist",
+                      title: "解锁成就解说",
+                      items: [
+                        "温柔造物主：做工具和手作时，始终替第一次上手的人着想",
+                        "防呆架构师：擅长用清晰命名与边界约束驯服复杂混沌",
+                        "饺子大户：在写代码间隙靠热气腾腾的厨房烟火气稳住内心"
+                      ]
+                    },
+                    {
+                      type: "quote",
+                      text: "在有限处创造表达，生活别忘即兴。",
+                      cite: "VOL.017 结语"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    /* ==================== PROCEDURAL WEB AUDIO ENGINE ==================== */
+    class ZineAudio {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      unlock() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      playPageFlip(direction = 1) {
+        if (!this.enabled) return;
+        this.unlock();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const duration = 0.24;
+        const sampleRate = this.ctx.sampleRate;
+        const buffer = this.ctx.createBuffer(1, Math.floor(sampleRate * duration), sampleRate);
+        const data = buffer.getChannelData(0);
+
+        for (let i = 0; i < data.length; i++) {
+          const t = i / data.length;
+          const env = Math.sin(Math.PI * t) * Math.pow(1 - t, 0.55);
+          data[i] = (Math.random() * 2 - 1) * env * 0.65;
+        }
+
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        const startFreq = direction > 0 ? 1150 : 920;
+        const endFreq = direction > 0 ? 2350 : 1680;
+        filter.frequency.setValueAtTime(startFreq, now);
+        filter.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+        filter.Q.value = 1.6;
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.24, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start(now);
+
+        // Soft paper settle thump
+        const osc = this.ctx.createOscillator();
+        const thumpGain = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(145, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(62, now + 0.22);
+        thumpGain.gain.setValueAtTime(0.001, now + 0.14);
+        thumpGain.gain.linearRampToValueAtTime(0.05, now + 0.16);
+        thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+        osc.connect(thumpGain);
+        thumpGain.connect(this.ctx.destination);
+        osc.start(now + 0.14);
+        osc.stop(now + 0.24);
+      }
+
+      playEggPop() {
+        if (!this.enabled) return;
+        this.unlock();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.09);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.08, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      }
+    }
+
+    /* ==================== APP STATE ==================== */
+    const STORAGE_KEY = "persimmon_zine_discovered_v1";
+    const audio = new ZineAudio();
+
+    const state = {
+      data: structuredClone ? structuredClone(DEFAULT_ZINE_DATA) : JSON.parse(JSON.stringify(DEFAULT_ZINE_DATA)),
+      view: "reader", // "reader" | "shelf"
+      currentIssueIndex: 0,
+      spreadIndex: 0, // Desktop spreads: 0=Cover, 1=P2-3, 2=P4-Colophon
+      mobileIndex: 0, // Mobile pages: 0..pages.length (last = Colophon)
+      showHints: true,
+      studioMode: false,
+      discovered: loadDiscovered(),
+      activeHotspotId: null,
+      studioSelected: null, // { pageId, hotspot }
+      demoRafId: null,
+      flipTimerId: null
+    };
+
+    function loadDiscovered() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? new Set(JSON.parse(raw)) : new Set();
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveDiscovered() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.discovered]));
+      } catch {
+        // Ignore storage restrictions in sandboxed environments
+      }
+    }
+
+    function currentIssue() {
+      return state.data.issues[state.currentIssueIndex] || state.data.issues[0];
+    }
+
+    function isMobileLayout() {
+      return window.innerWidth <= 860;
+    }
+
+    function getAllHotspots(issue) {
+      const list = [];
+      (issue.pages || []).forEach((p, idx) => {
+        (p.hotspots || []).forEach(h => {
+          list.push({ page: p, pageIndex: idx, hotspot: h });
+        });
+      });
+      return list;
+    }
+
+    function totalSpreads(issue) {
+      // Sheet count = ceil(pages.length / 2); spreads = sheetCount + 1
+      return Math.ceil((issue.pages || []).length / 2) + 1;
+    }
+
+    /* ==================== DOM REFS ==================== */
+    const elBrandName = document.getElementById("brand-name");
+    const elStatusVol = document.getElementById("status-vol");
+    const elStatusTitle = document.getElementById("status-title");
+    const elStatusPage = document.getElementById("status-page");
+    const elEggCounter = document.getElementById("egg-counter");
+    const elViewReader = document.getElementById("view-reader");
+    const elViewShelf = document.getElementById("view-shelf");
+    const elShelfToggleLabel = document.getElementById("shelf-toggle-label");
+    const elBook = document.getElementById("book");
+    const elBookColophon = document.getElementById("book-colophon");
+    const elMobileCard = document.getElementById("mobile-card");
+    const elSpreadTabs = document.getElementById("spread-tabs");
+    const elBtnPrev = document.getElementById("btn-prev");
+    const elBtnNext = document.getElementById("btn-next");
+    const elShelfTitle = document.getElementById("shelf-title");
+    const elShelfSubtitle = document.getElementById("shelf-subtitle");
+    const elShelfGrid = document.getElementById("shelf-grid");
+    const elDrawer = document.getElementById("detail-drawer");
+    const elDrawerBackdrop = document.getElementById("drawer-backdrop");
+    const elDrawerKicker = document.getElementById("drawer-kicker");
+    const elDrawerTitle = document.getElementById("drawer-title");
+    const elDrawerMediaTags = document.getElementById("drawer-media-tags");
+    const elDrawerBody = document.getElementById("drawer-body");
+    const elDrawerIndex = document.getElementById("drawer-index");
+    const elLightbox = document.getElementById("lightbox");
+    const elLightboxImg = document.getElementById("lightbox-img");
+    const elToast = document.getElementById("toast");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      elToast.textContent = msg;
+      elToast.classList.add("is-show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => elToast.classList.remove("is-show"), 2200);
+    }
+
+    /* ==================== BUILD 3D BOOKSHEETS ==================== */
+    function renderBookStructure() {
+      const issue = currentIssue();
+      // Remove existing sheets
+      elBook.querySelectorAll(".sheet").forEach(n => n.remove());
+
+      const pages = issue.pages || [];
+      const sheetCount = Math.ceil(pages.length / 2);
+
+      for (let s = 0; s < sheetCount; s++) {
+        const frontPage = pages[s * 2];
+        const backPage = pages[s * 2 + 1];
+
+        const sheet = document.createElement("div");
+        sheet.className = "sheet";
+        sheet.dataset.sheet = String(s);
+
+        // Front face (Right-hand page)
+        const front = document.createElement("div");
+        front.className = "sheet-face sheet-front";
+        front.appendChild(buildPageDOM(frontPage, "right"));
+        const spineR = document.createElement("div");
+        spineR.className = "spine-shadow-right";
+        front.appendChild(spineR);
+
+        // Back face (Left-hand page after flipping)
+        const back = document.createElement("div");
+        back.className = "sheet-face sheet-back";
+        if (backPage) {
+          back.appendChild(buildPageDOM(backPage, "left"));
+        }
+        const spineL = document.createElement("div");
+        spineL.className = "spine-shadow-left";
+        back.appendChild(spineL);
+
+        sheet.appendChild(front);
+        sheet.appendChild(back);
+        elBook.appendChild(sheet);
+      }
+
+      renderColophon(elBookColophon);
+      updateBookVisualState(false);
+      renderMobilePage();
+      renderSpreadTabs();
+      updateHeaderMeta();
+    }
+
+    function buildPageDOM(page, side) {
+      const inner = document.createElement("div");
+      inner.className = "page-inner";
+      inner.dataset.pageId = page.id;
+
+      const img = document.createElement("img");
+      img.className = "page-art";
+      img.src = page.image;
+      img.alt = `${page.act} · ${page.title}`;
+      img.draggable = false;
+      inner.appendChild(img);
+
+      // Subtle outer-edge click zone to turn page
+      const turnZone = document.createElement("div");
+      turnZone.className = `page-turn-zone ${side}`;
+      turnZone.title = side === "right" ? "点击边缘翻到下一页" : "点击边缘翻回上一页";
+      turnZone.addEventListener("click", (e) => {
+        if (state.studioMode) return;
+        e.stopPropagation();
+        if (side === "right") goNext();
+        else goPrev();
+      });
+      inner.appendChild(turnZone);
+
+      // Hotspots Layer
+      const layer = document.createElement("div");
+      layer.className = "hotspots-layer";
+      (page.hotspots || []).forEach((h, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hotspot-btn" + (state.discovered.has(h.id) ? " is-discovered" : "");
+        btn.dataset.hotspotId = h.id;
+        btn.dataset.pageId = page.id;
+        btn.dataset.studioTag = `${idx + 1}. ${h.label}`;
+        btn.style.left = `${h.x}%`;
+        btn.style.top = `${h.y}%`;
+        btn.style.width = `${h.w}%`;
+        btn.style.height = `${h.h}%`;
+        btn.setAttribute("aria-label", `查看彩蛋：${h.label}`);
+
+        const dot = document.createElement("span");
+        dot.className = "hotspot-dot";
+        btn.appendChild(dot);
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (state.studioMode) {
+            selectStudioHotspot(page.id, h);
+          } else {
+            openHotspotDrawer(h.id);
+          }
+        });
+        layer.appendChild(btn);
+      });
+      inner.appendChild(layer);
+
+      // Studio Draw Layer for creating new hotspots by dragging
+      const drawLayer = document.createElement("div");
+      drawLayer.className = "studio-draw-layer";
+      attachStudioDrag(drawLayer, page);
+      inner.appendChild(drawLayer);
+
+      return inner;
+    }
+
+    function renderColophon(container) {
+      const issue = currentIssue();
+      const all = getAllHotspots(issue);
+      const foundCount = all.filter(item => state.discovered.has(item.hotspot.id)).length;
+      const pct = all.length ? Math.round((foundCount / all.length) * 100) : 0;
+
+      container.innerHTML = "";
+      const wrap = document.createElement("div");
+      wrap.className = "colophon-page";
+
+      const chipsHtml = all.map(item => {
+        const isFound = state.discovered.has(item.hotspot.id);
+        return `<button type="button" class="atlas-chip ${isFound ? "is-found" : ""}" data-jump-egg="${item.hotspot.id}" data-jump-page="${item.pageIndex}">${isFound ? "✓ " : "○ "}${escapeHtml(item.hotspot.label)}</button>`;
+      }).join("");
+
+      wrap.innerHTML = `
+        <div class="colophon-header">
+          <span>${escapeHtml(issue.vol)} · COLOPHON</span>
+          <span class="colophon-badge">${escapeHtml(issue.dateRange)}</span>
+        </div>
+        <div class="colophon-body">
+          <div>
+            <div class="colophon-title">本期翻阅完毕</div>
+            <div style="font-size:12px;color:var(--ink-muted);margin-top:4px;">${escapeHtml(issue.colophon?.edition || "")}</div>
+          </div>
+          <div class="colophon-motto">${escapeHtml(issue.colophon?.motto || issue.summary)}</div>
+          <div class="atlas-card">
+            <div class="atlas-top">
+              <span>本期彩蛋图鉴</span>
+              <span style="font-family:var(--font-mono);color:var(--accent);">${foundCount} / ${all.length} (${pct}%)</span>
+            </div>
+            <div class="atlas-bar"><div class="atlas-bar-fill" style="width:${pct}%"></div></div>
+            <div class="atlas-chips">${chipsHtml}</div>
+          </div>
+        </div>
+        <div class="colophon-actions">
+          <button type="button" class="colophon-btn" data-action="reread">重读封面</button>
+          <button type="button" class="colophon-btn primary" data-action="shelf">返回书架</button>
+        </div>
+      `;
+
+      wrap.querySelectorAll("[data-jump-egg]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const eggId = btn.dataset.jumpEgg;
+          const pIdx = Number(btn.dataset.jumpPage);
+          jumpToPage(pIdx);
+          setTimeout(() => openHotspotDrawer(eggId), 260);
+        });
+      });
+
+      wrap.querySelector('[data-action="reread"]').addEventListener("click", () => {
+        goToSpread(0);
+        if (isMobileLayout()) {
+          state.mobileIndex = 0;
+          renderMobilePage();
+        }
+      });
+
+      wrap.querySelector('[data-action="shelf"]').addEventListener("click", () => {
+        switchView("shelf");
+      });
+
+      container.appendChild(wrap);
+    }
+
+    function updateBookVisualState(animate = true, flippedSheetIdx = -1) {
+      const issue = currentIssue();
+      const sheets = [...elBook.querySelectorAll(".sheet")];
+      const maxSpread = totalSpreads(issue) - 1;
+      state.spreadIndex = Math.max(0, Math.min(maxSpread, state.spreadIndex));
+
+      elBook.classList.toggle("is-closed-front", state.spreadIndex === 0);
+
+      clearTimeout(state.flipTimerId);
+      sheets.forEach((sheet, idx) => {
+        const isFlipped = idx < state.spreadIndex;
+        sheet.classList.toggle("is-flipped", isFlipped);
+        sheet.classList.toggle("is-flipping", animate && idx === flippedSheetIdx);
+
+        // Stacking order so visible top-left & top-right pages never collide
+        if (isFlipped) {
+          sheet.style.zIndex = String(10 + idx);
+        } else {
+          sheet.style.zIndex = String(30 - idx);
+        }
+
+        // Only currently exposed faces receive pointer events
+        const front = sheet.querySelector(".sheet-front");
+        const back = sheet.querySelector(".sheet-back");
+        const frontVisible = idx === state.spreadIndex;
+        const backVisible = idx === state.spreadIndex - 1;
+        front.classList.toggle("is-interactive", frontVisible);
+        back.classList.toggle("is-interactive", backVisible);
+      });
+
+      if (animate && flippedSheetIdx >= 0) {
+        state.flipTimerId = setTimeout(() => {
+          sheets.forEach(s => s.classList.remove("is-flipping"));
+        }, 780);
+      }
+
+      updateHeaderMeta();
+      renderSpreadTabs();
+    }
+
+    function goToSpread(targetSpread) {
+      const issue = currentIssue();
+      const maxSpread = totalSpreads(issue) - 1;
+      const next = Math.max(0, Math.min(maxSpread, targetSpread));
+      if (next === state.spreadIndex) return;
+
+      const direction = next > state.spreadIndex ? 1 : -1;
+      const turningSheet = direction > 0 ? state.spreadIndex : next;
+      state.spreadIndex = next;
+      // Keep mobile index loosely synced
+      state.mobileIndex = next === 0 ? 0 : Math.min(issue.pages.length, next * 2 - 1);
+      audio.playPageFlip(direction);
+      updateBookVisualState(true, turningSheet);
+    }
+
+    function jumpToPage(pageIndex) {
+      if (isMobileLayout()) {
+        state.mobileIndex = pageIndex;
+        renderMobilePage();
+      } else {
+        const targetSpread = pageIndex === 0 ? 0 : Math.ceil(pageIndex / 2);
+        goToSpread(targetSpread);
+      }
+    }
+
+    function renderMobilePage(animClass = "") {
+      const issue = currentIssue();
+      const pages = issue.pages || [];
+      const maxIdx = pages.length; // last index is colophon
+      state.mobileIndex = Math.max(0, Math.min(maxIdx, state.mobileIndex));
+
+      const applyContent = () => {
+        elMobileCard.innerHTML = "";
+        if (state.mobileIndex < pages.length) {
+          elMobileCard.appendChild(buildPageDOM(pages[state.mobileIndex], "right"));
+        } else {
+          renderColophon(elMobileCard);
+        }
+        elMobileCard.classList.remove("flip-out-left", "flip-out-right");
+        updateHeaderMeta();
+        renderSpreadTabs();
+      };
+
+      if (animClass) {
+        elMobileCard.classList.add(animClass);
+        setTimeout(applyContent, 160);
+      } else {
+        applyContent();
+      }
+    }
+
+    function goNext() {
+      const issue = currentIssue();
+      if (isMobileLayout()) {
+        if (state.mobileIndex < issue.pages.length) {
+          state.mobileIndex += 1;
+          audio.playPageFlip(1);
+          renderMobilePage("flip-out-left");
+        }
+      } else {
+        goToSpread(state.spreadIndex + 1);
+      }
+    }
+
+    function goPrev() {
+      if (isMobileLayout()) {
+        if (state.mobileIndex > 0) {
+          state.mobileIndex -= 1;
+          audio.playPageFlip(-1);
+          renderMobilePage("flip-out-right");
+        }
+      } else {
+        goToSpread(state.spreadIndex - 1);
+      }
+    }
+
+    function renderSpreadTabs() {
+      const issue = currentIssue();
+      elSpreadTabs.innerHTML = "";
+
+      if (isMobileLayout()) {
+        const labels = [...issue.pages.map((_, i) => `P${i + 1}`), "封底"];
+        labels.forEach((label, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "spread-tab" + (state.mobileIndex === idx ? " is-active" : "");
+          btn.textContent = label;
+          btn.addEventListener("click", () => {
+            if (idx === state.mobileIndex) return;
+            const dir = idx > state.mobileIndex ? 1 : -1;
+            state.mobileIndex = idx;
+            audio.playPageFlip(dir);
+            renderMobilePage(dir > 0 ? "flip-out-left" : "flip-out-right");
+          });
+          elSpreadTabs.appendChild(btn);
+        });
+      } else {
+        const spreads = totalSpreads(issue);
+        for (let s = 0; s < spreads; s++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "spread-tab" + (state.spreadIndex === s ? " is-active" : "");
+          if (s === 0) btn.textContent = "封面 P1";
+          else if (s === spreads - 1) btn.textContent = `P${s * 2} · 封底`;
+          else btn.textContent = `P${s * 2}–P${s * 2 + 1}`;
+          btn.addEventListener("click", () => goToSpread(s));
+          elSpreadTabs.appendChild(btn);
+        }
+      }
+    }
+
+    function updateHeaderMeta() {
+      const issue = currentIssue();
+      const all = getAllHotspots(issue);
+      const found = all.filter(i => state.discovered.has(i.hotspot.id)).length;
+
+      elBrandName.textContent = state.data.bookshelf?.title || "柿子周报微刊";
+      elStatusVol.textContent = issue.vol;
+      elStatusTitle.textContent = issue.title;
+      elEggCounter.textContent = `${found}/${all.length}`;
+
+      if (isMobileLayout()) {
+        const p = issue.pages[state.mobileIndex];
+        elStatusPage.textContent = p ? `${p.act} (${p.pageNumber}/${issue.pages.length})` : "封底图鉴";
+        elBtnPrev.disabled = state.mobileIndex === 0;
+        elBtnNext.disabled = state.mobileIndex >= issue.pages.length;
+      } else {
+        const maxS = totalSpreads(issue) - 1;
+        if (state.spreadIndex === 0) elStatusPage.textContent = "起 · 封面";
+        else if (state.spreadIndex === maxS) elStatusPage.textContent = "合 · 结账与封底";
+        else elStatusPage.textContent = `对页 P${state.spreadIndex * 2}–P${state.spreadIndex * 2 + 1}`;
+        elBtnPrev.disabled = state.spreadIndex === 0;
+        elBtnNext.disabled = state.spreadIndex >= maxS;
+      }
+    }
+
+    /* ==================== BOOKSHELF RENDERING ==================== */
+    function renderShelf() {
+      elShelfTitle.textContent = state.data.bookshelf?.title || "柿子周报微刊";
+      elShelfSubtitle.textContent = state.data.bookshelf?.subtitle || "";
+      elShelfGrid.innerHTML = "";
+
+      state.data.issues.forEach((issue, idx) => {
+        const all = getAllHotspots(issue);
+        const found = all.filter(i => state.discovered.has(i.hotspot.id)).length;
+
+        const card = document.createElement("article");
+        card.className = "book-card";
+        card.innerHTML = `
+          <div class="book-card-cover-wrap">
+            <img src="${escapeHtml(issue.cover)}" alt="${escapeHtml(issue.title)}" />
+            <div class="book-card-spine"></div>
+            <span class="book-card-egg-pill">彩蛋 ${found}/${all.length}</span>
+          </div>
+          <div class="book-card-meta">
+            <div class="book-card-vol">${escapeHtml(issue.vol)} · ${escapeHtml(issue.dateRange)}</div>
+            <div class="book-card-title">${escapeHtml(issue.title)}</div>
+            <div class="book-card-sub">${escapeHtml(issue.subtitle || issue.summary)}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          state.currentIssueIndex = idx;
+          state.spreadIndex = 0;
+          state.mobileIndex = 0;
+          renderBookStructure();
+          switchView("reader");
+        });
+        elShelfGrid.appendChild(card);
+      });
+
+      // Next-Issue Extensibility Card
+      const addCard = document.createElement("div");
+      addCard.className = "shelf-add-card";
+      addCard.innerHTML = `
+        <div class="shelf-add-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <h3>上架下一期（VOL.018+）</h3>
+        <p>只需把新期漫画放入 <code>assets/vol-018/</code>，在 <code>issues.json</code> 追加配置，或按 <strong>H</strong> 键用标定器画框导出。</p>
+      `;
+      elShelfGrid.appendChild(addCard);
+    }
+
+    function switchView(target) {
+      state.view = target;
+      elViewReader.classList.toggle("is-visible", target === "reader");
+      elViewShelf.classList.toggle("is-visible", target === "shelf");
+      elShelfToggleLabel.textContent = target === "shelf" ? "返回阅读" : "书架";
+      if (target === "shelf") {
+        closeDrawer();
+        renderShelf();
+      }
+    }
+
+    /* ==================== RICH-MEDIA HOTSPOT DRAWER ==================== */
+    const MEDIA_TYPE_LABELS = {
+      text: "纯文本",
+      quote: "金句",
+      metrics: "数据",
+      image: "图片",
+      video: "视频",
+      checklist: "清单",
+      link: "外部作品"
+    };
+
+    function openHotspotDrawer(hotspotId) {
+      const issue = currentIssue();
+      const all = getAllHotspots(issue);
+      const idx = all.findIndex(item => item.hotspot.id === hotspotId);
+      if (idx === -1) return;
+
+      stopDemoVideo();
+      const { hotspot } = all[idx];
+      state.activeHotspotId = hotspotId;
+
+      if (!state.discovered.has(hotspotId)) {
+        state.discovered.add(hotspotId);
+        saveDiscovered();
+        // Refresh dot state on both desktop & mobile without rebuilding whole book
+        document.querySelectorAll(`[data-hotspot-id="${CSS.escape(hotspotId)}"]`).forEach(el => {
+          el.classList.add("is-discovered");
+        });
+        renderColophon(elBookColophon);
+        updateHeaderMeta();
+      }
+
+      audio.playEggPop();
+
+      elDrawerKicker.textContent = hotspot.kicker || "彩蛋笔记";
+      elDrawerTitle.textContent = hotspot.label;
+      elDrawerIndex.textContent = `${idx + 1} / ${all.length}`;
+
+      // Media type tags
+      const types = hotspot.mediaTypes || [...new Set((hotspot.blocks || []).map(b => b.type === "links" ? "link" : b.type))];
+      elDrawerMediaTags.innerHTML = types
+        .map(t => `<span class="media-pill">${escapeHtml(MEDIA_TYPE_LABELS[t] || t)}</span>`)
+        .join("");
+
+      // Render composable rich-media blocks
+      elDrawerBody.innerHTML = "";
+      (hotspot.blocks || []).forEach(block => {
+        elDrawerBody.appendChild(renderMediaBlock(block));
+      });
+
+      elDrawerBackdrop.classList.add("is-open");
+      elDrawer.classList.add("is-open");
+      elDrawer.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDrawer() {
+      stopDemoVideo();
+      elDrawerBackdrop.classList.remove("is-open");
+      elDrawer.classList.remove("is-open");
+      elDrawer.setAttribute("aria-hidden", "true");
+    }
+
+    function navigateDrawerEgg(delta) {
+      const issue = currentIssue();
+      const all = getAllHotspots(issue);
+      if (!all.length) return;
+      const curIdx = all.findIndex(item => item.hotspot.id === state.activeHotspotId);
+      const nextIdx = (curIdx + delta + all.length) % all.length;
+      const nextItem = all[nextIdx];
+      jumpToPage(nextItem.pageIndex);
+      openHotspotDrawer(nextItem.hotspot.id);
+    }
+
+    function renderMediaBlock(block) {
+      const frag = document.createElement("div");
+
+      if (block.type === "text") {
+        frag.className = "block-text";
+        frag.textContent = block.body || "";
+        return frag;
+      }
+
+      if (block.type === "quote") {
+        frag.className = "block-quote";
+        frag.innerHTML = `<p>“${escapeHtml(block.text || "")}”</p>${block.cite ? `<cite>— ${escapeHtml(block.cite)}</cite>` : ""}`;
+        return frag;
+      }
+
+      if (block.type === "metrics") {
+        frag.className = "block-metrics";
+        (block.items || []).forEach(m => {
+          const tile = document.createElement("div");
+          tile.className = "metric-tile" + (m.accent ? " is-accent" : "");
+          tile.innerHTML = `<div class="metric-val">${escapeHtml(m.value)}</div><div class="metric-label">${escapeHtml(m.label)}</div>`;
+          frag.appendChild(tile);
+        });
+        return frag;
+      }
+
+      if (block.type === "image") {
+        frag.className = "block-image-card";
+        const stage = document.createElement("div");
+        stage.className = "block-image-stage";
+
+        if (block.src) {
+          const img = document.createElement("img");
+          img.src = block.src;
+          img.alt = block.caption || "彩蛋配图";
+          stage.appendChild(img);
+          stage.addEventListener("click", () => openLightbox(block.src));
+        } else if (block.crop) {
+          const canvas = document.createElement("canvas");
+          canvas.width = 640;
+          canvas.height = 400;
+          stage.appendChild(canvas);
+          drawCroppedPreview(canvas, block.crop, (dataUrl) => {
+            stage.addEventListener("click", () => openLightbox(dataUrl));
+          });
+        }
+
+        const badge = document.createElement("span");
+        badge.className = "zoom-badge";
+        badge.textContent = "点击放大";
+        stage.appendChild(badge);
+        frag.appendChild(stage);
+
+        if (block.caption) {
+          const cap = document.createElement("div");
+          cap.className = "block-caption";
+          cap.textContent = block.caption;
+          frag.appendChild(cap);
+        }
+        return frag;
+      }
+
+      if (block.type === "video") {
+        frag.className = "block-video-card";
+        const stage = document.createElement("div");
+        stage.className = "video-stage";
+
+        if (block.src) {
+          const vid = document.createElement("video");
+          vid.src = block.src;
+          if (block.poster) vid.poster = block.poster;
+          vid.controls = true;
+          vid.playsInline = true;
+          stage.appendChild(vid);
+          frag.appendChild(stage);
+        } else if (block.embedUrl) {
+          const iframe = document.createElement("iframe");
+          iframe.src = block.embedUrl;
+          iframe.allowFullscreen = true;
+          stage.appendChild(iframe);
+          frag.appendChild(stage);
+        } else {
+          // Interactive playable Canvas motion demo
+          const canvas = document.createElement("canvas");
+          canvas.width = 640;
+          canvas.height = 360;
+          stage.appendChild(canvas);
+          frag.appendChild(stage);
+
+          const ctrl = document.createElement("div");
+          ctrl.className = "demo-video-controls";
+          ctrl.innerHTML = `
+            <button type="button" class="demo-play-btn" aria-label="播放或暂停">❚❚</button>
+            <div class="demo-progress"><div class="demo-progress-bar"></div></div>
+            <span class="demo-time">${escapeHtml(block.duration || "00:12")}</span>
+          `;
+          frag.appendChild(ctrl);
+          startDemoVideo(canvas, block.demoPreset || "beatfreeze", ctrl);
+        }
+
+        if (block.caption || block.title) {
+          const cap = document.createElement("div");
+          cap.className = "video-caption";
+          cap.textContent = block.caption || block.title;
+          frag.appendChild(cap);
+        }
+        return frag;
+      }
+
+      if (block.type === "checklist") {
+        frag.className = "block-checklist";
+        const itemsHtml = (block.items || []).map(it => `<li>${escapeHtml(it)}</li>`).join("");
+        frag.innerHTML = `${block.title ? `<h4>${escapeHtml(block.title)}</h4>` : ""}<ul>${itemsHtml}</ul>`;
+        return frag;
+      }
+
+      if (block.type === "links") {
+        frag.className = "block-links";
+        (block.items || []).forEach(link => {
+          const a = document.createElement("a");
+          a.className = "ext-link-btn" + (link.primary ? " is-primary" : "");
+          a.href = link.url || "#";
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.innerHTML = `
+            <div>
+              <div class="ext-link-title">${escapeHtml(link.label)}</div>
+              ${link.meta ? `<div class="ext-link-meta">${escapeHtml(link.meta)}</div>` : ""}
+            </div>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          `;
+          frag.appendChild(a);
+        });
+        return frag;
+      }
+
+      return frag;
+    }
+
+    function drawCroppedPreview(canvas, crop, onReady) {
+      const issue = currentIssue();
+      const page = (issue.pages || []).find(p => p.id === crop.pageId);
+      if (!page) return;
+      const img = new Image();
+      img.onload = () => {
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#F8F4EC";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        // Add small breathing margin around crop
+        const padX = Math.max(0, crop.x - 4);
+        const padY = Math.max(0, crop.y - 4);
+        const sx = (padX / 100) * img.naturalWidth;
+        const sy = (padY / 100) * img.naturalHeight;
+        const sw = Math.min(img.naturalWidth - sx, ((crop.w + 8) / 100) * img.naturalWidth);
+        const sh = Math.min(img.naturalHeight - sy, ((crop.h + 8) / 100) * img.naturalHeight);
+        // Fit proportionally centered
+        const scale = Math.min(canvas.width / sw, canvas.height / sh);
+        const dw = sw * scale;
+        const dh = sh * scale;
+        ctx.drawImage(img, sx, sy, sw, sh, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+        if (onReady) {
+          try { onReady(canvas.toDataURL("image/jpeg", 0.9)); } catch { onReady(page.image); }
+        }
+      };
+      img.src = page.image;
+    }
+
+    function stopDemoVideo() {
+      if (state.demoRafId) {
+        cancelAnimationFrame(state.demoRafId);
+        state.demoRafId = null;
+      }
+    }
+
+    function startDemoVideo(canvas, preset, ctrlEl) {
+      stopDemoVideo();
+      const ctx = canvas.getContext("2d");
+      const playBtn = ctrlEl.querySelector(".demo-play-btn");
+      const bar = ctrlEl.querySelector(".demo-progress-bar");
+      let playing = true;
+      let t = 0;
+
+      playBtn.addEventListener("click", () => {
+        playing = !playing;
+        playBtn.textContent = playing ? "❚❚" : "▶";
+      });
+
+      function frame() {
+        if (playing) t += 0.016;
+        const loop = (t % 12) / 12;
+        bar.style.width = `${(loop * 100).toFixed(1)}%`;
+
+        ctx.fillStyle = "#1C1917";
+        ctx.fillRect(0, 0, 640, 360);
+
+        // Subtle grid
+        ctx.strokeStyle = "rgba(248, 244, 236, 0.07)";
+        ctx.lineWidth = 1;
+        for (let x = 0; x < 640; x += 32) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 360); ctx.stroke();
+        }
+        for (let y = 0; y < 360; y += 32) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(640, y); ctx.stroke();
+        }
+
+        if (preset === "beatfreeze") {
+          const beat = Math.floor(t * 1.6);
+          const isFreeze = (beat % 4) === 3;
+          ctx.fillStyle = isFreeze ? "#E86A33" : "#F8F4EC";
+          ctx.font = "bold 20px ui-monospace, monospace";
+          ctx.fillText(isFreeze ? "● FREEZE! PERFECT +980" : "♪ GROOVE · BEAT " + ((beat % 4) + 1) + "/4", 26, 42);
+
+          // Animated stick-dancer silhouette
+          const cx = 320;
+          const cy = 195 + (isFreeze ? -8 : Math.sin(t * 7.5) * 10);
+          const armSwing = isFreeze ? -1.15 : Math.sin(t * 7.5) * 0.7;
+          ctx.strokeStyle = isFreeze ? "#E86A33" : "#F8F4EC";
+          ctx.lineWidth = 7;
+          ctx.lineCap = "round";
+          // Head
+          ctx.beginPath(); ctx.arc(cx, cy - 58, 18, 0, Math.PI * 2); ctx.stroke();
+          // Torso
+          ctx.beginPath(); ctx.moveTo(cx, cy - 38); ctx.lineTo(cx, cy + 16); ctx.stroke();
+          // Arms
+          ctx.beginPath();
+          ctx.moveTo(cx - 46, cy - 18 + Math.sin(armSwing) * 28);
+          ctx.lineTo(cx, cy - 22);
+          ctx.lineTo(cx + 50, cy - 24 - Math.cos(armSwing) * 30);
+          ctx.stroke();
+          // Legs
+          ctx.beginPath();
+          ctx.moveTo(cx - 32, cy + 74);
+          ctx.lineTo(cx, cy + 16);
+          ctx.lineTo(cx + (isFreeze ? 46 : 28), cy + (isFreeze ? 54 : 74));
+          ctx.stroke();
+
+          // Target ring
+          ctx.strokeStyle = isFreeze ? "#E86A33" : "rgba(232,106,51,0.4)";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(cx, cy + 4, 96 + (isFreeze ? 0 : Math.sin(t * 5) * 6), 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          // Boombox EQ bars
+          ctx.fillStyle = "#F8F4EC";
+          ctx.font = "bold 18px ui-monospace, monospace";
+          ctx.fillText("96 BPM · HIP-HOP GROOVE", 26, 42);
+
+          const bars = 24;
+          const bw = 16;
+          const gap = 8;
+          const startX = (640 - (bars * (bw + gap) - gap)) / 2;
+          for (let i = 0; i < bars; i++) {
+            const h = 28 + Math.abs(Math.sin(t * 4.2 + i * 0.52)) * 135;
+            ctx.fillStyle = i % 3 === 0 ? "#E86A33" : "#F8F4EC";
+            ctx.fillRect(startX + i * (bw + gap), 278 - h, bw, h);
+          }
+        }
+
+        state.demoRafId = requestAnimationFrame(frame);
+      }
+      state.demoRafId = requestAnimationFrame(frame);
+    }
+
+    function openLightbox(src) {
+      elLightboxImg.src = src;
+      elLightbox.classList.add("is-open");
+    }
+
+    /* ==================== VISUAL HOTSPOT STUDIO (H KEY) ==================== */
+    const elStudioCoords = document.getElementById("studio-coords");
+    const elStLabel = document.getElementById("st-label");
+    const elStKicker = document.getElementById("st-kicker");
+    const elStText = document.getElementById("st-text");
+    const elStImg = document.getElementById("st-img");
+    const elStVideo = document.getElementById("st-video");
+    const elStUrl = document.getElementById("st-url");
+
+    function toggleStudioMode(force) {
+      state.studioMode = typeof force === "boolean" ? force : !state.studioMode;
+      document.body.classList.toggle("studio-mode", state.studioMode);
+      document.getElementById("btn-studio").classList.toggle("is-active", state.studioMode);
+      if (state.studioMode) {
+        closeDrawer();
+        showToast("已进入热区标定模式：在画面拖拽即可新建热区");
+      } else {
+        state.studioSelected = null;
+      }
+    }
+
+    function attachStudioDrag(drawLayer, page) {
+      let startX = 0, startY = 0, box = null, dragging = false;
+
+      drawLayer.addEventListener("pointerdown", (e) => {
+        if (!state.studioMode) return;
+        const rect = drawLayer.getBoundingClientRect();
+        startX = ((e.clientX - rect.left) / rect.width) * 100;
+        startY = ((e.clientY - rect.top) / rect.height) * 100;
+        dragging = true;
+        box = document.createElement("div");
+        box.className = "studio-marquee";
+        box.style.left = `${startX}%`;
+        box.style.top = `${startY}%`;
+        drawLayer.appendChild(box);
+        drawLayer.setPointerCapture(e.pointerId);
+      });
+
+      drawLayer.addEventListener("pointermove", (e) => {
+        if (!dragging || !box) return;
+        const rect = drawLayer.getBoundingClientRect();
+        const curX = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        const curY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+        const x = Math.min(startX, curX);
+        const y = Math.min(startY, curY);
+        const w = Math.abs(curX - startX);
+        const h = Math.abs(curY - startY);
+        box.style.left = `${x}%`;
+        box.style.top = `${y}%`;
+        box.style.width = `${w}%`;
+        box.style.height = `${h}%`;
+        elStudioCoords.textContent = `${page.id} · x:${x.toFixed(1)}% y:${y.toFixed(1)}% w:${w.toFixed(1)}% h:${h.toFixed(1)}%`;
+      });
+
+      drawLayer.addEventListener("pointerup", (e) => {
+        if (!dragging || !box) return;
+        dragging = false;
+        const rect = drawLayer.getBoundingClientRect();
+        const curX = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        const curY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+        const x = Number(Math.min(startX, curX).toFixed(1));
+        const y = Number(Math.min(startY, curY).toFixed(1));
+        const w = Number(Math.abs(curX - startX).toFixed(1));
+        const h = Number(Math.abs(curY - startY).toFixed(1));
+        box.remove();
+        box = null;
+
+        if (w < 2.5 || h < 2.5) return;
+
+        const newHotspot = {
+          id: `${page.id}-egg-${Date.now().toString(36)}`,
+          x, y, w, h,
+          label: "新建彩蛋道具",
+          kicker: "自定义彩蛋",
+          mediaTypes: ["text"],
+          blocks: [{ type: "text", body: "在这里填写彩蛋内容。" }]
+        };
+        page.hotspots.push(newHotspot);
+        renderBookStructure();
+        selectStudioHotspot(page.id, newHotspot);
+        showToast("已创建新热区，可在左下角编辑并导出 JSON");
+      });
+    }
+
+    function selectStudioHotspot(pageId, hotspot) {
+      state.studioSelected = { pageId, hotspot };
+      elStudioCoords.textContent = `${pageId} · x:${hotspot.x}% y:${hotspot.y}% w:${hotspot.w}% h:${hotspot.h}%`;
+      elStLabel.value = hotspot.label || "";
+      elStKicker.value = hotspot.kicker || "";
+      const tb = (hotspot.blocks || []).find(b => b.type === "text");
+      const ib = (hotspot.blocks || []).find(b => b.type === "image");
+      const vb = (hotspot.blocks || []).find(b => b.type === "video");
+      const lb = (hotspot.blocks || []).find(b => b.type === "links");
+      elStText.value = tb ? tb.body : "";
+      elStImg.value = ib ? (ib.src || "") : "";
+      elStVideo.value = vb ? (vb.src || "") : "";
+      elStUrl.value = lb && lb.items && lb.items[0] ? lb.items[0].url : "";
+    }
+
+    document.getElementById("btn-st-save").addEventListener("click", () => {
+      if (!state.studioSelected) {
+        showToast("请先在画面拖拽新建或点击一个热区");
+        return;
+      }
+      const { hotspot } = state.studioSelected;
+      hotspot.label = elStLabel.value.trim() || "未命名道具";
+      hotspot.kicker = elStKicker.value.trim() || "彩蛋";
+
+      const blocks = [];
+      const types = [];
+      if (elStText.value.trim()) {
+        blocks.push({ type: "text", body: elStText.value.trim() });
+        types.push("text");
+      }
+      if (elStImg.value.trim()) {
+        blocks.push({ type: "image", src: elStImg.value.trim(), caption: hotspot.label });
+        types.push("image");
+      }
+      if (elStVideo.value.trim()) {
+        blocks.push({ type: "video", src: elStVideo.value.trim(), title: hotspot.label });
+        types.push("video");
+      }
+      if (elStUrl.value.trim()) {
+        blocks.push({
+          type: "links",
+          items: [{ label: `打开 ${hotspot.label}`, url: elStUrl.value.trim(), meta: "外部链接", primary: true }]
+        });
+        types.push("link");
+      }
+      if (blocks.length) {
+        hotspot.blocks = blocks;
+        hotspot.mediaTypes = types;
+      }
+      renderBookStructure();
+      showToast("热区配置已更新");
+    });
+
+    document.getElementById("btn-st-copy").addEventListener("click", () => {
+      const issue = currentIssue();
+      const pageIdx = isMobileLayout()
+        ? Math.min(state.mobileIndex, issue.pages.length - 1)
+        : Math.min(state.spreadIndex * 2, issue.pages.length - 1);
+      const page = issue.pages[pageIdx];
+      const json = JSON.stringify(page.hotspots, null, 2);
+      copyText(json, `已复制 ${page.id} 热区 JSON`);
+    });
+
+    document.getElementById("btn-st-export").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "issues.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("已导出完整 issues.json");
+    });
+
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(okMsg);
+      } catch {
+        showToast("复制失败，请使用导出 JSON");
+      }
+      ta.remove();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ==================== EVENT BINDINGS ==================== */
+    document.getElementById("btn-prev").addEventListener("click", goPrev);
+    document.getElementById("btn-next").addEventListener("click", goNext);
+    document.getElementById("btn-brand").addEventListener("click", () => switchView("shelf"));
+    document.getElementById("btn-shelf-toggle").addEventListener("click", () => {
+      switchView(state.view === "shelf" ? "reader" : "shelf");
+    });
+
+    document.getElementById("btn-hints").addEventListener("click", (e) => {
+      state.showHints = !state.showHints;
+      document.body.classList.toggle("hints-hidden", !state.showHints);
+      e.currentTarget.classList.toggle("is-active", state.showHints);
+      showToast(state.showHints ? "已开启彩蛋呼吸提示" : "已隐藏提示点（道具仍可直接点击）");
+    });
+
+    document.getElementById("btn-sound").addEventListener("click", (e) => {
+      audio.enabled = !audio.enabled;
+      e.currentTarget.classList.toggle("is-active", audio.enabled);
+      showToast(audio.enabled ? "已开启翻页纸张音效" : "已静音");
+    });
+
+    document.getElementById("btn-studio").addEventListener("click", () => toggleStudioMode());
+    document.getElementById("btn-studio-close").addEventListener("click", () => toggleStudioMode(false));
+
+    document.getElementById("btn-drawer-close").addEventListener("click", closeDrawer);
+    elDrawerBackdrop.addEventListener("click", closeDrawer);
+    document.getElementById("btn-egg-prev").addEventListener("click", () => navigateDrawerEgg(-1));
+    document.getElementById("btn-egg-next").addEventListener("click", () => navigateDrawerEgg(1));
+    elLightbox.addEventListener("click", () => elLightbox.classList.remove("is-open"));
+
+    // Import local issues.json on bookshelf
+    document.getElementById("input-import-json").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!parsed.issues || !Array.isArray(parsed.issues) || !parsed.issues.length) {
+            throw new Error("Invalid schema");
+          }
+          state.data = parsed;
+          state.currentIssueIndex = 0;
+          state.spreadIndex = 0;
+          state.mobileIndex = 0;
+          renderShelf();
+          renderBookStructure();
+          showToast(`已载入 ${parsed.issues.length} 期配置`);
+        } catch {
+          showToast("JSON 格式无效，需包含 issues 数组");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener("keydown", (e) => {
+      if (e.target && ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+      if (e.key === "Escape") {
+        if (elLightbox.classList.contains("is-open")) elLightbox.classList.remove("is-open");
+        else if (elDrawer.classList.contains("is-open")) closeDrawer();
+        else if (state.studioMode) toggleStudioMode(false);
+        return;
+      }
+      if (state.view !== "reader") return;
+      if (e.key === "ArrowRight") goNext();
+      else if (e.key === "ArrowLeft") goPrev();
+      else if (e.key.toLowerCase() === "h") toggleStudioMode();
+      else if (e.key.toLowerCase() === "e") document.getElementById("btn-hints").click();
+      else if (e.key.toLowerCase() === "m") document.getElementById("btn-sound").click();
+    });
+
+    // Mobile Touch Swipe Support
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const mobileBookEl = document.getElementById("mobile-book");
+    mobileBookEl.addEventListener("touchstart", (e) => {
+      if (!e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    mobileBookEl.addEventListener("touchend", (e) => {
+      if (state.studioMode || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) goNext();
+        else goPrev();
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      renderSpreadTabs();
+      updateHeaderMeta();
+    });
+
+    /* ==================== INIT (Auto-load issues.json over HTTP, fallback on file://) ==================== */
+    async function init() {
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        try {
+          const res = await fetch("./issues.json", { cache: "no-store" });
+          if (res.ok) {
+            const json = await res.json();
+            if (json && Array.isArray(json.issues) && json.issues.length) {
+              state.data = json;
+            }
+          }
+        } catch {
+          // Silently use embedded DEFAULT_ZINE_DATA
+        }
+      }
+
+      if (new URLSearchParams(location.search).get("debug") === "1") {
+        toggleStudioMode(true);
+      }
+
+      renderBookStructure();
+      renderShelf();
+    }
+
+    init();
+  </script>
+</body>
+</html>

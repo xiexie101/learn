@@ -1,0 +1,2941 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GROOVE WARMUP · 12 分钟 Hip-Hop 三色解剖 + 三轨混音台</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-base: #0a0b0f;
+      --bg-panel: #12141b;
+      --bg-elevated: #1a1d26;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent-amber: #f59e0b;
+      --accent-orange: #ff6b2b;
+      --accent-green: #10b981;
+      --accent-blue: #38bdf8;
+      --accent-red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(16, 185, 129, 0.06), transparent 42%),
+        radial-gradient(circle at 82% 8%, rgba(56, 189, 248, 0.06), transparent 38%);
+      color: #f3f4f6;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      overflow-x: hidden;
+      padding-bottom: 64px; /* Space for fixed bottom Red Alert Bar */
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .console-card {
+      background: linear-gradient(180deg, rgba(24, 27, 36, 0.78) 0%, rgba(16, 18, 25, 0.94) 100%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    /* Anatomy plate subtle blueprint grid */
+    .anatomy-plate {
+      background-color: #0b0d13;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 22px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Custom studio fader slider */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #252936;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 2px solid var(--slider-color, #f59e0b);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 2px solid var(--slider-color, #f59e0b);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+    }
+
+    .beat-led {
+      transition: transform 0.08s ease, background-color 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .beat-led.active {
+      transform: scale(1.1);
+      background-color: #f59e0b;
+      color: #0a0b0f;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.75);
+    }
+
+    .beat-led.precue-active {
+      transform: scale(1.14);
+      background-color: #ff6b2b;
+      color: #0a0b0f;
+      box-shadow: 0 0 22px rgba(255, 107, 43, 0.9);
+    }
+
+    .beat-led.breath-in {
+      background-color: #10b981;
+      color: #0a0b0f;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.75);
+    }
+
+    .beat-led.breath-out {
+      background-color: #38bdf8;
+      color: #0a0b0f;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.75);
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    @keyframes greenRipple {
+      0% { transform: scale(0.75); opacity: 0.95; }
+      100% { transform: scale(1.95); opacity: 0; }
+    }
+
+    @keyframes blueElastic {
+      0%, 100% { opacity: 0.55; stroke-width: 2.2; }
+      50% { opacity: 0.95; stroke-width: 3.4; }
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .green-ripple {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: greenRipple 1.35s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .blue-elastic {
+      animation: blueElastic 1.6s ease-in-out infinite;
+    }
+
+    .ducking-badge-on {
+      animation: pulseSoft 0.7s infinite;
+      background: rgba(255, 107, 43, 0.18);
+      border-color: rgba(255, 107, 43, 0.65);
+      color: #fdba74;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: tickerScroll 18s linear infinite;
+    }
+
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Subtle scrollbar for timeline */
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 selection:bg-emerald-500/30">
+  <!-- Main App Shell -->
+  <div id="appRoot" class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4">
+    <!-- Top Studio Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-emerald-500/15 shrink-0">
+          <i data-lucide="disc-3" class="w-5 h-5 text-slate-950"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white truncate">GROOVE WARMUP</h1>
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">三色解剖 HUD</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider uppercase bg-amber-500/15 text-amber-300 border border-amber-500/30">三轨混音台</span>
+          </div>
+          <p class="text-xs text-slate-400 truncate">12 分钟 Hip-Hop 标准跟练 · 三色解剖语义 + 8 格节拍雷达 + 自动闪避人声</p>
+        </div>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2">
+        <div class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs tabular flex items-center gap-2">
+          <span class="text-slate-400">总进度</span>
+          <span id="headerElapsed" class="font-semibold text-white">00:00</span>
+          <span class="text-slate-600">/</span>
+          <span id="headerTotal" class="text-slate-400">07:49</span>
+        </div>
+        <button id="btnCheckinModal" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-semibold transition">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+          <span>绿灯验收卡</span>
+        </button>
+        <button id="btnEyesFree" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 text-xs font-semibold transition">
+          <i data-lucide="scan-eye" class="w-3.5 h-3.5"></i>
+          <span>2米镜前HUD</span>
+        </button>
+        <button id="btnScriptModal" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 text-xs font-medium transition">
+          <i data-lucide="file-audio" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">口令脚本</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Grid: Left Stage + Mixer | Right 12-Min Interactive Timeline -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Left Column (8 cols on lg) -->
+      <div class="lg:col-span-8 space-y-4">
+        <!-- Hero Kinetic Stage: 3-Color Anatomy + 8-Segment Beat Radar HUD -->
+        <section class="console-card rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+          <!-- Track & Phase Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="stageTrackBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-amber-500/20 text-amber-300 border border-amber-500/30">Track 1</span>
+              <span id="stageTrackTitle" class="text-xs sm:text-sm text-slate-300 font-medium truncate">降噪升温与呼吸重启</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="stageExerciseClock" class="text-xs font-mono text-slate-400 tabular">0:00 – 1:00</span>
+              <span id="stageStatusPill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/5 text-slate-400 border border-white/10">
+                <span id="stageStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+                <span id="stageStatusText">待机</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Dual Visual Stage: Left 3-Color Anatomy SVG | Right 8-Segment Beat Radar + Live Info -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+            <!-- 3-Color Anatomical Vector Stage (6 cols) -->
+            <div class="md:col-span-6 anatomy-plate rounded-2xl p-3 flex flex-col justify-between relative overflow-hidden min-h-[285px]">
+              <div class="flex items-center justify-between gap-2 z-10">
+                <span id="anatomyViewBadge" class="text-[10px] font-mono uppercase tracking-widest text-slate-400 bg-black/50 px-2 py-0.5 rounded border border-white/10">FRONT VIEW · 站姿正面</span>
+                <div class="flex items-center gap-1.5 text-[10px] font-semibold">
+                  <span class="inline-flex items-center gap-1 text-emerald-300"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>发力</span>
+                  <span class="inline-flex items-center gap-1 text-sky-300"><span class="w-2 h-2 rounded-full bg-sky-400"></span>锁定</span>
+                  <span class="inline-flex items-center gap-1 text-red-300"><span class="w-2 h-2 rounded-full bg-red-400"></span>警戒</span>
+                </div>
+              </div>
+
+              <!-- Dynamic SVG Container -->
+              <div id="anatomySvgStage" class="w-full h-52 sm:h-56 flex items-center justify-center my-1">
+                <!-- Rendered dynamically by AnatomyRenderer -->
+              </div>
+
+              <!-- Tri-Color Semantic Readout Bar -->
+              <div class="grid grid-cols-2 gap-1.5 z-10 text-[11px]">
+                <div class="rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1.5 flex items-center gap-1.5 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0 animate-pulse"></span>
+                  <span id="semanticGreenText" class="text-emerald-200 font-medium truncate">肩臂摆动 · 膝轻弹</span>
+                </div>
+                <div class="rounded-lg bg-sky-500/10 border border-sky-500/30 px-2.5 py-1.5 flex items-center gap-1.5 min-w-0">
+                  <i data-lucide="lock" class="w-3 h-3 text-sky-400 shrink-0"></i>
+                  <span id="semanticBlueText" class="text-sky-200 font-medium truncate">颈椎拉长 · 双肩下沉</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: 8-Segment Beat Radar Ring + Exercise Info + Cue Box (6 cols) -->
+            <div class="md:col-span-6 flex flex-col justify-between space-y-3 min-w-0">
+              <!-- Top row: Beat Radar + Exercise Title/Reps -->
+              <div class="flex items-center gap-3.5">
+                <!-- 8-Segment Beat Radar Ring Canvas -->
+                <div class="relative w-32 h-32 sm:w-36 sm:h-36 shrink-0 flex items-center justify-center">
+                  <canvas id="visualizerCanvas" class="w-full h-full block"></canvas>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-2">
+                    <span id="ringLabelTop" class="text-[9px] uppercase tracking-widest text-slate-400 font-bold">BEAT</span>
+                    <span id="ringBigValue" class="text-3xl sm:text-4xl font-black text-white tabular leading-none my-0.5">1</span>
+                    <span id="ringLabelBottom" class="text-[10px] font-semibold text-amber-300 truncate max-w-[96px]">准备跟练</span>
+                  </div>
+                </div>
+
+                <!-- Title & Rep Counter -->
+                <div class="min-w-0 flex-1 space-y-1.5">
+                  <h2 id="stageExerciseName" class="text-xl sm:text-2xl font-bold text-white tracking-tight leading-tight">轻快踏步摆臂</h2>
+                  <p id="stageRepInfo" class="text-xs text-emerald-300 font-semibold leading-snug">原地轻踏步 · 第 1 / 11 组</p>
+                  <div class="space-y-1 pt-1">
+                    <div class="flex justify-between text-[11px] text-slate-400 tabular">
+                      <span id="stagePhaseText" class="truncate pr-1">等待开始</span>
+                      <span id="stageStepRemaining" class="shrink-0 text-slate-300 font-mono">00:59</span>
+                    </div>
+                    <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                      <div id="stageProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-orange-500 transition-all duration-150" style="width: 0%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Voice Cue / Pre-Cue Banner -->
+              <div id="voiceCueBox" class="rounded-xl bg-black/45 border border-white/10 p-3 transition-all">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span id="voiceCueTag" class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                    <i data-lucide="mic" class="w-3 h-3"></i>
+                    <span>当前口令</span>
+                  </span>
+                  <span id="nextPreviewTag" class="text-[10px] text-slate-400 truncate">下一项：360° 肋骨伞状呼吸</span>
+                </div>
+                <p id="voiceCueText" class="text-xs sm:text-sm text-slate-100 leading-relaxed">「放下电脑，原地轻踏步，手臂自然前后甩开，肩往下沉，把脖子拉长。」</p>
+              </div>
+
+              <!-- Form Check Red-Light / Focus Tip -->
+              <div id="formTipBox" class="rounded-xl bg-red-500/10 border border-red-500/25 px-3 py-2 flex items-start gap-2">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i>
+                <div class="text-xs leading-relaxed">
+                  <span id="formTipLabel" class="font-semibold text-red-300 mr-1">关注点：</span>
+                  <span id="formTipText" class="text-slate-200">肩往下沉，把脖子拉长，自然进入 90 BPM 律动。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8-Count Beat LED Strip -->
+          <div class="mt-4 pt-3 border-t border-white/10">
+            <div class="flex items-center justify-between text-[10px] text-slate-400 mb-2">
+              <span class="uppercase tracking-wider font-semibold">8-Count Radar Strip · 外圈 8 格节拍同步</span>
+              <span id="precueHint" class="text-amber-400/90 font-medium">5-6-7-8 自动前瞻预告下一动作</span>
+            </div>
+            <div id="beatLedRow" class="grid grid-cols-8 gap-1.5 sm:gap-2">
+              <div data-beat="1" class="beat-led h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-xs font-bold text-slate-400 tabular">1</div>
+              <div data-beat="2" class="beat-led h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-xs font-bold text-slate-400 tabular">2</div>
+              <div data-beat="3" class="beat-led h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-xs font-bold text-slate-400 tabular">3</div>
+              <div data-beat="4" class="beat-led h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-xs font-bold text-slate-400 tabular">4</div>
+              <div data-beat="5" class="beat-led h-8 rounded-lg bg-white/5 border border-amber-500/25 flex items-center justify-center text-xs font-bold text-amber-300/70 tabular">5</div>
+              <div data-beat="6" class="beat-led h-8 rounded-lg bg-white/5 border border-amber-500/25 flex items-center justify-center text-xs font-bold text-amber-300/70 tabular">6</div>
+              <div data-beat="7" class="beat-led h-8 rounded-lg bg-white/5 border border-amber-500/25 flex items-center justify-center text-xs font-bold text-amber-300/70 tabular">7</div>
+              <div data-beat="8" class="beat-led h-8 rounded-lg bg-white/5 border border-amber-500/25 flex items-center justify-center text-xs font-bold text-amber-300/70 tabular">8</div>
+            </div>
+          </div>
+
+          <!-- Transport & Stepless BPM Control -->
+          <div class="mt-4 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+            <!-- Transport Buttons -->
+            <div class="flex items-center justify-center sm:justify-start gap-2">
+              <button id="btnRestart" type="button" title="重置到开头" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 transition">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              </button>
+              <button id="btnPrev" type="button" title="上一个动作" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-200 transition">
+                <i data-lucide="skip-back" class="w-4 h-4"></i>
+              </button>
+              <button id="btnPlayPause" type="button" class="h-11 px-6 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-orange-500/25 transition active:scale-95">
+                <i id="playIcon" data-lucide="play" class="w-4 h-4 fill-current"></i>
+                <span id="playLabel">开始跟练</span>
+              </button>
+              <button id="btnNext" type="button" title="下一个动作" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-200 transition">
+                <i data-lucide="skip-forward" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Stepless 80-100 BPM Slider -->
+            <div class="flex-1 sm:max-w-[270px] bg-black/35 rounded-xl px-3.5 py-2 border border-white/10">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="text-slate-400 font-medium">无级调速 (BPM)</span>
+                <div class="flex items-baseline gap-1.5 tabular">
+                  <span id="bpmValue" class="text-base font-black text-amber-400">90</span>
+                  <span id="eightCountSec" class="text-[10px] text-slate-400">5.3s/八拍</span>
+                </div>
+              </div>
+              <input id="bpmSlider" type="range" min="80" max="100" step="1" value="90" class="studio-slider" style="--slider-color: #f59e0b" />
+              <div class="flex justify-between text-[10px] text-slate-500 mt-1 tabular">
+                <span>80</span>
+                <span>85</span>
+                <span>90</span>
+                <span>95</span>
+                <span>100</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Three-Track Audio Mixer -->
+        <section class="console-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-amber-400"></i>
+              <h3 class="text-sm font-bold text-white tracking-wide">三轨混音架构 · LIVE MIXER</h3>
+            </div>
+            <div id="duckingBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-white/10 bg-white/5 text-slate-400 transition-all">
+              <span id="duckingDot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+              <span id="duckingText">DUCKING 待机 (-30%)</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <!-- Track 1: Boom Bap Rhythm -->
+            <div class="rounded-xl bg-black/35 border border-white/10 p-3.5 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-bold text-amber-300">轨 1 · 底噪节奏轨</div>
+                  <div class="text-[11px] text-slate-400">Boom Bap 鼓组 + Swing</div>
+                </div>
+                <button id="muteDrumBtn" type="button" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-amber-300 transition" title="静音/开启鼓点">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] text-slate-400 tabular">
+                  <span>音量</span>
+                  <span id="drumVolVal">85%</span>
+                </div>
+                <input id="drumVolSlider" type="range" min="0" max="100" value="85" class="studio-slider" style="--slider-color: #f59e0b" />
+              </div>
+              <div class="space-y-1.5">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wider">鼓组音色</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button id="kitClassicBtn" type="button" class="kit-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition">90s Classic</button>
+                  <button id="kitLofiBtn" type="button" class="kit-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-slate-200 transition">Lo-Fi Dusty</button>
+                </div>
+              </div>
+              <div class="space-y-1 pt-1">
+                <div class="flex justify-between text-[10px] text-slate-400 tabular">
+                  <span>实时总线增益</span>
+                  <span id="drumGainReadout">100%</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div id="drumGainBar" class="h-full rounded-full bg-amber-400 transition-all duration-100" style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Track 2: Earcons -->
+            <div class="rounded-xl bg-black/35 border border-white/10 p-3.5 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-bold text-cyan-300">轨 2 · 状态音效轨</div>
+                  <div class="text-[11px] text-slate-400">Earcons 呼吸 / 脉冲 / Rim</div>
+                </div>
+                <button id="muteEarconBtn" type="button" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-cyan-300 transition" title="静音/开启音效">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] text-slate-400 tabular">
+                  <span>音量</span>
+                  <span id="earconVolVal">80%</span>
+                </div>
+                <input id="earconVolSlider" type="range" min="0" max="100" value="80" class="studio-slider" style="--slider-color: #22d3ee" />
+              </div>
+              <div class="space-y-1.5">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wider">试听 Earcons</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button id="testBreathBtn" type="button" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition">呼吸音</button>
+                  <button id="testPulseBtn" type="button" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition">抗阻脉冲</button>
+                  <button id="testRimBtn" type="button" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-500/30 transition">Rimshot</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Track 3: Pre-cue Voice + Ducking -->
+            <div class="rounded-xl bg-black/35 border border-white/10 p-3.5 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-bold text-orange-300">轨 3 · 前瞻人声轨</div>
+                  <div class="text-[11px] text-slate-400">Pre-cue + 自动闪避</div>
+                </div>
+                <button id="muteVoiceBtn" type="button" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-orange-300 transition" title="静音/开启人声">
+                  <i data-lucide="mic" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] text-slate-400 tabular">
+                  <span>人声音量</span>
+                  <span id="voiceVolVal">100%</span>
+                </div>
+                <input id="voiceVolSlider" type="range" min="0" max="100" value="100" class="studio-slider" style="--slider-color: #ff6b2b" />
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer select-none">
+                  <input id="toggleDucking" type="checkbox" checked class="accent-orange-500 rounded" />
+                  <span>自动闪避 -30%</span>
+                </label>
+                <button id="testVoiceBtn" type="button" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-500/30 transition">试听口令</button>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer select-none">
+                  <input id="toggleFormCues" type="checkbox" checked class="accent-red-500 rounded" />
+                  <span>极简防错插播</span>
+                </label>
+                <span id="voiceEngineStatus" class="text-[10px] text-slate-400 truncate">中文语音就绪</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: 12-Minute Interactive Track Timeline (4 cols on lg) -->
+      <aside class="lg:col-span-4 console-card rounded-2xl p-4 sm:p-5 flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-white tracking-wide">12 分钟标准跟练编排</h3>
+            <p class="text-[11px] text-slate-400">点击任意动作切换解剖动画与节拍</p>
+          </div>
+          <span id="timelineCountBadge" class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] text-slate-300 tabular">5 Tracks · 13 节</span>
+        </div>
+
+        <!-- Track Quick Filter Pills -->
+        <div id="trackPills" class="flex flex-wrap gap-1.5 mb-3">
+          <button data-track-jump="0" type="button" class="track-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition">T1 呼吸</button>
+          <button data-track-jump="2" type="button" class="track-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-white transition">T2 胸腰</button>
+          <button data-track-jump="5" type="button" class="track-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-white transition">T3 髋骨盆</button>
+          <button data-track-jump="8" type="button" class="track-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-white transition">T4 核心</button>
+          <button data-track-jump="10" type="button" class="track-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-white transition">T5 合体</button>
+        </div>
+
+        <!-- Scrollable Routine List -->
+        <div id="timelineList" class="space-y-2 max-h-[640px] overflow-y-auto thin-scroll pr-1">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom High-Contrast RED ALERT BAR (常见代偿与停止红线) -->
+  <div id="redAlertBar" class="fixed bottom-0 inset-x-0 z-40 bg-[#19090c]/95 backdrop-blur-md border-t border-red-500/45 shadow-[0_-8px_30px_rgba(239,68,68,0.18)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-13 py-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-red-500/20 border border-red-500/50 text-red-300 text-[11px] font-bold shrink-0">
+          <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+          <span>红线警戒</span>
+        </span>
+        <div class="overflow-hidden flex-1 relative">
+          <div id="redAlertTicker" class="ticker-track text-xs sm:text-sm font-semibold text-red-100 gap-10">
+            <span>❌ 耸肩 / 缩脖子代偿 · 保持双肩下沉拉长颈椎</span>
+            <span>❌ 耸肩 / 缩脖子代偿 · 保持双肩下沉拉长颈椎</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="btnPainSkip" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold shadow-lg shadow-red-600/30 transition active:scale-95">
+        <i data-lucide="alert-octagon" class="w-3.5 h-3.5"></i>
+        <span>出现刺痛/卡压请跳过</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 2-Meter Mirror-Distance HUD Fullscreen Overlay (免盯屏 + 远距可读雷达 + 三色解剖) -->
+  <div id="eyesFreeOverlay" class="fixed inset-0 z-50 bg-[#06070a] hidden flex-col justify-between p-4 sm:p-8 select-none pb-20">
+    <!-- HUD Top Header -->
+    <div class="w-full max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-xs sm:text-sm font-bold tracking-widest uppercase text-slate-300">2M MIRROR HUD · 远距可读模式</span>
+      </div>
+      <div id="efTrackLabel" class="hidden sm:block text-xs font-bold tracking-wider uppercase text-amber-400">Track 1 · 降噪升温与呼吸重启</div>
+      <button id="btnExitEyesFree" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-100 text-xs font-semibold flex items-center gap-1.5 transition">
+        <i data-lucide="minimize-2" class="w-4 h-4"></i>
+        <span>返回混音台</span>
+      </button>
+    </div>
+
+    <!-- HUD Main Visual Arena: Giant 3-Color Anatomy + Giant 8-Segment Beat Radar -->
+    <div class="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-auto">
+      <!-- Giant 3-Color Anatomy Plate -->
+      <div class="md:col-span-6 anatomy-plate rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-between min-h-[280px] sm:min-h-[380px]">
+        <div id="efAnatomySvg" class="w-full h-56 sm:h-72 flex items-center justify-center"></div>
+        <div class="w-full grid grid-cols-2 gap-2 text-xs sm:text-sm mt-2">
+          <div class="rounded-xl bg-emerald-500/15 border border-emerald-500/40 px-3 py-2 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+            <span id="efGreenBadge" class="text-emerald-200 font-bold truncate">主动发力区</span>
+          </div>
+          <div class="rounded-xl bg-sky-500/15 border border-sky-500/40 px-3 py-2 flex items-center gap-2">
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
+            <span id="efBlueBadge" class="text-sky-200 font-bold truncate">锁定稳住区</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Giant 8-Segment Beat Radar Ring + Readout -->
+      <div class="md:col-span-6 flex flex-col items-center text-center space-y-4">
+        <div class="relative w-56 h-56 sm:w-72 sm:h-72 flex items-center justify-center">
+          <canvas id="efRadarCanvas" class="w-full h-full block"></canvas>
+          <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <span id="efRadarTop" class="text-xs font-bold uppercase tracking-widest text-slate-400">BEAT</span>
+            <div id="efBeatBig" class="text-7xl sm:text-8xl font-black leading-none text-white tabular tracking-tighter my-1">1</div>
+            <div id="efRemBig" class="text-sm sm:text-base font-mono font-bold text-amber-300 tabular">剩余 00:59</div>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <h2 id="efExerciseName" class="text-2xl sm:text-4xl font-black text-white tracking-tight">轻快踏步摆臂</h2>
+          <p id="efPhaseInfo" class="text-base sm:text-xl text-emerald-300 font-bold">等待开始</p>
+        </div>
+        <p id="efCueText" class="text-xs sm:text-sm text-slate-300 bg-white/5 border border-white/10 rounded-2xl px-4 py-2.5 max-w-lg leading-relaxed">「放下电脑，原地轻踏步，手臂自然前后甩开，肩往下沉，把脖子拉长。」</p>
+      </div>
+    </div>
+
+    <!-- HUD Big Touch Transport -->
+    <div class="w-full max-w-md mx-auto flex items-center justify-center gap-4">
+      <button id="efPrevBtn" type="button" class="w-14 h-14 rounded-2xl bg-white/10 hover:bg-white/15 flex items-center justify-center text-white transition active:scale-95">
+        <i data-lucide="skip-back" class="w-6 h-6"></i>
+      </button>
+      <button id="efPlayBtn" type="button" class="w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center shadow-2xl shadow-orange-500/30 transition active:scale-95">
+        <i id="efPlayIcon" data-lucide="play" class="w-9 h-9 fill-current"></i>
+      </button>
+      <button id="efNextBtn" type="button" class="w-14 h-14 rounded-2xl bg-white/10 hover:bg-white/15 flex items-center justify-center text-white transition active:scale-95">
+        <i data-lucide="skip-forward" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Post-Workout 30-Second Green-Light Verification Card Modal (练后 30 秒绿灯验收卡) -->
+  <div id="checkinModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="console-card rounded-2xl max-w-xl w-full max-h-[88vh] flex flex-col overflow-hidden border border-emerald-500/30">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-emerald-500/10 to-transparent">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <h3 class="text-base font-bold text-white">练后 30 秒「绿灯验收卡」</h3>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">点击确认 4 项体感标准；若某项「还是有点卡」，将自动插入 1 分钟 1A 基础补漏</p>
+        </div>
+        <button id="btnCloseCheckin" type="button" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="checkinCards" class="p-5 overflow-y-auto thin-scroll space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="px-5 py-4 border-t border-white/10 bg-black/40 space-y-3">
+        <div id="checkinSummary" class="text-xs text-emerald-300 font-medium">
+          全部 4 项绿灯！身体底盘已进入可开跳状态。
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button id="btnApplyPatch" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 transition">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span id="btnApplyPatchLabel">确认绿灯 · 准备开跳</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Preview / Copy Modal -->
+  <div id="scriptModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="console-card rounded-2xl max-w-2xl w-full max-h-[82vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white">12 分钟节拍口令完整脚本</h3>
+          <p class="text-xs text-slate-400">含 Pre-cue 前瞻口令与 4–6 字极简防错插播词，支持一键复制用于语音备忘录</p>
+        </div>
+        <button id="btnCloseScriptModal" type="button" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="scriptModalBody" class="p-5 overflow-y-auto thin-scroll space-y-3 text-xs sm:text-sm text-slate-200 leading-relaxed"></div>
+      <div class="px-5 py-3 border-t border-white/10 flex items-center justify-between gap-3 bg-black/30">
+        <span id="copyStatus" class="text-xs text-emerald-400"></span>
+        <button id="btnCopyScript" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>复制完整口令脚本</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-slate-900/95 border border-white/15 text-xs font-medium text-white shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================================
+      // 1. CANONICAL 12-MINUTE ROUTINE + TRI-COLOR ANATOMY SEMANTICS + 1A PATCHES
+      // =========================================================================
+      const BASE_ROUTINE = [
+        {
+          id: 't1-march',
+          trackNum: 1,
+          trackTitle: '降噪升温与呼吸重启',
+          timeLabel: '0:00 – 1:00',
+          name: '轻快踏步摆臂',
+          summary: '原地轻踏步摆臂 · 进入律动',
+          totalBeats: 88,
+          cycleBeats: 8,
+          earconMode: 'groove',
+          anatomyKey: 'march',
+          viewLabel: 'FRONT VIEW · 站姿正面',
+          greenLabel: '双臂自然摆动 · 膝踝轻弹',
+          blueLabel: '颈椎拉长 · 双肩下沉锁定',
+          redWarnings: ['❌ 耸肩缩脖子代偿', '❌ 身体僵硬像走正步', '❌ 憋气低头看地'],
+          openCue: '放下电脑，原地轻踏步，手臂自然前后甩开，肩往下沉，把脖子拉长。',
+          preCueNext: '五、六、准备三百六十度肋骨呼吸，虎口卡腰，走',
+          midCues: [
+            { atBeat: 36, text: '肩往下沉，脖子拉长' },
+            { atBeat: 64, text: '手臂自然甩开，放松下巴' }
+          ],
+          tipLabel: '关注点',
+          tipText: '肩往下沉，把脖子拉长，让身体自然浸泡在 90 BPM Boom Bap 鼓点里。',
+          phaseLabel: (b) => b <= 4 ? '自然摆臂 · 1-2-3-4' : '沉肩拉长 · 5-6-7-8'
+        },
+        {
+          id: 't1-breath',
+          trackNum: 1,
+          trackTitle: '降噪升温与呼吸重启',
+          timeLabel: '1:00 – 2:00',
+          name: '360° 肋骨伞状呼吸',
+          summary: '共 6 组 · 每组 1 个八拍（4 吸 4 呼）',
+          totalBeats: 48,
+          exactSets: 6,
+          cycleBeats: 8,
+          earconMode: 'breath',
+          anatomyKey: 'breath',
+          viewLabel: 'FRONT VIEW · 肋骨 360° 伞状',
+          greenLabel: '下肋骨 360° 向外伞状撑开',
+          blueLabel: '双肩纹丝不动 · 腹部 25% 弹性环',
+          redWarnings: ['❌ 吸气时耸肩抬胸', '❌ 呼气吸瘪肚子锁死核心', '❌ 换气过快胸口起伏'],
+          openCue: '双脚与肩同宽微屈膝，虎口卡腰两侧。一二三四鼻吸气撑开，五六七八发嘶声慢吐气。',
+          preCueNext: '五、六、准备扶墙分段猫牛，微卷尾骨定下腰，走',
+          midCues: [
+            { atBeat: 20, text: '肩膀纹丝不动，别吸瘪肚子' },
+            { atBeat: 36, text: '呼气末尾留两三成腹压' }
+          ],
+          tipLabel: '关注点',
+          tipText: '肩膀纹丝不动，呼气末尾感受腹部有一层 2–3 成力的温和支撑，不要吸瘪肚子。',
+          phaseLabel: (b) => b <= 4 ? '鼻吸气 · 虎口往外撑开 (1-4)' : '嘴发「嘶——」慢吐气 (5-8)'
+        },
+        {
+          id: 't2-catcow',
+          trackNum: 2,
+          trackTitle: '胸腰动起来：拆开胸椎和腰椎',
+          timeLabel: '2:00 – 2:50',
+          name: '扶墙分段猫牛',
+          summary: '8 组 · 每组 4 拍（2 沉胸 2 拱背）',
+          totalBeats: 32,
+          exactSets: 8,
+          cycleBeats: 4,
+          earconMode: 'catcow',
+          anatomyKey: 'catcow',
+          viewLabel: 'SIDE PROFILE · 侧面扶墙',
+          greenLabel: '胸骨与肩胛骨前后滑动',
+          blueLabel: '微卷尾骨 · 下腰椎绝对锁定',
+          redWarnings: ['❌ 塌腰代偿（下腰发酸发顶）', '❌ 仰头甩脖子凑幅度', '❌ 耸肩推墙'],
+          openCue: '双手扶墙，微卷尾骨定住下腰。一二吸气沉胸口，三四推墙拱圆肩胛骨。',
+          preCueNext: '五、六、准备靠墙弓步开书，前膝死贴墙面，走',
+          midCues: [
+            { atBeat: 14, text: '下腰别顶，只动胸口正中' },
+            { atBeat: 24, text: '酸就幅度减半' }
+          ],
+          tipLabel: '防错红灯',
+          tipText: '如果下腰发酸发顶，立刻把幅度缩小一半，盯紧胸口正中发力。',
+          phaseLabel: (b) => b <= 2 ? '吸气 · 胸口轻往墙面沉 (1-2)' : '呼气 · 推墙拱圆肩胛骨 (3-4)'
+        },
+        {
+          id: 't2-openbook',
+          trackNum: 2,
+          trackTitle: '胸腰动起来：拆开胸椎和腰椎',
+          timeLabel: '2:50 – 3:50',
+          name: '靠墙弓步开书',
+          summary: '每侧 6 次 · 每次 6 拍（左右各 6 次）',
+          totalBeats: 76,
+          exactSets: 12,
+          cycleBeats: 6,
+          switchAtBeat: 36,
+          switchDuration: 4,
+          earconMode: 'openbook',
+          anatomyKey: 'openbook',
+          viewLabel: 'TOP-OBLIQUE · 靠墙旋转平面',
+          greenLabel: '胸椎旋转 · 外侧手臂翻书打开',
+          blueLabel: '前膝死贴墙面 · 骨盆锁死不动',
+          redWarnings: ['❌ 前膝离开墙面（骨盆偷懒代偿）', '❌ 硬掰肩膀扯痛前胸', '❌ 眼睛没跟着指尖走'],
+          openCue: '侧对墙成小弓步，靠墙前膝死贴墙面。一二画弧打开看指尖，三四最远点呼气，五六慢合回。',
+          switchCue: '换边！另一侧前膝贴死墙面，准备走',
+          preCueNext: '五、六、准备微屈膝胸腔画圆，双手叉腰监工，走',
+          midCues: [
+            { atBeat: 16, text: '前膝死贴墙面，别让骨盆偷懒' },
+            { atBeat: 56, text: '眼睛看指尖，最远点呼气松' }
+          ],
+          tipLabel: '防错红灯',
+          tipText: '前膝一离开墙，就是骨盆在偷懒代偿。',
+          phaseLabel: (b, isSwitch) => {
+            if (isSwitch) return 'Rimshot · 换另一侧弓步贴墙';
+            if (b <= 2) return '吸气 · 画弧打开看指尖 (1-2)';
+            if (b <= 4) return '最远点 · 呼气放松 (3-4)';
+            return '慢速合回原位 (5-6)';
+          }
+        },
+        {
+          id: 't2-chestcircle',
+          trackNum: 2,
+          trackTitle: '胸腰动起来：拆开胸椎和腰椎',
+          timeLabel: '3:50 – 4:30',
+          name: '微屈膝胸腔画圆',
+          summary: '顺逆各 5 圈 · 每圈 4 拍',
+          totalBeats: 44,
+          exactSets: 10,
+          cycleBeats: 4,
+          switchAtBeat: 20,
+          switchDuration: 4,
+          earconMode: 'circle',
+          anatomyKey: 'chestcircle',
+          viewLabel: 'FRONT VIEW · 胸腔 4 点轨迹',
+          greenLabel: '胸腔前→右→后→左平滑小圆',
+          blueLabel: '双手叉腰监工 · 腰胯纹丝不动',
+          redWarnings: ['❌ 腰胯跟着左右摇晃', '❌ 耸肩代偿胸腔平移', '❌ 画太大导致塌腰'],
+          openCue: '双手叉腰监工，保持腰胯不动。一前推、二右移、三后收、四左移，连成平滑小圆。',
+          switchCue: '反方向画圆，腰胯别跟着晃，走',
+          preCueNext: '五、六、准备弓箭步骨盆时钟，先夹紧后臀，走',
+          midCues: [
+            { atBeat: 10, text: '腰胯锁住，只画平滑小圆' },
+            { atBeat: 32, text: '双手叉腰监工，别晃胯' }
+          ],
+          tipLabel: '关注点',
+          tipText: '双手叉腰监工，保持腰胯不动，1 前推、2 右移、3 后收、4 左移连成平滑小圆。',
+          phaseLabel: (b, isSwitch) => {
+            if (isSwitch) return 'Rimshot · 切换反方向画圆';
+            return ['1 · 胸前推', '2 · 胸右移', '3 · 胸后收', '4 · 胸左移'][b - 1] || '平滑小圆';
+          }
+        },
+        {
+          id: 't3-pelvicclock',
+          trackNum: 3,
+          trackTitle: '髋转得更顺：激活臀髋与骨盆配合',
+          timeLabel: '4:30 – 5:30',
+          name: '弓箭步骨盆时钟',
+          summary: '每侧 6 次 · 每次 6 拍（卷尾骨前移）',
+          totalBeats: 76,
+          exactSets: 12,
+          cycleBeats: 6,
+          switchAtBeat: 36,
+          switchDuration: 4,
+          earconMode: 'openbook',
+          anatomyKey: 'pelvicclock',
+          viewLabel: 'SIDE PROFILE · 高弓步骨盆微倾',
+          greenLabel: '后侧臀肌夹紧 · 整体前移 3–5cm',
+          blueLabel: '卷尾骨锚点 · 下腰禁止反弓',
+          redWarnings: ['❌ 为了拉得狠塌腰硬压胯', '❌ 骨盆前倾顶腰椎', '❌ 前膝过度前冲超过脚尖'],
+          openCue: '高弓步站姿，先夹紧后侧臀部、微卷尾骨。一二整体前移三到五厘米，三四停住拉长腹股沟，五六退回。',
+          switchCue: '换腿高弓步，夹紧后臀卷尾骨，走',
+          preCueNext: '五、六、准备扶墙站姿髋画圆，单手扶墙，走',
+          midCues: [
+            { atBeat: 16, text: '严禁塌腰硬压胯' },
+            { atBeat: 56, text: '保持卷尾骨，前移三到五厘米' }
+          ],
+          tipLabel: '防错红灯',
+          tipText: '严禁为了拉得狠而塌腰硬压胯，前移 3–5 厘米感受腹股沟温和拉长即可。',
+          phaseLabel: (b, isSwitch) => {
+            if (isSwitch) return 'Rimshot · 换另一侧高弓步';
+            if (b <= 2) return '卷尾骨 · 整体前移 3–5cm (1-2)';
+            if (b <= 4) return '停住 · 感受腹股沟拉长 (3-4)';
+            return '控制退回原位 (5-6)';
+          }
+        },
+        {
+          id: 't3-hipcar',
+          trackNum: 3,
+          trackTitle: '髋转得更顺：激活臀髋与骨盆配合',
+          timeLabel: '5:30 – 6:40',
+          name: '扶墙站姿髋画圆',
+          summary: '每侧顺逆各 4 圈 · 每圈 4 拍',
+          totalBeats: 68,
+          exactSets: 16,
+          cycleBeats: 4,
+          switchAtBeat: 32,
+          switchDuration: 4,
+          earconMode: 'circle',
+          anatomyKey: 'hipcar',
+          viewLabel: 'FRONT VIEW · 单腿髋关节画圆',
+          greenLabel: '髋球窝前抬→外展→内旋→后绕',
+          blueLabel: '躯干垂直中轴 · 支撑腿稳锁',
+          redWarnings: ['❌ 上半身跟着侧倒借力', '❌ 靠惯性快速甩腿', '❌ 髋前侧卡压刺痛'],
+          openCue: '单手扶墙稳住躯干，外侧腿屈膝。一往前抬平、二向外打开、三膝盖内旋向下、四向后绕回，四圈后反向。',
+          switchCue: '换边扶墙！躯干稳住绝不甩腿，走',
+          preCueNext: '五、六、准备屈髋左右切重心，双脚比肩宽，走',
+          midCues: [
+            { atBeat: 16, text: '同侧反方向画圆，慢速控制' },
+            { atBeat: 24, text: '上半身别侧倒，别甩腿' },
+            { atBeat: 52, text: '反方向画圆，稳住躯干' }
+          ],
+          tipLabel: '防错红灯',
+          tipText: '上半身不要跟着侧倒，慢速控制，绝不靠惯性甩腿。',
+          phaseLabel: (b, isSwitch) => {
+            if (isSwitch) return 'Rimshot · 换另一侧扶墙';
+            return ['1 · 屈膝前抬水平', '2 · 向外打开', '3 · 膝盖向下内旋', '4 · 向后绕回并拢'][b - 1] || '慢速画圆';
+          }
+        },
+        {
+          id: 't3-hipshift',
+          trackNum: 3,
+          trackTitle: '髋转得更顺：激活臀髋与骨盆配合',
+          timeLabel: '6:40 – 7:30',
+          name: '屈髋左右切重心',
+          summary: '共 2 个八拍 / 16 次左右切重心',
+          totalBeats: 32,
+          exactSets: 16,
+          cycleBeats: 4,
+          earconMode: 'groove',
+          anatomyKey: 'hipshift',
+          viewLabel: 'FRONT VIEW · 宽距屈髋切重心',
+          greenLabel: '屈髋折腹股沟 · 重心左右完整滑移',
+          blueLabel: '双膝对准第二脚趾 · 脚底踩实',
+          redWarnings: ['❌ 膝盖内扣代偿', '❌ 只靠膝盖硬顶不折髋', '❌ 脚外侧翻起离地'],
+          openCue: '双脚比肩宽微屈膝，屁股微往后坐折进腹股沟。一二重心完整压左脚，三四滑移到右脚。',
+          preCueNext: '五、六、准备对侧手膝抗阻，抬左膝右手抵住，走',
+          midCues: [
+            { atBeat: 12, text: '膝盖对准第二脚趾，别内扣' },
+            { atBeat: 22, text: '脚底踩实，重量交给髋' }
+          ],
+          tipLabel: '防错红灯',
+          tipText: '膝盖始终对准第二脚趾，不要内扣，感受脚底踩实地面把重量交给髋。',
+          phaseLabel: (b) => b <= 2 ? '重心完整压向左脚 (1-2)' : '平滑移向右脚 (3-4)'
+        },
+        {
+          id: 't4-isometric',
+          trackNum: 4,
+          trackTitle: '核心弹性上线：给支撑不锁死',
+          timeLabel: '7:30 – 8:45',
+          name: '站姿对侧手膝抗阻',
+          summary: '每侧 4 次 · 每次 5 秒抗阻脉冲 + Rimshot 换边',
+          totalBeats: 80,
+          exactSets: 8,
+          cycleBeats: 10,
+          earconMode: 'isometric',
+          anatomyKey: 'isometric',
+          viewLabel: 'FRONT VIEW · 对侧手膝等长抗阻',
+          greenLabel: '对侧掌心与膝前 4–5 成力互推',
+          blueLabel: '腰腹 25% 弹性环 · 双肩放松',
+          redWarnings: ['❌ 憋气咬牙耸肩（发力立刻减半）', '❌ 死命发 10 成力憋红脸', '❌ 支撑腰部塌陷'],
+          openCue: '微屈膝站稳，抬左膝用右手掌心抵住前侧。四五成力互推，开口小声数一二三四五，听到鼓边音松开换边。',
+          preCueNext: '五、六、准备呼吸弹性 Bounce，留住核心包裹感，走',
+          midCues: [
+            { atBeat: 24, text: '别憋气，开口数出声' },
+            { atBeat: 54, text: '咬牙耸肩就减半发力' }
+          ],
+          tipLabel: '关注点',
+          tipText: '数数是为了强制不憋气；只要发现自己在咬牙或耸肩，发力立刻减半。',
+          phaseLabel: (b) => {
+            if (b <= 7) return `四五成力互推 · 开口数「${Math.min(5, Math.ceil((b / 7) * 5))}」`;
+            if (b === 8) return 'Rimshot · 呼气松开换边！';
+            return '换对侧手膝就位';
+          }
+        },
+        {
+          id: 't4-bounce',
+          trackNum: 4,
+          trackTitle: '核心弹性上线：给支撑不锁死',
+          timeLabel: '8:45 – 9:30',
+          name: '呼吸弹性 Bounce',
+          summary: '连续 45 秒 · 踩鼓点小幅屈膝 Bounce',
+          totalBeats: 64,
+          cycleBeats: 8,
+          earconMode: 'groove',
+          anatomyKey: 'bounce',
+          viewLabel: 'FRONT VIEW · 核心弹性律动',
+          greenLabel: '膝踝弹性下沉 · 四肢松弛甩动',
+          blueLabel: '腰腹 20–30% 半透明弹性支撑环',
+          redWarnings: ['❌ 腹部锁成死铁板憋气', '❌ 四肢僵硬抬肩', '❌ 上下颠簸散架无底盘'],
+          openCue: '留住两三成腹部包裹感，踩着鼓点做小幅屈膝 Bounce。边跳边随意甩甩手、晃晃肩。',
+          preCueNext: '五、六、进入整车合体，前四个八拍纯 Down Bounce，走',
+          midCues: [
+            { atBeat: 24, text: '四肢是松的，呼吸是顺的' },
+            { atBeat: 44, text: '腰腹底盘稳稳托住不散架' }
+          ],
+          tipLabel: '关注点',
+          tipText: '确认一件事——四肢是松的，呼吸是顺的，但腰腹底盘稳稳托住不散架。',
+          phaseLabel: (b) => b <= 4 ? '小幅屈膝 Bounce · 甩手松肩' : '稳住腰腹底盘 · 保持呼吸顺畅'
+        },
+        {
+          id: 't5-downbounce',
+          trackNum: 5,
+          trackTitle: '整车合体：接入真实 Hip-Hop 律动',
+          timeLabel: '9:30 – 10:20',
+          name: '纯 Down Bounce',
+          summary: '前 4 个八拍 · 重心掉进脚底和髋里',
+          totalBeats: 32,
+          exactSets: 4,
+          cycleBeats: 8,
+          earconMode: 'groove',
+          anatomyKey: 'downbounce',
+          viewLabel: 'FRONT VIEW · 纯 Down Bounce',
+          greenLabel: '膝盖与髋顺滑下沉 · 重心入地',
+          blueLabel: '头部稳定 · 脚底踩实不浮',
+          redWarnings: ['❌ 只靠狂点头凑节奏', '❌ 膝盖僵直上下跳', '❌ 脚跟悬空重心飘'],
+          openCue: '每一拍膝盖顺滑往下沉，感受重心掉进脚底和髋里，不靠点头凑节奏。',
+          preCueNext: '五、六、中四个八拍，加入胸腔前推后收，走',
+          midCues: [
+            { atBeat: 16, text: '别点头凑节奏，沉进髋里' }
+          ],
+          tipLabel: '律动要点',
+          tipText: '每一拍膝盖顺滑往下沉，感受重心掉进脚底和髋里，不靠点头凑节奏。',
+          phaseLabel: (b) => `纯 Down Bounce · 第 ${b} 拍顺滑下沉`
+        },
+        {
+          id: 't5-chestgroove',
+          trackNum: 5,
+          trackTitle: '整车合体：接入真实 Hip-Hop 律动',
+          timeLabel: '10:20 – 11:10',
+          name: 'Bounce + 胸腔律动',
+          summary: '中 4 个八拍 · 把胸椎接进律动',
+          totalBeats: 32,
+          exactSets: 4,
+          cycleBeats: 8,
+          earconMode: 'groove',
+          anatomyKey: 'chestgroove',
+          viewLabel: 'SIDE PROFILE · 腿+胸腔合体',
+          greenLabel: '腿部 Bounce + 胸口顺滑前推后收',
+          blueLabel: '腰椎中立弹性 · 不塌腰',
+          redWarnings: ['❌ 加胸腔时腿部 Bounce 断掉', '❌ 用下腰顶胸代偿', '❌ 耸肩缩胸'],
+          openCue: '保持腿部 Bounce 不断，顺着下沉和回弹加入轻微的胸口前推和后收，把胸椎接进律动。',
+          preCueNext: '五、六、最后四个八拍，加入 2-Step 脚步，走',
+          midCues: [
+            { atBeat: 16, text: '腿不断，胸口顺着回弹走' }
+          ],
+          tipLabel: '律动要点',
+          tipText: '保持腿部 Bounce 不断，顺着下沉和回弹加入轻微胸口前推/后收。',
+          phaseLabel: (b) => b % 2 === 1 ? '下沉 · 胸口前推/迎合' : '回弹 · 胸口顺滑后收'
+        },
+        {
+          id: 't5-twostep',
+          trackNum: 5,
+          trackTitle: '整车合体：接入真实 Hip-Hop 律动',
+          timeLabel: '11:10 – 12:00',
+          name: '2-Step 脚步合体',
+          summary: '后 4 个八拍 · 正式进入可开跳状态',
+          totalBeats: 32,
+          exactSets: 4,
+          cycleBeats: 8,
+          earconMode: 'groove',
+          anatomyKey: 'twostep',
+          viewLabel: 'FRONT VIEW · 2-Step 整车合体',
+          greenLabel: '屈髋重心切换 + 左右踏步并点步',
+          blueLabel: '核心 25% 弹性托底 · 上身松弛',
+          redWarnings: ['❌ 脚步切太急重心浮起', '❌ 膝盖内扣踩步', '❌ 手臂僵硬不呼吸'],
+          openCue: '配合刚才练的屈髋重心切换，做左右踏步并点步，自由加手臂律动，身体正式进入可开跳状态！',
+          preCueNext: '热身完成！打开 30 秒绿灯验收卡确认体感状态！',
+          midCues: [
+            { atBeat: 16, text: '自由加手臂，享受律动' }
+          ],
+          tipLabel: '整车合体',
+          tipText: '屈髋切重心 + 左右踏步并点步 + 自由手臂律动，随时开跳！',
+          phaseLabel: (b) => (b === 1 || b === 2 || b === 5 || b === 6) ? '左踏步 + 并点步 (2-Step)' : '右踏步 + 并点步 (2-Step)'
+        }
+      ];
+
+      // 1A Foundational 1-Minute Patch Drills (Auto-injected when Green-Light Checkin flags stiffness)
+      const PATCH_DRILLS = {
+        thoracic: {
+          id: 'patch-1a-thoracic',
+          trackNum: 6,
+          trackTitle: '1A 补漏模块 · 胸腰重启',
+          timeLabel: '+1:00 补漏',
+          name: '1A 扶墙小幅度胸椎微解冻',
+          summary: '1 分钟基础补漏 · 极小幅度拆开胸椎与下腰',
+          totalBeats: 88,
+          exactSets: 11,
+          cycleBeats: 8,
+          earconMode: 'catcow',
+          anatomyKey: 'catcow',
+          viewLabel: '1A PATCH · 侧面小幅度胸椎',
+          greenLabel: '仅胸骨正中 2cm 温和前后滑',
+          blueLabel: '尾骨微卷 · 下腰完全静音锁定',
+          redWarnings: ['❌ 追求大幅度导致腰酸', '❌ 耸肩屏气'],
+          openCue: '进入一分钟 1A 胸腰补漏：幅度缩小一半，先呼气微卷尾骨锁住下腰，只用胸口正中跟着鼓点做极温和的前后滑动。',
+          preCueNext: '胸腰 1A 补漏完成，感受胸口变轻！',
+          midCues: [{ atBeat: 36, text: '幅度减半，只要胸口松' }],
+          tipLabel: '1A 补漏要点',
+          tipText: '不要盲目压背！用极小幅度重建「下腰稳、胸口动」的神经控制。',
+          phaseLabel: (b) => b <= 4 ? '呼气锁下腰 · 胸口轻推后拱 (1-4)' : '吸气轻沉胸骨 2cm (5-8)'
+        },
+        hip: {
+          id: 'patch-1a-hip',
+          trackNum: 6,
+          trackTitle: '1A 补漏模块 · 髋部解卡',
+          timeLabel: '+1:00 补漏',
+          name: '1A 扶墙轻摆髋 + 骨盆微倾',
+          summary: '1 分钟基础补漏 · 温和润滑髋球窝不硬压',
+          totalBeats: 88,
+          exactSets: 11,
+          cycleBeats: 8,
+          earconMode: 'groove',
+          anatomyKey: 'hipshift',
+          viewLabel: '1A PATCH · 宽距温和摆髋',
+          greenLabel: '腹股沟温和折叠 · 左右轻滑重心',
+          blueLabel: '双膝对准二趾 · 腰背保持中立',
+          redWarnings: ['❌ 猛压劈叉或弹震拉扯', '❌ 髋前侧顶痛仍继续'],
+          openCue: '进入一分钟 1A 髋部补漏：双手轻搭髋折痕，微屈膝，随着鼓点极温和地左右滑动重心，把重量卸进臀后侧，绝不硬压。',
+          preCueNext: '髋部 1A 补漏完成，髋折痕已润滑！',
+          midCues: [{ atBeat: 40, text: '别硬压，重量交给臀后侧' }],
+          tipLabel: '1A 补漏要点',
+          tipText: '拒绝盲目压腿！通过小幅度负重重心滑移，让髋关节囊自然润滑。',
+          phaseLabel: (b) => b <= 4 ? '温和折髋 · 重心滑左 (1-4)' : '温和折髋 · 重心滑右 (5-8)'
+        },
+        core: {
+          id: 'patch-1a-core',
+          trackNum: 6,
+          trackTitle: '1A 补漏模块 · 核心呼吸唤醒',
+          timeLabel: '+1:00 补漏',
+          name: '1A 360° 慢呼气核心弹性校准',
+          summary: '1 分钟基础补漏 · 找回 20–30% 弹性支撑不僵硬',
+          totalBeats: 88,
+          exactSets: 11,
+          cycleBeats: 8,
+          earconMode: 'breath',
+          anatomyKey: 'breath',
+          viewLabel: '1A PATCH · 360° 核心弹性校准',
+          greenLabel: '4 拍鼻吸撑开 · 4 拍嘶声慢吐',
+          blueLabel: '腰腹 25% 弹性气囊 · 双肩全松',
+          redWarnings: ['❌ 吸瘪肚子收腹', '❌ 耸肩咬牙锁死喉咙'],
+          openCue: '进入一分钟 1A 核心补漏：双手卡腰，跟着呼吸扫频音做慢吸慢呼，在每次呼气末尾留住两三成温和气囊感。',
+          preCueNext: '核心 1A 补漏完成，底盘稳而不僵！',
+          midCues: [{ atBeat: 40, text: '呼气末尾留两三成温和支撑' }],
+          tipLabel: '1A 补漏要点',
+          tipText: '核心不是憋气硬块，而是像充气 30% 的弹性轮胎托住上半身。',
+          phaseLabel: (b) => b <= 4 ? '柔和鼻吸 · 肋骨撑开 (1-4)' : '嘶声慢呼 · 校准 25% 腹压 (5-8)'
+        },
+        groove: {
+          id: 'patch-1a-groove',
+          trackNum: 6,
+          trackTitle: '1A 补漏模块 · 律动落地',
+          timeLabel: '+1:00 补漏',
+          name: '1A 慢速纯膝髋 Down Bounce',
+          summary: '1 分钟基础补漏 · 脚底踩实重塑下沉节奏',
+          totalBeats: 88,
+          exactSets: 11,
+          cycleBeats: 8,
+          earconMode: 'groove',
+          anatomyKey: 'downbounce',
+          viewLabel: '1A PATCH · 纯下沉重心落地',
+          greenLabel: '每一拍膝盖顺滑下沉 · 重心入地',
+          blueLabel: '头部不点头 · 双臂自然垂松',
+          redWarnings: ['❌ 疯狂点头代偿律动', '❌ 重心浮在脚尖'],
+          openCue: '进入一分钟 1A 律动补漏：忘掉手和胸，只关注每一拍鼓点膝盖顺滑往下沉，把全身重量稳稳踩进地板。',
+          preCueNext: '律动 1A 补漏完成，全绿灯可开跳！',
+          midCues: [{ atBeat: 40, text: '不点头，重心掉进脚底' }],
+          tipLabel: '1A 补漏要点',
+          tipText: '先把 Down Bounce 做稳，胸腔和 2-Step 就会自然长在腿上。',
+          phaseLabel: (b) => `1A 纯 Down Bounce · 第 ${b} 拍踩实地板`
+        }
+      };
+
+      const CHECKIN_ITEMS = [
+        {
+          key: 'thoracic',
+          title: '胸腰分离度',
+          criteria: '做猫牛/胸腔律动时胸口能动，下腰不酸不顶',
+          patchName: '1A 扶墙小幅度胸椎微解冻 (1 min)'
+        },
+        {
+          key: 'hip',
+          title: '髋部灵活度',
+          criteria: '屈髋切重心能折进腹股沟，髋前侧无卡压刺痛',
+          patchName: '1A 扶墙轻摆髋 + 骨盆微倾 (1 min)'
+        },
+        {
+          key: 'core',
+          title: '核心弹性支撑',
+          criteria: 'Bounce 时呼吸顺畅、四肢松弛，腰腹有 2–3 成力托底',
+          patchName: '1A 360° 慢呼气核心弹性校准 (1 min)'
+        },
+        {
+          key: 'groove',
+          title: '律动动作匹配度',
+          criteria: 'Down Bounce 与 2-Step 重心落地连贯，不靠点头凑拍',
+          patchName: '1A 慢速纯膝髋 Down Bounce (1 min)'
+        }
+      ];
+
+      let ROUTINE = [...BASE_ROUTINE];
+
+      function getTotalRoutineBeats() {
+        return ROUTINE.reduce((sum, s) => sum + s.totalBeats, 0);
+      }
+
+      // =========================================================================
+      // 2. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        isPlaying: false,
+        bpm: 90,
+        kit: 'classic',
+        drumVol: 0.85,
+        earconVol: 0.80,
+        voiceVol: 1.0,
+        drumMuted: false,
+        earconMuted: false,
+        voiceMuted: false,
+        duckingEnabled: true,
+        formCuesEnabled: true,
+        isDucking: false,
+        currentDrumGainFactor: 1.0,
+
+        stepIndex: 0,
+        beatInStep: 0,
+        globalSixteenth: 0,
+        globalBeat: 0,
+        currentBeatIn8: 1,
+        isPreCueWindow: false,
+
+        kickPulse: 0,
+        snarePulse: 0,
+        rimPulse: 0,
+        breathPhase: 0,
+        breathActive: false,
+        breathDir: 'in',
+        lastCueText: BASE_ROUTINE[0].openCue,
+        lastCueTag: '当前口令',
+        eyesFree: false,
+        wakeLock: null,
+
+        // Green-light verification state: 'green' | 'stiff'
+        checkinStatus: {
+          thoracic: 'green',
+          hip: 'green',
+          core: 'green',
+          groove: 'green'
+        }
+      };
+
+      // =========================================================================
+      // 3. TRI-COLOR MINIMALIST ANATOMY SVG RENDERER (运动解剖线条风)
+      // =========================================================================
+      function buildAnatomySVG(key, beatIn8, cycleBeat, isBreathIn) {
+        const phaseSin = Math.sin(((beatIn8 - 1) / 4) * Math.PI); // smooth -1..1
+        const alt = (beatIn8 % 2 === 1) ? 1 : -1;
+        const glowDefs = `
+          <defs>
+            <filter id="glowG" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3.2" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="glowB" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="2.6" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="glowR" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <marker id="arrG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#34d399"/>
+            </marker>
+          </defs>
+        `;
+
+        const lockIcon = (x, y, label = '') => `
+          <g transform="translate(${x}, ${y})" filter="url(#glowB)">
+            <circle r="9.5" fill="rgba(14,165,233,0.18)" stroke="#38bdf8" stroke-width="1.4"/>
+            <rect x="-4" y="-1" width="8" height="6" rx="1.4" fill="#38bdf8"/>
+            <path d="M -2.5 -1 V -3.5 A 2.5 2.5 0 0 1 2.5 -3.5 V -1" fill="none" stroke="#bae6fd" stroke-width="1.5"/>
+            ${label ? `<text x="14" y="3.5" fill="#7dd3fc" font-size="8.5" font-weight="700" font-family="Inter,sans-serif">${label}</text>` : ''}
+          </g>
+        `;
+
+        const greenPulse = (x, y, r = 10) => `
+          <g transform="translate(${x}, ${y})">
+            <circle r="${r}" fill="rgba(16,185,129,0.22)" stroke="#34d399" stroke-width="1.5" class="green-ripple"/>
+            <circle r="${r * 0.55}" fill="#10b981" filter="url(#glowG)"/>
+          </g>
+        `;
+
+        const redMark = (x, y, label) => `
+          <g transform="translate(${x}, ${y})" filter="url(#glowR)">
+            <circle r="4.5" fill="#ef4444"/>
+            <line x1="-2.2" y1="-2.2" x2="2.2" y2="2.2" stroke="#fff" stroke-width="1.2"/>
+            <line x1="2.2" y1="-2.2" x2="-2.2" y2="2.2" stroke="#fff" stroke-width="1.2"/>
+            <text x="8" y="3" fill="#fca5a5" font-size="8" font-weight="700">${label}</text>
+          </g>
+        `;
+
+        // --- SIDE-PROFILE WALL CAT-COW ---
+        if (key === 'catcow') {
+          const isSink = cycleBeat <= 2;
+          const chestShift = isSink ? 10 : -9;
+          return `
+            <svg viewBox="0 0 260 210" class="w-full h-full max-w-[300px]">
+              ${glowDefs}
+              <!-- Wall reference line -->
+              <line x1="205" y1="22" x2="205" y2="195" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="4 4"/>
+              <text x="210" y="34" fill="#64748b" font-size="8" font-weight="600">WALL</text>
+
+              <!-- Side-profile skeletal silhouette -->
+              <g stroke="rgba(226,232,240,0.42)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <!-- Head -->
+                <circle cx="${132 + chestShift * 0.35}" cy="44" r="12" stroke="rgba(226,232,240,0.5)"/>
+                <!-- Neck -> Thoracic (Green active) -> Lumbar (Blue locked) -->
+                <path d="M ${126 + chestShift * 0.3} 56 Q ${114 + chestShift} 84 116 112" stroke="#34d399" stroke-width="4" filter="url(#glowG)"/>
+                <!-- Lumbar locked straight -->
+                <line x1="116" y1="112" x2="112" y2="140" stroke="#38bdf8" stroke-width="4" filter="url(#glowB)"/>
+                <!-- Arms to wall -->
+                <polyline points="${124 + chestShift * 0.6},74 166,78 203,76"/>
+                <!-- Legs standing -->
+                <polyline points="112,140 120,168 116,194"/>
+                <polyline points="112,140 102,168 100,194" stroke-opacity="0.45"/>
+              </g>
+
+              <!-- Green thoracic motion vector & pulse -->
+              ${greenPulse(124 + chestShift, 84, 11)}
+              <line x1="${isSink ? 104 : 148}" y1="84" x2="${isSink ? 152 : 100}" y2="84" stroke="#34d399" stroke-width="2" marker-end="url(#arrG)"/>
+              <text x="18" y="87" fill="#6ee7b7" font-size="8.5" font-weight="700">${isSink ? '胸骨轻沉 →' : '← 推墙拱背'}</text>
+
+              <!-- Blue lumbar lock -->
+              ${lockIcon(114, 132, '下腰微卷锁定')}
+              <!-- Red compensation alert -->
+              ${redMark(44, 148, '禁塌腰')}
+            </svg>
+          `;
+        }
+
+        // --- TOP-OBLIQUE WALL LUNGE OPEN BOOK ---
+        if (key === 'openbook') {
+          const openAngle = cycleBeat <= 2 ? -52 : (cycleBeat <= 4 ? -68 : -10);
+          const rad = (openAngle * Math.PI) / 180;
+          const armX = 128 + Math.cos(rad) * 58;
+          const armY = 92 + Math.sin(rad) * 58;
+          return `
+            <svg viewBox="0 0 260 210" class="w-full h-full max-w-[300px]">
+              ${glowDefs}
+              <!-- Wall surface on left -->
+              <line x1="56" y1="20" x2="56" y2="195" stroke="rgba(56,189,248,0.45)" stroke-width="3"/>
+              <text x="16" y="34" fill="#7dd3fc" font-size="8" font-weight="700">墙面</text>
+
+              <!-- Top-down / Oblique torso & lunge -->
+              <g stroke="rgba(226,232,240,0.4)" stroke-width="2.4" stroke-linecap="round" fill="none">
+                <!-- Front knee pinned to wall -->
+                <polyline points="105,134 62,126 60,164" stroke="#38bdf8" stroke-width="3"/>
+                <!-- Back leg -->
+                <polyline points="118,136 146,166 154,192"/>
+                <!-- Pelvis bar locked -->
+                <line x1="96" y1="134" x2="128" y2="136" stroke="#38bdf8" stroke-width="4" filter="url(#glowB)"/>
+                <!-- Spine -->
+                <line x1="112" y1="134" x2="124" y2="92"/>
+                <!-- Inner arm along wall -->
+                <line x1="116" y1="92" x2="62" y2="88"/>
+                <!-- Head -->
+                <circle cx="122" cy="74" r="10" stroke="rgba(226,232,240,0.55)"/>
+              </g>
+
+              <!-- Green sweeping arc & active opening arm -->
+              <path d="M 70 86 A 58 58 0 0 1 172 44" fill="none" stroke="rgba(52,211,153,0.45)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrG)"/>
+              <line x1="128" y1="92" x2="${armX.toFixed(1)}" y2="${armY.toFixed(1)}" stroke="#34d399" stroke-width="3.4" stroke-linecap="round" filter="url(#glowG)"/>
+              ${greenPulse(armX, armY, 9)}
+              ${greenPulse(126, 92, 8)}
+
+              <!-- Blue locks on front knee & pelvis -->
+              ${lockIcon(64, 126, '前膝贴死墙')}
+              ${lockIcon(118, 138, '骨盆不转')}
+              ${redMark(168, 138, '离墙即代偿')}
+            </svg>
+          `;
+        }
+
+        // --- SIDE-PROFILE PELVIC CLOCK LUNGE ---
+        if (key === 'pelvicclock') {
+          const shift = cycleBeat <= 2 ? 9 : (cycleBeat <= 4 ? 12 : 0);
+          return `
+            <svg viewBox="0 0 260 210" class="w-full h-full max-w-[300px]">
+              ${glowDefs}
+              <line x1="25" y1="192" x2="235" y2="192" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+
+              <g stroke="rgba(226,232,240,0.42)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <!-- Head & Torso gliding forward 3-5cm -->
+                <circle cx="${124 + shift}" cy="38" r="11"/>
+                <line x1="${124 + shift}" y1="49" x2="${122 + shift}" y2="112"/>
+                <!-- Locked lumbar segment -->
+                <line x1="${122 + shift}" y1="92" x2="${122 + shift}" y2="122" stroke="#38bdf8" stroke-width="4" filter="url(#glowB)"/>
+                <!-- Front leg lunge -->
+                <polyline points="${122 + shift},122 ${168 + shift * 0.6},132 172,190"/>
+                <!-- Back leg trailing -->
+                <polyline points="${122 + shift},122 ${96 + shift * 0.4},160 66,190"/>
+              </g>
+
+              <!-- Green rear glute activation + forward 3-5cm vector -->
+              ${greenPulse(112 + shift, 124, 10)}
+              <line x1="${134 + shift}" y1="122" x2="${162 + shift}" y2="122" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrG)"/>
+              <text x="${140 + shift}" y="113" fill="#6ee7b7" font-size="8.5" font-weight="700">+3~5cm</text>
+              <text x="20" y="128" fill="#6ee7b7" font-size="8.5" font-weight="700">后侧臀夹紧</text>
+
+              <!-- Blue posterior pelvic tilt lock -->
+              ${lockIcon(120 + shift, 100, '卷尾骨锁腰')}
+              ${redMark(24, 96, '严禁塌腰压胯')}
+            </svg>
+          `;
+        }
+
+        // --- SIDE-PROFILE CHEST GROOVE (Track 5 Mid) ---
+        if (key === 'chestgroove') {
+          const isDown = beatIn8 % 2 === 1;
+          const dy = isDown ? 8 : 0;
+          const cxShift = isDown ? 8 : -6;
+          return `
+            <svg viewBox="0 0 260 210" class="w-full h-full max-w-[300px]">
+              ${glowDefs}
+              <line x1="40" y1="194" x2="220" y2="194" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+              <g stroke="rgba(226,232,240,0.45)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <circle cx="130" cy="${38 + dy}" r="11"/>
+                <path d="M 130 ${49 + dy} Q ${132 + cxShift} ${78 + dy} 128 ${116 + dy}" stroke="#34d399" stroke-width="3.6" filter="url(#glowG)"/>
+                <!-- Knees bouncing -->
+                <polyline points="128,${116 + dy} ${142 + dy * 0.6},${154 + dy * 0.4} 132,192"/>
+                <!-- Loose arm -->
+                <polyline points="${130 + cxShift * 0.5},${68 + dy} ${116},${96 + dy} ${128},${116 + dy}"/>
+              </g>
+              ${greenPulse(134 + cxShift, 78 + dy, 10)}
+              ${greenPulse(142 + dy * 0.5, 154 + dy * 0.3, 9)}
+              ${lockIcon(124, 114 + dy, '腰椎弹性中立')}
+              <line x1="${isDown ? 114 : 154}" y1="${78 + dy}" x2="${isDown ? 156 : 112}" y2="${78 + dy}" stroke="#34d399" stroke-width="2" marker-end="url(#arrG)"/>
+            </svg>
+          `;
+        }
+
+        // --- FRONT VIEW SILHOUETTES (Breath, Chest Circle, Hip CAR, Hip Shift, Isometric, Bounce, DownBounce, 2-Step, March) ---
+        let dy = 0;
+        let hipShiftX = 0;
+        let chestDx = 0, chestDy = 0;
+        let ribScale = 1;
+        let activeGreens = [];
+        let activeBlues = [];
+        let extraShapes = '';
+
+        if (key === 'breath') {
+          ribScale = isBreathIn ? 1.18 : 0.92;
+          activeGreens = [[104, 84, 9], [156, 84, 9]];
+          activeBlues = [[104, 62, ''], [156, 62, '双肩不动']];
+          extraShapes = `
+            <!-- 360 Umbrella Ribcage Expansion -->
+            <ellipse cx="130" cy="86" rx="${26 * ribScale}" ry="${16 * ribScale}" fill="rgba(16,185,129,0.12)" stroke="#34d399" stroke-width="2.2" filter="url(#glowG)"/>
+            <line x1="100" y1="86" x2="${100 - (isBreathIn ? 18 : 4)}" y2="86" stroke="#34d399" stroke-width="2" marker-end="url(#arrG)"/>
+            <line x1="160" y1="86" x2="${160 + (isBreathIn ? 18 : 4)}" y2="86" stroke="#34d399" stroke-width="2" marker-end="url(#arrG)"/>
+            <!-- 20-30% Translucent Elastic Abdominal Ring -->
+            <ellipse cx="130" cy="112" rx="22" ry="9" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-dasharray="4 3" class="blue-elastic"/>
+            <text x="162" y="115" fill="#7dd3fc" font-size="8" font-weight="700">25% 弹性环</text>
+          `;
+        } else if (key === 'chestcircle') {
+          const pts = [[0, -6], [10, 0], [0, 6], [-10, 0]];
+          const p = pts[(cycleBeat - 1) % 4] || [0, 0];
+          chestDx = p[0]; chestDy = p[1];
+          activeGreens = [[130 + chestDx, 82 + chestDy, 11]];
+          activeBlues = [[130, 122, '腰胯锁死']];
+          extraShapes = `
+            <circle cx="130" cy="82" r="18" fill="none" stroke="rgba(52,211,153,0.4)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          `;
+        } else if (key === 'hipcar') {
+          const legPts = [[154, 124], [176, 134], [166, 152], [146, 158]];
+          const lp = legPts[(cycleBeat - 1) % 4] || [154, 124];
+          activeGreens = [[144, 124, 9], [lp[0], lp[1], 8]];
+          activeBlues = [[130, 84, '躯干垂直锁']];
+          extraShapes = `
+            <line x1="68" y1="24" x2="68" y2="195" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="4 4"/>
+            <line x1="106" y1="68" x2="70" y2="92" stroke="rgba(226,232,240,0.45)" stroke-width="2.4"/>
+            <circle cx="162" cy="142" r="18" fill="none" stroke="rgba(52,211,153,0.45)" stroke-width="1.8" stroke-dasharray="3 3"/>
+            <polyline points="142,124 ${lp[0]},${lp[1]} ${lp[0] - 4},${lp[1] + 28}" fill="none" stroke="#34d399" stroke-width="3.2" stroke-linecap="round" filter="url(#glowG)"/>
+          `;
+        } else if (key === 'hipshift') {
+          hipShiftX = cycleBeat <= 2 ? -14 : 14;
+          activeGreens = [[130 + hipShiftX, 124, 11]];
+          activeBlues = [[102, 160, ''], [158, 160, '膝对二趾']];
+          extraShapes = `
+            <line x1="${hipShiftX < 0 ? 150 : 110}" y1="124" x2="${hipShiftX < 0 ? 104 : 156}" y2="124" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrG)"/>
+            <line x1="102" y1="152" x2="102" y2="192" stroke="rgba(56,189,248,0.45)" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <line x1="158" y1="152" x2="158" y2="192" stroke="rgba(56,189,248,0.45)" stroke-width="1.5" stroke-dasharray="3 3"/>
+          `;
+        } else if (key === 'isometric') {
+          activeGreens = [[142, 116, 11]];
+          activeBlues = [[130, 96, '25% 弹性核心'], [104, 64, '']];
+          extraShapes = `
+            <!-- Raised left knee + opposing right palm press -->
+            <polyline points="142,124 148,116 146,154" fill="none" stroke="#34d399" stroke-width="3.2" stroke-linecap="round" filter="url(#glowG)"/>
+            <polyline points="104,68 122,98 140,114" fill="none" stroke="#34d399" stroke-width="3.2" stroke-linecap="round" filter="url(#glowG)"/>
+            <ellipse cx="130" cy="100" rx="22" ry="10" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-dasharray="4 3" class="blue-elastic"/>
+          `;
+        } else if (key === 'bounce') {
+          dy = alt > 0 ? 7 : 0;
+          activeGreens = [[112, 158 + dy, 8], [148, 158 + dy, 8]];
+          activeBlues = [[130, 104 + dy, '25% 弹性环']];
+          extraShapes = `
+            <ellipse cx="130" cy="${104 + dy}" rx="25" ry="11" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-dasharray="4 3" class="blue-elastic"/>
+          `;
+        } else if (key === 'downbounce') {
+          dy = alt > 0 ? 10 : 0;
+          activeGreens = [[112, 156 + dy, 9], [148, 156 + dy, 9], [130, 124 + dy, 9]];
+          activeBlues = [[130, 38 + dy * 0.4, '不点头']];
+          extraShapes = `
+            <line x1="130" y1="${134 + dy}" x2="130" y2="${168 + dy}" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrG)"/>
+          `;
+        } else if (key === 'twostep') {
+          const isLeft = (beatIn8 === 1 || beatIn8 === 2 || beatIn8 === 5 || beatIn8 === 6);
+          hipShiftX = isLeft ? -14 : 14;
+          dy = alt > 0 ? 7 : 0;
+          activeGreens = [[130 + hipShiftX, 124 + dy, 10], [isLeft ? 96 : 164, 188, 8]];
+          activeBlues = [[130 + hipShiftX * 0.5, 102 + dy, '底盘稳托']];
+          extraShapes = `
+            <ellipse cx="${130 + hipShiftX * 0.5}" cy="${102 + dy}" rx="22" ry="9" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-dasharray="4 3" class="blue-elastic"/>
+            <line x1="${isLeft ? 152 : 108}" y1="186" x2="${isLeft ? 96 : 164}" y2="186" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrG)"/>
+          `;
+        } else {
+          // March
+          dy = alt > 0 ? 4 : 0;
+          activeGreens = [[92, 92 + dy, 8], [168, 92 - dy, 8]];
+          activeBlues = [[130, 56, '沉肩拉颈']];
+        }
+
+        const skipRightLeg = (key === 'hipcar' || key === 'isometric');
+        const wideStance = (key === 'hipshift' || key === 'twostep');
+        const footSpread = wideStance ? 34 : 18;
+
+        return `
+          <svg viewBox="0 0 260 210" class="w-full h-full max-w-[300px]">
+            ${glowDefs}
+            <!-- Floor baseline -->
+            <line x1="36" y1="194" x2="224" y2="194" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+            <!-- Minimalist Skeletal Wireframe -->
+            <g stroke="rgba(226,232,240,0.44)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <!-- Head -->
+              <circle cx="${130 + chestDx * 0.3 + hipShiftX * 0.4}" cy="${36 + dy * 0.6}" r="11.5" stroke="rgba(226,232,240,0.55)"/>
+              <!-- Neck & Spine -->
+              <line x1="${130 + chestDx * 0.3 + hipShiftX * 0.4}" y1="${48 + dy * 0.6}" x2="${130 + chestDx + hipShiftX * 0.6}" y2="${84 + dy + chestDy}"/>
+              <line x1="${130 + chestDx + hipShiftX * 0.6}" y1="${84 + dy + chestDy}" x2="${130 + hipShiftX}" y2="${124 + dy}"/>
+              <!-- Shoulders -->
+              <line x1="${104 + chestDx + hipShiftX * 0.5}" y1="${66 + dy + chestDy}" x2="${156 + chestDx + hipShiftX * 0.5}" y2="${66 + dy + chestDy}"/>
+              <!-- Pelvis -->
+              <line x1="${114 + hipShiftX}" y1="${124 + dy}" x2="${146 + hipShiftX}" y2="${124 + dy}" stroke="${key === 'chestcircle' ? '#38bdf8' : 'rgba(226,232,240,0.55)'}" stroke-width="${key === 'chestcircle' ? 3.5 : 2.5}"/>
+
+              <!-- Arms -->
+              ${key !== 'isometric' && key !== 'hipcar' ? `
+                <polyline points="${104 + chestDx + hipShiftX * 0.5},${66 + dy + chestDy} ${92 + hipShiftX * 0.4},${96 + dy} ${key === 'chestcircle' ? 114 : 96 + hipShiftX * 0.4},${key === 'chestcircle' ? 122 : 122 + dy}"/>
+                <polyline points="${156 + chestDx + hipShiftX * 0.5},${66 + dy + chestDy} ${168 + hipShiftX * 0.4},${96 + dy} ${key === 'chestcircle' ? 146 : 164 + hipShiftX * 0.4},${key === 'chestcircle' ? 122 : 122 + dy}"/>
+              ` : ''}
+
+              <!-- Left Leg -->
+              <polyline points="${114 + hipShiftX},${124 + dy} ${130 - footSpread + hipShiftX * 0.35},${158 + dy * 0.5} ${130 - footSpread},192"/>
+              <!-- Right Leg -->
+              ${!skipRightLeg ? `
+                <polyline points="${146 + hipShiftX},${124 + dy} ${130 + footSpread + hipShiftX * 0.35},${158 + dy * 0.5} ${130 + footSpread},192"/>
+              ` : ''}
+            </g>
+
+            ${extraShapes}
+            ${activeGreens.map(([x, y, r]) => greenPulse(x, y, r)).join('')}
+            ${activeBlues.map(([x, y, lbl]) => lockIcon(x, y, lbl)).join('')}
+          </svg>
+        `;
+      }
+
+      function renderAnatomyStage(step, beatIn8, cycleBeat) {
+        const isBreathIn = beatIn8 <= 4;
+        const svgMarkup = buildAnatomySVG(step.anatomyKey || 'march', beatIn8, cycleBeat, isBreathIn);
+        const mainStage = document.getElementById('anatomySvgStage');
+        const efStage = document.getElementById('efAnatomySvg');
+        if (mainStage) mainStage.innerHTML = svgMarkup;
+        if (efStage) efStage.innerHTML = svgMarkup;
+
+        document.getElementById('anatomyViewBadge').textContent = step.viewLabel || 'FRONT VIEW';
+        document.getElementById('semanticGreenText').textContent = step.greenLabel || '主动发力区';
+        document.getElementById('semanticBlueText').textContent = step.blueLabel || '锁定稳定区';
+        document.getElementById('efGreenBadge').textContent = step.greenLabel || '主动发力区';
+        document.getElementById('efBlueBadge').textContent = step.blueLabel || '锁定稳定区';
+
+        // Update fixed bottom Red Alert Ticker
+        const warns = step.redWarnings || ['❌ 保持呼吸顺畅，避免代偿'];
+        const line = warns.join('   ·   ');
+        const ticker = document.getElementById('redAlertTicker');
+        if (ticker && ticker.dataset.lastKey !== step.id) {
+          ticker.dataset.lastKey = step.id;
+          ticker.innerHTML = `<span>${line}</span><span>${line}</span>`;
+        }
+      }
+
+      // =========================================================================
+      // 4. WEB AUDIO ENGINE (Boom Bap Drums + Earcons + Smooth Ducking Bus)
+      // =========================================================================
+      const audio = {
+        ctx: null,
+        masterGain: null,
+        drumBus: null,
+        duckGain: null,
+        earconBus: null,
+        noiseBuffer: null,
+        pinkBuffer: null,
+        schedulerTimer: null,
+        nextNoteTime: 0,
+        duckTimeout: null,
+
+        init() {
+          if (this.ctx) {
+            if (this.ctx.state === 'suspended') this.ctx.resume();
+            return;
+          }
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.92;
+          this.masterGain.connect(this.ctx.destination);
+
+          this.duckGain = this.ctx.createGain();
+          this.duckGain.gain.value = 1.0;
+          this.duckGain.connect(this.masterGain);
+
+          this.drumBus = this.ctx.createGain();
+          this.drumBus.gain.value = state.drumMuted ? 0 : state.drumVol;
+          this.drumBus.connect(this.duckGain);
+
+          this.earconBus = this.ctx.createGain();
+          this.earconBus.gain.value = state.earconMuted ? 0 : state.earconVol;
+          this.earconBus.connect(this.masterGain);
+
+          const sr = this.ctx.sampleRate;
+          const len = sr * 2;
+          this.noiseBuffer = this.ctx.createBuffer(1, len, sr);
+          const white = this.noiseBuffer.getChannelData(0);
+          for (let i = 0; i < len; i++) white[i] = Math.random() * 2 - 1;
+
+          this.pinkBuffer = this.ctx.createBuffer(1, len, sr);
+          const pink = this.pinkBuffer.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + w * 0.0555179;
+            b1 = 0.99332 * b1 + w * 0.0750759;
+            b2 = 0.96900 * b2 + w * 0.1538520;
+            b3 = 0.86650 * b3 + w * 0.3104856;
+            b4 = 0.55000 * b4 + w * 0.5329522;
+            b5 = -0.7616 * b5 - w * 0.0168980;
+            pink[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.04;
+            b6 = w * 0.115926;
+          }
+        },
+
+        updateVolumes() {
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          this.drumBus.gain.setTargetAtTime(state.drumMuted ? 0 : state.drumVol, now, 0.02);
+          this.earconBus.gain.setTargetAtTime(state.earconMuted ? 0 : state.earconVol, now, 0.02);
+        },
+
+        setDucking(active) {
+          if (!state.duckingEnabled) active = false;
+          state.isDucking = active;
+          const target = active ? 0.68 : 1.0;
+          state.currentDrumGainFactor = target;
+
+          if (this.ctx && this.duckGain) {
+            const now = this.ctx.currentTime;
+            this.duckGain.gain.cancelScheduledValues(now);
+            this.duckGain.gain.setValueAtTime(this.duckGain.gain.value, now);
+            this.duckGain.gain.linearRampToValueAtTime(target, now + (active ? 0.06 : 0.22));
+          }
+          updateDuckingUI();
+        },
+
+        playKick(time, vel = 1.0) {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const isLofi = state.kit === 'lofi';
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(isLofi ? 128 : 152, time);
+          osc.frequency.exponentialRampToValueAtTime(isLofi ? 42 : 46, time + 0.075);
+
+          gain.gain.setValueAtTime(0.001, time);
+          gain.gain.linearRampToValueAtTime(0.95 * vel, time + 0.004);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + (isLofi ? 0.34 : 0.28));
+
+          osc.connect(gain);
+          gain.connect(this.drumBus);
+          osc.start(time);
+          osc.stop(time + 0.36);
+
+          const click = this.ctx.createOscillator();
+          const clickGain = this.ctx.createGain();
+          click.type = 'triangle';
+          click.frequency.setValueAtTime(isLofi ? 650 : 950, time);
+          click.frequency.exponentialRampToValueAtTime(110, time + 0.018);
+          clickGain.gain.setValueAtTime(0.22 * vel, time);
+          clickGain.gain.exponentialRampToValueAtTime(0.001, time + 0.02);
+          click.connect(clickGain);
+          clickGain.connect(this.drumBus);
+          click.start(time);
+          click.stop(time + 0.025);
+        },
+
+        playSnare(time, vel = 1.0) {
+          const isLofi = state.kit === 'lofi';
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = isLofi ? this.pinkBuffer : this.noiseBuffer;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(isLofi ? 1500 : 2200, time);
+          filter.Q.value = isLofi ? 0.9 : 0.7;
+
+          const nGain = this.ctx.createGain();
+          nGain.gain.setValueAtTime(0.001, time);
+          nGain.gain.linearRampToValueAtTime((isLofi ? 0.75 : 0.58) * vel, time + 0.003);
+          nGain.gain.exponentialRampToValueAtTime(0.001, time + (isLofi ? 0.17 : 0.19));
+
+          noise.connect(filter);
+          filter.connect(nGain);
+          nGain.connect(this.drumBus);
+          noise.start(time);
+          noise.stop(time + 0.22);
+
+          const osc = this.ctx.createOscillator();
+          const oGain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(isLofi ? 175 : 195, time);
+          osc.frequency.exponentialRampToValueAtTime(115, time + 0.06);
+          oGain.gain.setValueAtTime(0.38 * vel, time);
+          oGain.gain.exponentialRampToValueAtTime(0.001, time + 0.09);
+          osc.connect(oGain);
+          oGain.connect(this.drumBus);
+          osc.start(time);
+          osc.stop(time + 0.11);
+        },
+
+        playHiHat(time, vel = 0.5, open = false) {
+          const isLofi = state.kit === 'lofi';
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.noiseBuffer;
+
+          const hp = this.ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.setValueAtTime(isLofi ? 5800 : 7500, time);
+
+          const lp = this.ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(isLofi ? 10500 : 14500, time);
+
+          const gain = this.ctx.createGain();
+          const dur = open ? 0.19 : 0.048;
+          gain.gain.setValueAtTime(0.001, time);
+          gain.gain.linearRampToValueAtTime(0.24 * vel, time + 0.002);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+
+          src.connect(hp);
+          hp.connect(lp);
+          lp.connect(gain);
+          gain.connect(this.drumBus);
+          src.start(time);
+          src.stop(time + dur + 0.02);
+        },
+
+        playBreathSweep(time, type, durationSec) {
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.pinkBuffer;
+          src.loop = true;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.Q.value = type === 'in' ? 2.2 : 1.6;
+
+          const gain = this.ctx.createGain();
+          if (type === 'in') {
+            filter.frequency.setValueAtTime(260, time);
+            filter.frequency.exponentialRampToValueAtTime(1150, time + durationSec);
+            gain.gain.setValueAtTime(0.001, time);
+            gain.gain.linearRampToValueAtTime(0.45, time + durationSec * 0.72);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + durationSec);
+          } else {
+            filter.frequency.setValueAtTime(1350, time);
+            filter.frequency.exponentialRampToValueAtTime(300, time + durationSec);
+            gain.gain.setValueAtTime(0.001, time);
+            gain.gain.linearRampToValueAtTime(0.38, time + 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + durationSec);
+          }
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.earconBus);
+          src.start(time);
+          src.stop(time + durationSec + 0.05);
+
+          const osc = this.ctx.createOscillator();
+          const oGain = this.ctx.createGain();
+          osc.type = 'sine';
+          if (type === 'in') {
+            osc.frequency.setValueAtTime(261.63, time);
+            osc.frequency.linearRampToValueAtTime(329.63, time + durationSec);
+          } else {
+            osc.frequency.setValueAtTime(329.63, time);
+            osc.frequency.linearRampToValueAtTime(220.0, time + durationSec);
+          }
+          oGain.gain.setValueAtTime(0.001, time);
+          oGain.gain.linearRampToValueAtTime(0.11, time + durationSec * 0.35);
+          oGain.gain.exponentialRampToValueAtTime(0.001, time + durationSec);
+          osc.connect(oGain);
+          oGain.connect(this.earconBus);
+          osc.start(time);
+          osc.stop(time + durationSec + 0.05);
+        },
+
+        playRimshot(time) {
+          const osc1 = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+
+          osc1.type = 'triangle';
+          osc1.frequency.setValueAtTime(1750, time);
+          osc1.frequency.exponentialRampToValueAtTime(720, time + 0.032);
+
+          osc2.type = 'square';
+          osc2.frequency.setValueAtTime(420, time);
+          osc2.frequency.exponentialRampToValueAtTime(260, time + 0.028);
+
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = 1400;
+          bp.Q.value = 2.0;
+
+          g.gain.setValueAtTime(0.001, time);
+          g.gain.linearRampToValueAtTime(0.65, time + 0.002);
+          g.gain.exponentialRampToValueAtTime(0.001, time + 0.055);
+
+          osc1.connect(bp);
+          osc2.connect(bp);
+          bp.connect(g);
+          g.connect(this.earconBus);
+
+          osc1.start(time);
+          osc2.start(time);
+          osc1.stop(time + 0.065);
+          osc2.stop(time + 0.065);
+        },
+
+        playIsoPulse(time, stepNum = 1) {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          const freq = 260 + stepNum * 22;
+          osc.frequency.setValueAtTime(freq, time);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.92, time + 0.14);
+
+          g.gain.setValueAtTime(0.001, time);
+          g.gain.linearRampToValueAtTime(0.26, time + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.001, time + 0.16);
+
+          osc.connect(g);
+          g.connect(this.earconBus);
+          osc.start(time);
+          osc.stop(time + 0.18);
+        },
+
+        playPhaseChime(time, high = true) {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(high ? 587.33 : 440, time);
+          g.gain.setValueAtTime(0.001, time);
+          g.gain.linearRampToValueAtTime(0.14, time + 0.006);
+          g.gain.exponentialRampToValueAtTime(0.001, time + 0.18);
+          osc.connect(g);
+          g.connect(this.earconBus);
+          osc.start(time);
+          osc.stop(time + 0.2);
+        }
+      };
+
+      // =========================================================================
+      // 5. VOICE ENGINE (Pre-cue + Form Check + Automatic Mixing Ducking)
+      // =========================================================================
+      const voice = {
+        zhVoice: null,
+        supported: typeof window !== 'undefined' && 'speechSynthesis' in window,
+
+        initVoices() {
+          if (!this.supported) {
+            document.getElementById('voiceEngineStatus').textContent = '仅字幕模式';
+            return;
+          }
+          const load = () => {
+            const list = window.speechSynthesis.getVoices() || [];
+            this.zhVoice =
+              list.find(v => /zh[-_]?CN/i.test(v.lang) && /Ting|Meijia|Xiaoxiao|Google|Natural|Sinji/i.test(v.name)) ||
+              list.find(v => /zh[-_]?CN/i.test(v.lang)) ||
+              list.find(v => /^zh/i.test(v.lang)) ||
+              null;
+            const statusEl = document.getElementById('voiceEngineStatus');
+            if (statusEl) {
+              statusEl.textContent = this.zhVoice ? `语音: ${this.zhVoice.name.slice(0, 14)}` : '系统默认中文';
+            }
+          };
+          load();
+          if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = load;
+          }
+        },
+
+        speak(text, tag = '当前口令', isAlert = false) {
+          state.lastCueText = text;
+          state.lastCueTag = tag;
+          updateCueBoxUI(text, tag, isAlert);
+
+          if (state.voiceMuted || state.voiceVol <= 0.01) return;
+
+          if (audio.duckTimeout) {
+            clearTimeout(audio.duckTimeout);
+            audio.duckTimeout = null;
+          }
+
+          audio.setDucking(true);
+          const estimatedMs = Math.max(1100, Math.min(5200, text.length * 165));
+
+          if (!this.supported) {
+            audio.duckTimeout = setTimeout(() => audio.setDucking(false), estimatedMs);
+            return;
+          }
+
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'zh-CN';
+            if (this.zhVoice) u.voice = this.zhVoice;
+            u.volume = state.voiceVol;
+            u.rate = 1.08;
+            u.pitch = 1.0;
+
+            let finished = false;
+            const releaseDuck = () => {
+              if (finished) return;
+              finished = true;
+              if (audio.duckTimeout) {
+                clearTimeout(audio.duckTimeout);
+                audio.duckTimeout = null;
+              }
+              audio.setDucking(false);
+            };
+
+            u.onend = releaseDuck;
+            u.onerror = releaseDuck;
+            audio.duckTimeout = setTimeout(releaseDuck, estimatedMs + 700);
+            window.speechSynthesis.speak(u);
+          } catch (_) {
+            audio.duckTimeout = setTimeout(() => audio.setDucking(false), estimatedMs);
+          }
+        },
+
+        stop() {
+          if (this.supported) {
+            try { window.speechSynthesis.cancel(); } catch (_) {}
+          }
+          if (audio.duckTimeout) {
+            clearTimeout(audio.duckTimeout);
+            audio.duckTimeout = null;
+          }
+          audio.setDucking(false);
+        }
+      };
+
+      // =========================================================================
+      // 6. PRECISION LOOKAHEAD SCHEDULER
+      // =========================================================================
+      const LOOKAHEAD_MS = 25;
+      const SCHEDULE_AHEAD_SEC = 0.12;
+
+      function secondsPerBeat() {
+        return 60.0 / state.bpm;
+      }
+
+      function scheduleSixteenth(sixteenthIndex, time) {
+        const stepInBar = sixteenthIndex % 16;
+        const isBeat = stepInBar % 4 === 0;
+
+        if (stepInBar === 0) {
+          audio.playKick(time, 1.0);
+          scheduleVisual(() => { state.kickPulse = 1.0; }, time);
+        } else if (stepInBar === 7) {
+          audio.playKick(time, 0.52);
+        } else if (stepInBar === 10) {
+          audio.playKick(time, 0.88);
+          scheduleVisual(() => { state.kickPulse = 0.78; }, time);
+        }
+
+        if (stepInBar === 4 || stepInBar === 12) {
+          audio.playSnare(time, 0.96);
+          scheduleVisual(() => { state.snarePulse = 1.0; }, time);
+        }
+
+        if (stepInBar % 2 === 0) {
+          const isOpen = stepInBar === 14;
+          const vel = (stepInBar % 4 === 0) ? 0.65 : 0.42;
+          audio.playHiHat(time, vel, isOpen);
+        } else if (stepInBar === 9 || stepInBar === 15) {
+          audio.playHiHat(time, 0.22, false);
+        }
+
+        if (isBeat) {
+          handleBeatLogic(time);
+        }
+      }
+
+      function handleBeatLogic(time) {
+        const step = ROUTINE[state.stepIndex];
+        if (!step) return;
+
+        const beatIdx = state.beatInStep;
+        const beatIn8 = (beatIdx % 8) + 1;
+        const spb = secondsPerBeat();
+
+        if (beatIdx === 0) {
+          if (state.stepIndex === 0 || step.trackNum === 6) {
+            scheduleVisual(() => voice.speak(step.openCue, step.trackNum === 6 ? '1A 补漏口令' : '开场口令', false), time);
+          } else {
+            scheduleVisual(() => {
+              state.lastCueText = step.openCue;
+              state.lastCueTag = '当前动作';
+              updateCueBoxUI(step.openCue, '当前动作', false);
+            }, time);
+          }
+        }
+
+        if (step.earconMode === 'breath') {
+          if (beatIn8 === 1) {
+            audio.playBreathSweep(time, 'in', spb * 4);
+            scheduleVisual(() => { state.breathActive = true; state.breathDir = 'in'; }, time);
+          } else if (beatIn8 === 5) {
+            audio.playBreathSweep(time, 'out', spb * 4);
+            scheduleVisual(() => { state.breathActive = true; state.breathDir = 'out'; }, time);
+          }
+        } else {
+          scheduleVisual(() => { state.breathActive = false; }, time);
+        }
+
+        if (step.earconMode === 'catcow') {
+          const cyc = (beatIdx % step.cycleBeats) + 1;
+          if (cyc === 1) audio.playPhaseChime(time, true);
+          else if (cyc === Math.floor(step.cycleBeats / 2) + 1) audio.playPhaseChime(time, false);
+        }
+
+        if (step.earconMode === 'openbook' || step.earconMode === 'circle') {
+          if (step.switchAtBeat !== undefined && beatIdx === step.switchAtBeat) {
+            audio.playRimshot(time);
+            scheduleVisual(() => {
+              state.rimPulse = 1.0;
+              if (step.switchCue) voice.speak(step.switchCue, '换边提示', false);
+            }, time);
+          } else {
+            const isSwitchZone = step.switchAtBeat !== undefined &&
+              beatIdx >= step.switchAtBeat &&
+              beatIdx < step.switchAtBeat + (step.switchDuration || 4);
+            if (!isSwitchZone) {
+              const effBeat = (step.switchAtBeat !== undefined && beatIdx > step.switchAtBeat)
+                ? beatIdx - (step.switchDuration || 4)
+                : beatIdx;
+              const cyc = (effBeat % step.cycleBeats) + 1;
+              if (cyc === 1) audio.playPhaseChime(time, true);
+            }
+          }
+        }
+
+        if (step.earconMode === 'isometric') {
+          const cyc = (beatIdx % step.cycleBeats) + 1;
+          if (cyc >= 1 && cyc <= 7) {
+            audio.playIsoPulse(time, cyc);
+          } else if (cyc === 8) {
+            audio.playRimshot(time);
+            scheduleVisual(() => { state.rimPulse = 1.0; }, time);
+          }
+        }
+
+        if (state.formCuesEnabled && step.midCues) {
+          const cue = step.midCues.find(c => c.atBeat === beatIdx);
+          if (cue) {
+            scheduleVisual(() => voice.speak(cue.text, '防错插播', true), time);
+          }
+        }
+
+        if (beatIdx === step.totalBeats - 4 && step.preCueNext) {
+          audio.playRimshot(time);
+          scheduleVisual(() => {
+            state.rimPulse = 1.0;
+            voice.speak(step.preCueNext, '5-6-7-8 前瞻预告', false);
+          }, time);
+        }
+
+        const snapshotStepIdx = state.stepIndex;
+        const snapshotBeatIdx = beatIdx;
+        const snapshotGlobalBeat = state.globalBeat;
+        scheduleVisual(() => {
+          renderLiveBeatUI(snapshotStepIdx, snapshotBeatIdx, snapshotGlobalBeat);
+        }, time);
+
+        state.beatInStep++;
+        state.globalBeat++;
+
+        if (state.beatInStep >= step.totalBeats) {
+          if (state.stepIndex < ROUTINE.length - 1) {
+            state.stepIndex++;
+            state.beatInStep = 0;
+          } else {
+            scheduleVisual(() => {
+              stopPlayback(false);
+              document.getElementById('stageStatusText').textContent = '已完成';
+              openCheckinModal(); // Auto-pop 30s Green-Light Verification Card!
+            }, time + spb * 0.9);
+          }
+        }
+      }
+
+      function scheduleVisual(fn, audioTime) {
+        if (!audio.ctx) {
+          fn();
+          return;
+        }
+        const delayMs = Math.max(0, (audioTime - audio.ctx.currentTime) * 1000);
+        setTimeout(() => {
+          if (state.isPlaying || delayMs < 40) fn();
+        }, delayMs);
+      }
+
+      function advanceSixteenth() {
+        const spb = secondsPerBeat();
+        const base16th = spb / 4;
+        const swingAmount = 0.08 * base16th;
+        const isEven16th = state.globalSixteenth % 2 === 0;
+        audio.nextNoteTime += isEven16th ? (base16th + swingAmount) : (base16th - swingAmount);
+        state.globalSixteenth++;
+      }
+
+      function schedulerLoop() {
+        while (audio.nextNoteTime < audio.ctx.currentTime + SCHEDULE_AHEAD_SEC) {
+          scheduleSixteenth(state.globalSixteenth, audio.nextNoteTime);
+          advanceSixteenth();
+        }
+      }
+
+      function startPlayback() {
+        audio.init();
+        if (state.isPlaying) return;
+        state.isPlaying = true;
+        audio.nextNoteTime = audio.ctx.currentTime + 0.06;
+        audio.schedulerTimer = setInterval(schedulerLoop, LOOKAHEAD_MS);
+        requestWakeLock();
+        updateTransportUI();
+      }
+
+      function stopPlayback(resetVoice = true) {
+        state.isPlaying = false;
+        if (audio.schedulerTimer) {
+          clearInterval(audio.schedulerTimer);
+          audio.schedulerTimer = null;
+        }
+        if (resetVoice) voice.stop();
+        releaseWakeLock();
+        updateTransportUI();
+      }
+
+      function jumpToStep(idx) {
+        const clamped = Math.max(0, Math.min(ROUTINE.length - 1, idx));
+        state.stepIndex = clamped;
+        state.beatInStep = 0;
+        state.globalSixteenth = 0;
+        state.globalBeat = ROUTINE.slice(0, clamped).reduce((s, item) => s + item.totalBeats, 0);
+        state.breathActive = false;
+
+        const step = ROUTINE[clamped];
+        state.lastCueText = step.openCue;
+        state.lastCueTag = '当前动作';
+
+        if (state.isPlaying) {
+          voice.stop();
+          audio.nextNoteTime = audio.ctx.currentTime + 0.05;
+        }
+        renderLiveBeatUI(clamped, 0, state.globalBeat);
+        updateCueBoxUI(step.openCue, '当前动作', false);
+        renderTimelineList();
+      }
+
+      // =========================================================================
+      // 7. 8-SEGMENT BEAT RADAR RING CANVAS (Main Stage + 2m Mirror HUD)
+      // =========================================================================
+      const mainCanvas = document.getElementById('visualizerCanvas');
+      const mainCtx = mainCanvas.getContext('2d');
+      const efCanvas = document.getElementById('efRadarCanvas');
+      const efCtx = efCanvas.getContext('2d');
+
+      function resizeCanvasPair() {
+        [mainCanvas, efCanvas].forEach((c) => {
+          if (!c) return;
+          const rect = c.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (rect.width > 0 && rect.height > 0) {
+            c.width = Math.round(rect.width * dpr);
+            c.height = Math.round(rect.height * dpr);
+            c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+        });
+      }
+
+      function drawRadarRing(ctx, w, h) {
+        if (w <= 0 || h <= 0) return;
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2;
+        const cy = h / 2;
+        const outerR = Math.min(w, h) * 0.44;
+        const innerR = Math.min(w, h) * 0.31;
+
+        // 8 distinct outer arc segments (1-2-3-4-5-6-7-8)
+        const gap = 0.09;
+        const segAngle = (Math.PI * 2) / 8;
+        for (let i = 0; i < 8; i++) {
+          const beatNum = i + 1;
+          const startA = -Math.PI / 2 + i * segAngle + gap / 2;
+          const endA = startA + segAngle - gap;
+          const isCurrent = beatNum === state.currentBeatIn8;
+          const isPreCueSeg = beatNum >= 5 && state.isPreCueWindow;
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, outerR, startA, endA);
+          ctx.lineCap = 'round';
+          ctx.lineWidth = isCurrent ? (w > 180 ? 11 : 7) : (w > 180 ? 6.5 : 4.5);
+
+          if (isCurrent) {
+            if (isPreCueSeg) {
+              ctx.strokeStyle = '#ff6b2b';
+              ctx.shadowColor = 'rgba(255, 107, 43, 0.9)';
+            } else if (state.breathActive) {
+              ctx.strokeStyle = beatNum <= 4 ? '#10b981' : '#38bdf8';
+              ctx.shadowColor = beatNum <= 4 ? 'rgba(16, 185, 129, 0.85)' : 'rgba(56, 189, 248, 0.85)';
+            } else {
+              ctx.strokeStyle = '#f59e0b';
+              ctx.shadowColor = 'rgba(245, 158, 11, 0.85)';
+            }
+            ctx.shadowBlur = 14;
+          } else {
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = beatNum >= 5 ? 'rgba(245, 158, 11, 0.22)' : 'rgba(255, 255, 255, 0.11)';
+          }
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+        }
+
+        // Inner BPM-reactive kinetic ring
+        const pulseScale = state.kickPulse * (w > 180 ? 12 : 7) + state.breathPhase * (w > 180 ? 14 : 8);
+        const haloR = innerR + pulseScale;
+        const grad = ctx.createRadialGradient(cx, cy, innerR * 0.3, cx, cy, haloR + 14);
+        if (state.breathActive) {
+          grad.addColorStop(0, state.breathDir === 'in' ? 'rgba(16, 185, 129, 0.26)' : 'rgba(56, 189, 248, 0.26)');
+          grad.addColorStop(1, 'rgba(16, 185, 129, 0)');
+        } else {
+          grad.addColorStop(0, `rgba(245, 158, 11, ${0.14 + state.kickPulse * 0.24})`);
+          grad.addColorStop(1, 'rgba(255, 107, 43, 0)');
+        }
+        ctx.beginPath();
+        ctx.arc(cx, cy, haloR + 14, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, innerR + pulseScale * 0.45, 0, Math.PI * 2);
+        ctx.fillStyle = '#0d0f15';
+        ctx.fill();
+        ctx.lineWidth = 2 + state.snarePulse * 2;
+        ctx.strokeStyle = state.rimPulse > 0.15
+          ? `rgba(255, 107, 43, ${0.55 + state.rimPulse * 0.45})`
+          : (state.breathActive ? 'rgba(16, 185, 129, 0.65)' : `rgba(245, 158, 11, ${0.35 + state.kickPulse * 0.55})`);
+        ctx.stroke();
+
+        // Rimshot expanding shockwave
+        if (state.rimPulse > 0.05) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, innerR + (1 - state.rimPulse) * (w * 0.2), 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(255, 107, 43, ${state.rimPulse * 0.9})`;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+      }
+
+      function animateCanvas() {
+        state.kickPulse *= 0.88;
+        state.snarePulse *= 0.84;
+        state.rimPulse *= 0.86;
+
+        if (state.breathActive && state.isPlaying) {
+          const target = state.breathDir === 'in' ? 1 : 0;
+          state.breathPhase += (target - state.breathPhase) * 0.045;
+        } else {
+          state.breathPhase *= 0.92;
+        }
+
+        const r1 = mainCanvas.getBoundingClientRect();
+        drawRadarRing(mainCtx, r1.width, r1.height);
+
+        if (state.eyesFree) {
+          const r2 = efCanvas.getBoundingClientRect();
+          drawRadarRing(efCtx, r2.width, r2.height);
+        }
+        requestAnimationFrame(animateCanvas);
+      }
+
+      // =========================================================================
+      // 8. UI RENDERING & GREEN-LIGHT VERIFICATION CARD
+      // =========================================================================
+      function formatTime(sec) {
+        const s = Math.max(0, Math.round(sec));
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+      }
+
+      function updateCueBoxUI(text, tag, isAlert) {
+        const box = document.getElementById('voiceCueBox');
+        const tagEl = document.getElementById('voiceCueTag');
+        const textEl = document.getElementById('voiceCueText');
+        const efCue = document.getElementById('efCueText');
+
+        textEl.textContent = `「${text}」`;
+        efCue.textContent = `「${text}」`;
+        tagEl.querySelector('span').textContent = tag;
+
+        if (isAlert) {
+          box.className = 'rounded-xl bg-red-500/15 border border-red-500/40 p-3 transition-all';
+          tagEl.className = 'inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-red-400';
+        } else if (tag.includes('前瞻')) {
+          box.className = 'rounded-xl bg-orange-500/15 border border-orange-500/45 p-3 transition-all';
+          tagEl.className = 'inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-orange-300';
+        } else {
+          box.className = 'rounded-xl bg-black/45 border border-white/10 p-3 transition-all';
+          tagEl.className = 'inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-400';
+        }
+      }
+
+      function updateDuckingUI() {
+        const badge = document.getElementById('duckingBadge');
+        const dot = document.getElementById('duckingDot');
+        const txt = document.getElementById('duckingText');
+        const bar = document.getElementById('drumGainBar');
+        const readout = document.getElementById('drumGainReadout');
+
+        const pct = Math.round(state.currentDrumGainFactor * 100);
+        bar.style.width = `${pct}%`;
+        readout.textContent = `${pct}%`;
+
+        if (state.isDucking) {
+          badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border transition-all ducking-badge-on';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-orange-400';
+          txt.textContent = 'DUCKING 生效中 (-30%)';
+          bar.className = 'h-full rounded-full bg-orange-500 transition-all duration-100';
+        } else {
+          badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-white/10 bg-white/5 text-slate-400 transition-all';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-500';
+          txt.textContent = state.duckingEnabled ? 'DUCKING 待机 (-30%)' : 'DUCKING 已关闭';
+          bar.className = 'h-full rounded-full bg-amber-400 transition-all duration-100';
+        }
+      }
+
+      function updateTransportUI() {
+        const playLabel = document.getElementById('playLabel');
+        const playIcon = document.getElementById('playIcon');
+        const efPlayIcon = document.getElementById('efPlayIcon');
+        const statusDot = document.getElementById('stageStatusDot');
+        const statusText = document.getElementById('stageStatusText');
+
+        if (state.isPlaying) {
+          playLabel.textContent = '暂停跟练';
+          playIcon.setAttribute('data-lucide', 'pause');
+          efPlayIcon.setAttribute('data-lucide', 'pause');
+          statusDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+          statusText.textContent = `${state.bpm} BPM 跟练中`;
+        } else {
+          playLabel.textContent = '开始跟练';
+          playIcon.setAttribute('data-lucide', 'play');
+          efPlayIcon.setAttribute('data-lucide', 'play');
+          statusDot.className = 'w-1.5 h-1.5 rounded-full bg-slate-500';
+          statusText.textContent = '已暂停';
+        }
+        lucide.createIcons();
+      }
+
+      function renderLiveBeatUI(stepIdx, beatIdx, globalBeat) {
+        const step = ROUTINE[stepIdx];
+        if (!step) return;
+
+        const spb = secondsPerBeat();
+        const totalSec = getTotalRoutineBeats() * spb;
+        const elapsedSec = globalBeat * spb;
+        const remStepSec = Math.max(0, (step.totalBeats - beatIdx) * spb);
+
+        document.getElementById('headerElapsed').textContent = formatTime(elapsedSec);
+        document.getElementById('headerTotal').textContent = formatTime(totalSec);
+
+        document.getElementById('stageTrackBadge').textContent = step.trackNum === 6 ? '1A PATCH' : `Track ${step.trackNum}`;
+        document.getElementById('stageTrackTitle').textContent = step.trackTitle;
+        document.getElementById('stageExerciseName').textContent = step.name;
+        document.getElementById('stageExerciseClock').textContent = step.timeLabel;
+        document.getElementById('stageStepRemaining').textContent = formatTime(remStepSec);
+        document.getElementById('stageProgressBar').style.width = `${Math.min(100, ((beatIdx + 1) / step.totalBeats) * 100)}%`;
+
+        document.getElementById('formTipLabel').textContent = `${step.tipLabel}：`;
+        document.getElementById('formTipText').textContent = step.tipText;
+
+        const nextStep = ROUTINE[stepIdx + 1];
+        document.getElementById('nextPreviewTag').textContent = nextStep ? `下一项：${nextStep.name}` : '最后一项 · 准备绿灯验收';
+
+        const isSwitchZone = step.switchAtBeat !== undefined &&
+          beatIdx >= step.switchAtBeat &&
+          beatIdx < step.switchAtBeat + (step.switchDuration || 4);
+
+        const effBeat = (step.switchAtBeat !== undefined && beatIdx > step.switchAtBeat)
+          ? beatIdx - (step.switchDuration || 4)
+          : beatIdx;
+
+        const cycleBeat = (effBeat % step.cycleBeats) + 1;
+        const currentSet = Math.floor(effBeat / step.cycleBeats) + 1;
+        const totalSets = step.exactSets || Math.ceil(step.totalBeats / step.cycleBeats);
+        const beatIn8 = (beatIdx % 8) + 1;
+        const isPreCueWindow = beatIdx >= step.totalBeats - 4;
+
+        state.currentBeatIn8 = beatIn8;
+        state.isPreCueWindow = isPreCueWindow;
+
+        const phaseStr = step.phaseLabel(cycleBeat, isSwitchZone);
+        document.getElementById('stagePhaseText').textContent = phaseStr;
+        document.getElementById('stageRepInfo').textContent = isSwitchZone
+          ? 'Rimshot · 换边 / 切换方向中'
+          : `第 ${Math.min(currentSet, totalSets)} / ${totalSets} 组 · ${step.summary}`;
+
+        const topLbl = isPreCueWindow ? 'PRE-CUE' : (step.earconMode === 'breath' ? (beatIn8 <= 4 ? 'INHALE' : 'EXHALE') : 'BEAT');
+        document.getElementById('ringLabelTop').textContent = topLbl;
+        document.getElementById('ringBigValue').textContent = String(beatIn8);
+        document.getElementById('ringLabelBottom').textContent = isPreCueWindow ? '准备切换' : `余 ${formatTime(remStepSec)}`;
+
+        // 2m Mirror HUD Sync
+        document.getElementById('efTrackLabel').textContent = `${step.trackNum === 6 ? '1A 补漏' : 'Track ' + step.trackNum} · ${step.trackTitle}`;
+        document.getElementById('efRadarTop').textContent = topLbl;
+        document.getElementById('efBeatBig').textContent = String(beatIn8);
+        document.getElementById('efRemBig').textContent = `剩余 ${formatTime(remStepSec)} · ${Math.min(currentSet, totalSets)}/${totalSets}`;
+        document.getElementById('efExerciseName').textContent = step.name;
+        document.getElementById('efPhaseInfo').textContent = phaseStr;
+
+        // Render Tri-Color Anatomy SVG in sync with beat!
+        renderAnatomyStage(step, beatIn8, cycleBeat);
+
+        // 8-Count LED Strip
+        const leds = document.querySelectorAll('#beatLedRow .beat-led');
+        leds.forEach((led) => {
+          const b = Number(led.dataset.beat);
+          led.classList.remove('active', 'precue-active', 'breath-in', 'breath-out');
+          if (b === beatIn8) {
+            if (isPreCueWindow && b >= 5) {
+              led.classList.add('precue-active');
+            } else if (step.earconMode === 'breath') {
+              led.classList.add(b <= 4 ? 'breath-in' : 'breath-out');
+            } else {
+              led.classList.add('active');
+            }
+          }
+        });
+
+        document.querySelectorAll('.timeline-item').forEach((el) => {
+          const idx = Number(el.dataset.stepIdx);
+          if (idx === stepIdx) {
+            el.classList.add('border-emerald-500/60', 'bg-emerald-500/10');
+            el.classList.remove('border-white/10', 'bg-black/25');
+          } else {
+            el.classList.remove('border-emerald-500/60', 'bg-emerald-500/10');
+            el.classList.add('border-white/10', 'bg-black/25');
+          }
+        });
+
+        document.querySelectorAll('.track-pill').forEach((pill) => {
+          const tIdx = Number(pill.dataset.trackJump);
+          const pillTrack = ROUTINE[tIdx] ? ROUTINE[tIdx].trackNum : -1;
+          if (pillTrack === step.trackNum) {
+            pill.className = 'track-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition';
+          } else {
+            pill.className = 'track-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-white transition';
+          }
+        });
+      }
+
+      function renderTimelineList() {
+        const container = document.getElementById('timelineList');
+        container.innerHTML = '';
+        document.getElementById('timelineCountBadge').textContent = `${ROUTINE.length > 13 ? '含1A补漏 · ' : '5 Tracks · '}${ROUTINE.length} 节`;
+        let lastTrack = null;
+
+        ROUTINE.forEach((step, idx) => {
+          if (step.trackNum !== lastTrack) {
+            lastTrack = step.trackNum;
+            const header = document.createElement('div');
+            header.className = 'pt-2 pb-1 px-1 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider ' +
+              (step.trackNum === 6 ? 'text-emerald-400' : 'text-slate-400');
+            header.innerHTML = `<span>${step.trackNum === 6 ? '1A 补漏模块' : 'Track ' + step.trackNum} · ${step.trackTitle}</span>`;
+            container.appendChild(header);
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.stepIdx = String(idx);
+          const isActive = idx === state.stepIndex;
+          btn.className = `timeline-item w-full text-left rounded-xl p-2.5 border transition ${
+            isActive ? 'border-emerald-500/60 bg-emerald-500/10' : 'border-white/10 bg-black/25 hover:bg-white/5'
+          }`;
+
+          const badgeHtml = step.trackNum === 6
+            ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">1A补漏</span>'
+            : step.earconMode === 'breath'
+              ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">呼吸音</span>'
+              : step.earconMode === 'isometric'
+                ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">脉冲+Rim</span>'
+                : step.switchAtBeat
+                  ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-orange-500/15 text-orange-300 border border-orange-500/30">Rim换边</span>'
+                  : '<span class="px-1.5 py-0.5 rounded text-[10px] bg-white/5 text-slate-400 border border-white/10">Boom Bap</span>';
+
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-0.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-[11px] font-mono text-amber-400/90 tabular shrink-0">${step.timeLabel}</span>
+                <span class="text-xs sm:text-sm font-bold text-white truncate">${step.name}</span>
+              </div>
+              ${badgeHtml}
+            </div>
+            <p class="text-[11px] text-slate-400 truncate">${step.summary}</p>
+          `;
+
+          btn.addEventListener('click', () => {
+            jumpToStep(idx);
+            if (!state.isPlaying) startPlayback();
+          });
+
+          container.appendChild(btn);
+        });
+      }
+
+      // --- 30-SECOND GREEN-LIGHT VERIFICATION CARD LOGIC ---
+      function renderCheckinCards() {
+        const container = document.getElementById('checkinCards');
+        container.innerHTML = '';
+
+        CHECKIN_ITEMS.forEach((item) => {
+          const val = state.checkinStatus[item.key];
+          const isStiff = val === 'stiff';
+
+          const card = document.createElement('div');
+          card.className = `rounded-xl p-3.5 border transition ${
+            isStiff ? 'bg-orange-500/10 border-orange-500/45' : 'bg-emerald-500/10 border-emerald-500/35'
+          }`;
+
+          card.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-white flex items-center gap-2">
+                  <span>${item.title}</span>
+                  ${isStiff ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300 font-semibold">需 1A 补漏</span>' : '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">绿灯通过</span>'}
+                </div>
+                <p class="text-xs text-slate-300 mt-0.5">${item.criteria}</p>
+                ${isStiff ? `<p class="text-[11px] text-orange-300 font-medium mt-1">→ 自动装配：${item.patchName}</p>` : ''}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-check-key="${item.key}" data-check-val="green" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                  !isStiff ? 'bg-emerald-500 text-slate-950 shadow' : 'bg-white/5 text-slate-400 hover:text-white border border-white/10'
+                }">🟢 顺畅</button>
+                <button type="button" data-check-key="${item.key}" data-check-val="stiff" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                  isStiff ? 'bg-orange-500 text-slate-950 shadow' : 'bg-white/5 text-slate-400 hover:text-white border border-white/10'
+                }">🟠 还是有点卡</button>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        container.querySelectorAll('button[data-check-key]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.checkinStatus[b.dataset.checkKey] = b.dataset.checkVal;
+            renderCheckinCards();
+          });
+        });
+
+        // Update summary & action CTA
+        const stiffKeys = Object.keys(state.checkinStatus).filter(k => state.checkinStatus[k] === 'stiff');
+        const summaryEl = document.getElementById('checkinSummary');
+        const btnLabel = document.getElementById('btnApplyPatchLabel');
+        if (stiffKeys.length === 0) {
+          summaryEl.className = 'text-xs text-emerald-300 font-semibold';
+          summaryEl.textContent = '✅ 全部 4 项绿灯通畅！身体底盘已进入最佳开跳状态。';
+          btnLabel.textContent = '确认全绿灯 · 立即开跳';
+        } else {
+          summaryEl.className = 'text-xs text-orange-300 font-semibold';
+          summaryEl.textContent = `🔧 已勾选 ${stiffKeys.length} 项卡点：将自动插入 ${stiffKeys.length} 分钟对应 1A 基础动作补漏（拒绝盲目压腿）。`;
+          btnLabel.textContent = `立即插入 ${stiffKeys.length} 分钟 1A 补漏并跟练`;
+        }
+      }
+
+      function openCheckinModal() {
+        renderCheckinCards();
+        const m = document.getElementById('checkinModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+
+      function closeCheckinModal() {
+        const m = document.getElementById('checkinModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      function applyCheckinAction() {
+        const stiffKeys = Object.keys(state.checkinStatus).filter(k => state.checkinStatus[k] === 'stiff');
+        closeCheckinModal();
+        if (stiffKeys.length === 0) {
+          showToast('全绿灯验收通过！享受今天的 Hip-Hop 练舞吧');
+          return;
+        }
+        // Rebuild routine with base + selected 1A patch drills
+        const patches = stiffKeys.map(k => ({ ...PATCH_DRILLS[k] }));
+        ROUTINE = [...BASE_ROUTINE, ...patches];
+        const firstPatchIdx = BASE_ROUTINE.length;
+        renderTimelineList();
+        jumpToStep(firstPatchIdx);
+        startPlayback();
+        showToast(`已自动插入 ${patches.length} 项 1A 补漏模块，直接开始跟练！`);
+      }
+
+      function populateScriptModal() {
+        const body = document.getElementById('scriptModalBody');
+        body.innerHTML = '';
+        BASE_ROUTINE.forEach((step) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-xl bg-black/35 border border-white/10 p-3.5 space-y-1.5';
+          const mids = (step.midCues || []).map(c => `「${c.text}」`).join(' / ');
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-white">Track ${step.trackNum} · ${step.name}</span>
+              <span class="text-xs font-mono text-amber-400">${step.timeLabel}</span>
+            </div>
+            <p class="text-xs text-slate-300"><strong class="text-amber-300">开场口令：</strong>${step.openCue}</p>
+            ${mids ? `<p class="text-xs text-red-300"><strong>防错插播：</strong>${mids}</p>` : ''}
+            <p class="text-xs text-orange-300"><strong>5-6-7-8 前瞻预告：</strong>${step.preCueNext}</p>
+          `;
+          body.appendChild(card);
+        });
+      }
+
+      function buildPlainTextScript() {
+        return BASE_ROUTINE.map((s) => {
+          const mids = (s.midCues || []).map(c => c.text).join('；');
+          return `[Track ${s.trackNum}｜${s.timeLabel}｜${s.name}]\n` +
+            `- 节拍：${s.summary}\n` +
+            `- 口令：${s.openCue}\n` +
+            (mids ? `- 防错插播：${mids}\n` : '') +
+            `- 5-6-7-8 预告：${s.preCueNext}\n`;
+        }).join('\n');
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.style.opacity = '1';
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => { t.style.opacity = '0'; }, 2800);
+      }
+
+      async function requestWakeLock() {
+        try {
+          if ('wakeLock' in navigator && !state.wakeLock) {
+            state.wakeLock = await navigator.wakeLock.request('screen');
+          }
+        } catch (_) {}
+      }
+
+      function releaseWakeLock() {
+        try {
+          if (state.wakeLock) {
+            state.wakeLock.release();
+            state.wakeLock = null;
+          }
+        } catch (_) {}
+      }
+
+      // =========================================================================
+      // 9. EVENT BINDINGS
+      // =========================================================================
+      function bindEvents() {
+        document.getElementById('btnPlayPause').addEventListener('click', () => {
+          if (state.isPlaying) stopPlayback();
+          else startPlayback();
+        });
+        document.getElementById('efPlayBtn').addEventListener('click', () => {
+          if (state.isPlaying) stopPlayback();
+          else startPlayback();
+        });
+
+        document.getElementById('btnPrev').addEventListener('click', () => jumpToStep(state.stepIndex - 1));
+        document.getElementById('efPrevBtn').addEventListener('click', () => jumpToStep(state.stepIndex - 1));
+        document.getElementById('btnNext').addEventListener('click', () => jumpToStep(state.stepIndex + 1));
+        document.getElementById('efNextBtn').addEventListener('click', () => jumpToStep(state.stepIndex + 1));
+
+        document.getElementById('btnRestart').addEventListener('click', () => {
+          jumpToStep(0);
+          showToast('已重置到 Track 1 开头');
+        });
+
+        // Pain / Pinch Safety Skip Button on Red Alert Bar
+        document.getElementById('btnPainSkip').addEventListener('click', () => {
+          const cur = ROUTINE[state.stepIndex];
+          if (state.stepIndex < ROUTINE.length - 1) {
+            jumpToStep(state.stepIndex + 1);
+            showToast(`已安全跳过「${cur.name}」— 出现刺痛或卡压切勿硬撑`);
+          } else {
+            stopPlayback();
+            openCheckinModal();
+            showToast('已跳过最后一项，可在绿灯验收卡选择 1A 轻柔补漏');
+          }
+        });
+
+        // BPM Stepless Slider
+        document.getElementById('bpmSlider').addEventListener('input', (e) => {
+          state.bpm = Number(e.target.value);
+          document.getElementById('bpmValue').textContent = String(state.bpm);
+          const eightSec = (60 / state.bpm) * 8;
+          document.getElementById('eightCountSec').textContent = `${eightSec.toFixed(1)}s/八拍`;
+          if (state.isPlaying) {
+            document.getElementById('stageStatusText').textContent = `${state.bpm} BPM 跟练中`;
+          }
+          document.getElementById('headerTotal').textContent = formatTime(getTotalRoutineBeats() * secondsPerBeat());
+        });
+
+        // Mixer Sliders & Mutes
+        document.getElementById('drumVolSlider').addEventListener('input', (e) => {
+          state.drumVol = Number(e.target.value) / 100;
+          document.getElementById('drumVolVal').textContent = `${e.target.value}%`;
+          audio.updateVolumes();
+        });
+
+        document.getElementById('earconVolSlider').addEventListener('input', (e) => {
+          state.earconVol = Number(e.target.value) / 100;
+          document.getElementById('earconVolVal').textContent = `${e.target.value}%`;
+          audio.updateVolumes();
+        });
+
+        document.getElementById('voiceVolSlider').addEventListener('input', (e) => {
+          state.voiceVol = Number(e.target.value) / 100;
+          document.getElementById('voiceVolVal').textContent = `${e.target.value}%`;
+        });
+
+        document.getElementById('muteDrumBtn').addEventListener('click', (e) => {
+          state.drumMuted = !state.drumMuted;
+          audio.updateVolumes();
+          const icon = e.currentTarget.querySelector('i');
+          icon.setAttribute('data-lucide', state.drumMuted ? 'volume-x' : 'volume-2');
+          e.currentTarget.classList.toggle('opacity-45', state.drumMuted);
+          lucide.createIcons();
+        });
+
+        document.getElementById('muteEarconBtn').addEventListener('click', (e) => {
+          state.earconMuted = !state.earconMuted;
+          audio.updateVolumes();
+          const icon = e.currentTarget.querySelector('i');
+          icon.setAttribute('data-lucide', state.earconMuted ? 'volume-x' : 'volume-2');
+          e.currentTarget.classList.toggle('opacity-45', state.earconMuted);
+          lucide.createIcons();
+        });
+
+        document.getElementById('muteVoiceBtn').addEventListener('click', (e) => {
+          state.voiceMuted = !state.voiceMuted;
+          if (state.voiceMuted) voice.stop();
+          const icon = e.currentTarget.querySelector('i');
+          icon.setAttribute('data-lucide', state.voiceMuted ? 'mic-off' : 'mic');
+          e.currentTarget.classList.toggle('opacity-45', state.voiceMuted);
+          lucide.createIcons();
+        });
+
+        const setKit = (kit) => {
+          state.kit = kit;
+          document.getElementById('kitClassicBtn').className = kit === 'classic'
+            ? 'kit-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition'
+            : 'kit-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-slate-200 transition';
+          document.getElementById('kitLofiBtn').className = kit === 'lofi'
+            ? 'kit-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition'
+            : 'kit-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-slate-200 transition';
+          showToast(kit === 'classic' ? '已切换：90s Classic Boom Bap' : '已切换：Lo-Fi Dusty 暖色鼓组');
+        };
+        document.getElementById('kitClassicBtn').addEventListener('click', () => setKit('classic'));
+        document.getElementById('kitLofiBtn').addEventListener('click', () => setKit('lofi'));
+
+        document.getElementById('toggleDucking').addEventListener('change', (e) => {
+          state.duckingEnabled = e.target.checked;
+          if (!state.duckingEnabled) audio.setDucking(false);
+          updateDuckingUI();
+        });
+
+        document.getElementById('toggleFormCues').addEventListener('change', (e) => {
+          state.formCuesEnabled = e.target.checked;
+        });
+
+        document.getElementById('testBreathBtn').addEventListener('click', () => {
+          audio.init();
+          const now = audio.ctx.currentTime + 0.02;
+          audio.playBreathSweep(now, 'in', 1.4);
+          audio.playBreathSweep(now + 1.45, 'out', 1.4);
+          state.breathActive = true;
+          state.breathDir = 'in';
+          setTimeout(() => { state.breathDir = 'out'; }, 1450);
+          setTimeout(() => { if (!state.isPlaying) state.breathActive = false; }, 2900);
+          showToast('试听：360° 肋骨吸气 / 呼气引导音');
+        });
+
+        document.getElementById('testPulseBtn').addEventListener('click', () => {
+          audio.init();
+          const now = audio.ctx.currentTime + 0.02;
+          for (let i = 0; i < 5; i++) audio.playIsoPulse(now + i * 0.42, i + 1);
+          audio.playRimshot(now + 5 * 0.42);
+          showToast('试听：手膝抗阻 5 秒脉冲 + Rimshot 换边');
+        });
+
+        document.getElementById('testRimBtn').addEventListener('click', () => {
+          audio.init();
+          audio.playRimshot(audio.ctx.currentTime + 0.02);
+          state.rimPulse = 1.0;
+          showToast('试听：清脆鼓边音 Rimshot');
+        });
+
+        document.getElementById('testVoiceBtn').addEventListener('click', () => {
+          audio.init();
+          voice.speak('五、六、准备换靠墙开书，锁住前膝，走', '5-6-7-8 前瞻预告', false);
+        });
+
+        document.querySelectorAll('.track-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.trackJump);
+            jumpToStep(idx);
+            if (!state.isPlaying) startPlayback();
+          });
+        });
+
+        // 2m Mirror HUD Mode
+        const overlay = document.getElementById('eyesFreeOverlay');
+        document.getElementById('btnEyesFree').addEventListener('click', () => {
+          state.eyesFree = true;
+          overlay.classList.remove('hidden');
+          overlay.classList.add('flex');
+          requestWakeLock();
+          setTimeout(resizeCanvasPair, 30);
+        });
+        document.getElementById('btnExitEyesFree').addEventListener('click', () => {
+          state.eyesFree = false;
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+        });
+
+        // Green-Light Verification Modal
+        document.getElementById('btnCheckinModal').addEventListener('click', openCheckinModal);
+        document.getElementById('btnCloseCheckin').addEventListener('click', closeCheckinModal);
+        document.getElementById('btnApplyPatch').addEventListener('click', applyCheckinAction);
+        document.getElementById('checkinModal').addEventListener('click', (e) => {
+          if (e.target.id === 'checkinModal') closeCheckinModal();
+        });
+
+        // Script Modal
+        const modal = document.getElementById('scriptModal');
+        document.getElementById('btnScriptModal').addEventListener('click', () => {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+        document.getElementById('btnCloseScriptModal').addEventListener('click', () => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        });
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }
+        });
+
+        document.getElementById('btnCopyScript').addEventListener('click', async () => {
+          const text = buildPlainTextScript();
+          let ok = false;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+              ok = true;
+            }
+          } catch (_) {}
+          if (!ok) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { ok = document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(ta);
+          }
+          document.getElementById('copyStatus').textContent = ok ? '已复制到剪贴板！' : '复制失败，请手动选中复制';
+          if (ok) showToast('完整口令脚本已复制');
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+          if (e.code === 'Space') {
+            e.preventDefault();
+            if (state.isPlaying) stopPlayback();
+            else startPlayback();
+          } else if (e.code === 'ArrowRight') {
+            jumpToStep(state.stepIndex + 1);
+          } else if (e.code === 'ArrowLeft') {
+            jumpToStep(state.stepIndex - 1);
+          } else if (e.code === 'Escape') {
+            if (state.eyesFree) document.getElementById('btnExitEyesFree').click();
+            closeCheckinModal();
+          }
+        });
+
+        window.addEventListener('resize', resizeCanvasPair);
+      }
+
+      // =========================================================================
+      // 10. BOOTSTRAP
+      // =========================================================================
+      window.addEventListener('DOMContentLoaded', () => {
+        lucide.createIcons();
+        voice.initVoices();
+        renderTimelineList();
+        populateScriptModal();
+        renderLiveBeatUI(0, 0, 0);
+        updateDuckingUI();
+        updateTransportUI();
+        bindEvents();
+        resizeCanvasPair();
+        requestAnimationFrame(animateCanvas);
+      });
+    })();
+  </script>
+</body>
+</html>
