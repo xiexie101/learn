@@ -1,0 +1,370 @@
+{
+  "chapter_id": "ch_0013",
+  "volume": "第四卷·立夏",
+  "title": "第十三章 世间凄惨",
+  "summary": "半月后，七血瞳安防特司迎来首次外出巡河任务。许青与队长率七八百弟子、二十艘大船逆蕴仙万古河支流而上，途中影子竟吞食河中灵鱼吸收仙气，队长则因紫玄上仙一事罕见装起深沉，被许青一个苹果瞬间破功。行至河岸，目睹数百身染异质、凄苦涤身的凡人难民，许青与队长力所能及地施舍丹药与灵鱼。又行半月，前方忽现四五万凡俗在鞭挞下掘河引水的异状——夕阳斜照下，许青骤然察觉，这数万人的长影竟全都少了一只左耳。",
+  "glossary_card": [
+    {
+      "term": "蕴仙万古河支流",
+      "brief": "自少司宗贯入八宗联盟的万丈仙河，仙气浓郁可涤异质。"
+    },
+    {
+      "term": "巡河铁律",
+      "brief": "八宗默许凡俗取水涤异，唯严禁截留掘道引流。"
+    },
+    {
+      "term": "太司度厄山脉",
+      "brief": "万古河一侧十万大山，妖魔诡异盘踞，残酷如炼狱。"
+    },
+    {
+      "term": "无左耳之影",
+      "brief": "夕阳下四五万掘河凡俗脚下长影尽数缺左耳，诡异异常。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "myriad_ages_river",
+      "name": "蕴仙万古河支流",
+      "visual_tags": "colossal ten-thousand-zhang-wide surging river resembling an inland sea, roaring white-ink waves and swirling morning celestial mist, flanked on one bank by jagged pitch-black mountain spines and on the other by dead-tree wastelands"
+    },
+    {
+      "id": "riverbank_refugees",
+      "name": "河岸异化难民",
+      "visual_tags": "hundreds of skeletal ragged mortal refugees—elders, women, and weeping children—lined along the muddy riverbank, dark aberrant mottling and faint crimson (#9E1B1B) festering sores on their gaunt limbs as they desperately wash themselves with river water and feed the dying from cracked stone bowls"
+    },
+    {
+      "id": "earless_shadow_laborers",
+      "name": "缺左耳影掘河凡俗",
+      "visual_tags": "tens of thousands of gaunt yellow-faced mortal peasants pushing wooden wheelbarrows of river water and digging a diversion trench under whip-cracking mortal soldiers; stretched long across the pale ground at sunset, every single laborer's pitch-black shadow head is cleanly missing its left ear with a hair-thin ghostly purple (#6A329F) aberrant rim"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "顶部小横格交代半月启程 -> 中格超宽幅建立二十艘黑帆大船逆万古河而上的壮阔气象 -> 底部近景影子蔓入河水吞灵鱼（幽紫点彩）",
+      "cast_ids": [
+        "xu_qing",
+        "shadow",
+        "myriad_ages_river"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中近景平拍",
+          "visual": "At dawn on the harbor pier, Xu Qing—wearing a high-collared dark travel cloak over his combat robe and tucking Seventh Master's disguise jade slip into his sash—boards the flagship as rows of Special Security disciples muster behind him in crisp monochrome ink.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "半月后，七血瞳首次巡河。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "高空俯瞰大远景",
+          "visual": "Silent panel. Sweeping ink panorama of twenty massive dark-ink patrol ships sailing ten abreast up the ten-thousand-zhang-wide Myriad-Ages Immortal River; churning white-ink waves and rising morning mist frame the fleet like warships crossing an inland sea.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "俯拍中景",
+          "visual": "On the sunlit deck rail, Xu Qing looks down as his detached pitch-black Shadow creeps smoothly over the ship's hull into the surging river water with a subtle ghostly purple (#6A329F) rim glow, silently swallowing a darting spirit fish in one greedy ripple.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "仙灵之气，影子也能吞？"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "半个月一晃而过，七血瞳的安防特司迎来了第一次外出任务——巡查蕴仙万古河支流河道，逆河而上检查水质、震慑宵小并捣毁私自引流之举。许青向七爷请示后获赠遮掩身份的玉简，清晨与队长率七八百弟子、乘二十艘大船浩浩荡荡出发。万古河宽逾万丈、仙雾升腾，十船并排前行。阳光下许青的影子竟蔓延入河水中，将靠近的灵鱼瞬间吞噬并传出满足波动，令许青暗惊：“仙灵气息，也能吸收？”",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 5% total area: subtle ghostly purple #6A329F rim glow on Shadow creeping into the river in Panel 3).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, tight-lipped emotionless face, messy black hair tied simply, wearing a high-collared dark ink travel cloak over his combat Daoist robe, tucking a disguise jade slip into his sash.\n- Shadow (影子) [Match attached Reference Image #2]: pitch-black ink-like undulating silhouette detached on the deck and creeping over the rail into the river water, subtle ghostly purple (#6A329F) rim glow, eerie greedy shifting form.\n- Myriad-Ages Immortal River (蕴仙万古河支流): colossal ten-thousand-zhang-wide surging river resembling an inland sea, roaring white-ink waves and swirling morning mist.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical manga layout (1 slim top panel, 1 wide monumental middle fleet panorama, 1 bottom deck close-up):\n- Panel 1 (Top medium shot): At dawn on the harbor pier, Xu Qing [Match attached Reference Image #1] tucks Seventh Master's disguise jade slip into his sash as he boards the flagship with rows of black-robed Special Security disciples mustering behind him. Top-right rectangular narration box: \"半月后，七血瞳首次巡河。\"\n- Panel 2 (Middle ultra-wide high-angle panorama): Silent panel (no text, no bubbles). Twenty massive dark-ink patrol ships sail ten abreast up the ten-thousand-zhang-wide Myriad-Ages Immortal River; churning white-ink waves and rising morning mist frame the fleet like warships crossing an inland sea against generous white negative space.\n- Panel 3 (Bottom high-angle medium shot): On the sunlit wooden deck rail, Xu Qing [Match attached Reference Image #1] looks down as his detached pitch-black Shadow [Match attached Reference Image #2] creeps smoothly over the ship's hull into the surging river water with a subtle ghostly purple (#6A329F) rim glow, silently swallowing a darting spirit fish in one greedy ripple. Speech bubble from Xu Qing: \"仙灵之气，影子也能吞？\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 2,
+      "panel_count": 3,
+      "layout_hint": "纯黑白冷幽默三连拍：队长负手迎风装深沉 -> 许青顺手抛苹果遭反问 -> 两人蹲船头啃苹果破功吐槽紫玄上仙",
+      "cast_ids": [
+        "xu_qing",
+        "captain"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "仰拍侧影中景",
+          "visual": "Standing at the ship's prow with hands clasped solemnly behind his back and unkempt hair streaming dramatically in the river wind, Captain gazes heroically toward the horizon in an uncharacteristically poetic pose; behind him, Xu Qing watches with a faintly puzzled deadpan expression.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "好一条万古河，定要去看源头。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "双人中近景",
+          "visual": "Captain turns his head slowly in the wind, giving Xu Qing a deeply solemn, theatrical look—while his right hand catches the apple Xu Qing just tossed over purely on reflex.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "在你眼里，为兄只知道吃吗？"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "平拍喜剧双人中景",
+          "visual": "Moments later, all pretense gone: both Captain and Xu Qing squat side-by-side on the wooden prow crunching apples together in generous white negative space; Captain sighs gloomily mid-chew while Xu Qing stares blankly ahead.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "紫玄上仙为啥那样对你？我差哪了？"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "河风中队长背着手，长发飘起，神往感慨道：“好一条蕴仙万古河，我辈修士此生定要去源头看一看山河光景。”许青诧异看他，觉其画风怪异，便问：“大师兄，你吃苹果吗？”队长大有深意地回头淡淡道：“在你心中，为兄难道只知道吃吗。”许青随手扔去一个苹果，队长本能接住。半晌后，二人蹲在船头一起吃了起来，队长越吃越叹气：“你说为啥紫玄上仙那么对你，我差哪里啊？”",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, strictly monochrome black and white ink (no spot color on this page).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, deadpan expression, dark ink-black combat robe.\n- Captain (队长) [Match attached Reference Image #2]: wiry sly young man, unkempt hair streaming in the river wind, tattered loose robe, switching from theatrical poetic solemnity back to squatting and gloomily munching an apple.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical deadpan-comedy manga layout:\n- Panel 1 (Top low-angle side medium shot): Standing at the ship's prow with hands clasped solemnly behind his back and unkempt hair billowing dramatically in the river wind, Captain [Match attached Reference Image #2] gazes heroically toward the horizon in an uncharacteristically poetic pose; behind him, Xu Qing [Match attached Reference Image #1] watches with a faintly puzzled deadpan expression. Speech bubble from Captain: \"好一条万古河，定要去看源头。\"\n- Panel 2 (Middle medium two-shot): Captain [Match attached Reference Image #2] turns his head slowly in the wind, giving Xu Qing [Match attached Reference Image #1] a deeply solemn, theatrical look—while his right hand catches the apple Xu Qing just tossed over purely on reflex. Speech bubble from Captain: \"在你眼里，为兄只知道吃吗？\"\n- Panel 3 (Bottom eye-level comedy two-shot): All pretense gone—both Captain [Match attached Reference Image #2] and Xu Qing [Match attached Reference Image #1] squat side-by-side on the wooden prow crunching apples together in generous white negative space; Captain sighs gloomily mid-chew while Xu Qing stares blankly ahead. Speech bubble from Captain: \"紫玄上仙为啥那样对你？我差哪了？\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 3,
+      "panel_count": 3,
+      "layout_hint": "气氛由轻快骤转沉重：上格两岸凶恶地貌远景 -> 中格探查传讯二人凝目 -> 底格大跨幅人间凄惨难民图（克制猩红异化溃烂点彩）",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "myriad_ages_river",
+        "riverbank_refugees"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "超广角两岸远景",
+          "visual": "Split-horizon stark ink landscape flanking the river: on the left loom the jagged pitch-black ridges of the Hundred Thousand Mountains like a sleeping beast's spine; on the right stretch endless dead-tree wastelands under heavy gray-white sky.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "左度厄山脉，右荒原恶土。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "双人近景抬头",
+          "visual": "Both Xu Qing and Captain abruptly stop chewing and lift their heads toward the distant shoreline as a glowing transmission jade slip rings out with a scout disciple's report.",
+          "bubbles": [
+            {
+              "speaker": "探查弟子",
+              "type": "speech",
+              "text": "前方有数百凡俗于河边驻留！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "宽幅悲凉全景",
+          "visual": "Silent panel. Heart-wrenching stark ink panorama along the muddy riverbank: hundreds of skeletal, ragged mortal refugees—elders, women, and weeping children—kneel in a long line desperately splashing immortal river water over dark mottled skin marked with faint crimson red (#9E1B1B) aberrant sores, some feeding the dying with cracked stone bowls, all trembling in terror at the shadow of the approaching Alliance ships.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "许青遥望河道两侧：一侧是黑压压如巨兽之脊的太司度厄山脉，残酷如人间炼狱；一侧是异质浓郁、枯木成林的无尽荒原恶土。忽然传音玉简响起前方探查弟子禀报：“有凡俗在前，于河边驻留。”二人凝目远望，只见数百名干瘦如骷髅、浑身青黑近乎异化的凡人难民在岸边排成长线，忍痛用河水清洗腐烂身躯，更有亲人以石碗喂水、孩童哭嚎，见到联盟大船后个个瑟瑟发抖。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 5% total area: faint crimson red #9E1B1B aberrant corruption sores/veins on the gaunt refugees' skin in Panel 3).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes turning grave as he looks toward the shore.\n- Captain (队长) [Match attached Reference Image #2]: wiry sly young man, playfulness vanishing instantly as he looks up toward the shore.\n- Riverbank Refugees (河岸异化难民): hundreds of skeletal ragged mortal refugees—elders, women, and weeping children—lined along the muddy bank, dark aberrant mottling and faint crimson red (#9E1B1B) sores on their gaunt limbs as they desperately wash themselves with river water and feed the dying from cracked stone bowls.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical dramatic-shift manga layout (1 slim wide landscape panel, 1 medium alert panel, 1 large tragic bottom splash panel):\n- Panel 1 (Top ultra-wide landscape): Split-horizon stark ink view flanking the river—on the left loom the jagged pitch-black ridges of the Hundred Thousand Mountains like a sleeping beast's spine; on the right stretch endless dead-tree wastelands under a stark sky. Top-left rectangular narration box: \"左度厄山脉，右荒原恶土。\"\n- Panel 2 (Middle two-shot close-up): Both Xu Qing [Match attached Reference Image #1] and Captain [Match attached Reference Image #2] abruptly stop chewing and lift their heads toward the distant shoreline as a transmission jade slip rings out. Urgent speech bubble from scout disciple: \"前方有数百凡俗于河边驻留！\"\n- Panel 3 (Bottom large tragic panorama): Silent panel (no text, no bubbles). Heart-wrenching stark ink panorama along the muddy riverbank—hundreds of skeletal, ragged mortal refugees kneel in a long line desperately splashing river water over dark mottled skin marked with faint crimson red (#9E1B1B) aberrant sores, some feeding the dying with cracked stone bowls, all trembling in terror beneath the looming shadow of the Alliance ships.\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "克制而有温度的纯黑白三格：许青下令赠丹 -> 师兄弟背影对话“力所能及” -> 队长挥手跃出数十灵鱼拍肩相视",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "riverbank_refugees"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "俯拍中全景",
+          "visual": "From the ship's prow, Xu Qing speaks quietly without turning; black-robed Special Security disciples leap down onto the muddy bank, handing small medicine bottles of low-grade pills into the trembling outstretched hands of the weeping refugees.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "把丹药送过去一些。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "并肩背影中景",
+          "visual": "Standing side-by-side at the wooden railing facing the vast bleak river and shoreline, Captain lets out a heavy quiet sigh while Xu Qing's calm dark eyes gaze steadily into the distance.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "世道如此，我们能做的不多。"
+            },
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "看见能帮就帮，力所能及。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "中近景双人",
+          "visual": "Captain studies Xu Qing deeply, then flicks one hand toward the water—dozens of gleaming white-ink spirit fish arc gracefully out of the waves onto the shore for the refugees—before clapping a warm hand onto Xu Qing's shoulder with a rare genuine smile.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "难怪老头子喜欢你。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青望着这一幕人间凄惨，轻声下令：“把丹药送过去一些。”安防特司弟子立刻飞去将低阶丹药赠给苦难之人。队长叹息：“我们能做的不多，这世道就是如此。”许青收回目光淡淡道：“我知道，看见能帮就帮一下，力所能及。”队长深深看了许青一眼，挥手卷起数十条灵鱼落于岸上，拍着许青肩膀轻声道：“小阿青，可能这就是老头子喜欢你的原因，也是我愿意和你接触的原因。”",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, strictly monochrome black and white ink (no spot color on this page).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes carrying quiet resolve, worn dark ink-black Daoist combat robe.\n- Captain (队长) [Match attached Reference Image #2]: wiry sly young man, unkempt hair, tattered loose robe, showing a rare quiet, genuine warmth as he waves spirit fish onto the bank and pats Xu Qing's shoulder.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical understated emotional manga layout:\n- Panel 1 (Top high-angle medium wide shot): From the ship's prow, Xu Qing [Match attached Reference Image #1] speaks quietly without turning; black-robed Special Security disciples swoop down onto the muddy bank, handing small medicine bottles of low-grade pills into the trembling outstretched hands of the weeping refugees. Quiet speech bubble from Xu Qing: \"把丹药送过去一些。\"\n- Panel 2 (Middle side-by-side rear medium shot): Standing side-by-side at the wooden railing facing the vast bleak river and shoreline, Captain [Match attached Reference Image #2] lets out a heavy quiet sigh while Xu Qing [Match attached Reference Image #1] gazes steadily into the distance. Speech bubble from Captain: \"世道如此，我们能做的不多。\" Speech bubble from Xu Qing: \"看见能帮就帮，力所能及。\"\n- Panel 3 (Bottom medium close-up two-shot): Captain [Match attached Reference Image #2] looks deeply at Xu Qing [Match attached Reference Image #1], flicks one hand toward the water—dozens of gleaming white-ink spirit fish arcing gracefully out of the waves onto the shore behind them—and claps a warm hand onto Xu Qing's shoulder with a rare genuine smile. Speech bubble from Captain: \"难怪老头子喜欢你。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "三格推进转折：半月巡河风平浪静中的暗流 -> 许青出舱与队长并立船头 -> 队长神色罕见凝重吐出“四五万凡人掘河引水”",
+      "cast_ids": [
+        "xu_qing",
+        "captain"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "远景蒙太奇横幅",
+          "visual": "Fifteen days further upriver: the dark patrol fleet glides steadily past distant barren banks dotted with tiny kneeling tribesmen and scattered shanties beneath drifting ink clouds.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "又行半月，前方突发异状。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中景双人",
+          "visual": "Xu Qing emerges from the ship cabin into the late afternoon breeze to join Captain at the prow; Captain's usual grin is completely gone, brows knitted as he stares intently down the river.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "若是修士早镇杀了，偏偏是凡俗。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "过肩近景",
+          "visual": "Over Captain's shoulder, both Captain and Xu Qing narrow their eyes toward the distant dust cloud rising along the sunlit bank ahead.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "四五万凡人，正在掘河引水。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "航行继续，一晃半个月，沿途凄惨比比皆是。只要不私自引流，八宗联盟默许沿途疾苦凡俗来此取水求生，许青一行也遵七爷交代一路赠药。直至这一天，前方探查之船传来急讯，遇上了不知如何处理之事。许青走出船舱，看见船头的队长正凝神远望：“还是第一次遇到这种情况，若是修士直接镇杀就是，可偏偏不是——一个小国差不多四五万人一起在搬运河水，还在开凿河道！”",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, strictly monochrome black and white ink (no spot color on this page).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, worn dark ink-black Daoist combat robe, stepping out of the cabin onto the prow.\n- Captain (队长) [Match attached Reference Image #2]: wiry sly young man, unkempt hair, tattered loose robe, uncharacteristically serious and frowning as he stares upriver.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical suspense-building manga layout:\n- Panel 1 (Top wide montage shot): Fifteen days further upriver, the dark patrol fleet glides steadily past distant barren banks dotted with tiny kneeling tribesmen and scattered shanties beneath drifting ink clouds. Top-right rectangular narration box: \"又行半月，前方突发异状。\"\n- Panel 2 (Middle medium two-shot): Xu Qing [Match attached Reference Image #1] emerges from the ship cabin into the late afternoon breeze to join Captain [Match attached Reference Image #2] at the prow; Captain's usual grin is completely gone, brows knitted as he stares intently down the river. Speech bubble from Captain: \"若是修士早镇杀了，偏偏是凡俗。\"\n- Panel 3 (Bottom over-the-shoulder close-up): Over Captain's [Match attached Reference Image #2] shoulder, both Captain and Xu Qing [Match attached Reference Image #1] narrow their eyes toward the distant dust cloud rising along the shoreline ahead. Speech bubble from Captain: \"四五万凡人，正在掘河引水。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 6,
+      "panel_count": 3,
+      "layout_hint": "悬疑升压三格：顶部大跨幅夕阳血霞下数万贫民推车掘渠全景 -> 中格许青骤然凝目锁向地面 -> 底格低角度特写夕阳拉长的贫民影阵",
+      "cast_ids": [
+        "xu_qing",
+        "earless_shadow_laborers"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "超宽幅俯瞰全景",
+          "visual": "Silent panel. Sweeping twilight panorama along the riverbank beneath a low sunset streaking the horizon in dull crimson red (#9E1B1B): tens of thousands of gaunt, ragged mortal peasants push creaking wooden wheelbarrows laden with water buckets and frantically hack out a raw canal stretching toward a tiny walled kingdom on the far horizon, while armored mortal soldiers crack whips along the ridge.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "极近景侧脸",
+          "visual": "Silent panel. Standing silent on the prow with faint sunset light rimming his profile, Xu Qing's sharp dark eyes abruptly lock downward and contract with razor-sharp focus.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "低角度地面斜拍",
+          "visual": "Low slanted angle across the pale dusty shoreline: the low sunset stretches the pitch-black silhouettes of dozens of digging, wheelbarrow-pushing peasants long and stark across the bare earth.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "夕阳斜照，贫民影子拉长。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青走到船头望去，目光所及，远处岸边数万面黄肌瘦的贫民正推着木轮车搬运河水，更有人挖掘地面开凿引水河道，四周有凡俗士兵挥鞭喝斥，车队绵延直通远处一座小国。许青扫过后忽然眼睛一凝，再度看向那些贫民——夕阳映照下，贫民脚下拉出一道道长长的黑影。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 7% total area: dull crimson red #9E1B1B low sunset sky streak along the horizon in Panel 1).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes abruptly locking downward onto the shoreline in silent alert.\n- Earless-Shadow Laborers (缺左耳影掘河凡俗): tens of thousands of gaunt yellow-faced mortal peasants pushing wooden wheelbarrows of river water and digging a raw canal toward a tiny walled kingdom on the far horizon, driven by whip-cracking mortal soldiers.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical suspense manga layout (1 huge wide sunset panorama on top, 2 tense staggered panels below):\n- Panel 1 (Top ultra-wide high-angle panorama): Silent panel (no text, no bubbles). Beneath a low sunset streaking the distant horizon in dull crimson red (#9E1B1B), tens of thousands of gaunt ragged mortal peasants push creaking wooden wheelbarrows laden with water buckets and frantically hack out a diversion trench stretching toward a tiny walled kingdom in the far distance, while armored mortal soldiers crack whips along the ridge.\n- Panel 2 (Middle-left tight profile close-up): Silent panel (no text, no bubbles). Standing silent on the prow, Xu Qing's [Match attached Reference Image #1] sharp dark eyes abruptly freeze and lock downward onto the dusty riverbank.\n- Panel 3 (Bottom slanted low-angle ground shot): Low slanted angle across the pale dusty shoreline—the low sunset stretches the pitch-black silhouettes of dozens of digging, wheelbarrow-pushing peasants long and stark across the bare white-negative-space ground. Bottom-right rectangular narration box: \"夕阳斜照，贫民影子拉长。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "窒息级中式恐怖章末双大格：上格无字极近景俯拍地面长影——每一道人影头颅轮廓皆诡异缺失左耳（幽紫微芒勾勒缺口）；下格纯黑白许青双眸骤缩一语定音",
+      "cast_ids": [
+        "xu_qing",
+        "earless_shadow_laborers"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "纪念碑式俯拍恐怖特写",
+          "visual": "Silent panel. Unsettling stark high-contrast close-up looking straight down at the pale white-negative-space earth where rows of pitch-black human shadows stretch side-by-side from the feet of the digging laborers: normal in posture, yet with chilling uncanny precision, EVERY SINGLE SHADOW HEAD IS CLEANLY MISSING ITS LEFT EAR, a hair-thin eerie ghostly purple (#6A329F) aberrant rim glinting subtly along each missing-ear notch.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "极近景眼神特写",
+          "visual": "Strictly pure monochrome black and white ink: razor-sharp extreme close-up of Xu Qing's cold dark eyes narrowing into lethal slits inside stark pitch-black shadow, instant chilling clarity flashing in his pupils.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "他们的影子……都少了左耳。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "此刻夕阳映照下，那些贫民脚下被拉出长长的影子，这些影子看似如常，可在许青的关注中，似乎……它们都少了一个耳朵。左耳。许青眼睛一凝。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 4% total area: hair-thin ghostly purple #6A329F aberrant rim outlining ONLY the cleanly missing left-ear notch on each human shadow in Panel 1; Panel 2 is strictly pure monochrome black and white ink).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes narrowing into lethal slits inside stark pitch-black ink shadow.\n- Earless-Shadow Laborers (缺左耳影掘河凡俗): stark pitch-black human shadows stretched side-by-side across pale white-negative-space dirt ground; every single shadow head has a visible right ear silhouette, while its left ear is eerily, cleanly missing with a hair-thin ghostly purple (#6A329F) aberrant rim.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n2-panel monumental Chinese-horror chapter-climax manga layout (1 massive top overhead horror splash, 1 razor-sharp bottom eye close-up):\n- Panel 1 (Top monumental overhead horror splash): Silent panel (no text, no bubbles). Chilling stark high-contrast close-up looking straight down at the pale white-negative-space earth where rows of pitch-black human shadows stretch side-by-side from the feet of the digging laborers: normal in posture, yet with uncanny terrifying precision, EVERY SINGLE SHADOW HEAD IS CLEANLY MISSING ITS LEFT EAR (right ear clearly silhouetted, left side eerily flat/missing), outlined along the missing-ear notch by a hair-thin ghostly purple (#6A329F) aberrant rim.\n- Panel 2 (Bottom razor-sharp extreme close-up): Strictly pure monochrome black and white ink—extreme close-up of Xu Qing's [Match attached Reference Image #1] cold dark eyes narrowing into lethal slits inside stark pitch-black shadow, instant chilling clarity flashing in his pupils. Low tense speech bubble from Xu Qing: \"他们的影子……都少了左耳。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    }
+  ],
+  "compiled_at": "2026-12-14T12:26:12.632Z",
+  "model": "manual-compile"
+}

@@ -1,0 +1,398 @@
+{
+  "chapter_id": "ch_0012",
+  "volume": "第四卷·立夏",
+  "title": "第十二章 风情万种",
+  "summary": "紫玄上仙挑起许青下巴之际，队长骤然领悟猛闭双眼；赶来寻仇的黄令飞一眼撞破现场，当场连扇两巴掌把弟弟黄一坤拍晕，跪地改口称“许道友”赔罪。紫玄上仙月下留语离去后，队长与七爷竟不约而同地宣称紫玄上仙看上的是自己，令许青满腹狐疑。玄幽山顶大殿内，八宗联盟盟主定格时空现身，以寿元与“碎空千道”最后一线逼迫紫玄成为炉鼎，并断言乱世再无“心中有光之人”，揭开紫玄异样审视许青的真正伏笔。",
+  "glossary_card": [
+    {
+      "term": "黄令飞",
+      "brief": "黄一坤兄长，玄幽宗天宫金丹修士，极善审时度势。"
+    },
+    {
+      "term": "八宗联盟盟主",
+      "brief": "玄幽宗出身、紫玄上仙师兄，目蕴万层星辰、深不可测。"
+    },
+    {
+      "term": "碎空千道",
+      "brief": "紫玄上仙所修无上大道，缺最后一道法则之线方可破境。"
+    },
+    {
+      "term": "心中有光之人",
+      "brief": "紫玄上仙苦寻之破境契机，盟主断言乱世已无此等人。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "huang_lingfei",
+      "name": "黄令飞",
+      "visual_tags": "sharp-featured mature young Core Formation cultivator in refined dark Xuanyou Sect robes, quick-witted calculating face instantly turning pale and sweat-slicked in terror when kowtowing"
+    },
+    {
+      "id": "huang_yikun",
+      "name": "黄一坤",
+      "visual_tags": "bruised hot-headed young cultivator resembling a younger Huang Lingfei, one hand wrapped in cloth bandages over missing fingers, comically knocked out cold face-down on the stone ground"
+    },
+    {
+      "id": "alliance_master",
+      "name": "八宗联盟盟主",
+      "visual_tags": "refined scholarly middle-aged Daoist grandmaster with long loose ink-black hair over his shoulders, draped in a flowing dark scholarly robe, calm gentle smile masking terrifying depth, his eyes containing ten thousand recessed layers of pinpoint cold gold (#C8A24B) starlight pulling onlookers into an abyss"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "三格节奏错位：上格队长瞬间领悟紧闭双眼装瞎 -> 中格黄氏兄弟疾驰而来怒斥告状 -> 下格无字定格黄令飞骤停瞳孔地震",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "immortal_zixuan",
+        "huang_lingfei",
+        "huang_yikun"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中近景反打",
+          "visual": "In the foreground, Immortal Zixuan's slender hand still lifts the tense, frozen Xu Qing's chin amid faint wisps of ghostly purple (#6A329F) mist; in the background, Captain suddenly connects the dots and clamps both eyes tightly shut, pretending violently to see nothing.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "我去！小阿青这张脸要绝杀！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "斜角动态中景",
+          "visual": "Along the moonlit mountain path, Huang Yikun—holding up his bandaged hand with clenched teeth—races forward beside his older brother Huang Lingfei in sweeping dry-brush motion lines.",
+          "bubbles": [
+            {
+              "speaker": "黄一坤",
+              "type": "speech",
+              "text": "哥，他们生生掰断我五根手指！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "极近景骤停特写",
+          "visual": "Silent panel. Huang Lingfei skids to a dead halt mid-stride, kicking up sharp black ink dust, his eyes blowing wide open in sheer disbelief as he witnesses his Sect Ancestor playfully lifting Xu Qing's chin ahead.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "许青浑身一颤无法动弹，任由紫玄上仙勾起下巴，心神波澜惊天。一旁的队长飞速冷静下来，瞥见二人姿势后脑海惊雷炸响，赶紧闭上双眼装作没看见，心底狂呼“小阿青这张脸这是要绝杀啊”。与此同时，山脚下黄一坤正与兄长黄令飞疾驰而来，咬牙告状称对方生生掰断自己五根手指。话未说完，金丹修为的黄令飞脚步骤停，双目圆睁，无法置信地看到了自家老祖勾起许青下巴的一幕。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 5% total area: faint ghostly purple #6A329F mist wisps around Immortal Zixuan's [Match attached Reference Image #3] sleeve in Panel 1).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, worn dark ink-black Daoist combat robe, frozen rigidly in tense alarm.\n- Captain (队长) [Match attached Reference Image #2]: wiry sly young man, unkempt hair, tattered loose robe, clamping both eyes tightly shut in dramatic mock-blindness.\n- Immortal Zixuan (紫玄上仙) [Match attached Reference Image #3]: breathtaking dangerously alluring female ancestor with long black hair tied with a pale white silk ribbon, flowing dark-and-white celestial gown trailed by faint ghostly purple (#6A329F) mist, slender fingers lifting Xu Qing's chin.\n- Huang Lingfei (黄令飞): sharp-featured mature young Core Formation cultivator in refined dark Xuanyou Sect robes.\n- Huang Yikun (黄一坤): bruised hot-headed younger brother holding up one cloth-bandaged hand.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical manga layout:\n- Panel 1 (Top medium shot-reverse-shot): In the foreground, Immortal Zixuan's [Match attached Reference Image #3] slender hand still lifts the tense, frozen Xu Qing's [Match attached Reference Image #1] chin amid faint ghostly purple (#6A329F) mist wisps; in the background, Captain [Match attached Reference Image #2] suddenly connects the dots and clamps both eyes tightly shut pretending violently to see nothing. Dramatic shocked speech/thought bubble from Captain: \"我去！小阿青这张脸要绝杀！\"\n- Panel 2 (Middle slanted dynamic medium shot): Along the moonlit mountain path, Huang Yikun—holding up his bandaged hand with clenched teeth—races forward beside his older brother Huang Lingfei in sweeping dry-brush motion lines. Angry speech bubble from Huang Yikun: \"哥，他们生生掰断我五根手指！\"\n- Panel 3 (Bottom extreme close-up): Silent panel (no text, no bubbles). Huang Lingfei skids to a dead halt mid-stride, kicking up sharp black ink dust, his eyes blowing wide open in sheer horrified disbelief at what he sees ahead.\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 2,
+      "panel_count": 3,
+      "layout_hint": "纯黑白冷幽默三连拍：紫玄淡然转眸 -> 黄令飞一掌拍晕弟弟火速跪拜改口 -> 弟弟刚醒又遭一记爆响巴掌二次昏迷",
+      "cast_ids": [
+        "xu_qing",
+        "immortal_zixuan",
+        "huang_lingfei",
+        "huang_yikun"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景转身镜头",
+          "visual": "Immortal Zixuan lowers her slender hand from Xu Qing's chin and turns her head gracefully toward the path with a calm, amused glance; Xu Qing remains rigidly frozen beside her.",
+          "bubbles": [
+            {
+              "speaker": "紫玄上仙",
+              "type": "speech",
+              "text": "你们两个，怎么也来了？"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "俯拍中全景",
+          "visual": "Sweating profusely in sheer panic, Huang Lingfei drags his freshly knocked-out brother forward, drops Huang Yikun face-down on the stone ground, and kowtows deeply with clasped fists while glancing earnestly toward Xu Qing.",
+          "bubbles": [
+            {
+              "speaker": "黄令飞",
+              "type": "speech",
+              "text": "老祖！我弟冲撞了许道友！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "近景喜剧冲击格",
+          "visual": "Just as the groggy Huang Yikun cracks open one dazed eye on the ground, Huang Lingfei instantly swings a crisp heavy dry-brush palm straight down onto the back of his brother's head, knocking him out cold a second time while keeping a desperate polite smile toward Xu Qing.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "啪！"
+            },
+            {
+              "speaker": "黄令飞",
+              "type": "speech",
+              "text": "许道友莫怪，他是个傻子！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "紫玄上仙放下手，转头看向二人淡淡问了一句“你们两个怎么也来了”。黄令飞心神轰鸣，反手一巴掌将还在叫嚣的黄一坤拍晕，火速抓着弟弟冲上前扔在地上，自身重重跪拜：“老祖，弟子今日相约许青……道友，是因我弟弟不懂事招惹了许道友，特带他来赔罪。”一旁黄一坤刚悠悠睁眼，黄令飞瞬间又是一巴掌将其再次拍晕，满头大汗恳请许青道友莫要介意。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, strictly monochrome black and white ink (no spot color on this page).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, worn dark ink-black Daoist combat robe, standing immobilized beside Immortal Zixuan [Match attached Reference Image #2].\n- Immortal Zixuan (紫玄上仙) [Match attached Reference Image #2]: breathtaking dangerously alluring female ancestor with long black hair tied with a pale white silk ribbon, flowing dark-and-white celestial gown, turning her head calmly toward the path.\n- Huang Lingfei (黄令飞): sharp-featured young cultivator in dark Xuanyou Sect robes, sweating profusely in sheer panic while kowtowing.\n- Huang Yikun (黄一坤): hot-headed younger brother with a bandaged hand, knocked out cold face-down on the stone ground.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical dry-comedy manga layout:\n- Panel 1 (Top medium shot): Immortal Zixuan [Match attached Reference Image #2] lowers her slender hand from Xu Qing's [Match attached Reference Image #1] chin and turns her head gracefully toward the path with a calm, amused glance; Xu Qing remains rigidly frozen beside her. Speech bubble from Immortal Zixuan [Match attached Reference Image #2]: \"你们两个，怎么也来了？\"\n- Panel 2 (Middle high-angle medium wide shot): Sweating profusely in sheer panic, Huang Lingfei drags his freshly knocked-out brother forward, drops Huang Yikun face-down on the stone ground, and kowtows deeply with clasped fists while glancing earnestly toward Xu Qing. Urgent speech bubble from Huang Lingfei: \"老祖！我弟冲撞了许道友！\"\n- Panel 3 (Bottom dynamic close-up comedy impact): Just as the groggy Huang Yikun cracks open one dazed eye on the ground, Huang Lingfei instantly swings a crisp heavy dry-brush palm straight down onto the back of his brother's head, knocking him out cold a second time while keeping a desperate polite smile toward Xu Qing. Sharp bold ink SFX: \"啪！\" Speech bubble from Huang Lingfei: \"许道友莫怪，他是个傻子！\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 3,
+      "panel_count": 3,
+      "layout_hint": "上格大幅仰拍紫玄月下回眸留白绝景（幽紫点彩）-> 下两格切回地面尴尬死寂与黄令飞提弟落荒而逃",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "immortal_zixuan",
+        "huang_lingfei",
+        "huang_yikun"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "仰拍大跨幅绝景",
+          "visual": "Immortal Zixuan steps effortlessly upward into the pitch-black night sky backed by a huge stark white full moon, turning back midair with a captivating knowing smile as her flowing robes and trailing ghostly purple (#6A329F) starlight mist dissolve into the moonlight.",
+          "bubbles": [
+            {
+              "speaker": "紫玄上仙",
+              "type": "speech",
+              "text": "小朋友，欢迎随时来玄幽宗哦。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中全景平拍",
+          "visual": "The crushing pressure vanishes; Xu Qing immediately leaps two steps back breathing fast, while Captain, Xu Qing, and kneeling Huang Lingfei remain frozen in excruciating dead silence over the unconscious Huang Yikun until Captain clears his throat awkwardly.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "那个……我们还交易吗？"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "远景动态留白",
+          "visual": "Silent panel. Huang Lingfei frantically shakes his head, gives one hurried cupped-fist salute, hoists his limp unconscious brother over his shoulder like a sack, and streaks away into the dark ink night.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "紫玄上仙再次一笑，一步踏上苍穹，月光洒落衬得她绝代风华，半空中微微回眸轻笑：“小朋友，欢迎你随时来玄幽宗哦。”笑声未落，人已远去。威压散去，许青猛地倒退呼吸急促，三人面对昏倒的黄一坤陷入漫长沉默。半晌队长干咳一声：“那个……我们还交易吗？”黄令飞飞快摇头，抱拳一礼，抓起弟弟狼狈离去。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 7% total area: ghostly purple #6A329F celestial mist trailing Immortal Zixuan's [Match attached Reference Image #3] moonlit silhouette in Panel 1).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, worn dark ink-black Daoist combat robe, leaping back breathing fast once freed.\n- Captain (队长) [Match attached Reference Image #2]: wiry sly young man, unkempt hair, tattered loose robe, coughing awkwardly in dead silence.\n- Immortal Zixuan (紫玄上仙) [Match attached Reference Image #3]: breathtaking alluring female ancestor stepping gracefully into the moonlit night sky, flowing robes trailed by delicate ghostly purple (#6A329F) mist, glancing back with an enchanting smile.\n- Huang Lingfei & Huang Yikun (黄令飞与黄一坤): pale sweating older brother hastily hoisting his unconscious younger brother over his shoulder to flee.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical manga layout (1 large monumental moonlit departure panel on top, 2 side-by-side panels below):\n- Panel 1 (Top large low-angle panoramic splash): Immortal Zixuan [Match attached Reference Image #3] steps effortlessly upward into the pitch-black night sky backed by a huge stark white full moon, turning back midair with a captivating knowing smile as her flowing robes and delicate ghostly purple (#6A329F) starlight mist dissolve into the moonlight. Languid speech bubble from Immortal Zixuan [Match attached Reference Image #3]: \"小朋友，欢迎随时来玄幽宗哦。\"\n- Panel 2 (Bottom-left medium wide shot): The crushing pressure vanishes—Xu Qing [Match attached Reference Image #1] immediately leaps two steps back breathing fast, while Captain [Match attached Reference Image #2], Xu Qing, and kneeling Huang Lingfei remain frozen in excruciating dead silence over the unconscious Huang Yikun until Captain clears his throat awkwardly. Awkward speech bubble from Captain: \"那个……我们还交易吗？\"\n- Panel 3 (Bottom-right minimalist wide shot): Silent panel (no text, no bubbles). Huang Lingfei frantically shakes his head, gives one hurried cupped-fist salute, hoists his limp unconscious brother over his shoulder like a sack, and bolts away into the dark ink night.\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "三格港边冷幽默：队长厚颜拍肩自恋 -> 许青冷面抛下“多吃柚子”登船 -> 队长独留码头满脸茫然",
+      "cast_ids": [
+        "xu_qing",
+        "captain"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "双人中景",
+          "visual": "Back along the quiet night street of Seven Blood Eyes City, Captain sighs grandly and pats Xu Qing's shoulder with a completely shameless, self-satisfied smirk.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "她看上我了，勾你是为引我注意。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景侧目反打",
+          "visual": "Xu Qing casts a completely flat, deadpan sideways glance at Captain without a flicker of emotion, then turns calmly toward his moored Dharma Ship at the harbor.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "大师兄，以后多吃点柚子吧。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "远景留白喜剧格",
+          "visual": "Xu Qing leaps cleanly onto the towering dark silhouette of his ship in the background; left standing alone in stark white negative space on the stone pier, Captain blinks in total bewilderment, scratching his head.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "为啥多吃柚子？"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "一路回到七血瞳主城，队长才长呼一口气，脸不红心不跳地拍着许青肩膀叹息道：“她刚刚应该是看上我了，勾起你的下巴来引起我的注意，小阿青，你受委屈了。”许青看了队长一眼，淡淡道：“大师兄，以后多吃点柚子吧！”说完不作解释，直接跃上港口法船。留下队长独自站在岸边发愣：“为啥多吃柚子？”",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, strictly monochrome black and white ink (no spot color on this page).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, tight-lipped deadpan face, worn dark ink-black Daoist combat robe.\n- Captain (队长) [Match attached Reference Image #2]: wiry sly young man, mischievous narrowed eyes with shameless crooked smirk turning into total bewilderment, unkempt hair, tattered loose robe.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical deadpan-comedy manga layout:\n- Panel 1 (Top medium two-shot): Back along the quiet night street of Seven Blood Eyes City, Captain [Match attached Reference Image #2] sighs grandly and pats Xu Qing's [Match attached Reference Image #1] shoulder with a completely shameless, self-satisfied smirk. Speech bubble from Captain: \"她看上我了，勾你是为引我注意。\"\n- Panel 2 (Middle close-up shot): Xu Qing [Match attached Reference Image #1] casts a completely flat, deadpan sideways glance at Captain without a flicker of emotion, then turns calmly toward his moored Dharma Ship at the harbor. Deadpan speech bubble from Xu Qing: \"大师兄，以后多吃点柚子吧。\"\n- Panel 3 (Bottom wide minimalist comedy shot): Xu Qing [Match attached Reference Image #1] leaps cleanly onto the towering dark silhouette of his ship in the background; left standing alone in generous white negative space on the stone pier, Captain [Match attached Reference Image #2] blinks in total bewilderment, scratching his head. Confused speech bubble from Captain: \"为啥多吃柚子？\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "上格许青船舱布毒传音（幽紫毒粉点彩）-> 中格切至七爷暗室一本正经吹牛 -> 下格无字近景许青盯着玉简满脸狐疑",
+      "cast_ids": [
+        "xu_qing",
+        "seventh_master"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景俯拍",
+          "visual": "Inside the dark ship cabin, Xu Qing scatters a fine ring of ghostly purple (#6A329F) poison powder across the floor around himself and sits cross-legged holding a glowing communication jade slip to his ear.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "回船布毒后，许青传音问师尊。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中近景切镜",
+          "visual": "Cut to Seventh Master standing with hands behind his back in his stark dark-ink chamber; after a heavy beat of silence, his weathered stoic face remains utterly stern and dead-serious as he speaks into his jade slip.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "她曾狂热追我，被拒三百多次。"
+            },
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "往事莫提，先不说了。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "近景特写",
+          "visual": "Silent panel. Back in the cabin, Xu Qing stares down at the now-silent jade slip in his hand, one dark eyebrow lifting by a fraction of a millimeter in dry, unmistakable suspicion.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "法船内，许青四周洒下更多毒粉、多开几层防护后盘膝沉思，终究觉得事出反常必有妖，遂取出玉简传音七爷隐晦问询。玉简那头七爷沉默半晌，声音淡淡传出：“当年那位紫玄上仙曾狂热追求过为师，被为师狠狠拒绝了三百多次，可能看见你的时候想起了我，往事莫提，先不说了。”许青狐疑，总觉得师尊的回复，与队长方才的说法有些相似。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 4% total area: fine scattered ghostly purple #6A329F poison powder specks on the cabin floor in Panel 1).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, worn dark ink-black Daoist combat robe, sitting cross-legged holding a communication jade slip.\n- Seventh Master (七爷) [Match attached Reference Image #2]: imposing stern elder in wide-sleeved layered dark ink-black Daoist robe, weathered stoic face with deep sharp calculating eyes, graying-black hair tied with plain dark hairpin, standing hands behind back.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical manga layout:\n- Panel 1 (Top high-angle medium shot): Inside the dark ship cabin, Xu Qing [Match attached Reference Image #1] scatters a fine ring of ghostly purple (#6A329F) poison powder across the floorboards around himself and sits cross-legged holding a communication jade slip to his ear. Top-left rectangular narration box: \"回船布毒后，许青传音问师尊。\"\n- Panel 2 (Middle medium close-up cut-away): Cut to Seventh Master [Match attached Reference Image #2] standing with hands behind his back in his stark dark-ink chamber; his weathered stoic face remains utterly stern and dead-serious as he speaks into a jade slip. Two calm speech bubbles from Seventh Master: \"她曾狂热追我，被拒三百多次。\" and \"往事莫提，先不说了。\"\n- Panel 3 (Bottom close-up): Silent panel (no text, no bubbles). Back in the cabin, Xu Qing [Match attached Reference Image #1] stares down at the now-silent jade slip in his hand, one dark eyebrow lifting by a fraction of a millimeter in dry, unmistakable suspicion.\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 6,
+      "panel_count": 3,
+      "layout_hint": "气氛骤坠入寒渊：上格玄幽大殿老妪时空定格 -> 中格八宗盟主踏虚而出、万层冷金星目特写 -> 下格紫玄冷眉寸步不让",
+      "cast_ids": [
+        "immortal_zixuan",
+        "alliance_master"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "全景构图",
+          "visual": "Inside the cavernous dark hall atop Xuanyou Mountain, Immortal Zixuan lounges on a cushion lifting a porcelain bowl of lotus-seed soup, suddenly frowning upward as the elderly serving woman beside her freezes completely motionless mid-step like carved stone.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "玄幽山顶大殿，时空骤凝。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景压迫特写",
+          "visual": "Stepping out of the pitch-black void behind the frozen servant is the Eight-Sects Alliance Master—a refined, scholarly middle-aged man with long loose black hair and a serene smile; zooming into his eyes reveals ten thousand recessed layers of pinpoint cold gold (#C8A24B) starlight swirling like an endless abyss.",
+          "bubbles": [
+            {
+              "speaker": "联盟盟主",
+              "type": "speech",
+              "text": "师妹，你时间不多了，想好了吗？"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "近景反打",
+          "visual": "Immortal Zixuan's playful warmth vanishes entirely, replaced by razor-cold composure as she knits her brows and meets the Alliance Master's gaze head-on in stark monochrome ink.",
+          "bubbles": [
+            {
+              "speaker": "紫玄上仙",
+              "type": "speech",
+              "text": "月月问，月月拒，你有完没完。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "玄幽宗山顶大殿内，归来的紫玄上仙慵懒品尝老妪奉上的云雪莲子羹，忽然蹙眉抬头。身旁老妪竟如被定格般静止不动，其身后虚无中走出一位青袍长发、满身儒雅的中年男子，双目蕴含上万叠层星辰——正是八宗联盟盟主。盟主平静开口：“师妹，你的时间不多了，可想好对我的答复？”紫玄上仙冷声道：“月月问询，我月月拒绝，你有完没完。”",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 6% total area: ten thousand layered pinpoint cold gold #C8A24B starlight vortices deep inside the Alliance Master's [Match attached Reference Image #2] eyes in Panel 2).\n\n[CHARACTER & ENTITY ANCHORS]\n- Immortal Zixuan (紫玄上仙) [Match attached Reference Image #1]: breathtaking dangerously alluring female ancestor with long black hair tied with a pale white silk ribbon, flowing dark-and-white celestial gown, lounging on a meditation cushion holding a porcelain soup bowl, her playful warmth replaced by razor-cold composure.\n- Eight-Sects Alliance Master (八宗联盟盟主) [Match attached Reference Image #2]: refined scholarly middle-aged Daoist grandmaster with long loose ink-black hair over his shoulders, draped in a flowing dark scholarly robe, calm gentle smile masking terrifying abyssal depth, his eyes containing ten thousand recessed layers of pinpoint cold gold (#C8A24B) starlight.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical oppressive manga layout:\n- Panel 1 (Top wide establishing shot): Inside the cavernous dark hall atop Xuanyou Mountain, Immortal Zixuan [Match attached Reference Image #1] lounges on a cushion lifting a porcelain bowl of lotus-seed soup, suddenly frowning upward as the elderly serving woman beside her freezes completely motionless mid-step like carved stone. Top-right rectangular narration box: \"玄幽山顶大殿，时空骤凝。\"\n- Panel 2 (Middle intense close-up): Stepping out of the pitch-black void behind the frozen servant is the Eight-Sects Alliance Master [Match attached Reference Image #2]—a refined, scholarly middle-aged man with long loose black hair and a calm gentle smile; his eyes glint with ten thousand recessed layers of pinpoint cold gold (#C8A24B) starlight pulling onlookers into an abyss. Calm chilling speech bubble from Alliance Master [Match attached Reference Image #2]: \"师妹，你时间不多了，想好了吗？\"\n- Panel 3 (Bottom close-up reverse shot): Immortal Zixuan's [Match attached Reference Image #1] playful charm vanishes completely, replaced by icy sharp composure as she knits her brows and meets the Alliance Master's [Match attached Reference Image #2] gaze head-on in stark monochrome ink. Cold speech bubble from Immortal Zixuan [Match attached Reference Image #1]: \"月月问，月月拒，你有完没完。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "章末揭秘双大格：上格盟主冷笑质疑“心中有光之人”、紫玄一语戳破“炉鼎”图谋；下格盟主化冷金星光消散，紫玄独坐空殿放下玉碗蹙眉沉思",
+      "cast_ids": [
+        "immortal_zixuan",
+        "alliance_master"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "双人紧张对峙中景",
+          "visual": "The Alliance Master gazes down with an unfathomable gentle smile, faint cold gold (#C8A24B) starlight glinting deep in his pupils as he speaks; seated across from him in stark ink shadow, Immortal Zixuan remains utterly unyielding, her eyes sharp as blades.",
+          "bubbles": [
+            {
+              "speaker": "联盟盟主",
+              "type": "speech",
+              "text": "乱世之中，哪有心中有光之人？"
+            },
+            {
+              "speaker": "紫玄上仙",
+              "type": "speech",
+              "text": "想找炉鼎，去找别人。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "纪念碑式留白收尾大格",
+          "visual": "Monumental closing panel: the Alliance Master's silhouette dissolves into dispersing streaks of cold gold (#C8A24B) starlight in the upper shadow of the hall; below in stark pure black-and-white silence, the elderly servant resumes moving completely unaware, while Immortal Zixuan slowly sets down her porcelain bowl, brows knitted in deep heavy contemplation.",
+          "bubbles": [
+            {
+              "speaker": "联盟盟主",
+              "type": "speech",
+              "text": "你寿元不多了，下月我再来问。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "盟主淡问：“你还在找心中有光之人吗？在这乱世里，这样的人是不存在的。你只需同意让我种下神念，便可补上碎空千道最后一道法则之线。”紫玄上仙平静寸步不让：“想找炉鼎，去找别人，外人不知你心性，我心知肚明。”盟主微微一笑：“师妹，你寿元不多了，我下个月再来问你。”说完身影化作星光消散。老妪恢复如常浑然不觉，唯有紫玄上仙放下莲子羹，蹙眉沉默。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 7% total area: faint cold gold #C8A24B starlight glints in the Alliance Master's [Match attached Reference Image #2] eyes and dispersing streaks as his figure dissolves into starlight).\n\n[CHARACTER & ENTITY ANCHORS]\n- Immortal Zixuan (紫玄上仙) [Match attached Reference Image #1]: breathtaking dangerously alluring female ancestor with long black hair tied with a pale white silk ribbon, flowing dark-and-white celestial gown, unyielding razor-sharp eyes turning into quiet heavy contemplation as she sets down her porcelain bowl.\n- Eight-Sects Alliance Master (八宗联盟盟主) [Match attached Reference Image #2]: refined scholarly middle-aged Daoist grandmaster with long loose ink-black hair and calm gentle smile, eyes gleaming with cold gold (#C8A24B) starlight before his entire silhouette dissolves into dispersing cold gold starlight streaks.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n2-panel monumental chapter-climax manga layout (1 tense confrontation upper panel, 1 atmospheric closing splash panel below):\n- Panel 1 (Top tense medium two-shot): The Alliance Master gazes down with an unfathomable gentle smile, faint cold gold (#C8A24B) starlight glinting deep in his pupils; seated across from him in stark ink shadow, Immortal Zixuan [Match attached Reference Image #1] meets his gaze without flinching an inch, her eyes sharp as blades. Speech bubble from Alliance Master [Match attached Reference Image #2]: \"乱世之中，哪有心中有光之人？\" Sharp speech bubble from Immortal Zixuan [Match attached Reference Image #1]: \"想找炉鼎，去找别人。\"\n- Panel 2 (Bottom monumental closing splash panel): The Alliance Master's scholarly silhouette dissolves into dispersing streaks of cold gold (#C8A24B) starlight in the upper shadow of the cavernous hall; below in stark pure black-and-white silence, the elderly servant resumes moving completely unaware, while Immortal Zixuan [Match attached Reference Image #1] slowly sets down her porcelain bowl, brows knitted in deep heavy contemplation. Lingering calm speech bubble from the dissolving Alliance Master [Match attached Reference Image #2]: \"你寿元不多了，下月我再来问。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    }
+  ],
+  "compiled_at": "2026-12-14T12:14:34.009Z",
+  "model": "manual-compile"
+}

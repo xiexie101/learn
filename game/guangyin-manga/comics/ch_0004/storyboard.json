@@ -1,0 +1,414 @@
+{
+  "chapter_id": "ch_0004",
+  "volume": "第四卷·立夏",
+  "title": "第四章 上下都阴",
+  "summary": "许青三人于仙池敲定“钓鱼收礼”计划：三师兄宣传、队长接待、许青当台面，分账四三三。仙池小插曲后，许青回房潜修发现双命灯彼此加持，而联盟天骄因惧生死战纷纷暗中送礼示好。高层谈判桌上七爷装傻护短，待八宗联盟礼成后师徒四人当众演戏取消挑战，令联盟弟子直呼“真阴”。此时猎异门天宫金丹司马茹提前出关下战书，七爷暗中点出其“右侧之心有大用”，许青冷然回信：只生死战，同意便来。",
+  "glossary_card": [
+    {
+      "term": "双命灯加持",
+      "brief": "许青融七彩风吟灯后，双灯彼此共鸣增幅战力。"
+    },
+    {
+      "term": "八宗联盟",
+      "brief": "七血瞳正式并入七宗联盟，一月内迁移立宗。"
+    },
+    {
+      "term": "司马茹",
+      "brief": "猎异门天宫金丹强者，身怀双心，因弟与分身之仇出关。"
+    },
+    {
+      "term": "天宫金丹",
+      "brief": "筑基之上的高阶境界，凝聚天宫，战力远超普通结丹。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "sima_ru",
+      "name": "司马茹",
+      "visual_tags": "fierce cold-eyed female Core Formation cultivator in sharp flowing dark Lieyi Sect battle robes, tall proud posture, sweeping black hair, chilling murderous aura with subtle crimson (#9E1B1B) killing intent ripples"
+    },
+    {
+      "id": "alliance_representative",
+      "name": "联盟谈判代表",
+      "visual_tags": "dignified elder in formal Alliance ceremonial robe with exasperated frowning expression, stroking beard in disbelief"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 4,
+      "layout_hint": "4-panel vertical comedic conspiracy grid: top misty corner trio panel, two split middle scheming close-ups, wide bottom dispersal panel",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "third_brother",
+        "immortal_pool_hall"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "三人中景",
+          "visual": "In the steaming shadowed corner of the Immortal Pool in crisp black-and-white ink, Captain counts rapidly on his fingers with a sly grin while Third Senior Brother nods gently and Xu Qing listens deadpan.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "老三宣传，我接待，你当台面。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景特写",
+          "visual": "Captain casually produces a crisp apple from nowhere and takes a loud bite, eyes narrowing mischievously as steam curls past his crooked grin.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "你四我俩三，生死战名单未定！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "反打近景",
+          "visual": "Xu Qing's utterly calm, emotionless face stares thoughtfully over the dark pool water; the trio exchanges one silent, wickedly aligned glance.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "我在考虑挑战谁。"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "全景分头",
+          "visual": "Captain rises from the water striding off toward other pools while Third Senior Brother stretches lazily and drifts harmlessly toward a group of Alliance disciples.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "这池女修太少，我去别处！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "“这件事老三负责宣传，我负责接待，许青你就当台面就行，你分四，我俩三。”队长飞速开口。“我去宣传，说许青挑选几人进行生死之战。”三师兄笑眯眯补充。“具体名单还没定，我在考虑挑战谁。”许青平静开口，三人相视一笑。队长得意断言但凡有点脑袋的联盟天骄都会来送礼，随即嫌这池女弟子太少起身去别的池子转转，三师兄则伸懒腰笑眯眯凑向其他宗弟子。"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 4,
+      "layout_hint": "4-panel comedic escalation grid: top crowded pool panel, middle-left stunned Captain freeze-frame, middle-right angry freckled girl panel, bottom gloomy exit panel",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "third_brother",
+        "immortal_pool_hall"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景围观",
+          "visual": "Dense spiritual mist partially washes away Xu Qing's facial disguise, revealing his striking cold features; several blushing Alliance female disciples gather around him whispering excitedly while Xu Qing keeps his eyes shut in stony silence.",
+          "bubbles": [
+            {
+              "speaker": "联盟女修",
+              "type": "speech",
+              "text": "师弟面生，哪个宗的呀？"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "广角喜剧反应",
+          "visual": "An hour later, Captain strolls back munching an apple and freezes dead in his tracks, jaw dropping: the once-empty pool is packed with female disciples—Third Brother sits surrounded left and right laughing, while Xu Qing's corner is empty.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "特写怼脸",
+          "visual": "As Captain stubbornly tries to step into the crowded pool, a round-faced freckled female disciple glares up at him furiously, waving him away.",
+          "bubbles": [
+            {
+              "speaker": "雀斑女修",
+              "type": "speech",
+              "text": "没地方了，去别的池子！"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "背影中景",
+          "visual": "Third Senior Brother chuckles and slings an arm around the utterly dejected Captain, pulling him away from the steaming pool hall.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "红颜祸水啊……"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "水池灵气浓郁冲散了许青部分遮掩，显露的容颜引来数名女弟子红脸围坐搭讪，许青闭目不理，随后悄然离去。一个时辰后，队长哼着小曲吃苹果回来，顿时呆住——原本空荡的水池挤满女修，老三左拥右抱谈笑风生，许青早已不见踪影。队长不服气想下池，却被一名雀斑圆脸女弟子不满赶走。老三笑着拉着郁闷的大师兄离开，队长回头长叹：“红颜祸水啊。”"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 3,
+      "layout_hint": "3-panel parallel-action layout: top serene dual-lamp cultivation panel, middle sweeping rumor-impact panel, bottom hilarious gift-collecting panel",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "seven_sects_disciples"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)",
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "静态中景",
+          "visual": "Back in his dark quiet guest pavilion, Xu Qing meditates cross-legged; faint twin silhouettes of his two Life Lamps resonate above his shoulders with subtle cold gold (#C8A24B) and ghostly purple (#6A329F) mutual amplification arcs.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "双命灯相融，彼此加持。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "群像惊恐",
+          "visual": "Across the Alliance districts, pale-faced sect prodigies read urgent jade slips in dread as the rumor of Xu Qing's looming life-or-death challenge list sends shockwaves through every peak.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "许青拟挑生死战，联盟震动。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "喜剧特写",
+          "visual": "In a shadowed side courtyard, Captain sits cross-legged grinning ear-to-ear behind a literal mountain of silk-wrapped gift boxes and storage pouches delivered by bowing Alliance servants.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "善意收到，慢走不送！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青早已回到居所打坐，次日七血瞳与联盟展开繁琐的并入商谈，许青列席一半觉着无聊便回房潜修，惊喜发现彻底融入七彩风吟灯后，两盏命灯竟能彼此加持。与此同时，七血瞳各峰殿下四处挑战声势浩大，而许青“欲选目标进行生死战”的消息一出更轰动全盟。各峰天骄人人自危，周启凡等聪明人纷纷派随从暗中联系队长送礼示好。"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "3-panel negotiation-hall comedy layout: top indignant Alliance elder panel, middle sly tea-sipping Seventh Master panel, bottom shameless topic-change panel",
+      "cast_ids": [
+        "seventh_master",
+        "alliance_representative"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景拍案",
+          "visual": "Inside a grand stark-ink conference hall, the dignified Alliance Representative slams his hand on the negotiation table, beard trembling with indignation as he points at Seventh Master.",
+          "bubbles": [
+            {
+              "speaker": "联盟代表",
+              "type": "speech",
+              "text": "你家老大放风钓鱼，太难看！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景特写",
+          "visual": "Seventh Master gives a light unbothered cough, smiling warmly with half-closed calculating eyes in stark ink shadows, looking completely innocent.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "小孩子玩闹，怎还当真了？"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "双人中景",
+          "visual": "Seventh Master cheerfully slides a thick scroll of array blueprints across the table, pulling the utterly speechless, sweating Alliance Representative back into talks.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "来，再聊聊阵法权限。"
+            },
+            {
+              "speaker": "联盟代表",
+              "type": "speech",
+              "text": "匪气太重……"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "此事传至高层耳中，商谈尾声时联盟代表向七爷表达不满：“老七你那几个弟子居然还钓鱼！你家老大放风谁给得少就把谁写进生死战名单，吃相太难看了！”七爷干咳一声笑称小孩子玩闹怎还当真，顺势将话题一转，笑眯眯拉着无语的联盟代表讨论起阵法权限，令对方深感七血瞳匪气太重，对未来八宗联盟暗自堪忧。"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "3-panel theatrical-scolding layout: top wide courtyard stage panel, middle stern Seventh Master finger-pointing panel, bottom split reaction panel of 'ashamed' trio and bitter Alliance prodigies",
+      "cast_ids": [
+        "seventh_master",
+        "xu_qing",
+        "captain",
+        "third_brother",
+        "seven_sects_disciples"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "广角全景",
+          "visual": "Two days later in a packed open courtyard after the Eight Sects Alliance proclamation, Seventh Master stands imperiously in front of a watching crowd while Xu Qing, Captain, and Third Brother stand lined up with bowed heads.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "八宗联盟成，七爷当众训徒。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "低角特写",
+          "visual": "Seventh Master puts on a thunderous, morally upright expression, pointing sternly at his three disciples with theatrical solemnity.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "都是一家人，岂可生死相向！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "双格对比",
+          "visual": "Left: Xu Qing, Captain, and Third Brother bow deeply in flawless mock-shame, hiding smug eyes. Right: In the crowd, Alliance prodigies who already paid gifts force stiff, bitter smiles.",
+          "bubbles": [
+            {
+              "speaker": "三人",
+              "type": "speech",
+              "text": "弟子知错，取消挑战！"
+            },
+            {
+              "speaker": "联盟天骄",
+              "type": "speech",
+              "text": "真阴……话都在理！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "两天后细节商议彻底完成，八宗联盟正式通告迎皇州，七血瞳定于一月内完成搬迁。就在各方关注许青究竟挑战谁时，七爷当众严肃喝斥三个弟子，义正辞严称同为联盟家人不可生死相向。许青三人满脸“羞愧”连声知错，当即取消挑战。已送出善意的黄一坤、吴启凡等联盟天骄只能苦笑，暗骂堂堂灵藏竟配合弟子演戏：“真阴！偏偏人家每句话都站在道理上。”"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 3,
+      "layout_hint": "3-panel sudden tonal-shift layout: top explosive cave-exit shockwave panel, middle dramatic full reveal of Sima Ru, bottom crimson-sealed challenge letter panel",
+      "cast_ids": [
+        "sima_ru"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "爆炸全景",
+          "visual": "Sudden tonal shift to grim dread: heavy stone doors of a secluded mountain chamber inside Lieyi Sect blast open in violent dry-brush shockwaves, swirling black dust streaked with crimson red (#9E1B1B) killing intent.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "轰！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "仰视中景",
+          "visual": "Sima Ru steps out of the pitch-black chamber, tall and chillingly beautiful in sharp dark Lieyi Sect battle robes, hair whipping in the blast, eyes burning with cold murderous fury.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "猎异门司马茹，提前出关。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "手部特写",
+          "visual": "Sima Ru's pale slender fingers launch a dark obsidian challenge slip sealed with a glowing crimson red (#9E1B1B) blood rune straight into the stormy sky.",
+          "bubbles": [
+            {
+              "speaker": "司马茹",
+              "type": "speech",
+              "text": "送去战书，挑战许青！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "就在联盟弟子大都觉得被阴了之时，猎异门内一声轰鸣传来，天宫金丹强者司马茹虽未修成第二座天宫，但念及弟弟凄惨与分身灭亡，提前出关！出关第一件事，她便向七血瞳送去战书——挑战许青！一时轰动八方，因许青已取代圣昀子成为八宗联盟可镇天宫的第一天骄，无人觉此战以大欺小，反倒视作势均力敌之战。"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "2-panel lethal climax layout: 40% top shadowy voice-transmission panel with eerie twin-heart motif, 60% bottom stark ink close-up of Xu Qing's deadly reply",
+      "cast_ids": [
+        "xu_qing",
+        "seventh_master"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)",
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "意象暗影格",
+          "visual": "Inside Xu Qing's pitch-black room, Seventh Master's shadowy silhouette fades in the background while an eerie minimalist ink-outline of a human chest reveals TWO hearts—the right heart pulsing faintly in crimson red (#9E1B1B).",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "她有双心，右侧之心有大用。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "绝杀特写大图",
+          "visual": "Monumental high-contrast bottom close-up: Xu Qing holds the challenge slip in stark black shadows, his razor-cold eyes glinting with a pinpoint of cold gold (#C8A24B) lethal intent, faint dark ink aura rising behind his shoulders.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "只生死战，同意便来。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "此战许青不好拒绝，七爷亦暗中传音：“适当隐藏，放手一战，打出我宗之威；另外司马茹那女娃有两个心脏，右侧之心，对你日后有大用！”许青思索片刻，目中杀机一闪，念及近日研究七彩风吟灯之收获，遂向司马茹冷然回话：“只生死战，同意便来。”"
+    }
+  ],
+  "compiled_at": "2026-12-14T09:08:00.000Z",
+  "model": "manual-compile"
+}

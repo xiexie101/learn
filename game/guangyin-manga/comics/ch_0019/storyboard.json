@@ -1,0 +1,424 @@
+{
+  "chapter_id": "ch_0019",
+  "volume": "第四卷·立夏",
+  "title": "第十九章 天钉镇妖蛇",
+  "summary": "山寨玄幽宗抬出至宝“天钉镇妖蛇”壁画，揭示玄幽古皇以天钉镇压归墟二阶妖蛇十万年之秘，以及祖地早被紫玄上仙收归联盟玄幽宗的窘境。队长生啃一块生幻青石后，与许青密谋借古皇故地与御诗诱来吴剑巫刺激妖蛇残魂苏醒，图谋大咬一口；数月后船队终抵支流尽头的少司宗废墟与崩塌巨坝，遥见浩瀚如海的蕴仙万古河主河西入迎皇州第一禁地、化仙为异。",
+  "glossary_card": [
+    {
+      "term": "归墟二阶妖蛇",
+      "brief": "目藏万星的六翅鳄首妖蛇，咬古皇一口被镇压十万年。"
+    },
+    {
+      "term": "天钉镇妖蛇",
+      "brief": "玄幽古皇以天钉锁链禁制折磨妖蛇所留诗句与壁画。"
+    },
+    {
+      "term": "诱钓吴剑巫",
+      "brief": "许青与队长拟借古皇故地御诗引来吴剑巫唤醒蛇魂。"
+    },
+    {
+      "term": "少司宗巨坝",
+      "brief": "支流与主河交界处的废墟，崩塌碎块宽达数百上千丈。"
+    },
+    {
+      "term": "第一禁地异化",
+      "brief": "主河仙灵流经迎皇州第一禁地后竟转为漆黑异质。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "heaven_nail_serpent_mural",
+      "name": "天钉镇妖蛇壁画",
+      "visual_tags": "weathered ancient stone slab carved with a terrifying six-winged crocodile-headed dragon-serpent pinned through its tail by a colossal cold gold (#C8A24B) Heaven Nail, chained to its skull, belly sliced open with dense sealing runes etched into its bones, ten thousand overlapping stars swirling in its eye"
+    },
+    {
+      "id": "shaosi_ruined_dam",
+      "name": "少司宗废墟与崩塌巨坝",
+      "visual_tags": "colossal shattered ruins of the ancient Shaosi Sect and fractured stone dam monoliths hundreds to thousands of zhang wide bordering the roaring main channel of the Myriad Ages River"
+    },
+    {
+      "id": "myriad_ages_main_river",
+      "name": "蕴仙万古河主河与第一禁地异化段",
+      "visual_tags": "unimaginably vast sea-like main channel of the Myriad Ages River roaring with white-ink waves and cold gold (#C8A24B) celestial mist, plunging westward into the pitch-black First Forbidden Ground of Yinghuang Province and emerging completely blackened with sinister crimson red (#9E1B1B) aberrant corruption"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 2,
+      "layout_hint": "2-panel mythic reveal layout: top compact strip of gaunt disciples hauling out weathered stone slab, bottom dominant 70%-height detailed vertical splash of the Heaven-Nail Dragon-Serpent mural",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "heaven_nail_serpent_mural"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景",
+          "visual": "Several gaunt struggling disciples haul a heavy weathered slab of carved mountain rock (heaven_nail_serpent_mural) out of a wooden hut and set it down before xu_qing and captain.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "巨物震撼大格",
+          "visual": "Dominant detailed ink splash of the ancient mural: a monstrous six-winged, crocodile-headed dragon-serpent pinned through its tail by a colossal sky-piercing Heaven Nail with sharp cold gold (#C8A24B) archaic rune glints, thick chain forged straight into its skull, belly split open exposing rib-bones densely engraved with sealing runes, and ten thousand overlapping stars swirling inside its glaring eye.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "归墟二阶，天钉镇妖蛇。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "这小玄幽宗的至宝，是一块刻着壁画的山岩。壁画上刻着一条巨大的龙蛇之兽，背生六对肉翅、头颅如鳄狰狞无比，哪怕只是石刻也凶意扑面。它被一根巨大天钉死死钉住尾巴，粗大锁链一头连钉、一头炼入头颅，腹身更被豁开一道长口，露出的筋骨密密麻麻刻满禁制。最令许青与队长心神震动的，是蛇目中竟刻着上万星辰重叠流转——那是归墟大境的第二阶！"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 4,
+      "layout_hint": "4-panel pure black-and-white comedy banter: top-left pinned old man boasting proudly, top-right reciting Ancient Emperor poem, bottom-left Captain winking slyly via telepathy, bottom-right deadpan Xu Qing roasting Captain back",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "fake_xuanyou_elder"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景",
+          "visual": "Strictly pure black-and-white ink: still pinned flat under captain's boot, fake_xuanyou_elder cannot help lifting his chin with absurd reverence while explaining how the Ancient Emperor punished the serpent.",
+          "bubbles": [
+            {
+              "speaker": "邋遢老者",
+              "type": "speech",
+              "text": "咬古皇一口，便镇压十万年！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "特写",
+          "visual": "Close-up of the scruffy old man closing his eyes in proud solemnity as he recites the Emperor's verse.",
+          "bubbles": [
+            {
+              "speaker": "邋遢老者",
+              "type": "speech",
+              "text": "天钉镇妖蛇，万法炼乾坤！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "双人近景",
+          "visual": "captain shoots a mischievous sidelong wink at xu_qing, sending a cheeky silent telepathic tease.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "我还以为你最小心眼，加油！"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "特写",
+          "visual": "Without moving a single facial muscle, xu_qing delivers a deadpan comeback that makes captain's brow twitch in amusement.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "队长，上辈子你是那条蛇吧？"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "老者赶紧解释：无数岁月前玄幽古皇踏海初临迎皇州，一条妖蛇不知好歹咬了古皇一口，古皇遂以天钉钉其于岸边、筋骨烙禁折磨十万年，并留诗“天钉镇妖蛇，万法炼乾坤！”老者虽被踩在地上仍面露傲然。队长古怪传音：“小阿青，我以为你是最小心眼的，现在看你还要努力啊。”许青神色如常回了一句：“队长，上辈子，你就是那条蛇吧？”"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 4,
+      "layout_hint": "4-panel pure black-and-white deadpan irony: top-left awkward confession of Alliance Xuanyou Sect, top-right wildly self-deluded story of 'willingly gifting' ancestral ground, bottom-left silent white-space glance at starving disciples, bottom-right sympathetic Captain lifting boot with Zhao Zhongheng joke",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "fake_xuanyou_elder"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景",
+          "visual": "Strictly pure black-and-white ink: pressed down by captain's foot, fake_xuanyou_elder sweats awkwardly and admits the mural's real location.",
+          "bubbles": [
+            {
+              "speaker": "邋遢老者",
+              "type": "speech",
+              "text": "在联盟玄幽宗禁地内。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景",
+          "visual": "With a forced bitter smile, the old man spins an absurdly rose-tinted tale about his master 'gladly gifting' the ancestral ground to Immortal Zixuan to retire in peace.",
+          "bubbles": [
+            {
+              "speaker": "邋遢老者",
+              "type": "speech",
+              "text": "家师心甘情愿献出祖地隐居……"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "留白中景",
+          "visual": "Hilarious dead silence framed in generous white negative space: xu_qing silently glances from the starving yellow-faced disciples back to the cowering ragged old man, saying not a single word.",
+          "bubbles": []
+        },
+        {
+          "index": 4,
+          "shot": "喜剧特写",
+          "visual": "Looking genuinely sympathetic, captain clears his throat and lifts his boot off the pitiful old man.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "你师傅……是不是叫赵中恒？"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "老者尴尬坦白，钉蛇祖地如今就在八宗联盟玄幽宗禁地内。他苦笑称自家本是奉命守蛇的正宗，直至师父当年遇到紫玄上仙，“心甘情愿将祖地送出，带着我们隐居过安然恬静的美好生活”。许青看了看四周面黄肌瘦的弟子与畏缩老者，保持沉默。队长神色古怪，半晌咳嗽一声：“你师傅是不是姓赵？叫赵中恒？”随后觉得欺负他们太可怜，抬起了脚。"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "3-panel lore-to-comedy exit: top ominous ink vision of sleeping skeletal serpent in ghostly purple soul mist, middle Captain hilariously biting a chunk off the rooted boulder, bottom duo striding away leaving stunned sect",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "fake_xuanyou_elder",
+        "illusion_bubble_stone"
+      ],
+      "spot_colors": [
+        "#6A329F",
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "阴森幻象中景",
+          "visual": "As the old man whispers behind them, a haunting ink vision looms above: the colossal skeletal remains of the six-winged serpent bound by cold gold (#C8A24B) chains in swirling ghostly purple (#6A329F) soul mist, its dormant spirit seething with immortal hatred.",
+          "bubbles": [
+            {
+              "speaker": "邋遢老者",
+              "type": "speech",
+              "text": "妖蛇神魂沉睡，恨古皇入骨！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "喜剧近景",
+          "visual": "Unwilling to leave empty-handed after failing to uproot the plain boulder (illusion_bubble_stone), captain crouches down and literally chomps a jagged rock chunk straight off it with his bare teeth.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "sfx",
+              "text": "咔嚓！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "远景",
+          "visual": "Leaving the trembling, jaw-dropped ragged sect staring at the bite mark on their sacred boulder, xu_qing and captain walk calmly back into the dark forest.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "老者详细道出祖地隐秘：那处祖地如今是八宗联盟玄幽宗的底蕴之地，充斥恐怖魂力，吸一口便好处极大；那条妖蛇虽肉身化骸却并未真正死去，神魂尚在沉睡，无数年来恨玄幽古皇入骨。二人了解清楚后选择离开，未再追究引流，只试了试门口生幻青石发现长在地上无法取走。队长不甘心，过去生生啃下一块，在众人胆战心惊中扬长而去。"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "3-panel scheming duo layout: top midair flight over Mount Taisi Du'e as Captain's eyes gleam greedily, middle Xu Qing's sharp tactical realization, bottom twin wicked grins thinking of Wu Jianwu",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "taisi_due_mountain"
+      ],
+      "spot_colors": [
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景",
+          "visual": "Soaring back out of taisi_due_mountain, captain sighs at their tiny haul before his eyes abruptly ignite with a greedy ghostly purple (#6A329F) spark.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "弄醒妖蛇，咬它一口才够本！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景",
+          "visual": "All hesitation about Immortal Zixuan vanishes instantly: xu_qing's sharp dark eyes narrow in serious, razor-cold tactical calculation as the river fleet comes into view below.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "若见酷似古皇之人，它必苏醒。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "双人特写",
+          "visual": "Instant nefarious synergy: captain breaks into a devilish crooked grin while xu_qing gives a calm, knowing nod—both locking onto the exact same bait.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "你是说……小剑剑吧？"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "回去的路上，许青与队长皆觉此行收获太小。队长眼睛冒光怂恿：“光去吸外散魂力这种小打小闹没意思，若能想办法让妖蛇之魂苏醒，我们去咬一口好处才最大！”许青顿时心动，也不顾忌紫玄上仙了，飞出太司度厄山遥见联盟船队时忽然开口：“妖蛇既恨玄幽古皇入骨，若见酷似古皇之人，会不会被刺激苏醒？”队长眼睛一亮：“你是说小剑剑是吧……”"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 3,
+      "layout_hint": "3-panel transition & approach layout: top deck transmission talisman glowing cold gold, middle wide sweeping river passage montage, bottom looming shattered Shaosi Sect dam fragments ahead",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "faceless_nine_tail_ship",
+        "myriad_ages_river",
+        "shaosi_ruined_dam"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景",
+          "visual": "Aboard faceless_nine_tail_ship, captain beams smugly while activating a cold gold (#C8A24B) sect transmission talisman to bait Wu Jianwu out of the Phoenix Forbidden Ground, xu_qing watching calmly beside him.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "古皇故地加御诗，他必上钩！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "横幅远景",
+          "visual": "Sweeping horizontal montage across white negative space: the black nine-tailed warship glides steadily along myriad_ages_river past shifting mountain silhouettes as months slip by.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "数月巡河，终抵尽头。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "震撼中景",
+          "visual": "Ahead through rising mist tower the colossal broken monoliths of shaosi_ruined_dam—fractured stone slabs hundreds to thousands of zhang wide marking the ruined gate of Shaosi Sect.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "回到大船上，二人敲定细节。许青指出吴剑巫尚在南凰洲凰禁，队长眉飞色舞传音宗门安排引诱：“那小子崇拜玄幽古皇到了疯魔程度，只消传话发现了古皇故地还有古皇御诗，吸引力绝对无法形容！”数月时间一晃而过，安防特司巡河终抵河道尽头——主河与太司度厄山交错点，昔日少司宗已成废墟，崩溃大坝的碎块小者数百丈、大者数千丈。"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "2-panel monumental scale reveal: top dominant wide splash of the sea-like roaring Myriad Ages Main River glowing cold gold mist beyond ruined dam, bottom deck view of dizzy disciples vs steady Xu Qing and Captain",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "shaosi_ruined_dam",
+        "myriad_ages_main_river"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "巨物俯拍大格",
+          "visual": "Monumental wide splash beyond shaosi_ruined_dam: the unimaginable main channel of myriad_ages_main_river surges like a boundless roaring inland sea, churning towering ink-white waves wreathed in dense shimmering cold gold (#C8A24B) celestial spirit mist.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "sfx",
+              "text": "轰隆隆——！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中景",
+          "visual": "On the warship deck at a safe distance, ordinary Seven Blood Eyes disciples sway woozily as if intoxicated by the overwhelming celestial aura; standing firm at the bow, xu_qing and captain gaze steadily out across the river.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "蕴仙万古河，主河如海。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "大坝的碎块小者数百丈、大者数千丈，可以想象在未曾崩溃之前必定惊天动地。而在碎裂的大坝与少司宗废墟之外，许青与队长看到了一条超越支流不知多少的浩瀚河海——那是蕴仙万古河的主河！主河奔腾如大海翻滚，声响滔天、轰鸣不断，仙灵之气浓郁到了极致，甚至七血瞳的大多数弟子都无法太过靠近，会产生眩晕如醉之感。站在这里，许青心头一样为之震动。"
+    },
+    {
+      "page_no": 8,
+      "panel_count": 2,
+      "layout_hint": "2-panel epic worldbuilding finale: top sharp prow close-up of wind-swept Xu Qing looking west, bottom vast horizon splash showing radiant river plunging into First Forbidden Ground and emerging blackened with crimson aberrant veins",
+      "cast_ids": [
+        "xu_qing",
+        "taisi_due_mountain",
+        "myriad_ages_main_river"
+      ],
+      "spot_colors": [
+        "#9E1B1B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "特写",
+          "visual": "High wind whipping his messy black hair and high-collared dark robe, xu_qing stands at the bow with razor-sharp eyes turning from the bright eastern horizon toward the oppressive pitch-black west.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "史诗远景大格",
+          "visual": "Monumental dark-ink panorama: flowing past the jagged peaks of taisi_due_mountain, the roaring main river plunges westward into the pitch-black abyss of Yinghuang Province's First Forbidden Ground—and pours out the far side turned completely jet-black, laced with sinister crimson red (#9E1B1B) aberrant veins.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "入禁地，化仙为异！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "站在这里，许青心头一样震动。他向东望去，那里是太司仙门的方向；而西面则是浩瀚的太司度厄山，以及山后令人闻风丧胆的迎皇州第一禁地。这条浩瀚如海的蕴仙万古河主河，就是流淌进入第一禁地后，在流出时彻底变成了漆黑之色，异质惊人。可以想象，在那片禁地深处必定蛰伏着极其恐怖的存在，竟能生生逆转漫天仙灵之气，化仙为异，令人不寒而栗！"
+    }
+  ],
+  "compiled_at": "2026-12-15T06:23:45.961Z",
+  "model": "manual-compile"
+}

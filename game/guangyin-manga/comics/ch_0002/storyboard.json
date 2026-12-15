@@ -1,0 +1,450 @@
+{
+  "chapter_id": "ch_0002",
+  "volume": "第四卷·立夏",
+  "title": "第二章 恰如轮回",
+  "summary": "峡谷风波后，许青与队长随七血瞳巨轮启航前往望古大陆。途中七爷以迎皇州山河格局点拨许青，并嘱其在登岸时镇压七宗联盟。两日后巨轮抵达七宗联盟雄城港口，面对上宗弟子威慑，许青一步踏出，双华盖与金乌齐现，以六火战力一人镇压一岸，恰如当初圣昀子入七血瞳之轮回。",
+  "glossary_card": [
+    {
+      "term": "迎皇州",
+      "brief": "望古大陆一隅，三面环海，广袤达十个南凰洲。"
+    },
+    {
+      "term": "太司度厄山",
+      "brief": "贯通迎皇州南北的险恶山脉，十万恶山宗门林立。"
+    },
+    {
+      "term": "蕴仙万古河",
+      "brief": "东西贯通的灵河，可洗刷异质，入西部后化作恶水。"
+    },
+    {
+      "term": "七宗联盟",
+      "brief": "盘踞太司度厄山南部的上宗联盟，由七座巨峰雄城相连。"
+    },
+    {
+      "term": "玄耀态与破限",
+      "brief": "开启法窍并燃命火的爆发态，各峰皆有秘法跨阶破限。"
+    },
+    {
+      "term": "双华盖与六火战力",
+      "brief": "皇级功法与双命灯加持，赋予许青碾压同阶的六火战力。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "seventh_master",
+      "name": "七爷",
+      "visual_tags": "imposing stern elder in billowing dark ink robe, weathered stoic face with deep sharp eyes, graying hair tied loosely, standing hands behind back, subtle invisible aura repelling dark sea spray, quiet terrifying authority"
+    },
+    {
+      "id": "seven_sects_citadel",
+      "name": "七宗联盟雄城",
+      "visual_tags": "titanic ancient xianxia coastal citadel built across seven colossal distinct mountain peaks, grand archaic purple-earth inspired architecture, monumental peak-top statues including a sky-piercing giant sword, towering pagoda, and sea beast, heavy oppressive aura"
+    },
+    {
+      "id": "xu_qing_imperial_regalia",
+      "name": "许青紫蕴金纹袍与双华盖",
+      "visual_tags": "regal dark robe with subtle ghostly purple (#6A329F) sheen and cold gold (#C8A24B) imperial runes, ornate dark crown, twin hovering imperial canopies—one pitch-black rimmed with roaring dark flame, one radiant cold gold (#C8A24B)—backed by a colossal fierce ink-and-gold three-legged Golden Crow phantom"
+    },
+    {
+      "id": "seven_sects_disciples",
+      "name": "七宗联盟迎岸弟子",
+      "visual_tags": "dense ranks of stern xianxia sect disciples in crisp formal robes standing on a vast stone harbor pier, cold hostile eyes, sword-bearing vanguard with sharp murderous glares"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 4,
+      "layout_hint": "4-panel vertical grid: wide establishing top panel, two split middle dialogue panels, wide bottom walking-away panel",
+      "cast_ids": [
+        "xu_qing",
+        "captain"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中全景",
+          "visual": "Desolate rocky canyon floor in stark black-and-white ink. Captain slumps heavily against jagged boulders clutching his stomach with a bloated grimace, while Xu Qing stands calmly beside him looking down with a faint sigh, crisp dry-brush shadows.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "干嘛吃这么多。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景特写",
+          "visual": "Captain snaps his head up with narrowed suspicious eyes and a crooked defensive scowl, pointing a bony finger at Xu Qing against stark white negative space.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "不吃全被你吸光了！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "双人中景",
+          "visual": "Xu Qing shakes his head earnestly with a completely straight stoic face, stepping forward to hoist the grumbling Captain upright by the arm. Heavy pure black ink shadows carve the canyon wall behind them.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "老头子真把咱当狼养。"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "远景背影",
+          "visual": "Two silhouettes walking out of the narrow dark canyon toward open white sky; Xu Qing steadies Captain, who turns his head eagerly with a sly greedy grin.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "下次再遇宝人，喊我！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "看着队长的样子，许青叹了口气。“你干嘛吃这么多。”“我不吃这么多，就都被你小子给吸了，你小子全身都可以吸！”队长警惕地看向许青。许青认真地摇了摇头，上前将他扶起。“都怪老头子的养狼理论，你说哪有师傅不给弟子资源的事啊。”许青没说话，他了解七爷的风格，一切要靠自己去拼，唯有如此才可成为狼王，不然就养成了家犬。“还有那圣昀子，下次你要是再遇到类似的宝人，要弄他的话喊我一声啊，我们一起发财。”许青赶紧点头，扶着队长离开峡谷，回到了巨轮。"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 3,
+      "layout_hint": "3-panel cinematic vertical layout: wide establishing dark sea warship top panel, compact middle humor panel, tall atmospheric prow panel at bottom",
+      "cast_ids": [
+        "seven_blood_ark",
+        "captain",
+        "seventh_master",
+        "xu_qing"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "广角远景",
+          "visual": "The colossal Seven Blood Eyes armored warship ark slices across pitch-black choppy waves under a starless ink sky; nine eerie colossal tails trail astern, with only the massive blood-eye emblem at the bow glowing faint crimson red (#9E1B1B).",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "巨轮破浪，驶向望古大陆。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中景横格",
+          "visual": "On the dark timber deck before dawn, Captain twitches violently on the floor in comical agony from indigestion; Seventh Master, expression completely unfazed and routine, delivers a casual downward palm chop to knock him out cold.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "啪"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "侧面全景",
+          "visual": "At the towering prow of the Seventh Peak vessel, fierce wind whips dark sea spray forward; droplets shatter and part cleanly around Seventh Master's unseen barrier. Xu Qing stands respectfully a half-step behind him, both gazing into the pitch-black horizon.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "老四，了解望古大陆吗？"
+            },
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "了解不多。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "不久之后，巨轮轰鸣，这一次不是挪移，而是航行至望古大陆。途中黑夜黎明前，队长应该是吃了太多，消化上出了点问题，直接抽搐起来，七爷一副见惯不怪的样子，将其拍晕送去休息后，喊着许青一起陪他看日出。三师兄则是留在了二峰的女弟子中，始终不曾回来，于是第七峰的舟船上，就只剩下了许青与七爷。海风吹来，掀起黑色的水沫，溅在船头的七爷身上，又被一股无形之力散开。许青站在七爷身边，一同望着远处漆黑的天空。“老四，对望古大陆了解吗。”“了解不多。”许青摇头。"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 3,
+      "layout_hint": "3-panel atmospheric layout: wide ink-wash panoramic geography panel at top, stark silhouette command panel in middle, quiet wide bottom panel of Xu Qing meditating before the crimson sunrise",
+      "cast_ids": [
+        "seventh_master",
+        "xu_qing"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "俯瞰大远景",
+          "visual": "Minimalist stark Chinese ink-brush aerial vista of the Yinghuang Prefecture peninsula surrounded on three sides by black sea: jagged north-south Taisi Du'e mountain peaks intersecting the sweeping east-west Yunxian Wangu River, which turns pitch-black in the west.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "迎皇州一隅，十倍南凰洲。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "逆光中景",
+          "visual": "Seventh Master's towering dark silhouette stands on the prow as his figure begins dissolving into dry-brush ink mist; ahead, the pitch-black horizon ignites with a thin burning band of crimson red (#9E1B1B).",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "下船时，给我镇压联盟。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "大远景剪影",
+          "visual": "Seventh Master is gone. Xu Qing sits cross-legged alone in silent meditation at the ship's bow, his crisp black silhouette framed against a colossal blazing crimson red (#9E1B1B) sun rising over the ink-black ocean.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "“望古大陆无边无际，迎皇州只不过是一隅罢了，可就算是一隅，也是十个南凰洲大小。”七爷平缓说起迎皇州：三面环海，南北相连太司度厄山，东西贯穿蕴仙万古河，河流经太司仙门、太司度厄山与灵音禁地，支脉因少司宗大坝崩溃重新流入七宗联盟，西部河水化作恶水，两侧分踞南岳鬼山与离途教，最北雪原则是太初离幽柱。远处苍穹如被燃烧，一轮红日升腾而起。“再有两天就到了，下船的一刻，给我镇压一下联盟的那些人，该藏要藏，该露还是要露。”七爷身影消失，许青遥望红日，盘膝打坐。"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 2,
+      "layout_hint": "2-panel monumental splash layout: massive 70% top establishing panel of the seven-peaked coastal citadel and approaching fleet, 30% bottom panoramic panel of the tolling bronze bell",
+      "cast_ids": [
+        "seven_blood_ark",
+        "seven_sects_citadel"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)",
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "史诗大远景",
+          "visual": "Monumental low-horizon vista: seven colossal Seven Blood Eyes warships (tiny crimson red #9E1B1B blood-eye dots on their bows) sail into the harbor of the titanic Seven Sects Alliance citadel. Endless archaic tiered buildings sprawl across seven gargantuan mountain peaks crowned with colossal statues—a sky-piercing giant sword, towering pagoda, and sea beast—rendered in stark black ink and crisp white mist.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "两日后，望古大陆现于尽头。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "仰视横幅",
+          "visual": "A titanic ancient bronze bell suspended in a dark stone pavilion tolls fiercely; concentric cold gold (#C8A24B) acoustic rune shockwaves ripple across the harbor sky above rows of solemn waiting elders and sect masters.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "铛——"
+            },
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "钟鸣十二响，极礼迎客。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "两天过去，一片浩瀚地平线出现在尽头，队长肚子恢复活蹦乱跳，三殿下也掐着时间归来。巨轮越发靠近，一座磅礴惊人的城池落入许青眼中，相比之下七血瞳好似镇子。城内屹立七座造型各异的巨大山峰，依山而建彼此连接，山顶耸立人形、海兽、高塔与欲冲天而起的巨剑雕像。七艘巨轮驶入港口的一瞬，雄城响起十二声钟鸣，代表极高礼仪，二峰与六峰老祖连同两宗宗主皆亲临迎接。"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 4,
+      "layout_hint": "4-panel tense confrontation layout: top wide panel of hostile harbor ranks, two sharp horizontal eye-line close-ups in middle, wide dynamic bottom clash panel",
+      "cast_ids": [
+        "seven_sects_disciples",
+        "xu_qing"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "广角全景",
+          "visual": "Vast stone harbor pier lined with dense disciplined formations of Seven Sects Alliance disciples in crisp formal robes, dark shadows stretching toward the docked ships, heavy oppressive hostility.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "眼神特写",
+          "visual": "Razor-sharp close-up of Lingyun Sword Sect disciples' cold murderous eyes locking onto their target, hands resting on sword hilts in stark high-contrast ink.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "反打近景",
+          "visual": "Xu Qing stands calmly on the gangplank, expression utterly unreadable and cold, glancing indifferently past the hostile glares and stunned whispers of the crowd.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "七血瞳各峰，破限齐出。"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "全景对冲",
+          "visual": "Seven Blood Eyes Peak Princes stride off the gangplanks in unison, unleashing ferocious pressure—ink-drawn beast totems, screeching spectral silhouettes, and thin cold gold (#C8A24B) array runes and dharma-aperture sparks colliding head-on with the Alliance vanguard's aura.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "轰！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "港口岸边，一个个七宗联盟弟子肃穆而站，目中带着警惕与不善，凌云剑宗弟子更是寒芒锁定许青；其余宗男弟子目光复杂，女弟子则渐露惊艳。与此同时，七血瞳各峰殿下陆续踏出，体内法窍开启进入玄耀态，命火燃烧，各自施展破限之力——有的诡异嘶吼，有的阵纹散开，有的浮现凶兽图腾，气势如虹，与岸上七宗弟子分庭抗礼。"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 3,
+      "layout_hint": "3-panel rising-tension layout: top horizontal panel of Alliance vanguard stepping forward, tight middle close-up of Xu Qing's eyes, dramatic low-angle bottom panel of his single world-shaking step",
+      "cast_ids": [
+        "xu_qing",
+        "seven_sects_disciples"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)",
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "低角中景",
+          "visual": "Hundreds of Seven Sects Alliance disciples step forward in unison across the stone pier, robes snapping as a unified wall of intimidating black-ink qi surges toward the ships.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "极近特写",
+          "visual": "Tight horizontal slit-panel on Xu Qing's cold dark eyes scanning the entire pier—not a single familiar defeated prodigy is there. A pinpoint glint of cold gold (#C8A24B) flashes deep in his pupils.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "仰视动态全景",
+          "visual": "Dramatic low-angle shot as Xu Qing's boot plants firmly forward one single step onto the pier. Violent dry-brush storm winds explode outward, swirling dark clouds overhead as thin ribbons of ghostly purple (#6A329F) and cold gold (#C8A24B) ignite along his robes.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "一步踏出，天地色变。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "七宗联盟弟子身为上宗，同样气势散开，齐齐向前踏步形成威慑。许青走出来，目光扫过岸边，并未看到之前去过七血瞳的各宗天骄，显然他们料到七血瞳此次是要雪耻。许青心底虽不愿过于彰显，但师尊已有要求，于是在岸边修士齐齐踏步威慑的瞬间，他同样向前迈出一步。这一步走出，天地色变，滔天气息轰然爆发，风云卷动，风暴扩散，连阳光似乎都汇聚在他身上。"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 1,
+      "layout_hint": "1-panel full-page vertical splash: monumental low-angle heroic-ominous composition centering Xu Qing beneath twin imperial canopies and a colossal ink-and-gold Golden Crow",
+      "cast_ids": [
+        "xu_qing",
+        "xu_qing_imperial_regalia"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)",
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "整页跨格特写全景",
+          "visual": "Full-page stark ink climax splash. Standing alone in blinding white negative space against a torn pitch-black storm sky, Xu Qing wears his dark purple-sheen (#6A329F) imperial-patterned robe with cold gold (#C8A24B) runes and the ornate Purple Heaven Crown, face cold and godlike. Directly above his head hover TWO monumental imperial canopies—one pitch-black rimmed with roaring dark flames, the second glowing with sharp cold gold (#C8A24B) radiance. Rising behind him across the entire upper sky is a colossal, terrifying ink-and-gold three-legged Golden Crow phantom spreading its wings and screeching down over the harbor.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "唳——"
+            },
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "两顶华盖，金乌临世。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "万众瞩目之中，许青一身紫蕴金纹袍，头戴紫天无极冠。上方两顶华盖浮现：一顶黑色，火焰顺着边缘流淌，宛如帝盖，散出惊心动魄之威；一顶七彩，光芒耀眼流转，风吟如九天之音，撼动心神。更在其身后，一声嘶鸣彻响云霄，化作一头巨大的金乌漂浮于许青上空，俯视岸边一干弟子。配合许青绝世容颜，这一刻的他宛如走入人间的帝子，万古绝尘！",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical full-page splash illustration.\nPage layout: Single full-bleed monumental vertical 3:4 splash page (1 single uninterrupted composition filling the entire frame — NO internal panel dividers or multi-panel grids), framed only by a clean outer black manga page border.\nStrict selective spot color ONLY (under 10% total page area): subtle ghostly purple (#6A329F) sheen on robe/crown and sharp cold gold (#C8A24B) imperial runes, second canopy radiance, and Golden Crow rim highlights. Everything else must remain stark pure black, crisp white, and minimal dry-brush gray.\n\n[CHARACTER & ENTITY ANCHORS]\n- 许青面部与神态 (xu_qing) [Use Reference Image #1 ONLY for Xu Qing's face, sharp cold dark eyes, messy tied black hair, and stoic emotionless expression — replace his plain combat robe with Reference Image #2's imperial attire]\n- 许青紫蕴金纹袍与双华盖 (xu_qing_imperial_regalia) [Match attached Reference Image #2 for attire, crown, canopies, and Golden Crow]: regal dark robe with subtle ghostly purple (#6A329F) sheen and cold gold (#C8A24B) imperial runes, ornate dark Purple Heaven Crown, twin hovering imperial canopies—one pitch-black rimmed with roaring dark flame, one radiant cold gold (#C8A24B)—backed by a colossal fierce ink-and-gold three-legged Golden Crow phantom.\n\n[FULL-PAGE SPLASH & CHINESE DIALOGUE]\nFull-page stark ink climax splash [整页跨格特写全景]: Standing alone in blinding white negative space against a torn pitch-black storm sky, Xu Qing (face from Reference #1) wears the dark purple-sheen (#6A329F) imperial-patterned robe with cold gold (#C8A24B) runes and ornate Purple Heaven Crown (from Reference #2), face cold and godlike. Directly above his head hover TWO monumental imperial canopies—one pitch-black rimmed with roaring dark flames, the second glowing with sharp cold gold (#C8A24B) radiance. Rising behind him across the entire upper sky is a colossal, terrifying ink-and-gold three-legged Golden Crow phantom spreading its wings and screeching down over the harbor.\n  Text/Bubbles: Bold sweeping brush-ink Chinese sound effect lettering in the upper sky: \"唳——\"; Sharp rectangular black-bordered narration box in the lower corner with crisp bold Simplified Chinese text: \"两顶华盖，金乌临世。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nDo NOT split into multiple panels. Render all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable boxes. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 8,
+      "panel_count": 3,
+      "layout_hint": "3-panel climax-aftermath layout: top sharp pressure-wave panel, middle wide panicked retreat panel, bottom solemn wide back-view panel echoing the cycle of karma",
+      "cast_ids": [
+        "xu_qing",
+        "xu_qing_imperial_regalia",
+        "seven_sects_disciples"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中近景推进",
+          "visual": "Xu Qing walks steadily forward with cold composed steps; crushing dry-brush shockwaves laced with thin cold gold (#C8A24B) imperial pressure streaks tear across the stone pier like an unstoppable tide.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "六火战力，一人镇压一岸。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "全景群像反应",
+          "visual": "Across the pier, proud Seven Sects Alliance disciples pale in sheer terror, cold sweat beading on their foreheads as wave after wave staggers backward, unable to withstand the overwhelming pressure.",
+          "bubbles": [
+            {
+              "speaker": "联盟弟子",
+              "type": "speech",
+              "text": "两顶命灯……是许青！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "背影大远景",
+          "visual": "Solemn high-contrast wide shot from behind Xu Qing as he strides alone down the wide empty pier parted before him, the twin canopies faint above his silhouette and the colossal seven-peaked citadel looming in the stark white distance.",
+          "bubbles": [
+            {
+              "speaker": "联盟弟子",
+              "type": "speech",
+              "text": "绝世之资……"
+            },
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "此情此景，恰如轮回。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "这一幕让岸边七宗联盟弟子神色大变，如遭天雷轰鸣，不得不倒退开来。许青继续向前，体内六火战力扩散成恐怖威压，摧枯拉朽爆发，迫使岸边弟子额头冒汗、目露惊恐再次退后。一人，镇压一岸！这一幕恰如当初圣昀子踏入七血瞳时的轮回，却因两顶华盖而更令人骇然。岸边骇声四起：“七血瞳第一天骄，许青！”“皇级功法加身，两顶命灯加持，这是绝世之资！”",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 10% total area).\nPage layout: Vertical 3:4 B5 manga page with 3 cleanly separated panels, read right-to-left or top-to-bottom naturally. Layout structure: 3-panel climax-aftermath layout: top sharp pressure-wave panel, middle wide panicked retreat panel, bottom solemn wide back-view panel echoing the cycle of karma.\nStrict selective spot color ONLY (under 10% total page area): cold gold (#C8A24B) ONLY for imperial pressure streaks and faint canopy rim glint. Everything else must remain stark pure black, crisp white, and minimal dry-brush gray.\n\n[CHARACTER & ENTITY ANCHORS]\n- 许青面部与神态 (xu_qing) [Use Reference Image #1 ONLY for Xu Qing's face, cold eyes, hairstyle, and stoic posture — he is wearing the imperial attire from Reference Image #2]\n- 许青紫蕴金纹袍与双华盖 (xu_qing_imperial_regalia) [Match attached Reference Image #2 for attire, crown, and twin canopies]: dark imperial-patterned robe with cold gold (#C8A24B) runes, ornate dark crown, and faint hovering twin canopies.\n- 七宗联盟迎岸弟子 (seven_sects_disciples): dense ranks of stern xianxia sect disciples in crisp formal robes standing on a vast stone harbor pier, terrified expressions as they stagger backward.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\nPanel 1 [中近景推进]: Xu Qing (face from Reference #1, wearing imperial robe and crown from Reference #2) walks steadily forward with cold composed steps; crushing dry-brush shockwaves laced with thin cold gold (#C8A24B) imperial pressure streaks tear across the stone pier like an unstoppable tide.\n  Text/Bubbles: Sharp rectangular black-bordered narration box with crisp bold Simplified Chinese text: \"六火战力，一人镇压一岸。\"\n\nPanel 2 [全景群像反应]: Across the pier, proud Seven Sects Alliance disciples pale in sheer terror, cold sweat beading on their foreheads as wave after wave staggers backward, unable to withstand the overwhelming pressure.\n  Text/Bubbles: Clean white speech bubble pointing to 联盟弟子 with crisp bold Simplified Chinese text: \"两顶命灯……是许青！\"\n\nPanel 3 [背影大远景]: Solemn high-contrast wide shot from behind Xu Qing as he strides alone down the wide empty pier parted before him, wearing the dark imperial robe with the twin canopies faint above his silhouette and the colossal seven-peaked citadel looming in the stark white distance.\n  Text/Bubbles: Clean white speech bubble pointing to 联盟弟子 with crisp bold Simplified Chinese text: \"绝世之资……\"; Sharp rectangular black-bordered narration box with crisp bold Simplified Chinese text: \"此情此景，恰如轮回。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    }
+  ],
+  "compiled_at": "2026-12-14T07:47:00.000Z",
+  "model": "manual-compile"
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>光阴之外 · 立夏 | 个人漫画阅读器</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="warm-filter">
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <h1 class="brand-badge">光阴之外 · 立夏</h1>
+      <label for="chapter-select" class="visually-hidden">选择章节</label>
+      <select id="chapter-select" class="chapter-select" aria-label="选择章节"></select>
+    </div>
+
+    <div class="topbar-center">
+      <span id="page-indicator" class="page-indicator" aria-live="polite">-- / --</span>
+    </div>
+
+    <div class="topbar-right">
+      <button id="btn-mode" type="button" class="tool-btn" aria-pressed="true" title="切换单/双页 (D)">双页</button>
+      <button id="btn-warm" type="button" class="tool-btn active" aria-pressed="true" title="切换护眼暖灰纸色 (F)">护眼</button>
+      <button id="btn-glossary" type="button" class="tool-btn" title="直达章末图鉴卡 (G)">图鉴</button>
+      <button id="btn-hud" type="button" class="tool-btn" aria-pressed="false" title="隐藏/显示顶栏 (H)">沉浸</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap" id="stage-wrap">
+    <button type="button" class="nav-zone nav-prev" id="btn-prev" aria-label="上一页">‹</button>
+    <section class="stage" id="stage" aria-live="polite"></section>
+    <button type="button" class="nav-zone nav-next" id="btn-next" aria-label="下一页">›</button>
+  </main>
+
+  <!-- 极淡的页角原文抽屉触发按钮 -->
+  <button
+    id="excerpt-fab"
+    type="button"
+    class="excerpt-fab"
+    title="展开/收起本页对应原著片段 (R)"
+    aria-expanded="false"
+    aria-controls="excerpt-drawer"
+    aria-label="展开或收起原著片段抽屉"
+  >
+    文
+  </button>
+
+  <!-- 右侧滑出式原文回溯抽屉 -->
+  <aside
+    id="excerpt-drawer"
+    class="excerpt-drawer"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="drawer-title"
+    aria-hidden="true"
+    inert
+  >
+    <div class="drawer-header">
+      <div>
+        <h2 id="drawer-title" class="drawer-title">原著片段回溯</h2>
+        <p id="drawer-subtitle" class="drawer-subtitle"></p>
+      </div>
+      <button id="btn-close-drawer" type="button" class="drawer-close" aria-label="关闭抽屉">×</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <footer class="shortcut-hint" id="shortcut-hint">
+    <span>← / → / Space / J / K 翻页</span>
+    <span>D 单双页</span>
+    <span>R 原文抽屉</span>
+    <span>G 章末图鉴</span>
+    <span>F 护眼纸色</span>
+    <span>H 沉浸顶栏</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

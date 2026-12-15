@@ -1,0 +1,400 @@
+{
+  "chapter_id": "ch_0008",
+  "volume": "第四卷·立夏",
+  "title": "第八章 七爷传法",
+  "summary": "宗主大殿内，七爷邀许青对弈，点破四火天骄停滞不前是为寻觅“第一百二十一法窍”，并揭示命灯在金丹境可直开天宫的逆天价值——许青极限可达十座天宫，必遭金丹觊觎。许青一句“师尊救我”逗笑七爷，随即获赐元婴庇护玉简、三条命的诡异“替命鬼娃”，以及量身打造的三道压箱绝学：法术《啸海九叠》、诡术《玄幽咒》与专碎法窍根基的独门阴损秘术《九泉之下》。",
+  "glossary_card": [
+    {
+      "term": "第一百二十一法窍",
+      "brief": "一窍成五火，位置因人而异，唯有生死绝境方能觅得。"
+    },
+    {
+      "term": "命火映天宫",
+      "brief": "三火映六宫，四火七宫，五火八宫；一盏命灯多开一宫。"
+    },
+    {
+      "term": "替命鬼娃",
+      "brief": "七爷所赠诡异布偶，结血盟后可替许青化解三次死劫。"
+    },
+    {
+      "term": "啸海九叠与玄幽咒",
+      "brief": "七爷所传法术与诡术，一主九浪海啸，一主枯指镇杀。"
+    },
+    {
+      "term": "九泉之下",
+      "brief": "七爷独门阴损秘术，中八拳后第九拳必碎敌方根基法窍。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "life_substitute_doll",
+      "name": "替命鬼娃",
+      "visual_tags": "eerie palm-sized stitched ink-drawn cloth ghost doll with wild swiveling eyes, tiny crimson (#9E1B1B) pupil glints, and snapping jagged sharp teeth wriggling furiously in a hand"
+    },
+    {
+      "id": "nether_curse_finger",
+      "name": "玄幽咒枯指",
+      "visual_tags": "colossal horrifyingly withered bone-dry ancient finger extending out of a pitch-black swirling abyssal vortex rimmed with ghostly purple (#6A329F) freezing curse-mist"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "3-panel quiet-hall chess layout: top wide hall panel with purple bottle, middle overhead chessboard stone-placement panel, bottom sharp dialogue close-up",
+      "cast_ids": [
+        "seventh_master",
+        "xu_qing"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "大殿中景",
+          "visual": "Inside the empty shadowy Sect Master Hall, Seventh Master turns from the ink wall map, beckoning the ghostly purple (#6A329F) pill bottle from Xu Qing's hand to take a calm sip before gesturing toward a stone Go board.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "四火后带你去，那是造化地。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "俯视棋盘",
+          "visual": "Crisp top-down view of the stark black-and-white Go board: Seventh Master's weathered hand places a black stone decisively on one corner as Xu Qing carefully sets a white stone opposite him.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "我落子看全局，此生未输。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "双人对坐",
+          "visual": "Across the board in deep ink shadows, Seventh Master looks steadily at Xu Qing, whose sharp eyes narrow in deep thought.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "他们停在四火，求百二一窍。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "大殿空旷，七爷转身淡言南岳鬼山河口打坐之人乃迎皇州关键，待许青四火后带他一探究竟，随即饮下师娘所赠紫瓶养神丹，邀许青对弈。七爷落子角隅，称自己落子看全局故此生未输，点破联盟四火天骄迟迟不晋升天宫金丹，正是为寻找传说中一窍成一火的“第一百二十一法窍”——其位置因人而异，唯有生死绝境方有一线机缘开启。"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 3,
+      "layout_hint": "3-panel revelation-and-humor layout: top awe-inspiring ten-palace vision panel, middle tense face-off panel, bottom deadpan pleading close-up",
+      "cast_ids": [
+        "seventh_master",
+        "xu_qing"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "意象大远景",
+          "visual": "Symbolic ink vision rising behind the chessboard: six shadowy Heavenly Palaces below a thick band of dark Mist of Fate, and soaring above the mist, four more towering palaces outlined in faint cold gold (#C8A24B)—ten palaces in total.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "双命灯加百二一窍，可开十宫。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "正反特写",
+          "visual": "For the first time, a flicker of grave tension crosses Xu Qing's stoic young face; across from him, Seventh Master smiles knowingly.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "金丹觊觎，你怕不怕？"
+            },
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "怕。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "冷面近景",
+          "visual": "Xu Qing pauses a beat, glances quietly up at his master with a completely straight, serious face, and utters four soft words.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "师尊救我。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "七爷道破天宫金丹极限：三火映六宫，四火映七宫，五火映八宫；而命灯突破金丹时可直接于命雾之上开启一座完整天宫，许青若开百二一窍加双命灯，极限便是十座天宫！许青听罢面色首次微变，顿生遭诸金丹觊觎之危机感。七爷笑问“怕不怕”，许青如实答“怕”，略一思忖想起先前教训，低声道：“师尊救我。”"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 4,
+      "layout_hint": "4-panel treasure-bestowal grid: top sleeve-wave five-orbs panel, middle-left snapping ghost doll close-up, middle-right Seventh Master explanation, bottom shiny-eyed Xu Qing squeezing the screaming doll",
+      "cast_ids": [
+        "seventh_master",
+        "xu_qing",
+        "life_substitute_doll"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)",
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景挥袖",
+          "visual": "Laughing heartily in satisfaction, Seventh Master sweeps his wide dark sleeve—five glowing cold gold (#C8A24B) orbs float out into the dark hall, the first turning into a jade slip flying to Xu Qing.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "紫天无极冠，是元婴庇护。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "物品惊悚特写",
+          "visual": "Caught in Xu Qing's hand, the second orb morphs into an eerie palm-sized stitched cloth ghost doll; its eyes swivel wildly with tiny crimson red (#9E1B1B) glints, snapping razor-sharp teeth.",
+          "bubbles": [
+            {
+              "speaker": "替命鬼娃",
+              "type": "sfx",
+              "text": "吱嘎！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "近景解说",
+          "visual": "Seventh Master speaks calmly over the remaining three floating cold gold (#C8A24B) orbs.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "替命鬼娃，可替你死三次。"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "喜剧特写",
+          "visual": "Unbothered by the ghost doll shrieking and thrashing in his iron grip, Xu Qing stares eagerly up at the remaining three bright orbs, his dark eyes practically gleaming.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "七爷闻言哈哈大笑，挥袖飞出五团宝光。第一团化作玉简，道出紫天无极冠乃师尊赐下的元婴庇护；第二团落入许青掌心化作巴掌大小的“替命鬼娃”，眼珠乱转露齿挣扎，结血盟后可替死三次。许青死死攥住凄厉挣扎的鬼娃，两眼放光紧盯剩下三团光，七爷亦顺带点拨皇级功法需吞噬同类精气神进阶，随即开始传授量身打造的三道神通。"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "3-panel inheritance-vision layout: top brow-imprint panel, middle wide surging nine-wave tsunami vision, bottom crashing sea-shockwave panel",
+      "cast_ids": [
+        "seventh_master",
+        "xu_qing"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景弹指",
+          "visual": "Seventh Master flicks the third glowing cold gold (#C8A24B) inheritance seal directly into the center of Xu Qing's forehead, shockwaves rippling through his black hair.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "第一术，法术：啸海九叠！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "意象史诗横幅",
+          "visual": "Inside Xu Qing's mind erupts a breathtaking stark-ink vision of a boundless raging ocean: nine colossal stacked walls of black ink waves surge higher and higher into the sky.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "九浪递起，终成惊天海啸。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "全景冲击",
+          "visual": "The ninth monumental tsunami wave crashes down with earth-shattering dry-brush force, sweeping everything away in blinding white spray and pure black shadows.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "轰隆——"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "七爷称许青此前术法匮乏是因尚未拜师，随即弹去第三团光烙印于许青眉心，化作洪钟回荡：“我传你的第一术，是法术，名为啸海九叠。此术幻化大海，九浪之力递次而起，终成海啸，镇海惊天！”许青脑海顿时浮现怒海滔天、摧枯拉朽之浩瀚画面。"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "3-panel eerie-curse layout: top dark imprint panel, middle white-frost breath close-up, bottom terrifying colossal withered-finger vortex vision",
+      "cast_ids": [
+        "seventh_master",
+        "xu_qing",
+        "nether_curse_finger"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景传法",
+          "visual": "Seventh Master flicks the fourth orb—this one rimmed with eerie ghostly purple (#6A329F) chill—straight into Xu Qing's brow.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "第二术，诡术：玄幽咒！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "特写寒雾",
+          "visual": "A bone-chilling phantom wind sweeps through Xu Qing; his pupils tighten as thick white freezing breath curls from his tight lips against stark pure black shadows.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "惊悚大远景",
+          "visual": "Inside Xu Qing's perception, a colossal, horrifyingly withered bone-dry finger reaches out from a swirling pitch-black abyssal vortex rimmed with ghostly purple (#6A329F) curse mist, crushing all beneath it.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "枯指破渊，诡幽镇杀万物。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "第四道光烙印眉心，化作阴森寒风席卷许青血肉，令其呼气成霜。感知之中，一根枯萎到极致的巨指自巨大黑色漩涡探出，触目惊心。七爷道出此乃自己研究玄幽指后结合所学创出的诡术——《玄幽咒》！"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 3,
+      "layout_hint": "3-panel lethal-secret-art layout: top final crimson orb flick, middle solemn close-up of Seventh Master, bottom dramatic ninth-punch aperture-shattering vision",
+      "cast_ids": [
+        "seventh_master",
+        "xu_qing"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景弹指",
+          "visual": "Seventh Master's gaze turns deeply serious as he flicks the fifth and final orb—glowing with a sharp crimson red (#9E1B1B) core—into Xu Qing's forehead.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "最后一术，秘术：九泉之下。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景神色",
+          "visual": "Seventh Master leans slightly across the chessboard, stark black shadows carving his stern face as he explains the terrifying rule of the art.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "中八拳者，第九拳必碎法窍！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "意象特写",
+          "visual": "Stark kinetic ink-flash vision of a ruthless ninth fist slamming into an enemy's chest—an inner glowing Dharma Aperture shatters violently in jagged crimson red (#9E1B1B) fractures.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "碎！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "“最后教你的，是为师一道秘术——《九泉之下》！”七爷观许青善用拳头，传此霸道阴损绝学：展开后但凡中八拳者，第九拳必碎其一个法窍，哪怕天宫金丹亦需法窍为根基！"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "2-panel dark-humor closing layout: 45% top stern-yet-ruthless Seventh Master advice panel, 55% bottom solemn chessboard close-up as Seventh Master drops the final black stone",
+      "cast_ids": [
+        "seventh_master",
+        "xu_qing"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "逆光近景",
+          "visual": "In stark pure black-and-white ink, Seventh Master speaks with completely deadpan, pragmatic solemnity—warning not out of mercy, but purely about keeping the secret lethal.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "此法阴损，若留活口不好阴人。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "对弈收尾大图",
+          "visual": "Seventh Master sets a final black stone softly onto the Go board with a chilling calm smile while Xu Qing bows deeply across from him in total, silent understanding.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "为师用至今，尚无人知晓。"
+            },
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "只传你一人，慎用。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "七爷郑重叮嘱此法霸道阴损务必慎用：“碎人根基倒也没什么，但对方若活着传开，未来便不好以此法阴人，这才是重点。为师使用此秘法至今，尚无人知晓。只传你一人，慎用。”"
+    }
+  ],
+  "compiled_at": "2026-12-14T11:28:25.023Z",
+  "model": "manual-compile"
+}

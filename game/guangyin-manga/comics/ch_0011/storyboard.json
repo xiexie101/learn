@@ -1,0 +1,371 @@
+{
+  "chapter_id": "ch_0011",
+  "volume": "第四卷·立夏",
+  "title": "第十一章 紫玄上仙",
+  "summary": "夜归的许青前往张三处接收新造的六百丈无面九尾“半步法舰”，其三层船身专攻多次自爆并预留凝聚船魂的无面船首。许青潜修三日松动第一百零二法窍后，被蹲在码头扔苹果的队长拉去玄幽宗山脚交易黄一坤的手指；午夜久候未果之际，玄幽宗老祖紫玄上仙破空而降，一言定住二人，挑起许青下巴似笑非笑地吐出一句“小朋友，又见面了”。",
+  "glossary_card": [
+    {
+      "term": "半步法舰",
+      "brief": "六百丈无面九尾法船，三层自爆船身，缺船魂可晋法舰。"
+    },
+    {
+      "term": "法船之魂",
+      "brief": "煞火吞魂经大成后，汇法窍镇压之敌魂凝成，可晋法舰。"
+    },
+    {
+      "term": "玄幽古皇雕像",
+      "brief": "矗立玄幽宗山顶遥望禁海的古皇石像，散发恐怖威压。"
+    },
+    {
+      "term": "紫玄上仙",
+      "brief": "玄幽宗当代老祖，盟主师妹，修为莫测、言出法随。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "faceless_nine_tail_ship",
+      "name": "无面九尾法船（半步法舰）",
+      "visual_tags": "colossal six-hundred-zhang pitch-black iron-timber Dharma warship with sixteen towering dark sails, a haunting giant featureless black-iron mask sculpted as the prow, and nine sleek array-etched mechanical tails extending from the stern"
+    },
+    {
+      "id": "xuanyou_mountain_statue",
+      "name": "玄幽宗山门与古皇雕像",
+      "visual_tags": "towering pitch-black mountain gate disappearing into night clouds with sparse lantern specks, crowned at the summit by a colossal menacing silhouette of the Xuanyou Ancient Emperor statue gazing out toward the Forbidden Sea against a stark pale moon"
+    },
+    {
+      "id": "immortal_zixuan",
+      "name": "紫玄上仙",
+      "visual_tags": "breathtaking dangerously alluring female cultivator ancestor appearing youthful yet carrying unfathomable mature poise, long flowing ink-black hair loosely tied with a crisp pale silk ribbon, draped in an ethereal flowing dark-and-white starlight gown edged with subtle ghostly purple (#6A329F) celestial mist, slender willow waist, haunting almond eyes shimmering with faint ghostly purple (#6A329F) Dao-marks like a hunter eyeing prey"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "顶部横向小全景过渡夜归 -> 中格大跨幅仰拍展现六百丈无面九尾法船压迫感 -> 底部中景张三立于船首傲然宣告",
+      "cast_ids": [
+        "xu_qing",
+        "zhang_san",
+        "faceless_nine_tail_ship"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "远景俯拍",
+          "visual": "Night settles over the Eighth Bridge of Seven Blood Eyes City as dusk fades and a sharp pale moon rises over the rushing river; Xu Qing's lone dark silhouette crosses the stone bridge toward the Transport Department yard in crisp monochrome ink.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "夜幕降临，张三造船已成。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "超低角度仰拍大跨幅",
+          "visual": "Silent panel. Monumental reveal inside the vast shipyard: Xu Qing stands tiny in the foreground gazing up at his towering six-hundred-zhang black-ink Dharma Ship—its prow sculpted into an eerie colossal featureless black-iron mask, sixteen massive dark sails furled along towering masts, and nine sleek array-carved tails fanning out at the stern against stark white negative space.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "仰拍中景",
+          "visual": "Atop the featureless black-iron mask prow, Zhang San—weary-eyed yet beaming with unmistakable craftsman pride in his rumpled workshop robes—gestures boldly back at the massive hull.",
+          "bubbles": [
+            {
+              "speaker": "张三",
+              "type": "speech",
+              "text": "半步法舰，可化面具收纳。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青走在通往七血瞳的第八座大桥上，夜幕降临、皓月浮现。回城途中接到张三传音，得知法船已修建好，他第一时间赶往运输部院子。六百多丈的船身触目惊心，船头化作一张巨大的无五官黑铁面孔，船尾设计了九条弥漫阵法的尾巴，船帆更扩充至十六片。张三虽神色疲惫，语气却傲然：“许青，你这艘法船已达法船层次极限，基本已是半步法舰，不但可飞行潜海，更可化作一张面具收纳。”",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, strictly monochrome black and white ink (no spot color on this page).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, tight-lipped emotionless face, messy black hair tied simply, worn dark ink-black Daoist combat robe with high collar, dark iron dagger at waist.\n- Zhang San (张三): wiry shrewd craftsman cultivator with tired shadowed eyes yet proud grin, wearing rumpled dark workshop robes, standing atop the ship prow.\n- Faceless Nine-Tail Dharma Ship (无面九尾法船): colossal six-hundred-zhang pitch-black iron-timber Dharma warship with sixteen towering dark sails, a haunting giant featureless black-iron mask sculpted as the prow, and nine sleek array-etched tails extending from the stern.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical manga layout (1 slim top transition panel, 1 massive dramatic middle reveal panel, 1 bottom medium panel):\n- Panel 1 (Top wide high-angle shot): Night settles over the Eighth Bridge of Seven Blood Eyes City as a sharp pale moon rises over the rushing river; Xu Qing's lone dark silhouette [Match attached Reference Image #1] crosses the stone bridge toward the shipyard. Top-right rectangular narration box: \"夜幕降临，张三造船已成。\"\n- Panel 2 (Middle large low-angle monumental splash panel): Silent panel (no text, no bubbles). Inside the vast shipyard, Xu Qing [Match attached Reference Image #1] stands tiny in the lower foreground gazing up at his towering six-hundred-zhang black-ink Dharma Ship—its prow sculpted into an eerie colossal featureless black-iron mask, sixteen massive dark sails furled along tall masts, and nine sleek array-carved tails fanning out at the stern against stark white negative space.\n- Panel 3 (Bottom low-angle medium shot): Atop the featureless black-iron mask prow, Zhang San—weary-eyed yet beaming with unmistakable craftsman pride—gestures boldly back at the colossal hull. Speech bubble from Zhang San: \"半步法舰，可化面具收纳。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 2,
+      "panel_count": 3,
+      "layout_hint": "三格稳健叙事：许青抱拳深拜听取三层自爆设计 -> 张三眼放精光叮嘱捡残骸 -> 无字余韵格张三抽旱烟目送",
+      "cast_ids": [
+        "xu_qing",
+        "zhang_san",
+        "faceless_nine_tail_ship"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "双人中景",
+          "visual": "Xu Qing clasps his fists in a deep, solemn bow of genuine gratitude while listening intently; Zhang San leans forward from the ship's deck rail, holding up three fingers with an intense, dead-serious expression.",
+          "bubbles": [
+            {
+              "speaker": "张三",
+              "type": "speech",
+              "text": "三层船身，专供你多次自爆。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景正反打",
+          "visual": "Zhang San's tired eyes blaze with obsessive craftsman fervor as he looks straight at Xu Qing; Xu Qing nods back with complete, unwavering gravity.",
+          "bubbles": [
+            {
+              "speaker": "张三",
+              "type": "speech",
+              "text": "回头自爆，记得捡残骸回来。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "远景留白",
+          "visual": "Silent panel. As Xu Qing's dark silhouette departs down the moonlit yard, Zhang San lets out a huge exhausted yawn, lights his long smoke pipe with a satisfied grin, and watches him go in stark black-and-white ink.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "许青表情凝重，向张三抱拳深深一拜。张三直言自己重点研发了自爆之力，整艘法船内嵌三层船身，足够许青多次自爆，并预留了无面船首以待日后煞火吞魂经大成时凝聚法船之魂晋升法舰。他目露精光叮嘱道：“许青你回头自爆的时候，记得打扫战场捡一些残骸回来，我也能更好知晓不足之处。”许青重重点头告辞。目送许青走远，张三打了个大大的哈欠，得意地抽着烟袋回去休息。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, strictly monochrome black and white ink (no spot color on this page).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, tight-lipped emotionless face, messy black hair tied simply, worn dark ink-black Daoist combat robe with high collar, dark iron dagger at waist.\n- Zhang San (张三): wiry shrewd craftsman cultivator with tired shadowed eyes, obsessive craftsman spark, rumpled dark workshop robes, carrying a long traditional smoke pipe.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical manga layout:\n- Panel 1 (Top medium two-shot): Xu Qing [Match attached Reference Image #1] clasps his fists in a deep, solemn bow of genuine gratitude while listening intently; Zhang San leans forward from the ship's deck rail holding up three fingers with an intense, dead-serious expression. Speech bubble from Zhang San: \"三层船身，专供你多次自爆。\"\n- Panel 2 (Middle close-up shot-reverse-shot): Zhang San's weary eyes blaze with obsessive craftsman fervor as he looks straight at Xu Qing; Xu Qing [Match attached Reference Image #1] nods back with complete, unwavering gravity. Speech bubble from Zhang San: \"回头自爆，记得捡残骸回来。\"\n- Panel 3 (Bottom wide minimalist shot): Silent panel (no text, no bubbles). As Xu Qing's dark silhouette [Match attached Reference Image #1] departs down the moonlit shipyard, Zhang San lets out a huge exhausted yawn, puffs on his long smoke pipe with a deeply satisfied grin, and watches him recede into generous white negative space.\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 3,
+      "panel_count": 3,
+      "layout_hint": "顶部横向静谧修行格（冷金微光点破第102法窍）-> 下两格切回码头冷幽默：队长蹲岸扔苹果弹防护罩",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "faceless_nine_tail_ship"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景静谧构图",
+          "visual": "Inside the dimly lit dark-ink cabin of the moored ship, Xu Qing sits cross-legged in deep meditation; a crisp, tiny halo of cold gold (#C8A24B) aperture light pulses subtly within his chest silhouette, signaling his 102nd Dharma Aperture loosening.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "三日潜修，第一百零二窍松动。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中全景夜色",
+          "visual": "Night on the harbor dock: Xu Qing steps out onto the deck with a mildly resigned, impassive face; down on the stone pier, Captain squats casually tossing a half-eaten apple that bounces cleanly off a faint cold gold (#C8A24B) ripple of the ship's protective barrier right back into his hand as he waves.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "小阿青，你今晚有事嘛？"
+            },
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "有事。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "近景特写",
+          "visual": "Completely unfazed by Xu Qing's refusal, Captain takes another crunch from the apple with sparkling mischievous eyes and a crooked conspiratorial grin.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "没事就好，陪我卖黄傻子手指。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青在港口停好法船，回到熟悉的船舱内盘膝潜修。三日过去，他全部心神沉浸于修行与七爷所传术法之中，第一百零二个法窍开始松动。第三天夜里，许青无奈起身走出船舱，只见队长蹲在岸边，正拿着吃了一半的苹果往法船防护罩上扔，弹回手上再咬一口，玩得不亦乐乎。见许青出来，队长招手问：“小阿青，你今晚有事嘛。”许青点头：“有事。”队长顺口接道：“没事就好，我最近缺钱，陪我去把黄傻子的手指头卖给他。”",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 5% total area: tiny cold gold #C8A24B aperture gleam in Panel 1 and subtle barrier bounce ripple in Panel 2).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, tight-lipped emotionless face, messy black hair tied simply, worn dark ink-black Daoist combat robe with high collar, dark iron dagger at waist.\n- Captain (队长) [Match attached Reference Image #2]: wiry sly young man, mischievous narrowed eyes with crooked grin, unkempt hair, tattered loose robe, eccentric squatting posture tossing and chewing a half-eaten apple.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical manga layout (1 wide top panel, 2 side-by-side or staggered panels below):\n- Panel 1 (Top wide quiet shot): Inside the dim dark-ink cabin of the moored ship, Xu Qing [Match attached Reference Image #1] sits cross-legged in deep meditation; a crisp, tiny halo of cold gold (#C8A24B) aperture light pulses subtly within his chest silhouette. Top-left rectangular narration box: \"三日潜修，第一百零二窍松动。\"\n- Panel 2 (Middle wide night harbor shot): On the moonlit harbor dock, Xu Qing [Match attached Reference Image #1] steps out onto the ship's deck with a mildly resigned impassive look; down on the stone pier, Captain [Match attached Reference Image #2] squats casually tossing a half-eaten apple that bounces cleanly off a faint cold gold (#C8A24B) ripple of the ship's protective barrier right back into his hand as he waves. Speech bubble from Captain: \"小阿青，你今晚有事嘛？\" Short speech bubble from Xu Qing: \"有事。\"\n- Panel 3 (Bottom close-up): Completely unfazed by Xu Qing's refusal, Captain [Match attached Reference Image #2] takes another crunch from the apple with sparkling mischievous eyes and a crooked conspiratorial grin. Speech bubble from Captain: \"没事就好，陪我卖黄傻子手指。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "上格两人勾肩搭背冷幽默交锋 -> 中格切入午夜玄幽宗山脚凉亭 -> 下格大篇幅纯黑白仰拍山顶玄幽古皇雕像，拉满肃杀压迫感",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "xuanyou_mountain_statue"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "双人中近景",
+          "visual": "On the moonlit pier, Captain happily slings an arm around Xu Qing's shoulders and blinks slyly while offering him a fresh apple; Xu Qing turns his head slightly, giving Captain a long, flat, unreadable stare.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "去玄幽山脚，不怕有诈？"
+            },
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "真出事，老头子才会来救你。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中景横幅",
+          "visual": "Midnight at a lonely dark stone pavilion near the foot of Xuanyou Mountain: Captain squats casually on a stone bench while Xu Qing stands erect beside a pillar, gazing upward into the towering darkness.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "午夜，玄幽宗山脚凉亭。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "超低角度仰拍全景",
+          "visual": "Silent panel. Towering pitch-black cliffs of Xuanyou Mountain rise into the night sky dotted with sparse tiny lanterns; crowning the summit against a stark pale full moon stands the colossal, terrifying silhouette of the Xuanyou Ancient Emperor Statue gazing out toward the Forbidden Sea, rendered in stark heavy black ink and razor-sharp white moonlight.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "许青踏上岸问交易地点，队长搂住他肩膀神秘兮兮道在玄幽宗山脚下。许青问不怕有诈吗，队长眼露兴奋眨眼道：“况且你和我一起的话，真出了事老头子一定会来，就我一人他估计懒得理会。”许青深深看了队长一眼，点头同行。午夜时分，二人抵达玄幽宗山脚凉亭。夜色中玄幽山门高耸入云，山顶矗立着一尊遥望禁海的玄幽古皇雕像，在明月映衬下轮廓清晰，散发出令人心悸的恐怖威压。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, strictly monochrome black and white ink (no spot color on this page).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, tight-lipped emotionless face, messy black hair tied simply, worn dark ink-black Daoist combat robe with high collar, dark iron dagger at waist.\n- Captain (队长) [Match attached Reference Image #2]: wiry sly young man, mischievous narrowed eyes with crooked grin, unkempt hair, tattered loose robe, slinging an arm cheerfully over Xu Qing's shoulder.\n- Xuanyou Mountain & Ancient Emperor Statue (玄幽宗山门与古皇雕像): towering pitch-black cliffs disappearing into night clouds with sparse lantern specks, crowned at the summit by a colossal menacing silhouette of the Xuanyou Ancient Emperor statue gazing out toward the Forbidden Sea against a stark pale full moon.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical manga layout (2 upper narrative panels, 1 large monumental bottom scenic panel):\n- Panel 1 (Top medium two-shot): On the moonlit pier, Captain [Match attached Reference Image #2] happily slings an arm around Xu Qing's shoulders and blinks slyly while handing him an apple; Xu Qing [Match attached Reference Image #1] turns his head slightly, giving Captain a long, flat, deadpan stare. Speech bubble from Xu Qing: \"去玄幽山脚，不怕有诈？\" Speech bubble from Captain: \"真出事，老头子才会来救你。\"\n- Panel 2 (Middle slim horizontal panel): Midnight at a lonely dark stone pavilion near the foot of Xuanyou Mountain—Captain [Match attached Reference Image #2] squats casually on a stone bench while Xu Qing [Match attached Reference Image #1] stands erect beside a pillar looking up into the darkness. Top-left rectangular narration box: \"午夜，玄幽宗山脚凉亭。\"\n- Panel 3 (Bottom large low-angle monumental panorama): Silent panel (no text, no bubbles). Towering pitch-black cliffs of Xuanyou Mountain rise into the night sky dotted with sparse tiny lanterns; crowning the summit against a razor-sharp pale full moon stands the colossal, terrifying silhouette of the Xuanyou Ancient Emperor Statue gazing toward the Forbidden Sea, rendered in stark heavy black ink and dramatic white moonlight.\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "顶部小格队长疑惑催讯 -> 中格无字空镜：神秘仙影无声踏入联盟大阵 -> 底部大格无字登场：紫玄上仙立于夜空俯瞰许青，幽紫星辉点彩",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "immortal_zixuan"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景平拍",
+          "visual": "Inside the dark stone pavilion, Captain raises an eyebrow and pulls out a communication jade slip impatiently while Xu Qing stands silent beside him, neither noticing the shadow pausing high above.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "黄傻子怎么还没到？"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "高空俯拍大远景",
+          "visual": "Silent panel. High in the ink-black sky above the Alliance's shimmering barrier lines, a graceful slender silhouette steps silently straight through the array untouched, pausing midair to tilt her head down toward the tiny pavilion below.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "仰拍人物登场大格",
+          "visual": "Silent panel. Breathtaking ink reveal of Immortal Zixuan suspended effortlessly in the night sky: long flowing black hair loosely bound by a pale silk ribbon, wearing a flowing starlight gown with delicate ghostly purple (#6A329F) celestial mist drifting around her hem; her poised, maturely alluring face breaks into a faint knowing smile as her gaze locks onto Xu Qing below.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "一炷香过去，黄一坤仍未现身，队长扬眉取出玉简传音问询。二人浑然未觉，苍穹之上一道极快身影无声无息步入联盟阵法，一步便至玄幽山门外。此身影在苍穹一顿，低头望向山脚下的许青，显露出一位风情万种的绝色女子——青丝长发轻挽，一袭紫蕴星辰裙烟霞轻拢，淡白梨花面、轻盈杨柳腰，目蕴幽深似洞悉世间一切。她望见许青后轻笑一声，迈步从天而降。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 8% total area: subtle ghostly purple #6A329F celestial mist and starlight hem accents around Immortal Zixuan in Panel 3).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, worn dark ink-black Daoist combat robe, standing silent in the dark pavilion.\n- Captain (队长) [Match attached Reference Image #2]: wiry sly young man, unkempt hair, tattered loose robe, raising an eyebrow while checking a communication jade slip.\n- Immortal Zixuan (紫玄上仙): breathtaking dangerously alluring female cultivator ancestor appearing youthful yet carrying unfathomable mature poise, long flowing ink-black hair loosely tied with a crisp pale white silk ribbon, draped in an ethereal flowing dark-and-white starlight gown edged with subtle ghostly purple (#6A329F) celestial mist, slender willow waist, haunting knowing eyes.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical manga layout (1 slim top panel, 1 mid-sized sky panel, 1 tall dramatic character-reveal bottom panel):\n- Panel 1 (Top medium shot): Inside the dark stone pavilion, Captain [Match attached Reference Image #2] raises an eyebrow impatiently while pulling out a jade slip; Xu Qing [Match attached Reference Image #1] stands silent beside him, neither aware of what watches from above. Speech bubble from Captain: \"黄傻子怎么还没到？\"\n- Panel 2 (Middle wide high-altitude shot): Silent panel (no text, no bubbles). High in the pitch-black night sky above the Alliance's faint geometric barrier lines, a graceful slender silhouette steps silently straight through the array untouched, pausing midair to look down at the tiny pavilion below.\n- Panel 3 (Bottom tall low-angle reveal panel): Silent panel (no text, no bubbles). Breathtaking ink reveal of Immortal Zixuan suspended effortlessly in the night sky—long flowing black hair loosely bound by a crisp pale silk ribbon, flowing starlight gown trailed by delicate wisps of ghostly purple (#6A329F) celestial mist; her poised, maturely alluring face curves into a faint knowing smile as her gaze locks directly onto Xu Qing below.\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 6,
+      "panel_count": 3,
+      "layout_hint": "三段窒息压迫递进：一声“你们别动”如天威律令镇压 -> 队长骇然变色认出老祖 -> 无字格紫玄无视队长径直逼近许青",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "immortal_zixuan"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)",
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "高角度冲击全景",
+          "visual": "One step midair, one step at the mountain foot—an invisible, crushing sky-heavy pressure slams down onto the pavilion as sharp ink motion lines and faint concentric cold gold (#C8A24B) Dao-law rings freeze both Xu Qing and Captain mid-retreat.",
+          "bubbles": [
+            {
+              "speaker": "紫玄上仙",
+              "type": "speech",
+              "text": "你们别动。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "双人紧绷近景",
+          "visual": "Captain's face drains of all playfulness, cold sweat beading his temple as his body locks rigid in recognition; beside him, Xu Qing's pupils contract sharply, his hand frozen inches from his waist dagger.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "玄幽老祖……紫玄上仙！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "侧拍中景构图",
+          "visual": "Silent panel. Completely ignoring the frozen Captain in the foreground shadow, Immortal Zixuan glides effortlessly across the stone tiles directly up to Xu Qing, wisps of ghostly purple (#6A329F) celestial mist trailing from her flowing sleeves.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "一步半空，一步山脚，浩瀚威压无形散开，许青与队长面色骤变刚欲退后，一声轻吟如天道律令从天而降：“你们别动。”队长浑身一颤，瞬间认出对方正是玄幽宗老祖——紫玄上仙。许青心头狂震，身体竟无法动弹丝毫，只能眼睁睁看着那风情万种的女子无视队长，香风飘散间径直走到自己面前。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 8% total area: faint cold gold #C8A24B Dao-law immobilization rings in Panel 1, subtle ghostly purple #6A329F celestial mist wisps in Panel 3).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes wide in sudden alarm, worn dark ink-black Daoist combat robe, hand frozen inches from his waist dagger.\n- Captain (队长) [Match attached Reference Image #2]: wiry sly young man, all playfulness vanished, cold sweat beading on his temple as he freezes rigid in shock.\n- Immortal Zixuan (紫玄上仙): breathtaking dangerously alluring female cultivator ancestor with long flowing ink-black hair tied with a pale silk ribbon, ethereal flowing dark-and-white starlight gown trailed by delicate ghostly purple (#6A329F) mist, gliding effortlessly past Captain toward Xu Qing.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical oppressive manga layout:\n- Panel 1 (Top wide high-angle impact shot): One step midair, one step at the mountain foot—an invisible crushing sky-heavy pressure slams down onto the pavilion as sharp ink motion lines and faint concentric cold gold (#C8A24B) Dao-law rings lock both Xu Qing [Match attached Reference Image #1] and Captain [Match attached Reference Image #2] rigidly mid-retreat. Crisp commanding speech bubble from above: \"你们别动。\"\n- Panel 2 (Middle tense close-up two-shot): Captain's [Match attached Reference Image #2] face drains of all playfulness, cold sweat beading his temple as his body locks rigid in recognition; beside him, Xu Qing's [Match attached Reference Image #1] pupils contract sharply, his fingers frozen inches from his waist dagger. Tense speech bubble from Captain: \"玄幽老祖……紫玄上仙！\"\n- Panel 3 (Bottom side-view medium shot): Silent panel (no text, no bubbles). Completely ignoring the frozen Captain [Match attached Reference Image #2] in the foreground shadow, Immortal Zixuan glides effortlessly across the stone tiles directly up to Xu Qing [Match attached Reference Image #1], wisps of ghostly purple (#6A329F) celestial mist curling from her flowing sleeves.\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "极强张力双大格收尾：上格无字极近景特写紫玄眼内道痕流转如猎人审视猎物；下格大跨幅低机位挑下巴名场面，悬念拉满",
+      "cast_ids": [
+        "xu_qing",
+        "immortal_zixuan"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "极近景眼神特写",
+          "visual": "Silent panel. Intimate, suffocating extreme close-up of Immortal Zixuan's breathtaking, dangerously mature eyes: delicate threads of ghostly purple (#6A329F) Dao-marks drift slowly across her dark pupils with the languid, predatory amusement of a hunter appraising a rare prize.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "纪念碑式双人近景",
+          "visual": "Monumental closing splash panel in stark high-contrast black-and-white ink with minimal ghostly purple (#6A329F) mist wisps: Immortal Zixuan leans intimately close, delicately lifting the immobilized Xu Qing's chin with one slender finger, a teasing, unfathomable smile curving her lips while Xu Qing's sharp dark eyes stare straight back in taut, silent vigilance.",
+          "bubbles": [
+            {
+              "speaker": "紫玄上仙",
+              "type": "speech",
+              "text": "小朋友，又见面了。"
+            },
+            {
+              "speaker": "紫玄上仙",
+              "type": "speech",
+              "text": "这么晚来玄幽宗，迷路了吗？"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "那张吹弹可破的脸透出惊心动魄又成熟的美，双眸内道痕之线条条流逝，透出一股猎人看到猎物之意。在许青的无比紧张中，女子的目光落在他的眼睛上，慢慢下滑至嘴唇、锁骨、胸口，优雅而缓慢。最终她抬起纤指，轻轻挑起许青的下巴，吐气如兰：“小朋友，又见面了，你这么晚来玄幽宗，是迷路了吗。”",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 6% total area: fine ghostly purple #6A329F Dao-mark threads drifting across Zixuan's eyes and faint celestial mist wisps).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes locked in taut silent vigilance, tight-lipped emotionless face, messy black hair tied simply, worn dark ink-black Daoist combat robe with high collar, completely immobilized.\n- Immortal Zixuan (紫玄上仙): breathtaking dangerously alluring female cultivator ancestor with long flowing ink-black hair tied with a pale silk ribbon, ethereal flowing dark-and-white starlight gown, haunting almond eyes shimmering with fine ghostly purple (#6A329F) Dao-marks like a hunter appraising prized prey, slender fingers delicately lifting Xu Qing's chin.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n2-panel monumental chapter-climax manga layout (1 wide intimate upper panel, 1 monumental dramatic lower splash panel):\n- Panel 1 (Top wide extreme close-up): Silent panel (no text, no bubbles). Suffocatingly intimate close-up of Immortal Zixuan's breathtaking, dangerously mature eyes—fine delicate threads of ghostly purple (#6A329F) Dao-marks drifting slowly across her dark pupils with the languid, predatory amusement of a hunter appraising a rare prize.\n- Panel 2 (Bottom monumental splash panel): Stark high-contrast black-and-white ink with minimal ghostly purple (#6A329F) mist wisps—Immortal Zixuan leans intimately close, delicately lifting the immobilized Xu Qing's [Match attached Reference Image #1] chin with one slender finger, a teasing, unfathomable smile curving her lips while Xu Qing's sharp dark eyes stare straight back in taut, silent vigilance. Two languid speech bubbles from Immortal Zixuan: \"小朋友，又见面了。\" and \"这么晚来玄幽宗，迷路了吗？\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    }
+  ],
+  "compiled_at": "2026-12-14T12:04:30.956Z",
+  "model": "manual-compile"
+}

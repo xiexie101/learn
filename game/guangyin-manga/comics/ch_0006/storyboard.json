@@ -1,0 +1,350 @@
+{
+  "chapter_id": "ch_0006",
+  "volume": "第四卷·立夏",
+  "title": "第六章 没有善土",
+  "summary": "镇压司马茹后，许青名震八宗联盟。他按约定将七血瞳新址机密第一时间告知张三，引爆全盟抢地风潮。随后七血瞳在蕴仙万古河支流端建成宏伟的“巨眼新城”，展开大几十万人的大传送。黄昏护法之际，太司度厄山方向血云翻涌，三灵镇道山的归虚强者“幽精灵尊”当众化口吞噬数千难民，对镜赏容并向七血瞳示威，直至血炼子现身喝退。许青深感此世并无善土，身旁的队长却两眼放光，死死盯上了幽精灵尊那件神性惊人的灵珠玉纱袍。",
+  "glossary_card": [
+    {
+      "term": "巨眼新城",
+      "brief": "七血瞳新址呈巨眼状，八桥连联盟，瞳孔处为七峰。"
+    },
+    {
+      "term": "三灵镇道山",
+      "brief": "迎皇州六大势力之一，坐拥三位归虚灵尊，凶残嗜血。"
+    },
+    {
+      "term": "幽精灵尊",
+      "brief": "三灵镇道山第三灵，归虚大境，圈养百余小国为血食。"
+    },
+    {
+      "term": "灵珠玉纱袍",
+      "brief": "幽精灵尊仙玉灵珠宝衣，胸绣神性凤羽，被队长盯上。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "zhang_san",
+      "name": "张三",
+      "visual_tags": "shrewd energetic middle-aged merchant cultivator with beaming eyes and quick grin, practical dark traveling robe, bustling opportunistic posture"
+    },
+    {
+      "id": "seven_blood_eye_city",
+      "name": "七血瞳巨眼新城",
+      "visual_tags": "colossal newly built dark xianxia mega-city shaped like a giant eye from above, linked to the Alliance citadel by eight massive wide stone bridges, a winding river channel cutting through to the sea, towering teleportation array glowing cold gold (#C8A24B) at the central pupil"
+    },
+    {
+      "id": "youjing_spirit_venerable",
+      "name": "幽精灵尊",
+      "visual_tags": "colossal 1000-zhang terrifyingly beautiful female giant emerging from sinister crimson-tinted (#9E1B1B) mist, sculpted aristocratic face, subtle leopard-spotted skin, slender waist, jade earrings, draped in an opulent translucent Immortal Jade-Gauze Pearl Robe embroidered on the chest with a radiant cold gold (#C8A24B) divine Phoenix Feather totem, casually admiring herself in a hand mirror"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 4,
+      "layout_hint": "4-panel vertical comedic prologue grid: top quiet jade-slip room panel, middle-left frantic Zhang San teleport arrival, middle-right scheming Third Brother close-up, bottom chaotic real-estate rush panel",
+      "cast_ids": [
+        "xu_qing",
+        "third_brother",
+        "zhang_san"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "静态中景",
+          "visual": "Inside his quiet dark guesthouse room in crisp black-and-white ink, Xu Qing sits cross-legged holding a glowing jade slip containing Seventh Master's secret relocation coordinates.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "新址机密，许青先知。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "动态喜剧",
+          "visual": "Shrewd, beaming merchant cultivator Zhang San bursts out of a teleportation flash in a flurry of ink lines, tossing a quick grateful wave at Xu Qing before bolting straight out the door.",
+          "bubbles": [
+            {
+              "speaker": "张三",
+              "type": "speech",
+              "text": "多谢老弟，我先去抢地！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "特写微笑",
+          "visual": "In the street shadows, Third Senior Brother calmly unfolds a city map with a gentle, calculating smile as other Peak Princes scramble frantically in the background.",
+          "bubbles": []
+        },
+        {
+          "index": 4,
+          "shot": "街景闹剧",
+          "visual": "Alliance property registry halls erupt into chaotic crowds waving deeds and spirit stones until stern officials slam the heavy doors shut.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "消息走漏，地皮疯涨。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "此战后许青名震八宗联盟一百三十七宗，他却闭门打坐专心融合双命灯。七血瞳新址选定乃机密，许青、队长与三师兄最先知晓。许青信守承诺第一时间告知张三，张三不惜代价多次传送赶来，打个照面便火速抢地布局，三师兄与各峰殿下亦纷纷出手赚钱。消息传开后新址四周地皮疯涨，联盟默许一天后关闭房产交易公证。"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 2,
+      "layout_hint": "2-panel monumental scale layout: massive 65% top aerial panorama of the Eye-Shaped New City and teleportation pillar, 35% bottom dusk sky-guard panel facing the black mountain range",
+      "cast_ids": [
+        "seven_blood_eye_city",
+        "xu_qing",
+        "captain",
+        "third_brother"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "史诗俯瞰大图",
+          "visual": "Monumental aerial view of Seven Blood Eyes' newly constructed mega-city shaped like a giant Eye: eight colossal bridges link one end to the Alliance citadel, a spirit-river cuts cleanly into the dark sea, and at the pupil, a blinding cold gold (#C8A24B) teleportation pillar erupts into the dusk sky as hundreds of thousands of tiny silhouettes materialize.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "巨眼新城成，全宗大传送。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "半空守卫横格",
+          "visual": "Hovering in the dusk wind guarding the outer wasteland flank, Xu Qing and Third Senior Brother gaze warily at the colossal black beast-corpse-like silhouette of Taisi Du'e Mountain Range while Captain munches an apple pointing toward the dark peaks.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "山那边，是三灵镇道山。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "七血瞳展开多波传送，在新址建起从高空看宛如巨眼的宏伟城池：一端以八座巨桥连接联盟，一端临禁海，引蕴仙万古河支流穿城而过，瞳孔处为未来七峰。黄昏时分，大规模平民与弟子传送开启，光芒映照苍穹，大几十万人如蚁群涌现。许青、队长与三师兄升空护法，一侧是巨眼新城，另一侧则是如巨兽尸体般绵延不绝的太司度厄山。队长啃着苹果指道：“山的另一边，就是三灵镇道山。”"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 3,
+      "layout_hint": "3-panel horror escalation layout: top ominous sky-change panel, middle desperate fleeing refugees panel, bottom grotesque crimson cloud-maw devouring panel",
+      "cast_ids": [
+        "blood_refining_elder"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "远景异变",
+          "visual": "Over the jagged black peaks of Taisi Du'e Mountain, sinister flesh-tinted crimson red (#9E1B1B) storm clouds roll forward crackling with harsh dry-brush lightning, while Blood-Refining Elder's giant shadowed face looms grimly in the sky above the new city.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "地面惨景",
+          "visual": "Across the desolate wasteland below, thousands of skeletal, ragged refugees flee in sheer terror over cracked dark earth, looking back in despair.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "惊悚吞噬全景",
+          "visual": "The churning crimson red (#9E1B1B) cloud warps into a colossal, nightmarish devouring maw sweeping over the plain, swallowing all the refugees in an instant as grim crimson blood rain pours down.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "云化巨口，血雨倾盆。"
+            },
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "咔嚓……"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "忽见太司度厄山苍穹色变，诡异如肉糜般的粉色云层翻滚而来，威压惊天、电闪雷鸣，天空浮现血炼子巨脸凝望。许青看去，触目惊心——数千枯瘦如柴的异族难民正绝望奔逃，下一瞬诡云化作遮天大口将他们一口吞尽，咀嚼声回荡，血雨倾盆而下，绝世凶意滔天扩散！"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 1,
+      "layout_hint": "1-panel full-page vertical horror-beauty splash: monumental low-angle reveal of the 1000-zhang Youjing Spirit Venerable admiring herself in a mirror above tiny dark mountain peaks",
+      "cast_ids": [
+        "youjing_spirit_venerable"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)",
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "整页跨格巨物压迫",
+          "visual": "Full-page stark ink monumental splash. Towering 1,000 zhang above the tiny jagged black mountain peaks out of swirling crimson-tinted (#9E1B1B) mist, Youjing Spirit Venerable appears as a terrifyingly gorgeous female giant: sculpted aristocratic face, subtle leopard-spotted skin along her slender waist and neck, dangling jade earrings, draped in a flowing gossamer Immortal Jade-Gauze Pearl Robe studded with shimmering pearls and a radiant cold gold (#C8A24B) divine Phoenix Feather totem embroidered on her chest—casually holding up an ornate mirror to admire her freshly-fed complexion.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "千丈灵尊，对镜赏容。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "血雾翻涌间，一尊足足千丈高的绝美女子身影成型：五官立体完美，皮肤生有豹纹，腰身纤细，耳垂玉饰清脆，身披上万灵珠织就的奢华灵珠玉纱袍，胸口更以一根头发绣出神性无尽的凤羽图腾。此女极其爱美，食毕难民后竟手持铜镜，一边飞近七血瞳新城，一边悠然端详自己的肤色。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical full-page splash illustration.\nPage layout: Single full-bleed monumental vertical 3:4 splash page (1 single uninterrupted composition filling the entire frame — NO internal panel dividers or multi-panel grids), framed only by a clean outer black manga page border.\nStrict selective spot color ONLY (under 10% total page area): faint crimson red (#9E1B1B) mist rim and radiant cold gold (#C8A24B) divine Phoenix Feather totem embroidered on her chest. Everything else must remain stark pure black, crisp white, and minimal dry-brush gray.\n\n[CHARACTER & ENTITY ANCHORS]\n- 幽精灵尊 (youjing_spirit_venerable): colossal 1000-zhang terrifyingly beautiful female giant emerging from sinister crimson-tinted (#9E1B1B) mist, sculpted aristocratic face, subtle leopard-spotted skin, slender waist, jade earrings, draped in an opulent translucent Immortal Jade-Gauze Pearl Robe embroidered on the chest with a radiant cold gold (#C8A24B) divine Phoenix Feather totem, casually admiring herself in a hand mirror.\n\n[FULL-PAGE SPLASH & CHINESE DIALOGUE]\nFull-page stark ink monumental splash [整页跨格巨物压迫]: Towering 1,000 zhang above the tiny jagged black mountain peaks out of swirling crimson-tinted (#9E1B1B) mist, Youjing Spirit Venerable appears as a terrifyingly gorgeous female giant: sculpted aristocratic face, subtle leopard-spotted skin along her slender waist and neck, dangling jade earrings, draped in a flowing gossamer Immortal Jade-Gauze Pearl Robe studded with shimmering pearls and a radiant cold gold (#C8A24B) divine Phoenix Feather totem embroidered on her chest—casually holding up an ornate mirror to admire her freshly-fed complexion.\n  Text/Bubbles: Sharp rectangular black-bordered narration box in a clean corner with crisp bold Simplified Chinese text: \"千丈灵尊，对镜赏容。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nDo NOT split into multiple panels. Render all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable boxes. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "3-panel titan-standoff layout: top booming Blood-Refining Elder sky-face panel, middle contemptuous Youjing close-up, bottom retreating crimson mist panorama",
+      "cast_ids": [
+        "blood_refining_elder",
+        "youjing_spirit_venerable"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)",
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "苍穹巨脸仰视",
+          "visual": "Filling the pitch-black clouds over the Eye-Shaped City, Blood-Refining Elder's colossal grim ink face glares forward, unleashing a thunderous shockwave command.",
+          "bubbles": [
+            {
+              "speaker": "血炼子",
+              "type": "speech",
+              "text": "止步！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景轻蔑",
+          "visual": "Youjing Spirit Venerable pauses midair, glancing sideways at Seven Blood Eyes' city with a chilling, contemptuous smirk, the cold gold (#C8A24B) Phoenix Feather glinting on her chest.",
+          "bubbles": [
+            {
+              "speaker": "幽精灵尊",
+              "type": "speech",
+              "text": "你们那件禁忌，有点意思。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "大远景退去",
+          "visual": "Stretching her slender waist languidly to flaunt her pearl-gauze robe, she dissolves back into swirling crimson red (#9E1B1B) mist retreating into the dark mountains.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "在她逼近七血瞳之际，苍穹上血炼子阴沉喝道：“止步！”声如天雷轰鸣天地。幽精灵尊抬头扫了眼七血瞳新城与血炼子，轻蔑一笑：“七血瞳？你们那件禁忌，有点意思。”随即慵懒伸展纤腰显露奢华宝衣，一晃化作粉雾折返太司度厄山。"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 3,
+      "layout_hint": "3-panel grim reflection layout: top narrow constricted-pupil close-up, middle solemn Third Brother explanation panel, bottom vast oppressive mountain horizon panel",
+      "cast_ids": [
+        "xu_qing",
+        "third_brother",
+        "captain"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "极近瞳孔特写",
+          "visual": "Tight horizontal slit-panel on Xu Qing's constricted, razor-cold dark eyes reflecting the grim mountain horizon in stark pure black-and-white ink.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "侧面中景",
+          "visual": "Third Senior Brother speaks softly beside Xu Qing, his usual playful smile completely gone, face solemn as dusk wind whips their dark robes.",
+          "bubbles": [
+            {
+              "speaker": "三师兄",
+              "type": "speech",
+              "text": "三灵镇道山，归虚幽精灵尊。"
+            },
+            {
+              "speaker": "三师兄",
+              "type": "speech",
+              "text": "圈养百国为血食，下马威罢了。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "背影大远景",
+          "visual": "Wide oppressive back-shot of Xu Qing gazing out over the endless jagged black peaks of Taisi Du'e Mountain, his lone silhouette tiny beneath the stark dark sky.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "此世残酷，从来没有善土。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青瞳孔收缩，深感其凶残与修为恐怖。三师兄轻声道出其来历：此乃迎皇州六大势力之一、三灵镇道山的第三灵“幽精灵尊”，归虚大境，圈养一百三十七个小国为血食，将山那边活活吃成人间地狱，此番是见七血瞳选址于此特来下马威。许青遥望太司度厄山，彻底体会到这个世界并无善土，你不杀别人，别人就要吃了你。"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "2-panel comedic whiplash punchline layout: 40% top deadpan Xu Qing turning toward an odd gulping sound, 60% bottom manic drooling close-up of Captain eyeing the Return-to-Void robe",
+      "cast_ids": [
+        "xu_qing",
+        "captain"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "近景转头",
+          "visual": "Breaking the grim silence, an absurdly loud gulping sound echoes right beside Xu Qing; Xu Qing slowly turns his head with a completely blank, deadpan stare toward Captain.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "咕嘟……"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "喜剧癫狂特写",
+          "visual": "Dramatic 60% bottom close-up of Captain staring straight toward where the Return-to-Void terror vanished, breathing heavily, a tiny bead of drool at the corner of his mouth, eyes blazing with unprecedented unhinged greed in stark high-contrast ink.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "千年灵珠，仙玉之纱，吃了大补！"
+            },
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "好衣服，我的好衣服啊！！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "就在这沉重残酷的气氛中，一声突兀的咽口水声在许青身旁响起。队长双目直勾勾盯着幽精灵尊离去的方向，光芒前所未有，呼吸急促喃喃低语：“每一颗珠子都是灵韵千年珠，仙玉之纱吃了好处无穷，还有那凤羽神性太强了！好衣服，我的好衣服啊！！”"
+    }
+  ],
+  "compiled_at": "2026-12-14T09:34:00.000Z",
+  "model": "manual-compile"
+}

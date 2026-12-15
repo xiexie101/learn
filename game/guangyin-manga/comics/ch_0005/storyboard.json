@@ -1,0 +1,449 @@
+{
+  "chapter_id": "ch_0005",
+  "volume": "第四卷·立夏",
+  "title": "第五章 镇压司马茹！",
+  "summary": "司马茹按捺不住猎异门血脉戾气，顶着天宫与巨型肉球杀至七血瞳驿馆。许青展双华盖与金乌帝袍迎战，凭百一法窍与双命灯超强反震一拳轰退天宫，战力直逼七火。司马茹连遭轰飞后捏碎血晶唤醒天宫枯萎侏儒，许青抬手凝出七把实质紫色天刀斩裂天宫，金乌一瞥震退侏儒，许青探胸夺走右侧“诡幽心”。猎异门宗主阴风救走司马茹并赠宝，暗地里八宗联盟元老院赌局落幕，血炼子大笑着替许青赢下超越道子的全盟资源倾斜。",
+  "glossary_card": [
+    {
+      "term": "猎异门血脉死循环",
+      "brief": "融诡异获强力却遭反噬，需不断突破镇压，终致扭曲。"
+    },
+    {
+      "term": "双命灯反震",
+      "brief": "双灯共鸣令七彩风吟灯反震大增，使许青战力逼近七火。"
+    },
+    {
+      "term": "七把紫色天刀",
+      "brief": "许青引天地韵意所化七道实质紫刀，专斩天宫与强敌。"
+    },
+    {
+      "term": "诡幽心",
+      "brief": "司马茹右侧诡异石心，七爷与司马家暗中交易赠予许青。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "sima_ru_palace_aberrations",
+      "name": "司马茹天宫与诡异",
+      "visual_tags": "colossal shadowy ink-drawn Heavenly Palace looming in dark clouds suppressing a rotting withered dwarf core and wailing spectral aberrations, accompanied by a grotesque floating giant flesh-ball aberration grinning eerily"
+    },
+    {
+      "id": "purple_heavenly_sabers",
+      "name": "七把紫色天刀",
+      "visual_tags": "seven colossal tangible razor-sharp sabers forged of dark ink and glowing ghostly purple (#6A329F) heaven-and-earth aura descending from seven directions like divine judgment"
+    },
+    {
+      "id": "aberrant_nether_heart",
+      "name": "诡幽心",
+      "visual_tags": "pitch-black jagged heart-shaped ancient stone dripping crimson red (#9E1B1B) blood and radiating faint ghostly purple (#6A329F) eerie mist"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "3-panel oppressive arrival layout: wide terrifying sky-arrival panel at top, creepy grotesque flesh-ball mid panel, cold bloodshot-eye close-up of Sima Ru at bottom",
+      "cast_ids": [
+        "sima_ru",
+        "sima_ru_palace_aberrations"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "仰视大远景",
+          "visual": "Above the Seven Blood Eyes guesthouse, dark storm clouds twist into a monstrous skull; Sima Ru floats midair in billowing dark battle robes beneath a colossal shadowy Heavenly Palace suppressing a withered dwarf and wailing phantoms, rimmed with faint crimson red (#9E1B1B) aberrant mist.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "天宫镇诡，司马茹杀至。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "惊悚特写",
+          "visual": "Hovering behind Sima Ru, a grotesque giant ink-drawn flesh-ball aberration with a wide stitched grin hurtles downward toward the guesthouse roof.",
+          "bubbles": [
+            {
+              "speaker": "肉球",
+              "type": "speech",
+              "text": "先敲手，再掏心，真可爱……"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "面部特写",
+          "visual": "Sima Ru looks down with a pale corpse-like refined smile, thin crimson red (#9E1B1B) blood veins spiderwebbing across her cold murderous eyes.",
+          "bubbles": [
+            {
+              "speaker": "司马茹",
+              "type": "speech",
+              "text": "许青，我来了。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "猎异门弟子融入诡异血脉后终日承受反噬，性格扭曲戾气极重。收到许青回复的瞬间，司马茹不顾宗主劝说冲出山门，化长虹直抵七血瞳驿馆上空。她头顶浩瀚天宫镇压着腐烂枯萎侏儒与无数哀嚎诡异，身后浮现一只口唱诡异童谣的巨型肉球。面色苍白的司马茹目现血丝，引动狰狞头颅云层，轻声开口“许青，我来了”，身后肉球骤然向驿馆狠狠砸下！"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 3,
+      "layout_hint": "3-panel explosive opening-clash layout: top sudden-counter panel, middle heroic ascent panel, massive 50% bottom punch-vs-palace collision panel",
+      "cast_ids": [
+        "xu_qing",
+        "xu_qing_imperial_regalia",
+        "sima_ru",
+        "sima_ru_palace_aberrations"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)",
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "动态横格",
+          "visual": "An unseen explosive force slams into the diving flesh-ball aberration, tearing a ragged chunk out of its body and hurling it shrieking backward in stark dry-brush ink.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "砰！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "仰视中景",
+          "visual": "Xu Qing steps effortlessly into the sky—twin imperial canopies erupt above him as the colossal Golden Crow screeches, shedding glowing cold gold (#C8A24B) flame feathers that weave across his dark imperial robe.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "百一法窍，六火巅峰。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "大广角对轰",
+          "visual": "Without a word, Xu Qing drives a devastating full-power punch straight into Sima Ru's descending colossal Heavenly Palace; the sky caves inward as stark black shockwaves and sharp cold gold (#C8A24B) and crimson (#9E1B1B) cracks tear through the clouds.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "轰——"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "肉球瞬间遭大力轰击缺了一块、惨叫倒卷。许青一步踏空走出，头顶七彩与黑伞两顶华盖齐现，金乌嘶鸣尾焰化作帝袍。遵七爷之命打出威风，许青一言不发，汇聚一百零一法窍、金乌之法、三火与双命灯之威，达至六火巅峰，直轰司马茹镇压而下的天宫！苍穹凹陷，轰鸣震天！",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 10% total area).\nPage layout: Vertical 3:4 B5 manga page with 3 cleanly separated panels, read right-to-left or top-to-bottom naturally. Layout structure: 3-panel explosive opening-clash layout: top sudden-counter panel, middle heroic ascent panel, massive 50% bottom punch-vs-palace collision panel.\nStrict selective spot color ONLY (under 10% total page area): cold gold (#C8A24B) flame feathers, second canopy glow, and impact sparks plus thin crimson red (#9E1B1B) cracks on the Heavenly Palace. Everything else must remain stark pure black, crisp white, and minimal dry-brush gray.\n\n[CHARACTER & ENTITY ANCHORS]\n- 许青面部与神态 (xu_qing) [Use Reference Image #1 ONLY for Xu Qing's face, sharp cold dark eyes, and stoic emotionless expression — replace his plain combat robe with Reference Image #2's imperial attire]\n- 许青紫蕴金纹袍与双华盖 (xu_qing_imperial_regalia) [Match attached Reference Image #2 for imperial robe, crown, twin hovering canopies, and Golden Crow]: regal dark imperial robe woven with Golden Crow flame feathers, ornate dark crown, twin hovering imperial canopies, and fierce ink-and-gold Golden Crow phantom.\n- 司马茹 (sima_ru) [Match attached Reference Image #3]: fierce female Core Formation cultivator unleashing her colossal shadowy Heavenly Palace.\n- 司马茹天宫与诡异 (sima_ru_palace_aberrations): colossal shadowy ink-drawn Heavenly Palace and grotesque giant flesh-ball aberration.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\nPanel 1 [动态横格]: An unseen explosive force slams into the diving flesh-ball aberration, tearing a ragged chunk out of its body and hurling it shrieking backward in stark dry-brush ink.\n  Text/Bubbles: Bold ink-brush Chinese sound effect lettering: \"砰！\"\n\nPanel 2 [仰视中景]: Xu Qing (face from Reference #1, wearing imperial robe and crown from Reference #2) steps effortlessly into the sky—twin imperial canopies erupt above him as the colossal Golden Crow screeches, shedding glowing cold gold (#C8A24B) flame feathers that weave across his dark imperial robe.\n  Text/Bubbles: Sharp rectangular black-bordered narration box with crisp bold Simplified Chinese text: \"百一法窍，六火巅峰。\"\n\nPanel 3 [大广角对轰]: Without a word, Xu Qing (wearing imperial regalia from Reference #2) drives a devastating full-power punch straight into Sima Ru's [Reference #3] descending colossal Heavenly Palace; the sky caves inward as stark black shockwaves and sharp cold gold (#C8A24B) and crimson (#9E1B1B) cracks tear through the clouds.\n  Text/Bubbles: Massive sweeping ink-brush Chinese sound effect lettering: \"轰——\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 3,
+      "panel_count": 4,
+      "layout_hint": "4-panel shockwave-and-reaction grid: top wide knockback panel, middle-left stunned Alliance crowd, middle-right Captain munching apple, bottom close-up of Captain's knowing grin",
+      "cast_ids": [
+        "sima_ru",
+        "xu_qing",
+        "xu_qing_imperial_regalia",
+        "captain",
+        "seven_sects_disciples"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)",
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "斜角动感全景",
+          "visual": "Sima Ru's towering Heavenly Palace tilts violently backward; she coughs a spray of crimson red (#9E1B1B) blood, blasted a hundred zhang across the sky with wide eyes of utter disbelief, while Xu Qing hovers unscathed behind a faint cold gold (#C8A24B) reflective barrier.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "群像惊骇",
+          "visual": "On distant rooftops and streets of the Alliance citadel, hundreds of watching cultivators stare upward in pure shock.",
+          "bubbles": [
+            {
+              "speaker": "观战修士",
+              "type": "speech",
+              "text": "这是七火战力！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "中景旁观",
+          "visual": "In the guesthouse courtyard below, Captain leans casually against a dark pillar munching an apple while watching the sky battle.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "还好我吞了半个鼻子……"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "特写眯眼",
+          "visual": "Captain's eyes narrow slyly with a knowing crooked grin over his half-eaten apple.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "小阿青还在藏呢。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "司马茹天宫在许青一拳下竟直接倾斜倒卷，本人鲜血狂喷被轰退百丈，满目难以置信！许青半空毫发无损，双命灯相互加持令七彩风吟灯反震之力大增，六火加反震已不弱于七火。八宗联盟观战众人无不骇然惊呼“七火战力”，驿馆内啃着苹果的队长亦感慨还好自己吞了半个鼻子，暗道小阿青底牌太多还在藏拙。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 10% total area).\nPage layout: Vertical 3:4 B5 manga page with 4 cleanly separated panels, read right-to-left or top-to-bottom naturally. Layout structure: 4-panel shockwave-and-reaction grid: top wide knockback panel, middle-left stunned Alliance crowd, middle-right Captain munching apple, bottom close-up of Captain's knowing grin.\nStrict selective spot color ONLY (under 10% total page area): crimson red (#9E1B1B) blood spray from Sima Ru and faint cold gold (#C8A24B) reflective barrier ripple in Panel 1 ONLY. Everything else must remain stark pure black, crisp white, and minimal dry-brush gray.\n\n[CHARACTER & ENTITY ANCHORS]\n- 司马茹 (sima_ru) [Match attached Reference Image #1]: tall fierce female cultivator in dark Lieyi Sect battle robes, shocked eyes, coughing blood.\n- 许青面部与神态 (xu_qing) [Use Reference Image #2 ONLY for Xu Qing's face and calm stoic expression — he wears the imperial regalia from Reference Image #3]\n- 许青紫蕴金纹袍与双华盖 (xu_qing_imperial_regalia) [Match attached Reference Image #3 for imperial robe, crown, and twin hovering canopies]\n- 队长 (captain) [Match attached Reference Image #4]: wiry sly young man in tattered loose robe, unkempt hair, munching an apple with a knowing crooked grin.\n- 七宗联盟观战修士 (seven_sects_disciples): watching cultivators staring skyward in shock.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\nPanel 1 [斜角动感全景]: Sima Ru's [Reference #1] towering Heavenly Palace tilts violently backward; she coughs a spray of crimson red (#9E1B1B) blood, blasted a hundred zhang across the sky with wide eyes of utter disbelief, while Xu Qing (face from Reference #2, imperial regalia and twin canopies from Reference #3) hovers unscathed behind a faint cold gold (#C8A24B) reflective barrier.\n  Text/Bubbles: No speech bubbles or text in this panel (silent visual storytelling).\n\nPanel 2 [群像惊骇]: On distant rooftops and streets of the Alliance citadel, hundreds of watching cultivators stare upward in pure shock.\n  Text/Bubbles: Clean white speech bubble pointing to 观战修士 with crisp bold Simplified Chinese text: \"这是七火战力！\"\n\nPanel 3 [中景旁观]: In the guesthouse courtyard below, Captain [Reference #4] leans casually against a dark pillar munching an apple while watching the sky battle.\n  Text/Bubbles: Clean white speech bubble pointing to 队长 with crisp bold Simplified Chinese text: \"还好我吞了半个鼻子……\"\n\nPanel 4 [特写眯眼]: Captain's [Reference #4] eyes narrow slyly with a knowing crooked grin over his half-eaten apple.\n  Text/Bubbles: Clean white speech bubble pointing to 队长 with crisp bold Simplified Chinese text: \"小阿青还在藏呢。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "3-panel relentless-pressure layout: top rapid upward-combo panel, middle mad crystal-crushing close-up, bottom ominous awakening panel inside the Heavenly Palace",
+      "cast_ids": [
+        "xu_qing",
+        "xu_qing_imperial_regalia",
+        "sima_ru",
+        "sima_ru_palace_aberrations"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "高速连击全景",
+          "visual": "Xu Qing blurs upward like a relentless dark bolt, driving brutal punch after punch into Sima Ru as howling aberrant shadows shatter uselessly against his body and soul defense, blasting her higher and higher into the storm clouds.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "轰！轰！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "特写疯狂",
+          "visual": "Driven to desperation high in the clouds, Sima Ru's eyes flare with madness as her pale fingers crush a glowing crimson red (#9E1B1B) sealing crystal.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "咔嚓！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "惊悚中景",
+          "visual": "Inside Sima Ru's trembling Heavenly Palace, the rotting withered dwarf snaps its bloodthirsty crimson red (#9E1B1B) eyes wide open, surging upward with terrifying dark aura as it prepares to step out.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "血晶碎，天宫诡异苏醒。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青身形一晃再度逼近，连连轰拳，司马茹祭出无数法器与诡异撕咬皆破不开双命灯护身护魂，被一拳接一拳轰向高空无法落下。绝境之下，司马茹目露疯狂，蓦然捏碎一枚非凡血色封印水晶，天宫内枯萎侏儒猛地睁开嗜血双眼，气势爆发便要走出！",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 10% total area).\nPage layout: Vertical 3:4 B5 manga page with 3 cleanly separated panels, read right-to-left or top-to-bottom naturally. Layout structure: 3-panel relentless-pressure layout: top rapid upward-combo panel, middle mad crystal-crushing close-up, bottom ominous awakening panel inside the Heavenly Palace.\nStrict selective spot color ONLY (under 10% total page area): crimson red (#9E1B1B) ONLY for the glowing sealing crystal in Panel 2 and bloodthirsty eyes of the withered dwarf in Panel 3. Everything else must remain stark pure black, crisp white, and minimal dry-brush gray.\n\n[CHARACTER & ENTITY ANCHORS]\n- 许青面部与神态 (xu_qing) [Use Reference Image #1 ONLY for Xu Qing's face and cold eyes — he wears the dark imperial attire from Reference Image #2]\n- 许青紫蕴金纹袍与双华盖 (xu_qing_imperial_regalia) [Match attached Reference Image #2 for dark imperial robe, crown, and twin hovering canopies (keep monochrome ink on this page)]\n- 司马茹 (sima_ru) [Match attached Reference Image #3]: fierce female cultivator driven to desperation, crushing a blood-red sealing crystal.\n- 司马茹天宫与诡异 (sima_ru_palace_aberrations): rotting withered dwarf snapping its bloodthirsty eyes open inside the trembling dark Heavenly Palace.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\nPanel 1 [高速连击全景]: Xu Qing (face from Reference #1, imperial regalia from Reference #2) blurs upward like a relentless dark bolt, driving brutal punch after punch into Sima Ru [Reference #3] as howling aberrant shadows shatter uselessly against his body and soul defense, blasting her higher and higher into the storm clouds.\n  Text/Bubbles: Bold ink-brush Chinese sound effect lettering: \"轰！轰！\"\n\nPanel 2 [特写疯狂]: Driven to desperation high in the clouds, Sima Ru's [Reference #3] eyes flare with madness as her pale fingers crush a glowing crimson red (#9E1B1B) sealing crystal.\n  Text/Bubbles: Bold ink-brush Chinese sound effect lettering: \"咔嚓！\"\n\nPanel 3 [惊悚中景]: Inside Sima Ru's trembling Heavenly Palace, the rotting withered dwarf snaps its bloodthirsty crimson red (#9E1B1B) eyes wide open, surging upward with terrifying dark aura as it prepares to step out.\n  Text/Bubbles: Sharp rectangular black-bordered narration box with crisp bold Simplified Chinese text: \"血晶碎，天宫诡异苏醒。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 5,
+      "panel_count": 1,
+      "layout_hint": "1-panel full-page vertical climax splash: monumental dramatic ink composition of Xu Qing summoning seven colossal ghostly purple Heavenly Sabers slashing down from seven directions",
+      "cast_ids": [
+        "xu_qing",
+        "xu_qing_imperial_regalia",
+        "sima_ru",
+        "sima_ru_palace_aberrations",
+        "purple_heavenly_sabers"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "整页跨格绝杀大图",
+          "visual": "Full-page stark ink climax splash. Hovering calmly in the lower-left foreground with twin canopies above his head, Xu Qing sweeps his right hand downward. Across the torn pitch-black storm sky, SEVEN colossal tangible razor-sharp Heavenly Sabers forged of dark ink and glowing ghostly purple (#6A329F) heaven-and-earth aura converge from seven directions like divine judgment, slashing directly down upon the terrified Sima Ru and her towering Heavenly Palace.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "七把天刀，如临天罚。"
+            },
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "斩！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青身形一顿不再轰拳，神色平静抬手一落。风起云涌间，天地韵意从八方汇聚，化作七把实质的紫色天刀！七把天刀如临天罚，从七个方向带着无法闪躲、无法抵抗的恐怖之威，向着半空惊恐失色的司马茹及其天宫狠狠斩下！",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical full-page splash illustration.\nPage layout: Single full-bleed monumental vertical 3:4 splash page (1 single uninterrupted composition filling the entire frame — NO internal panel dividers or multi-panel grids), framed only by a clean outer black manga page border.\nStrict selective spot color ONLY (under 10% total page area): sharp glowing ghostly purple (#6A329F) blade edges and aura on the seven colossal Heavenly Sabers ONLY. Everything else must remain stark pure black, crisp white, and minimal dry-brush gray.\n\n[CHARACTER & ENTITY ANCHORS]\n- 许青面部与神态 (xu_qing) [Use Reference Image #1 ONLY for Xu Qing's face, sharp cold dark eyes, and stoic calm expression — replace his plain combat robe with Reference Image #2's imperial attire]\n- 许青紫蕴金纹袍与双华盖 (xu_qing_imperial_regalia) [Match attached Reference Image #2 for dark imperial robe, ornate crown, and twin hovering canopies]\n- 司马茹 (sima_ru) [Match attached Reference Image #3]: horrified female cultivator beneath her towering Heavenly Palace.\n- 司马茹天宫与诡异 (sima_ru_palace_aberrations): colossal shadowy Heavenly Palace looming behind Sima Ru.\n- 七把紫色天刀 (purple_heavenly_sabers): seven colossal tangible razor-sharp sabers forged of dark ink and glowing ghostly purple (#6A329F) aura converging from seven directions like divine judgment.\n\n[FULL-PAGE SPLASH & CHINESE DIALOGUE]\nFull-page stark ink climax splash [整页跨格绝杀大图]: Hovering calmly in the lower-left foreground (face from Reference #1, dark imperial robe, crown, and twin canopies from Reference #2), Xu Qing sweeps his right hand downward. Across the torn pitch-black storm sky, SEVEN colossal tangible razor-sharp Heavenly Sabers forged of dark ink and glowing ghostly purple (#6A329F) heaven-and-earth aura converge from seven directions like divine judgment, slashing directly down upon the terrified Sima Ru [Reference #3] and her towering Heavenly Palace.\n  Text/Bubbles: Clean rectangular black-bordered narration box in top corner with crisp bold Simplified Chinese text: \"七把天刀，如临天罚。\"; Massive violent brush-ink Chinese sound effect lettering: \"斩！\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nDo NOT split into multiple panels. Render all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable boxes. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 6,
+      "panel_count": 3,
+      "layout_hint": "3-panel collapse-and-intimidation layout: top palace-shattering impact panel, middle dark-humor Golden Crow vs dwarf standoff panel, bottom plummeting Sima Ru panel",
+      "cast_ids": [
+        "sima_ru",
+        "sima_ru_palace_aberrations",
+        "xu_qing_imperial_regalia"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)",
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "爆炸全景",
+          "visual": "All seven Heavenly Sabers cleave into Sima Ru's Heavenly Palace simultaneously, ripping seven massive jagged cracks across its towering dark facade.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "咔嚓——"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "双物对视中景",
+          "visual": "As the withered dwarf inside the cracked palace braces to strike, Xu Qing's colossal ink-and-gold (#C8A24B) Golden Crow leans down from above with blazing hungry predator eyes locking dead onto it—the withered dwarf freezes in silent dread and immediately sits back down.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "俯视坠落",
+          "visual": "Suffering massive backlash, Sima Ru sprays crimson red (#9E1B1B) blood across the white negative space as her aura shatters and she plummets helplessly from the sky.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "七把天刀齐落，司马茹天宫传出咔嚓巨响，赫然被砍出七道巨大裂缝！天宫内侏儒刚要反击，许青身后金乌幻化，带着贪吃之意死死锁定，侏儒沉默片刻竟重新坐下。司马茹承受巨大反噬，鲜血狂喷，气息不稳自高空坠落。"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 3,
+      "layout_hint": "3-panel ruthless-finish layout: top lethal chest-pierce action panel, middle eerie close-up of the pitch-black stone heart, bottom ominous dark-wind extraction panel",
+      "cast_ids": [
+        "xu_qing",
+        "sima_ru",
+        "aberrant_nether_heart"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)",
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "极速特写",
+          "visual": "Xu Qing flashes directly in front of the falling Sima Ru in stark black-and-white ink, his cold right hand plunging straight into the right side of her chest with a sharp splash of crimson red (#9E1B1B) blood.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "噗嗤！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "物品特写",
+          "visual": "Xu Qing yanks his hand back holding a jagged, pitch-black heart-shaped ancient stone dripping crimson red (#9E1B1B) blood and steaming with faint ghostly purple (#6A329F) aberrant mist.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "探胸夺心，诡幽石现。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "广角暗风",
+          "visual": "As Sima Ru's aura collapses completely, a colossal torrent of pitch-black ominous wind sweeps down from the clouds, wrapping around her and vanishing into thin air.",
+          "bubbles": [
+            {
+              "speaker": "猎异宗主",
+              "type": "speech",
+              "text": "老夫破约，诡幽心送你了。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "下一瞬，许青蓄势冲出至司马茹面前，右手穿透探入其胸口，一把拽出右侧心脏——竟是一颗心形黑色石块！司马茹气息坍塌之际，一股无上阴风卷走其身消失无影，唯有猎异门宗主阴冷之声回荡：“老夫打破了你二人生死战的约定，既如此，那颗诡幽心，送你了。”"
+    },
+    {
+      "page_no": 8,
+      "panel_count": 3,
+      "layout_hint": "3-panel aftermath-and-reveal layout: top puzzled Xu Qing with Seventh Master panel, middle respectful bow panel, bottom shadowy Eight Sects Senate Hall wager panel",
+      "cast_ids": [
+        "xu_qing",
+        "seventh_master",
+        "blood_refining_elder"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "双人中景",
+          "visual": "Xu Qing glides back a hundred zhang frowning slightly as Seventh Master materializes calmly beside him in billowing dark ink robes.",
+          "bubbles": [
+            {
+              "speaker": "七爷",
+              "type": "speech",
+              "text": "恩怨已清，谢宗主赠宝。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "侧面礼敬",
+          "visual": "Xu Qing clasps his fists solemnly and bows toward the distant peak of Lieyi Sect against a stark white sky.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "多谢猎异宗主！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "宏大暗影全景",
+          "visual": "Inside the colossal pitch-black Eight Sects Alliance Senate Hall, eight towering shadowy elder silhouettes sit in a circle; Blood-Refining Elder grins wildly as seven streaks of radiant cold gold (#C8A24B) treasure light fly toward him from the other silent elders while one figure snorts and vanishes.",
+          "bubbles": [
+            {
+              "speaker": "血炼子",
+              "type": "speech",
+              "text": "我赢了，超越道子的待遇！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青退后百丈皱眉觉察此战太过顺利，七爷现身安抚称恩怨已清，日后司马茹甚至会感恩于他，嘱其拜谢猎异宗主赠宝。许青抱拳一拜。与此同时，八宗联盟元老院内八道巨大身影收回神念，血炼子咧嘴大笑称自己赢了赌局，要求给予许青超越道子的全联盟资源倾斜，其余七位老祖默默扔出华光，凌云老祖冷哼一声拂袖而去。"
+    }
+  ],
+  "compiled_at": "2026-12-14T09:19:00.000Z",
+  "model": "manual-compile"
+}

@@ -1,0 +1,395 @@
+{
+  "chapter_id": "ch_0014",
+  "volume": "第四卷·立夏",
+  "title": "第十四章 事出反常必有妖",
+  "summary": "许青察觉影子对数万缺左耳影流露出“同类、吞”的悸动，判断掘河引流实为求救。迟若国主被带上大船哭诉三名自称“小三灵”的异族每日食千人逼索河水，许青却瞥见国主自己的影子同样缺失左耳。确认无金丹埋伏后，许青坦然告知队长“不太方便”，率百余安防特司弟子与小哑巴杀入太司度厄山巢穴。洞天深处，许青挥手震爆头目头颅、冷眼扫过众人影子锁定长翅老二，却见老二满脸骇然失控冲向洞顶——操纵他肉身强行逃遁的，竟是他自己的影子！",
+  "glossary_card": [
+    {
+      "term": "迟若国",
+      "brief": "万古河畔凡俗小国，祖上为筑基散修，靠供奉小宗苟存。"
+    },
+    {
+      "term": "小三灵",
+      "brief": "三名外来二火筑基异族，模仿三灵镇道山，索水食人。"
+    },
+    {
+      "term": "联盟探查阵法",
+      "brief": "八宗巡河大船内置法阵，可扫荡指定区域排查金丹强敌。"
+    },
+    {
+      "term": "异影夺躯",
+      "brief": "老二自身影子竟脱离掌控、反客为主操纵宿主强行逃遁。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "chiruo_king",
+      "name": "迟若国主",
+      "visual_tags": "plump trembling elderly Qi Condensation ruler in rumpled faded imperial-cut robes, sweating and kowtowing desperately while subtly keeping his head angled sideways to hide the missing left ear of his deck shadow"
+    },
+    {
+      "id": "little_mute",
+      "name": "小哑巴",
+      "visual_tags": "lean feral young Special Security disciple in dark combat robes, hunched predatory posture, intense reckless killer eyes, gripping a blood-streaked dark iron dagger"
+    },
+    {
+      "id": "little_three_spirits",
+      "name": "小三灵异族",
+      "visual_tags": "grotesque foreign Foundation Establishment cultivators imitating Three Spirits Mountain—including a flame-haired scaled leader and a trembling winged second-in-command kneeling bloodied inside a bone-strewn cavern"
+    },
+    {
+      "id": "rogue_winged_shadow",
+      "name": "老二与反噬诡影",
+      "visual_tags": "terrified winged foreign cultivator rocketing uncontrollably upward toward a cavern skylight, his own detached pitch-black shadow—rimmed in eerie ghostly purple (#6A329F) and missing its left ear—coiling around his limbs like sinister puppet strings against his will"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "紧接上章节奏：上格影子躁动发出“同类、吞”幽紫悸动 -> 中格许青与队长对视识破“引流求救” -> 底格迟若国主被带上甲板噗通跪哭",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "shadow",
+        "chiruo_king"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "俯拍近景",
+          "visual": "On the wooden prow deck beneath Xu Qing's boots, his pitch-black Shadow ripples violently with greedy excitement, flaring with a sharp eerie ghostly purple (#6A329F) rim glow as jagged whisper-like vibrations radiate off its dark surface.",
+          "bubbles": [
+            {
+              "speaker": "影子",
+              "type": "speech",
+              "text": "同……类……吞……"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "双人中近景",
+          "visual": "Xu Qing narrows his cold dark eyes while speaking quietly; beside him, Captain breaks into a knowing sly smirk and gestures back to the Special Security guards.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "事出反常必有妖，引流是在求救。"
+            },
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "把这小国国主带来问话。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "中全景平拍",
+          "visual": "Escorted onto the flagship deck by dark-robed disciples, the plump elderly King of Chiruo trembles violently and collapses straight onto his knees in a desperate kowtow before Xu Qing and Captain in stark monochrome ink.",
+          "bubbles": [
+            {
+              "speaker": "迟若国主",
+              "type": "speech",
+              "text": "求上仙，救我小国！！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "在许青看去的一瞬，他的影子立刻散出激动情绪：“同……类……吞……”许青眼睛微微收缩，缓缓开口：“事出反常必有妖，引流之事不像是真要截取，更像是在吸引我们的注意。”队长笑了笑吩咐弟子将小国国主带来问话。不多时，一名身着黄袍的肥胖老者被带上大船，身体一颤噗通跪倒，颤声哭求：“求上仙，救我小国！！”",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 5% total area: eerie ghostly purple #6A329F rim glow on Shadow surging with excitement in Panel 1).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, tight-lipped emotionless face, dark ink combat robe.\n- Captain (队长) [Match attached Reference Image #2]: wiry sly young man, mischievous narrowed eyes with knowing crooked smirk, unkempt hair, tattered loose robe.\n- Shadow (影子) [Match attached Reference Image #3]: pitch-black ink-like undulating silhouette detached on the wooden ship deck, flaring with eerie ghostly purple (#6A329F) rim glow in greedy excitement.\n- King of Chiruo (迟若国主): plump trembling elderly ruler in rumpled faded royal robes, sweating and collapsing onto his knees in a desperate kowtow.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical manga layout:\n- Panel 1 (Top high-angle close-up): On the wooden prow deck beneath Xu Qing's boots, his detached pitch-black Shadow [Match attached Reference Image #3] ripples violently with greedy excitement, flaring with a sharp eerie ghostly purple (#6A329F) rim glow. Jagged eerie speech bubble from Shadow: \"同……类……吞……\"\n- Panel 2 (Middle medium two-shot): Xu Qing [Match attached Reference Image #1] narrows his cold dark eyes while speaking quietly; beside him, Captain [Match attached Reference Image #2] breaks into a knowing sly smirk and gestures back to the Special Security guards. Speech bubble from Xu Qing: \"事出反常必有妖，引流是在求救。\" Speech bubble from Captain: \"把这小国国主带来问话。\"\n- Panel 3 (Bottom eye-level medium wide shot): Escorted onto the flagship deck by dark-robed disciples, the plump elderly King of Chiruo trembles violently and collapses straight onto his knees in a desperate kowtow before Xu Qing [Match attached Reference Image #1] and Captain [Match attached Reference Image #2]. Trembling speech bubble from the King: \"求上仙，救我小国！！\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 2,
+      "panel_count": 3,
+      "layout_hint": "三格揭露与伏笔交织：上两格国主哭诉小三灵灭宗食人惨状 -> 底格无字极近景俯拍甲板，捕捉国主磕头瞬间同样缺左耳的诡异长影",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "chiruo_king"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景穿插闪回暗影",
+          "visual": "Weeping on his knees, the King of Chiruo describes how three monstrous foreign cultivators wiped out their patron sect in Taisi Du'e Mountain—stark pitch-black silhouettes of three grotesque figures looming behind him in raw dry-brush ink.",
+          "bubbles": [
+            {
+              "speaker": "迟若国主",
+              "type": "speech",
+              "text": "三异族自称小三灵，灭我庇护宗门。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景特写",
+          "visual": "Sweat and tears streaming down his plump weathered face, the King bows his head strangely tilted at a slight angle as he pleads desperately.",
+          "bubbles": [
+            {
+              "speaker": "迟若国主",
+              "type": "speech",
+              "text": "河水不够，每日便吃我一千人！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "俯拍极近景特写",
+          "visual": "Silent panel. From Xu Qing's razor-sharp vantage point looking straight down at the wooden deck in slanting dusk light: at the exact instant the King bows low, his pitch-black shadow silhouette cleanly reveals its own missing left ear, highlighted by a hair-thin ghostly purple (#6A329F) aberrant rim.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "迟若国主哭诉缘由：一个月前，庇护小宗被三个外来异族散修灭门吞食，三人自称“小三灵”，逼迫附近小国限时送上大量河水，若不够数便每日吃掉一千人。国主无奈之下，才敢掘河引流以吸引联盟上仙注意。许青目光深邃，扫向夕阳下国主映在甲板上的影子——对方始终微微侧头似在遮掩，但在磕头的一瞬，许青清晰看见国主影子的左耳同样没了。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 4% total area: hair-thin ghostly purple #6A329F aberrant rim outlining ONLY the missing left ear of the King's deck shadow in Panel 3).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes looking down piercingly at the deck.\n- Captain (队长) [Match attached Reference Image #2]: wiry sly young man listening with narrowed calculating eyes.\n- King of Chiruo (迟若国主): plump trembling elderly ruler in rumpled royal robes, weeping on his knees while subtly keeping his head angled sideways to conceal his shadow's missing left ear.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical suspense manga layout:\n- Panel 1 (Top medium shot with dark ink flashback backdrop): Weeping on his knees on the ship deck, the King of Chiruo pleads while three looming pitch-black monstrous silhouettes of the \"Little Three Spirits\" rise behind him in stark dry-brush ink shadows. Speech bubble from the King: \"三异族自称小三灵，灭我庇护宗门。\"\n- Panel 2 (Middle close-up): Sweat and tears streaming down his plump weathered face, the King bows his head strangely tilted at a slight angle as he cries out in terror. Speech bubble from the King: \"河水不够，每日便吃我一千人！\"\n- Panel 3 (Bottom extreme overhead close-up): Silent panel (no text, no bubbles). Looking straight down at the sunlit wooden deck planks as the King kowtows low—his stark pitch-black shadow silhouette cleanly exposes that its left ear is ALSO missing, outlined along the flat earless notch by a hair-thin eerie ghostly purple (#6A329F) rim, with Xu Qing's [Match attached Reference Image #1] dark boots standing calmly at the edge of the frame.\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 3,
+      "panel_count": 3,
+      "layout_hint": "默契十足的三格：队长按船激活冷金联盟探查大阵 -> 师兄弟干脆坦诚“不太方便” -> 无字远景许青率百余特司弟子破空疾驰、队长啃苹果留守心照不宣",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "chiruo_king"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "俯拍中全景",
+          "visual": "Captain presses his right palm onto the flagship railing, activating the Alliance Detection Array—a clean concentric wave of cold gold (#C8A24B) geometric runes ripples outward across the ship and distant mountains, confirming the scouts' report.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "最强三个二火筑基，无金丹。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "双人近景对视",
+          "visual": "Xu Qing steps forward calmly; Captain looks back at him with a knowing, amused half-smile, neither prying nor hiding anything between them.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "大师兄，我随着去一趟。"
+            },
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "要我同去？"
+            },
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "不太方便。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "远景动态构图",
+          "visual": "Silent panel. Across the evening sky, Xu Qing streaks toward the dark jagged peaks of Taisi Du'e Mountain leading over a hundred Special Security disciples in sharp ink flight trails; in the foreground deck, Captain crunches an apple with a satisfied smirk, glancing knowingly down at the trembling King's earless shadow.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "弟子探查归来后，队长按在大船上开启联盟探查阵法，无形波纹横扫指定区域，确定并无金丹修士、最强仅三个二火筑基。队长正要派人清剿，许青忽然开口：“大师兄，我随着去一趟。”队长似笑非笑问需不需要同去，许青坦然摇头：“不太方便。”队长会心一笑不再多问，拿出苹果咬了一口，扫了眼瑟瑟发抖国主脚下缺左耳的影子，静候许青率百余安防特司弟子直奔太司度厄山。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 6% total area: crisp concentric cold gold #C8A24B geometric array scan rings in Panel 1).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, dark ink combat robe, calm direct honesty.\n- Captain (队长) [Match attached Reference Image #2]: wiry sly young man, unkempt hair, tattered loose robe, knowing amused smirk, biting an apple while glancing at the King's earless shadow.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical manga layout:\n- Panel 1 (Top high-angle medium wide shot): Captain [Match attached Reference Image #2] presses his right palm onto the flagship deck rail, activating the Alliance Detection Array—a clean concentric wave of cold gold (#C8A24B) geometric runes ripples outward across the ship toward the distant dark mountains. Speech bubble from Captain: \"最强三个二火筑基，无金丹。\"\n- Panel 2 (Middle close-up two-shot): Xu Qing [Match attached Reference Image #1] steps forward calmly; Captain [Match attached Reference Image #2] looks back with a knowing amused half-smile, mutual trust clear between them. Speech bubble from Xu Qing: \"大师兄，我随着去一趟。\" Speech bubble from Captain: \"要我同去？\" Calm speech bubble from Xu Qing: \"不太方便。\"\n- Panel 3 (Bottom wide dynamic shot): Silent panel (no text, no bubbles). Across the evening sky, Xu Qing [Match attached Reference Image #1] streaks toward the dark jagged peaks of Taisi Du'e Mountain leading over a hundred Special Security disciples in sharp ink flight trails; in the foreground deck, Captain [Match attached Reference Image #2] crunches an apple with a satisfied smirk, glancing knowingly down at the trembling King's earless shadow.\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "暗黑氛围拉满的三格：无字格影子裂开幽紫大嘴吓退深林诡异 -> 无字格尸骨悬头血巢全景（猩红点彩）-> 许青冰冷下达屠杀令",
+      "cast_ids": [
+        "xu_qing",
+        "shadow",
+        "little_three_spirits"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)",
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景俯拍",
+          "visual": "Silent panel. Sweeping over the pitch-black canopy of Taisi Du'e Mountain at dusk, a swirling unseen malice rises from the dark trees below—Xu Qing stays completely impassive as his detached Shadow splits open a wide, jagged, terrifying grin rimmed in ghostly purple (#6A329F), instantly scaring the forest malice into vanishing.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "宽幅阴森全景",
+          "visual": "Silent panel. Outside a gaping black mountain cavern mimicking Three Spirits Mountain: severed heads hang from twisted dead trees dripping crimson red (#9E1B1B) blood onto piles of rotting bones below, while grotesque foreign cultivators haul charred carcasses toward the noisy cave mouth.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "近景冰冷特写",
+          "visual": "Hovering above the dark canopy with icy disdain in his narrowed dark eyes, Xu Qing gives a terse, merciless execution order as over a hundred black-robed disciples poise behind him.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "杀进去，除主犯，一个不留！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青率一百多安防特司精锐疾驰入太司度厄山。刚一靠近，远方密林便升起一股诡异恶意，许青神色如常，脚下影子骤然咧开大嘴，那恶意瞬间惊散无影。不多时腥臭扑鼻，黑色密林中树梢挂满头颅、鲜血滴落骸骨，几名狰狞异族正抬着烤焦尸身走向山腹大洞。许青目中越发冰冷，淡淡下令：“杀进去，除了主犯，一个不留！”",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 7% total area: ghostly purple #6A329F rim on Shadow's jagged grin in Panel 1, crimson red #9E1B1B dripping blood in Panel 2).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes gleaming with glacial lethality, worn dark ink-black Daoist combat robe.\n- Shadow (影子) [Match attached Reference Image #2]: pitch-black ink-like silhouette splitting open a terrifying jagged grin rimmed in ghostly purple (#6A329F).\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical dark-atmosphere manga layout:\n- Panel 1 (Top high-angle medium shot): Silent panel (no text, no bubbles). Gliding over the pitch-black canopy of Taisi Du'e Mountain at dusk, a swirling unseen malice rises from the dark forest below—Xu Qing [Match attached Reference Image #1] stays completely impassive as his Shadow [Match attached Reference Image #2] splits open a wide, jagged, terrifying grin rimmed in ghostly purple (#6A329F), instantly scaring the forest malice away.\n- Panel 2 (Middle wide grim panorama): Silent panel (no text, no bubbles). Outside a gaping pitch-black mountain cavern mimicking Three Spirits Mountain: severed skulls and heads hang from twisted dead trees dripping crimson red (#9E1B1B) blood onto piles of rotting bones below, while grotesque foreign cultivators haul charred carcasses into the cave mouth.\n- Panel 3 (Bottom tight cold close-up): Hovering above the dark canopy with icy disdain in his narrowed dark eyes, Xu Qing [Match attached Reference Image #1] gives a terse, merciless execution order as over a hundred black-robed disciples poise behind him. Cold speech bubble from Xu Qing: \"杀进去，除主犯，一个不留！\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "干脆利落的暗黑斩杀三连格：小哑巴暴起割喉舔刃 -> 许青信步踏尸、黑色铁签冷血补刀装死者 -> 影子幽紫疾驰引路深入洞底",
+      "cast_ids": [
+        "xu_qing",
+        "shadow",
+        "little_mute"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)",
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "极速动态斜角中景",
+          "visual": "Explosive dry-brush ink action: Little Mute—hunched feral and reckless—flashes past the shocked cavern guards in a razor-sharp blur, sending heads flying with a single slash of crimson red (#9E1B1B) blood spray, licking his dagger edge as he darts straight into the cave.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "唰！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中景平拍",
+          "visual": "Walking calmly over a floor strewn with fallen foreign cultivators, Xu Qing never breaks stride as his floating black iron skewer shoots silently through a corpse pretending to be dead, erupting in a sharp crimson red (#9E1B1B) blood spurt.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "噗！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "纵深透视俯拍",
+          "visual": "Beneath Xu Qing's steady footsteps, his pitch-black Shadow surges eagerly forward down the dark rock tunnel like liquid ink rimmed with fierce ghostly purple (#6A329F), pulling him toward the deepest chamber.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "铁签补刀，影子疾引深处。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "百余安防特司弟子齐声应喏化作长虹扑杀而去。冲在最前的小哑巴匕首寒芒一闪，洞口异族头颅瞬间飞起，他舔去匕首血迹猫腰直冲入洞。许青面无表情步入洞中，黑色铁签悬浮身侧，偶尔骤然穿透地上装死之尸，而脚下影子却毫不理会，散出强烈渴望一路指引许青深入洞底。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 8% total area: crimson red #9E1B1B blood slashes in Panels 1 and 2, ghostly purple #6A329F rim on Shadow surging ahead in Panel 3).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, completely emotionless, walking steadily over corpses with a dark iron skewer floating beside him.\n- Shadow (影子) [Match attached Reference Image #2]: pitch-black ink silhouette surging eagerly ahead along the dark cavern floor with fierce ghostly purple (#6A329F) rim glow.\n- Little Mute (小哑巴): lean feral young Special Security disciple in dark combat robes, hunched predatory stance, reckless killer eyes, gripping a crimson-streaked dagger.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical high-impact dark-action manga layout:\n- Panel 1 (Top slanted dynamic action shot): Explosive dry-brush ink motion—Little Mute flashes past the shocked grotesque cavern guards in a razor-sharp blur, decapitating them in a stark arc of crimson red (#9E1B1B) blood spray, licking his dagger edge as he darts straight into the cave. Sharp brush SFX: \"唰！\"\n- Panel 2 (Middle eye-level medium shot): Walking calmly over a rocky floor strewn with fallen foreign cultivators, Xu Qing [Match attached Reference Image #1] never breaks stride as his floating black iron skewer shoots silently down through a corpse pretending to be dead, erupting in a sharp crimson red (#9E1B1B) blood spurt. Crisp ink SFX: \"噗！\"\n- Panel 3 (Bottom deep-perspective high-angle shot): Beneath Xu Qing's [Match attached Reference Image #1] steady boots, his pitch-black Shadow [Match attached Reference Image #2] surges eagerly forward down the dark cavern tunnel like liquid ink rimmed with fierce ghostly purple (#6A329F), pulling him toward the deepest chamber. Bottom-left rectangular narration box: \"铁签补刀，影子疾引深处。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 6,
+      "panel_count": 3,
+      "layout_hint": "冷血立威与锁定目标三格：洞天内二十余异族跪地求饶 -> 许青不发一言挥手爆头震慑全场（猩红点彩）-> 无字格许青冷眸扫过地面影子锁定长翅老二",
+      "cast_ids": [
+        "xu_qing",
+        "little_three_spirits"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "广角俯拍洞天",
+          "visual": "Inside the cavernous subterranean grotto—a wide skylight opening to the night sky overhead—Special Security disciples press twenty bruised foreign cultivators to their knees amid shattered banquet tables; the flame-haired, scaled leader looks up trembling.",
+          "bubbles": [
+            {
+              "speaker": "炎发异族",
+              "type": "speech",
+              "text": "上宗，我等……"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "冲击特写",
+          "visual": "Without speaking a single word, Xu Qing casually flicks one hand—the flame-haired leader's head violently bursts in a stark high-contrast splash of pure black ink and crimson red (#9E1B1B) blood, freezing every other captive in horrified silence.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "砰！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "低机位扫描近景",
+          "visual": "Silent panel. Amid dead terrified silence, Xu Qing's cold dark eyes sweep methodically across the floor shadows of the kneeling captives, abruptly locking onto the trembling winged second brother of the Little Three Spirits.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "洞穴最深处的巨大洞天上方有一丈窟窿，安防特司弟子已活捉二十余异族押跪在地。为首一名火焰为发、遍布鳞片的二火异族恐惧开口求饶：“上宗，我等……”许青毫不理会，一挥手，其头颅瞬间爆开惨死。全场异族骇然噤声。许青平静目光从这些异族的影子上一一扫过，最终凝聚在一名背后长翅的“老二”身上。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 7% total area: stark crimson red #9E1B1B blood burst in Panel 2).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, icy impassive face, dark ink combat robe, flicking one hand effortlessly to execute the captive leader before scanning the floor shadows.\n- Little Three Spirits (小三灵异族): bruised grotesque foreign cultivators forced to their knees—a flame-haired scaled leader begging in terror, and a trembling winged second brother kneeling beside him.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical ruthless-execution manga layout:\n- Panel 1 (Top wide high-angle cavern shot): Inside the vast subterranean grotto beneath a ten-foot skylight opening to the night sky, Special Security disciples press twenty bruised foreign cultivators to their knees amid shattered banquet tables; the flame-haired, scaled leader looks up trembling at Xu Qing [Match attached Reference Image #1]. Trembling speech bubble from the flame-haired leader: \"上宗，我等……\"\n- Panel 2 (Middle dramatic impact close-up): Without speaking a single word, Xu Qing [Match attached Reference Image #1] casually flicks one hand—the flame-haired leader's head violently bursts in a stark high-contrast splash of pure black ink and crimson red (#9E1B1B) blood, freezing every other captive in horrified silence. Bold ink SFX: \"砰！\"\n- Panel 3 (Bottom low-angle scanning close-up): Silent panel (no text, no bubbles). Amid dead terrified silence, Xu Qing's [Match attached Reference Image #1] cold dark eyes sweep methodically across the floor shadows of the kneeling captives, abruptly locking onto the trembling winged second brother.\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "诡异爆发双大格收尾：上格长翅老二神色扭曲暴起挣脱直冲洞顶夜空；下格大跨幅恐怖定格——他满眼惊骇，脚下缺左耳的自身诡影正化作幽紫黑丝反噬操纵他的肉身！",
+      "cast_ids": [
+        "xu_qing",
+        "rogue_winged_shadow"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "仰拍极速冲天全景",
+          "visual": "Exploding violently upward past shocked Special Security disciples, the winged second brother rockets straight toward the ragged night-sky skylight overhead in slashing black ink speed lines, his body jerking unnaturally like a marionette yanked upward.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "老二骤然挣脱，直冲洞顶！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "纪念碑式惊悚大特写",
+          "visual": "Monumental closing horror splash: frozen midair beneath the moonlit cavern hole, the winged cultivator's face is twisted in utter, helpless disbelief and terror—because coiling up his legs and arms like sinister puppet strings is HIS OWN detached pitch-black shadow, glowing with a chilling ghostly purple (#6A329F) rim and unmistakably missing its left ear as it hijacks his body to flee.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "操纵他的，竟是自己的影子！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "这背后有翅膀的异族正是小三灵老二，他颤抖着刚要开口，下一瞬神色骤然扭曲，竟不知如何挣脱束缚一晃而起，以惊人速度直奔上方洞口逃去！可偏偏他目中满是无法置信与骇然——此刻控制他身体的不再是自身意志，也不是许青的影子，而是这异族自己的影子！",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 7% total area: eerie ghostly purple #6A329F rim glow on the sentient rogue shadow coiling around the winged cultivator in Panel 2).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man glimpsed from below in the dark cavern watching sharply upward.\n- Winged Second Brother & Rogue Shadow (老二与反噬诡影): terrified winged foreign cultivator rocketing uncontrollably upward toward the moonlit cavern skylight, his own detached pitch-black shadow—rimmed in eerie ghostly purple (#6A329F) and unmistakably missing its left ear—coiling around his limbs like sinister puppet strings against his will.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n2-panel monumental horror-action chapter-climax manga layout (1 vertical upward burst panel on top, 1 chilling full-width horror reveal splash below):\n- Panel 1 (Top vertical low-angle burst shot): Exploding violently upward past shocked Special Security disciples and Xu Qing [Match attached Reference Image #1] below, the winged second brother rockets straight toward the ragged night-sky skylight overhead in slashing black ink speed lines, his body jerking unnaturally like a marionette yanked upward. Top-left rectangular narration box: \"老二骤然挣脱，直冲洞顶！\"\n- Panel 2 (Bottom monumental horror splash): Frozen midair beneath the moonlit cavern hole, the winged cultivator's face is twisted in utter, helpless disbelief and terror—because coiling up his legs, wings, and arms like sinister puppet strings is HIS OWN detached pitch-black shadow, glowing with a chilling ghostly purple (#6A329F) rim and unmistakably missing its left ear as it hijacks his body to flee. Bottom-right rectangular narration box: \"操纵他的，竟是自己的影子！\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    }
+  ],
+  "compiled_at": "2026-12-14T12:34:05.978Z",
+  "model": "manual-compile"
+}

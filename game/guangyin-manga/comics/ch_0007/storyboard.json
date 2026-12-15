@@ -1,0 +1,369 @@
+{
+  "chapter_id": "ch_0007",
+  "volume": "第四卷·立夏",
+  "title": "第七章 人间凶地",
+  "summary": "许青回想起宗门卷宗中三灵镇道山“骷髅若岭、头颅为果”的人间炼狱惨象，深感自身仍弱，决意变强并向师尊请教神通。随后七血瞳七峰落成、七爷任宗主，许青在港口以化海经推退禁海打磨法力。期间丁雪携丹液与灵票前来向围观联盟女修“宣示主权”，赵中恒痴情追随。港湾建成后，许青登第七峰求法，偶遇愠怒的师娘代转养神丹，步入宗主殿却见疲惫的七爷在壁上亲绘迎皇州地图——而在蕴仙万古河主河入海处，赫然画着一个盘膝打坐之人。",
+  "glossary_card": [
+    {
+      "term": "七血瞳新制",
+      "brief": "七爷任宗主，其道侣继任七峰主，元婴始称长老。"
+    },
+    {
+      "term": "化海经推海",
+      "brief": "许青借推退禁海之重压打磨法力，使灵力更稳更韧。"
+    },
+    {
+      "term": "百灵仙草液",
+      "brief": "丁雪所炼草木丹液，辅以灵石票请许青品鉴宣示主权。"
+    },
+    {
+      "term": "壁上入海口打坐人",
+      "brief": "七爷绘于蕴仙主河入海处的神秘打坐身影，暗藏大秘。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "ding_xue",
+      "name": "丁雪",
+      "visual_tags": "graceful spirited young female cultivator with high black ponytail, airy light-ink cloud robe, phoenix-carved jade-tassel sword strapped on her back, sweet innocent face that switches instantly to a sly possessive smirk"
+    },
+    {
+      "id": "seventh_master_wife",
+      "name": "师娘",
+      "visual_tags": "stately poised middle-aged female peak-lord cultivator in crisp layered dark ink Daoist robe, sharp noble brows, dignified yet fiery expression when irritated with her husband"
+    },
+    {
+      "id": "zhao_zhongheng",
+      "name": "赵中恒",
+      "visual_tags": "earnest melodramatic young male cultivator in neat sect robe, overly passionate self-moved eyes, sprinting eagerly after Ding Xue"
+    },
+    {
+      "id": "three_spirits_hellscape",
+      "name": "三灵镇道山炼狱图",
+      "visual_tags": "nightmare stark-ink xianxia hellscape of skull mountains, bone forests, ground carpeted in black matted hair, and twisted trees bearing weeping severed heads dripping crimson red (#9E1B1B) blood"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 2,
+      "layout_hint": "2-panel grim archive-opener layout: massive 65% top nightmare landscape of Three-Spirit Dao-Suppressing Mountain, 35% bottom resolute close-up of Xu Qing",
+      "cast_ids": [
+        "xu_qing",
+        "three_spirits_hellscape"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "史诗炼狱跨幅",
+          "visual": "Nightmare stark-ink visual of the Seven Blood Eyes archive on Three-Spirit Dao-Suppressing Mountain: towering ridges of skulls, forests of bleached bones, wind sweeping black carpets of matted hair, and twisted dark trees bearing wailing severed heads dripping crimson red (#9E1B1B) blood.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "百万里镇道山，人间炼狱。"
+            },
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "圈养百国，吃一国补一国。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "冷峻特写",
+          "visual": "Xu Qing pulls his razor-sharp gaze back from the distant dark mountains, shadows cutting across his stoic young face with fierce quiet resolve.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "我还是太弱，必须更强！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青曾于宗门卷宗见识三灵镇道山之惨象：百万里骷髅若岭、骸骨如林，枯发铺地，头颅成树上果实哀嚎滴血，圈养一百三十七国，吃一国补一国，活脱人间炼狱。许青深知此世没有乐土，连日出日落都能被改变，表面祥和全凭实力维系。他收回目光，暗下决心等新城修好便找师尊学神通之法：“我要变得更强！”"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 3,
+      "layout_hint": "3-panel city-and-cultivation layout: top wide seven-peaks city panel, middle dynamic sea-pushing action panel, bottom distant admiring Alliance crowd panel",
+      "cast_ids": [
+        "seven_blood_eye_city",
+        "xu_qing",
+        "seven_sects_disciples"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)",
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "广角全景",
+          "visual": "Seven colossal dark mountain peaks stand newly anchored in the bustling center of the Eye-Shaped City, glowing with thin cold gold (#C8A24B) array seams as smoke and life fill the newly built streets.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "七峰落成，七爷继任宗主。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "动态广角",
+          "visual": "At the coastal harbor, Xu Qing hovers midair executing the Sea-Transforming Sutra—driving back a towering roaring wall of pitch-black Forbidden Sea water laced with faint crimson red (#9E1B1B) aberrant mist so disciples can reclaim the bay.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "轰隆——"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "远景群像",
+          "visual": "Along the distant harbor embankment, crowds of excited Alliance female disciples gaze admiringly and whisper toward Xu Qing's calm solitary silhouette in the sky.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "数日间七血瞳新城日新月异，七座山峰陆续迁至城中，宗门改制统一职位——七爷毫无争议出任宗主，其道侣继任第七峰峰主，元婴始称长老。许青接下港口推海任务，借化海经将弥漫异质的禁海向外逼退，以海水重压如磨石般打磨自身法力。岸边围观的联盟女弟子众多，惊呼连连，许青浑然无视，专注施法。"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 4,
+      "layout_hint": "4-panel character-entrance grid: top breezy Ding Xue arrival panel, middle-left sweet pleading panel, middle-right spirit-stone notes close-up, bottom deadpan gulp panel",
+      "cast_ids": [
+        "xu_qing",
+        "ding_xue"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "人物登场中景",
+          "visual": "Ding Xue walks gracefully along the windy harbor pier in an airy pale-ink cloud robe, high black ponytail fluttering and phoenix-carved jade-tassel sword on her back, smiling sweetly as she glances past the distant Alliance girls.",
+          "bubbles": [
+            {
+              "speaker": "丁雪",
+              "type": "speech",
+              "text": "许青哥哥。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "双人中景",
+          "visual": "Ding Xue leans slightly forward with an innocent, sweetly pleading expression while Xu Qing sits cross-legged meditating with a slight reluctant frown.",
+          "bubbles": [
+            {
+              "speaker": "丁雪",
+              "type": "speech",
+              "text": "小姨夫外公都忙，求你指点啦！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "手部特写",
+          "visual": "Ding Xue hands over a sleek alchemy bottle together with a thick crisp roll of spirit-stone notes glinting faintly in cold gold (#C8A24B); Xu Qing's eyes glance down at the money and his frown instantly eases.",
+          "bubbles": []
+        },
+        {
+          "index": 4,
+          "shot": "近景饮药",
+          "visual": "Verifying there is no poison in one swift glance, Xu Qing tilts the bottle and downs the herbal liquid in one stoic gulp.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "尚可。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青调息之际，身穿素青飘云裙、背负雕凤玉穗剑的丁雪英姿飒爽走来，娇憨唤道“许青哥哥”，拿出自炼的百灵仙草液请他指点，并搬出小姨夫、小姨与外公皆忙的理由，顺手递上一卷面值不小的灵石票。许青见了灵票，被打扰的不悦散去几分，一眼辨明无毒后一口饮下，淡淡评道：“尚可。”"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "3-panel romantic-comedy contrast layout: top dark-smirk Ding Xue panel, middle dramatic sprinting Zhao Zhongheng panel, bottom unbothered Xu Qing returning to sea-pushing",
+      "cast_ids": [
+        "ding_xue",
+        "zhao_zhongheng",
+        "xu_qing",
+        "seven_sects_disciples"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "转身暗影特写",
+          "visual": "Turning gracefully away in crisp black-and-white ink, Ding Xue's sweet innocent expression flips into a fierce, hilariously smug dark-eyed smirk as she glances sideways at the distant Alliance female disciples.",
+          "bubbles": [
+            {
+              "speaker": "丁雪",
+              "type": "speech",
+              "text": "哼，这就是主权宣告！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "喜剧奔跑中景",
+          "visual": "Across the pier, earnest Zhao Zhongheng sprints breathlessly after Ding Xue with overly dramatic, self-moved romantic passion shining in his eyes.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "冷面背影",
+          "visual": "Completely unfazed by romantic drama, Xu Qing turns straight back toward the roaring black ocean and raises his hands to push the tide again.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "许青无视，继续推海修行。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "丁雪知晓分寸，优雅转身离去，余光扫过远处遥望的联盟女弟子，暗自冷哼“这就是主权宣告”，并盘算起顾沐清与言言。远处赵中恒火急火燎追来，自我感动于灯火阑珊处的深情守候。许青虽已不像初入宗时懵懂，却对男女之事仍无兴趣，懒得理会，继续推海修行。"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "3-panel peak-ascent comedy layout: top steep stairs ascent panel, middle doorway encounter with Seventh Master's angry wife, bottom purple pill-bottle toss panel",
+      "cast_ids": [
+        "xu_qing",
+        "seventh_master_wife"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "仰视远景",
+          "visual": "Days later with the harbor finished, Xu Qing climbs the towering stone steps of Seventh Peak toward the solemn Sect Master Hall shrouded in ink mist.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "港湾既成，登峰求问神通。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "殿门相遇",
+          "visual": "At the grand hall doors, Seventh Master's stately Dao companion storms out with irritated brows; seeing Xu Qing bow respectfully, her fierce gaze softens into warm praise.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "见过师娘。"
+            },
+            {
+              "speaker": "师娘",
+              "type": "speech",
+              "text": "小四真体贴，不像某人！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "抛瓶中景",
+          "visual": "Still annoyed at Seventh Master, she tosses a sleek ghostly purple (#6A329F) alchemy bottle to Xu Qing and sweeps off down the steps.",
+          "bubbles": [
+            {
+              "speaker": "师娘",
+              "type": "speech",
+              "text": "养神丹给师傅，我懒得见他。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "数日后港湾建成，许青传音七爷请教四火停滞与术法之惑，奉召直奔第七峰宗主殿。刚到山顶便见丁雪小姨——师娘带着愠怒走出大殿，见许青行礼后神色缓和，赞他依丁雪所言体贴温和，顺带数落某人活了一辈子没句软话、活该独处，随即扔给许青一瓶千灵养神丹转交师尊便拂袖离去。"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 3,
+      "layout_hint": "3-panel quiet-intrigue layout: top cavernous hall entry panel, middle weary Seventh Master painting a huge wall map, bottom sharp eye-narrowing close-up of Xu Qing",
+      "cast_ids": [
+        "xu_qing",
+        "seventh_master"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "大殿纵深全景",
+          "visual": "Holding the pill bottle with a subtly bemused look, Xu Qing steps across the threshold into the vast, dimly lit ink-shadowed Sect Master Hall.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "背影中景",
+          "visual": "Before a colossal white stone wall, a visibly weary Seventh Master sweeps a heavy ink brush across the surface, painting an immense detailed map of Yinghuang Prefecture.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "宗主殿内，七爷亲绘迎皇州。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "眼神锁定特写",
+          "visual": "Xu Qing's expression turns razor-serious as his cold dark eyes lock abruptly onto one ominous corner of the wall map.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "许青神色古怪收好药瓶步入宗主殿，只见七爷神情透着疲惫，却仍在石壁上挥毫作画，所绘正是浩瀚迎皇州地图。许青目光扫过壁上山河，骤然一凝！"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "2-panel eerie cliffhanger layout: 65% top stark wall-map close-up revealing the lone meditating figure at the river mouth, 35% bottom silent tense master-disciple standoff",
+      "cast_ids": [
+        "xu_qing",
+        "seventh_master"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "壁画特写大图",
+          "visual": "Monumental haunting close-up of Seventh Master's dry-brush ink wall map: far beyond the jagged Taisi Du'e Mountains, at the western mouth where the pitch-black Yunxian Wangu River empties into the endless ocean, stands a lone eerie hand-painted cross-legged meditating silhouette ringed by a faint ominous crimson red (#9E1B1B) ink halo.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "蕴仙主河入海处，竟有一人。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "静默横格",
+          "visual": "Seventh Master's brush halts still against the painted stone wall without turning around; Xu Qing stands silently in stark black shadows staring at the mysterious painted figure.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "地图上让许青目光一凝之处，位于太司度厄山另一边极为遥远的蕴仙万古河主河汇入大海之地——那里，七爷赫然画了一个盘膝打坐的人！"
+    }
+  ],
+  "compiled_at": "2026-12-14T09:51:20.275Z",
+  "model": "manual-compile"
+}

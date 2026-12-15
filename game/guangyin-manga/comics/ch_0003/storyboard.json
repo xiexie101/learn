@@ -1,0 +1,402 @@
+{
+  "chapter_id": "ch_0003",
+  "volume": "第四卷·立夏",
+  "title": "第三章 异域风情",
+  "summary": "许青登岸立威后散去华彩，随众人乘礼仪飞舟进入白楼林立、灵气充盈的天鉴宝宗城区。安顿客栈后，许青被队长与三师兄拉去逛异域街头并探访新开的男女混浴仙池。浸泡修炼期间，池中忽传七血瞳三峰、四峰殿下连挑联盟天骄的消息，三人于雾角对视，瞬间嗅到发财商机。",
+  "glossary_card": [
+    {
+      "term": "天鉴宝宗城区",
+      "brief": "七宗联盟超级雄城一隅，白楼林立，背靠天鉴白山。"
+    },
+    {
+      "term": "联盟仙池",
+      "brief": "引蕴仙万古河水所建灵泉，纯净无异质，可洗刷体内异质。"
+    },
+    {
+      "term": "联盟造化之地",
+      "brief": "七宗山门与底蕴彼此有偿开放，七血瞳对应海尸族本土。"
+    },
+    {
+      "term": "猎异门与大衍道宫",
+      "brief": "七宗联盟成员宗门，遭七血瞳三峰、四峰殿下上门挑战。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "third_brother",
+      "name": "三师兄",
+      "visual_tags": "handsome suave young cultivator with warm amused smile, neatly groomed dark hair, refined dark ink Daoist robe, relaxed charismatic posture"
+    },
+    {
+      "id": "blood_refining_elder",
+      "name": "血炼子",
+      "visual_tags": "imposing veteran xianxia elder floating in high ink clouds, rugged hearty grin, billowing dark robe with faint grim authority"
+    },
+    {
+      "id": "immortal_pool_hall",
+      "name": "五角仙池",
+      "visual_tags": "grand luxurious pentagonal xianxia bathhouse hall built beside a spirit-water canal, vast steaming indoor pool shrouded in thick white ink-wash mist and dark stone pillars"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 4,
+      "layout_hint": "4-panel vertical grid: wide high-sky elder panel at top, two split middle contrast panels, wide bottom boarding panel",
+      "cast_ids": [
+        "xu_qing",
+        "xu_qing_imperial_regalia",
+        "seventh_master",
+        "blood_refining_elder",
+        "seven_sects_disciples"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "仰视远景",
+          "visual": "High above swirling dark ink clouds, Seventh Master smiles quietly beside the hearty laughing Blood-Refining Elder (血炼子) and two amused Alliance Ancestors who shake their heads before streaking away into the sky.",
+          "bubbles": [
+            {
+              "speaker": "血炼子",
+              "type": "speech",
+              "text": "小辈嘛，总要有点血气。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中景群像",
+          "visual": "On the stone pier below, gloomy male Alliance disciples bow their heads while several bold female disciples gaze ardently at Xu Qing; Xu Qing stiffens slightly with a subtle uneasy frown.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "特写动作",
+          "visual": "Xu Qing calmly lowers his hand—the dazzling cold gold (#C8A24B) imperial runes and hovering canopies above him cleanly dissolve back into stark black ink mist.",
+          "bubbles": []
+        },
+        {
+          "index": 4,
+          "shot": "全景推进",
+          "visual": "Alliance disciples step aside to part a wide path across the pier as Xu Qing walks coolly onto an ornate ceremonial flying boat.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "散去华彩，登舟入城。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青的走出镇压八方，岸边七宗联盟男弟子纷纷低头叹息，女弟子则目露灼热异芒。天空上，血炼子与七爷满意微笑，对面灵霞谷与天鉴宝宗老祖笑着摇头，血炼子哈哈一笑称小辈总要有些血气，随两位好友飞离。许青不喜招摇，也不太适应联盟女弟子开放灼热的目光，便散去身上华彩，在前方七宗弟子陆续让道中，踏入接待宾客的礼仪飞舟。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 10% total area).\nPage layout: Vertical 3:4 B5 manga page with 4 cleanly separated panels, read right-to-left or top-to-bottom naturally. Layout structure: 4-panel vertical grid: wide high-sky elder panel at top, two split middle contrast panels, wide bottom boarding panel.\nStrict selective spot color ONLY (under 10% total page area): fading cold gold (#C8A24B) imperial runes and canopies dissolving in Panel 3 ONLY. NO purple accents and NO Golden Crow on this page; everything else must remain stark pure black, crisp white, and minimal dry-brush gray.\n\n[CHARACTER & ENTITY ANCHORS]\n- 许青 (xu_qing) [Match attached Reference Image #1 for Xu Qing's face, sharp cold dark eyes, messy black hair tied simply, and dark robe in Panels 2–4]\n- 华盖异象参考 (xu_qing_imperial_regalia) [Use Reference Image #2 ONLY for the shape of the ornate crown and hovering twin canopies fading/dissolving into ink mist in Panel 3 — do NOT draw the Golden Crow]\n- 七爷 (seventh_master) [Match attached Reference Image #3]: imposing stern elder in billowing dark ink robe, graying hair tied loosely, calm faint smile in Panel 1.\n- 血炼子 (blood_refining_elder): imposing veteran xianxia elder floating in high ink clouds beside Seventh Master, rugged hearty grin, billowing dark robe.\n- 七宗联盟迎岸弟子 (seven_sects_disciples): dense ranks of sect disciples in crisp formal robes standing on the stone harbor pier.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\nPanel 1 [仰视远景]: High above swirling dark ink clouds, Seventh Master [Reference #3] smiles quietly beside the hearty laughing Blood-Refining Elder and two amused Alliance Ancestors who shake their heads before streaking away into the sky.\n  Text/Bubbles: Clean white speech bubble pointing to 血炼子 with crisp bold Simplified Chinese text: \"小辈嘛，总要有点血气。\"\n\nPanel 2 [中景群像]: On the stone pier below, gloomy male Alliance disciples bow their heads while several bold female disciples gaze ardently at Xu Qing [Reference #1]; Xu Qing stiffens slightly with a subtle uneasy frown.\n  Text/Bubbles: No speech bubbles or text in this panel (silent visual storytelling).\n\nPanel 3 [特写动作]: Xu Qing calmly lowers his hand—the dazzling cold gold (#C8A24B) imperial runes and hovering twin canopies [Reference #2] above him cleanly dissolve back into stark black ink mist.\n  Text/Bubbles: No speech bubbles or text in this panel (silent visual storytelling).\n\nPanel 4 [全景推进]: Alliance disciples step aside to part a wide path across the pier as Xu Qing [Reference #1, back in plain dark combat robe] walks coolly onto an ornate ceremonial flying boat.\n  Text/Bubbles: Sharp rectangular black-bordered narration box with crisp bold Simplified Chinese text: \"散去华彩，登舟入城。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 2,
+      "panel_count": 3,
+      "layout_hint": "3-panel scenic layout: top horizontal deck banter panel, tight middle reaction close-up, massive 50% bottom panoramic aerial view of the white-domed exotic city",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "third_brother",
+        "seven_sects_citadel"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "多人中景",
+          "visual": "Aboard the gliding ceremonial flying boat in crisp black-and-white ink, handsome Third Senior Brother leans toward Xu Qing with a teasing smile, while Captain takes a loud bite out of an apple and sneers mockingly at him.",
+          "bubbles": [
+            {
+              "speaker": "三师兄",
+              "type": "speech",
+              "text": "师兄教你几招撩妹？"
+            },
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "小阿青走冷面路线！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "侧面近景",
+          "visual": "Ignoring both seniors, Xu Qing stands by the ornate boat railing, calm dark eyes scanning the city below as faint aromatic breeze lifts strands of his black hair.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "史诗俯瞰横幅",
+          "visual": "Expansive stark black-and-white aerial vista below the flying boat: endless clean white domed pavilions, thick-trunked sparse-leaved trees, winding shimmering spirit canals, and vibrant sunlit avenues stretching to the horizon.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "异域风情，扑面而来。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "队长与三师兄很快登上飞舟。三师兄啧啧称赞，笑称回头教许青几招在联盟女弟子中建立号召力；队长啃着苹果耻笑老三是色胚，称小阿青和自己一样走冷面路线。飞舟在迎宾弟子护送下穿梭城池，建筑夹杂白色圆顶小楼，树干粗壮且带淡淡药香，蜿蜒小河灵气浓郁，城中温暖、行人衣着轻薄而面色明亮，异域风情扑面而来，遥望不见尽头。"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 4,
+      "layout_hint": "4-panel comedic contrast layout: top dark shadow room panel, two split middle doorway banter panels, wide bottom dragging-out panel",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "third_brother"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中全景",
+          "visual": "Inside a luxurious carved-wood guest pavilion cast in deep black shadows, Xu Qing crouches methodically by the threshold, setting down portable array plates and sprinkling a fine wisp of ghostly purple (#6A329F) poison powder.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "入驻客栈，先布毒阵。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "推门中景",
+          "visual": "The pavilion door swings open into bright white negative space; Third Senior Brother smiles warmly while Captain pokes his head in, winking slyly.",
+          "bubbles": [
+            {
+              "speaker": "三师兄",
+              "type": "speech",
+              "text": "走，去泡联盟仙池。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "俯身特写",
+          "visual": "Captain glances around furtively and leans right beside Xu Qing's ear, eyes gleaming with hilarious mock-righteousness and a crooked grin.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "听说男女混浴，去批判！"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "背影中景",
+          "visual": "Xu Qing maintains a stone-cold reluctant expression as Captain and Third Senior Brother cheerfully hook his arms and drag him right out the pavilion door.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "众人抵达七宗联盟招待宾客的奢华宅院，老辈们明日再行商议，各峰殿下纷纷外出游历。许青刚在阁楼内检查完毕，布好随身阵法并洒下毒粉，队长与三师兄便找上门来。三师兄笑称老友极力推荐因蕴仙万古河而新开的仙池，队长则四下张望低声传音，称听说有男女混浴的仙池太过分，要悄悄前去“批判一下”。许青架不住劝说，只得勉强点头被拉出门。"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "3-panel journey layout: top lively street panel, middle monumental white-mountain horizon panel, bottom grand pentagonal hall arrival panel",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "third_brother",
+        "seven_sects_citadel",
+        "immortal_pool_hall"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "广角街景",
+          "visual": "In plain casual robes, the trio strolls down a bustling exotic avenue packed with shops and lively pedestrians in stark black-and-white ink; Captain tosses unfamiliar fruits from a street stall to Xu Qing and Third Brother, all three munching as they walk.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "比七血瞳大了十倍！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "仰视大远景",
+          "visual": "Third Senior Brother gestures toward the skyline where an immense, stark white sacred mountain (天鉴宝宗山门) towers majestically over endless white-domed districts.",
+          "bubbles": [
+            {
+              "speaker": "三师兄",
+              "type": "speech",
+              "text": "那是天鉴宝宗山门。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "全景抵达",
+          "visual": "They reach the district center before the grand pentagonal Immortal Pool hall built beside a rushing canal, crowds of sect disciples streaming through its towering ornate entrance.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "就是这里！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "三人换了常服走在熙攘街头，队长在水果摊买了一堆陌生水果分给两人边吃边逛。三师兄介绍，联盟主城乃七宗主城彼此相连而成的超级雄城，外围更依附无数小国与一百三十宗，他们此刻仅在天鉴宝宗城区，远处白色巨山便是天鉴宝宗山门，各宗底蕴与造化之地皆可付费感悟。说话间，三人来到城区中心一座临河而建、占地极大的五角形奢华建筑前，进出修士络绎不绝。"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "3-panel atmospheric interior layout: wide misty pool panorama at top, middle comedic entry panel, serene corner meditation panel at bottom",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "third_brother",
+        "immortal_pool_hall"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "广角全景",
+          "visual": "Vast interior of the pentagonal Immortal Pool hall; billowing white ink-wash steam hovers over dark shimmering spirit water where blurred silhouettes of male and female cultivators in light inner robes soak and meditate.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "灵泉无垢，可洗异质。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中景人物",
+          "visual": "Captain coughs hastily with shining eyes, shedding his outer robe to wade straight into the pool alongside Third Brother, while Xu Qing hesitates briefly at the pool's stone edge.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "咳……果然混浴啊。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "静态特写",
+          "visual": "Tucked in a concealed shadowed corner of the steaming pool, Xu Qing sits cross-legged shoulder-deep in pure water, eyes closed peacefully as tiny faint cold gold (#C8A24B) spiritual-qi motes drift into his body.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "三师兄缴纳费用后，三人步入雾气缭绕的巨大水池。池中男女修士身着简衣共处，若隐若现。许青立刻察觉池水灵气浓郁且纯净无垢，毫无一丝异质，在此吐纳修炼事半功倍。队长咳嗽一声脱去外衣率先入池，三师兄紧随其后，许青迟疑片刻也脱掉外衣踏入水中，在隐蔽角落盘膝坐下，温热灵气顺着毛孔涌入体内，修为缓缓运转。"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 3,
+      "layout_hint": "3-panel rising-intrigue layout: top gossiping crowd panel, middle dynamic ink-clash rumor vignette, narrow horizontal eye-opening panel at bottom",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "third_brother",
+        "seven_sects_disciples"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景群像",
+          "visual": "Over an hour later, ripples of commotion break the calm mist as Alliance disciples in the pool cluster together with shocked faces, whispering excitedly.",
+          "bubbles": [
+            {
+              "speaker": "联盟弟子",
+              "type": "speech",
+              "text": "七血瞳竟如此凶猛！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "意象剪影插格",
+          "visual": "Stark dramatic ink-silhouette vignette of Seven Blood Eyes Peak Princes clashing fiercely with Alliance prodigies—explosive dry-brush sword and spear arcs accented with thin crimson red (#9E1B1B) combat flashes.",
+          "bubbles": [
+            {
+              "speaker": "联盟弟子",
+              "type": "speech",
+              "text": "三峰挑翻猎异门了！"
+            },
+            {
+              "speaker": "联盟弟子",
+              "type": "speech",
+              "text": "四峰正横扫大衍道宫！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "极近三联眼神格",
+          "visual": "Tight horizontal slit-panel through drifting white steam: three pairs of eyes snap open simultaneously in the dark corner—Captain's sly narrowed eyes, Third Brother's gentle calculating eyes, and Xu Qing's cold calm eyes.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "一个多时辰后，水池内的七宗联盟修士突然纷纷议论起来：“七血瞳这么猛么！”“方才七血瞳第三峰大殿下挑战猎异门天骄，连战三人击败两个，与陈云华不分伯仲，司马陵更是避战！”“大衍道宫那边，七血瞳第四峰大殿下也在激战，放下豪言结丹以下尽管来战！”众人感叹七血瞳藏得太深，此番到来是要立威。角落里的许青三人闻言齐齐睁开眼。"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "2-panel deadpan punchline layout: 40% top shadowed conspirators panel, 60% bottom dramatic close-up of Xu Qing's stoic deadpan reply",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "third_brother"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "双人暗影近景",
+          "visual": "Framed in stark pure black shadows and curling white steam, Captain flashes a sly crooked grin while Third Senior Brother wears a gentle scheming smile, both turning their eyes squarely onto Xu Qing.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "这是个发财的机会。"
+            },
+            {
+              "speaker": "三师兄",
+              "type": "speech",
+              "text": "运作一下，满载而归。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "冷面特写大图",
+          "visual": "Monumental high-contrast bottom close-up of Xu Qing half-submerged in dark steaming water; dramatic stark black shadow cuts diagonally across his utterly emotionless, dead-serious face as he delivers three crisp words.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "怎么分？"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "听到这些议论，许青三人在角落里睁开眼，相互看了看后，队长忽然低声开口：“这是个发财的机会。”说完看向许青。三师兄表情温和，一样看向许青：“大师兄说得对，这件事我们运作一下，应该可以满载而归。”许青沉默，半晌后开口：“怎么分？”"
+    }
+  ],
+  "compiled_at": "2026-12-14T08:47:30.000Z",
+  "model": "manual-compile"
+}

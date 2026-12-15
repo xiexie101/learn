@@ -1,0 +1,353 @@
+{
+  "chapter_id": "ch_0020",
+  "volume": "第四卷·立夏",
+  "title": "第二十章 最后的李子梅",
+  "summary": "七血瞳接替天鉴宝宗驻守主河尽头，许青在浓郁仙灵中苦修三月、连开一百零九与一百一十两处法窍，期间队长神隐。黄昏之际太司仙门水晶舰队顺流而下，许青隔河认出气质剧变却眼神依旧执着的李子梅；太司女修脱离船队掷来两枚玉简，许青以昔日“兑换法舟”之约解开紫简暗锁，读到李子梅在参加九死一生、恐改心性的“意境”感悟仪式前留下的最后一封告别祝福信。",
+  "glossary_card": [
+    {
+      "term": "主河驻守交接",
+      "brief": "八宗轮流驻守主河尽头竖旗，威慑各方禁建新坝。"
+    },
+    {
+      "term": "百一十法窍",
+      "brief": "许青借主河仙灵磨开两窍，距第四命火仅差十窍。"
+    },
+    {
+      "term": "太司意境大道",
+      "brief": "太司仙门轻修为重意境，认为意境感悟方是大道。"
+    },
+    {
+      "term": "意境感悟仪式",
+      "brief": "太司凶险仪式，失败即死，成功亦会改变修士心性。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "taisi_crystal_fleet",
+      "name": "太司仙门水晶舰队",
+      "visual_tags": "fleet of over a dozen translucent crystal-and-spirit-stone xianxia warships gliding down the Myriad Ages River at dusk, catching stark cold gold (#C8A24B) twilight glints, decks lined with aloof white-robed veiled female cultivators"
+    },
+    {
+      "id": "li_zimei_taisi",
+      "name": "太司仙门李子梅",
+      "visual_tags": "slender young female cultivator in flowing stark-white Taisi Immortal Sect robes and a crisp pale face veil, transformed poised aloof aura yet retaining unmistakable fierce pride and stubborn determination in her clear eyes"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "3-panel garrison & cultivation opening: top wide riverbank banner handover between fleets, middle Xu Qing meditating amid dense river mist with Little Mute behind, bottom cold-gold 109th aperture breakthrough close-up",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "little_mute",
+        "myriad_ages_main_river"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "横幅远景",
+          "visual": "At the confluence of myriad_ages_main_river, twenty warships of Tianjian Treasure Sect salute captain and pass over an Alliance banner bearing a crisp cold gold (#C8A24B) insignia before sailing downstream; Seven Blood Eyes plants the flag firmly on the rocky bank.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "中景",
+          "visual": "xu_qing sits cross-legged near the mist-shrouded edge of the roaring main river, inhaling dense swirls of celestial aura; farther back, little_mute and scattered disciples meditate at varying distances.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "特写",
+          "visual": "Quiet breakthrough close-up: a crisp meridian ring flares cold gold (#C8A24B) within xu_qing's still dark silhouette as his 109th Dharma Aperture snaps open purely through river aura and the Health-Preserving Art.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "一月苦修，百零九窍开。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "支流尽头除少司宗废墟外，还有驻守的天鉴宝宗二十艘安防特司舟船。队长出面交接，对方行礼递交联盟旗帜后浩浩荡荡顺流而下，七血瞳弟子竖旗驻守，威慑迎皇州各方不准再建大坝。许青下船立于主河岸边深吸口气，忍住浓郁仙灵带来的眩晕，盘膝借养生诀日夜吐纳。一个月后，第一百零九法窍完全借仙灵气息轰然磨开，距第四团命火仅差十一窍。"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 3,
+      "layout_hint": "3-panel pure black-and-white passage-of-time layout: top Captain slipping away with sly wave, middle wide sparse riverbank of fewer than 30 persevering disciples, bottom Xu Qing opening eyes after 110th aperture and turning sharply toward river",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "little_mute",
+        "myriad_ages_main_river"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景",
+          "visual": "Strictly pure black-and-white ink: captain waves over his shoulder with a secretive crooked grin before vanishing into the distant misty ridges, xu_qing watching calmly without asking a word.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "我四处转悠转悠。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "远景",
+          "visual": "Minimalist passage-of-time landscape across generous white space: three months later, fewer than thirty unwavering silhouettes—including hunched little_mute—remain meditating steadily beside xu_qing on the quiet bank.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "三月磨砺，百一十窍成。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "特写",
+          "visual": "Having just opened his 110th aperture, xu_qing exhales softly—then his eyes suddenly stir as he turns his gaze out toward the dusk-lit main river.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "至于队长，半个月前便神秘兮兮告知要去四周转悠，就此消失，许青如同队长尊重自己一般没有多问。漫长枯燥的盘膝修行中，大都弟子偶尔外出游荡，唯有许青与小哑巴等不足三十多位始终坚持每日吐纳。三个月过去，许青的第一百一十个法窍终于在日夜打磨下冲开，法力再次磅礴一分。正要继续闭目，他忽然神色微动，抬头望向黄昏晚霞映照下的远处主河。"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 2,
+      "layout_hint": "2-panel lyrical grand reveal: top expansive twilight splash of the translucent Taisi crystal fleet gliding down the river with cold-gold dusk glints, bottom quiet across-the-water gaze locking onto veiled Li Zimei",
+      "cast_ids": [
+        "xu_qing",
+        "taisi_crystal_fleet",
+        "li_zimei_taisi",
+        "myriad_ages_main_river"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "史诗远景大格",
+          "visual": "Breathtaking dusk vista with generous white negative space: over a dozen translucent crystal-and-spirit-stone warships (taisi_crystal_fleet) glide effortlessly down myriad_ages_main_river, catching sharp cold gold (#C8A24B) twilight glints across their hulls as aloof white-robed, veiled female cultivators stand silently on deck.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "隔河对望中景",
+          "visual": "Focused across the ink ripples of the river: amidst the identical white-robed figures stands li_zimei_taisi in flowing white dress and pale veil—her aura utterly transformed, recognizable only by the fierce, stubborn pride still burning quietly in her clear eyes.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "太司仙门……李子梅。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "此刻正是黄昏，晚霞很美。霞光映照下，主河上驶来十几艘水晶灵石打造、晶莹剔透的大船，从太司仙门方向顺流而下，船上白衫修士以蒙面女子居多，气息不俗。许青凝神辨认出当日去过七血瞳的三名女弟子，更在其中望见一道熟悉身影——白裙面纱、气质判若两人，若非那满是强烈自尊心的执着眼神，几乎难以一眼认出，正是李子梅！"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "3-panel pure black-and-white bittersweet nostalgia: top silent crossing of strangers under disguise, middle poetic ink-silhouette montage of four years of parted peers, bottom sudden return of a lone crystal skiff",
+      "cast_ids": [
+        "xu_qing",
+        "li_zimei_taisi",
+        "taisi_crystal_fleet"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "双格对视",
+          "visual": "Strictly pure black-and-white ink: veiled by Seventh Master's disguise jade slip, xu_qing appears as a total stranger to li_zimei_taisi; her calm eyes pass smoothly over him and turn away as the crystal fleet sails on.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "回忆剪影",
+          "visual": "Poetic minimalist ink silhouettes floating in clean white negative space: a lonely mound for Zhou Qingpeng, Xu Xiaohui's modest shopfront, and Li Zimei's receding white figure on the river.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "四年光阴，故人各散。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "中景",
+          "visual": "Moments later, a single white crystal skiff breaks off from the departing fleet and darts swiftly toward the shore; xu_qing's eyes snap open in quiet vigilance.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "张三曾说李子梅被太司仙门带走，临行留下一封满是感激的信。此刻在七爷玉简遮掩下，李子梅目中的许青全然陌生，双方目光一扫即收，船队很快向太司度厄山驶去。许青凝望半晌心中感慨：“当年同期上山，周青鹏死了，徐小慧失去了修行之心，李子梅加入了太司仙门。”四年光阴浮现心头，正欲闭目续修，离去船队中忽有一舟脱离飞速临岸。"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 4,
+      "layout_hint": "4-panel crisp encounter & poignant glance: top-left veiled senior tossing glowing purple and pale jade slips, top-right Xu Qing feigning a 10-step stagger, bottom-left senior naming Xu Qing while steering away, bottom-right Li Zimei's quiet puzzled glance back over her shoulder",
+      "cast_ids": [
+        "xu_qing",
+        "li_zimei_taisi",
+        "taisi_crystal_fleet"
+      ],
+      "spot_colors": [
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景",
+          "visual": "Halting just off the bank aboard the crystal skiff with silent li_zimei_taisi beside her, a veiled Taisi female disciple flicks two jade slips—one gleaming ghostly purple (#6A329F), one pale white—toward xu_qing.",
+          "bubbles": [
+            {
+              "speaker": "太司女修",
+              "type": "speech",
+              "text": "七血瞳？"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "动作中景",
+          "visual": "Catching both slips effortlessly, xu_qing deliberately feigns a shocked flinch and staggers backward ten steps along the pebbles so as never to expose his true strength.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "远景",
+          "visual": "After delivering her crisp instructions—blue for Third Brother, purple for Xu Qing—the Taisi cultivator steers the white skiff swiftly away across the dusk river.",
+          "bubbles": [
+            {
+              "speaker": "太司女修",
+              "type": "speech",
+              "text": "紫简，交予你们许青。"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "诗意特写",
+          "visual": "Silent throughout, li_zimei_taisi pauses at the stern of the receding white skiff and looks back over her shoulder at the disguised xu_qing with a fleeting flicker of puzzled familiarity before turning into the mist.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "到来的舟船上，正是当日赴七血瞳的太司仙门女弟子之一与随行的李子梅。确认七血瞳身份后，女弟子挥手掷出一紫一蓝两枚玉简直奔许青。许青平静接住，却刻意摆出震动变色之态倒退十余步，绝不在细节上露破绽。“蓝简给三弟子，紫简给你们七血瞳的许青。”说罢驾船远去，李子梅一言未发，唯独临走回头疑惑地看了许青一眼，很快收回。"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 4,
+      "layout_hint": "4-panel intimate unlocking & letter imagery: top-left purple jade slip emitting soul-lock question, top-right Xu Qing imprinting old promise to unlock glow, bottom-left poetic ink vision of 'Dao Intent', bottom-right lone white silhouette approaching perilous misty ritual altar",
+      "cast_ids": [
+        "xu_qing",
+        "li_zimei_taisi"
+      ],
+      "spot_colors": [
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "特写",
+          "visual": "Alone by the river, xu_qing holds the ghostly purple (#6A329F) jade slip as his spirit sense touches an intricate fragile soul-lock engraved within.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "还记得最后那句话吗？"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景",
+          "visual": "xu_qing's sharp eyes soften faintly as he imprints his remembered parting promise into the jade slip, unlocking its seal in a quiet halo of ghostly purple (#6A329F) light.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "望见你兑换法舟之日。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "意象中景",
+          "visual": "Abstract stark-ink letter vignette: a lone white silhouette contemplating boundless starry waves—conveying Taisi Immortal Sect's secret path that prizes 'Dao Intent' above raw cultivation.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "太司重意境，不重修为。"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "悲怆剪影",
+          "visual": "Haunting stark-ink silhouette of li_zimei_taisi stepping resolutely alone toward a towering, fog-shrouded ancient ritual gate—a deadly Enlightenment Rite that either kills her or reshapes her very soul and personality.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "感悟仪式，九死一生。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青收起给三师兄的蓝简，神念融入紫简，里面竟设有一道暴力开启即碎的问答暗锁：“许青师兄，我是李子梅，你还记得和我说的最后一句话吗？”许青烙印下“加油，我希望看到你兑换法舟的那一天”，玉简内容骤变：太司仙门轻修为而重“意境”大道，她将所知皮毛相告，并言自己正要去参加一场失败即死、成功也会改变性格的感悟仪式。"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "2-panel deeply restrained lyrical finale: top quiet close-up of Xu Qing's hand holding glowing purple jade slip in dusk wind, bottom expansive 70%-height minimalist twilight riverbank panorama with Xu Qing standing alone facing the vanished fleet",
+      "cast_ids": [
+        "xu_qing",
+        "myriad_ages_main_river"
+      ],
+      "spot_colors": [
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "极简特写",
+          "visual": "Intimate quiet close-up: xu_qing's slender hand clasps the faintly glowing ghostly purple (#6A329F) jade slip against his dark robe as dusk river wind lifts a loose lock of his black hair.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "性格未变前，最后一信。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "史诗留白大格",
+          "visual": "Expansive 70%-height minimalist twilight splash with vast clean white negative space: xu_qing stands motionless and solitary on the dark rocky riverbank, gazing silently downstream where the crystal fleet has completely vanished into the darkening ink mist of myriad_ages_main_river.",
+          "bubbles": [
+            {
+              "speaker": "李子梅",
+              "type": "speech",
+              "text": "希望你更好，一直好好的。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "“我不知我能否成功，也不知会变成什么样子，你收到这封信的时候，可能我已经死了，也可能我成功了。但无论如何，这是我的选择，我会走下去，只是希望性格不要变化太大。这可能是我性格没有改变前的最后一封信，这些年帮助过我的只有你和张三师兄。许青师兄，最后真心祝福你，希望你更好，永远更好，一直好好的。——李子梅。”"
+    }
+  ],
+  "compiled_at": "2026-12-15T06:48:45.390Z",
+  "model": "manual-compile"
+}

@@ -1,0 +1,395 @@
+{
+  "chapter_id": "ch_0009",
+  "volume": "第四卷·立夏",
+  "title": "第九章 执剑者",
+  "summary": "离开宗主殿后，许青隐去紫天无极冠、滴血收服替命鬼娃，并斥重金购入三枚无序传送符凑齐“三层保命”。随后许青赴运输部新址与张三、黄岩、队长重逢，收下被太司仙门带走的同期李子梅留信，并听队长神秘道出人族皇域正统体系“执剑者”与圣昀子未死、正闭关冲击第五火的重磅消息。与此同时，凌云剑宗秘地血池内，八位元婴以古剑与金乌之影镇压奇毒，仅剩三成血肉的骷髅圣昀子在血池中发出凄厉嘶吼，誓杀许青。",
+  "glossary_card": [
+    {
+      "term": "无序传送符",
+      "brief": "天鉴宝宗高价保命符，配合替命鬼娃可于绝境遁走。"
+    },
+    {
+      "term": "执剑者与执剑廷",
+      "brief": "人族上玄五部皇域执法者，不受宗门束缚，十年五额。"
+    },
+    {
+      "term": "太初离幽柱",
+      "brief": "迎皇州最北雪原界处，执剑廷驻地与选拔所在。"
+    },
+    {
+      "term": "血池镇毒",
+      "brief": "凌云老祖借盟主皇级功法之影平衡奇毒，保圣昀子生机。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "huang_yan",
+      "name": "黄岩",
+      "visual_tags": "jovial plump young cultivator in loose dark sect robe, warm harmless smile patting his round belly, carrying an ornate glowing mermaid-clan lantern, subtle unfathomable calm behind blinking eyes"
+    },
+    {
+      "id": "lingyun_ancestor",
+      "name": "凌云老祖",
+      "visual_tags": "gaunt severe ancient sword-sect patriarch floating in sweeping formal dark sword robes, sharp blade-like brows, grim pained expression"
+    },
+    {
+      "id": "sheng_yunzi_bloodpool",
+      "name": "血池圣昀子",
+      "visual_tags": "horrifying skeletal figure rising from a boiling crimson red (#9E1B1B) blood pool with less than a third of his flesh remaining, exposed dark ribs and jaw, sunken eyes blazing with pure psychotic hatred"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 4,
+      "layout_hint": "4-panel vertical preparation grid: top crown-cloaking close-up, middle-left blood-pact sleeping doll panel, middle-right talisman-shop grimace panel, bottom three-layer defense portrait",
+      "cast_ids": [
+        "xu_qing",
+        "life_substitute_doll"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)",
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "近景掐诀",
+          "visual": "Stepping out of the Sect Master Hall, Xu Qing puts on the Purple Heaven Crown and forms a sharp hand seal—the ornate crown fades instantly into clean white negative space, completely invisible.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "掐诀隐冠，神识难察。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "特写滴血",
+          "visual": "Back in his dark guesthouse room, Xu Qing presses a single crimson red (#9E1B1B) drop of blood onto the brow of the palm-sized ghost doll; its wildly swiveling eyes halt, and it lets out a tiny yawn before curling up asleep.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "滴血结盟，鬼娃入眠。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "中景购符",
+          "visual": "Disguised in plain robes inside an opulent Tianjian Treasure Sect shop, Xu Qing winces faintly as he hands over a hefty pouch of spirit stones for three crisp talismans glinting with cold gold (#C8A24B) spatial runes.",
+          "bubbles": []
+        },
+        {
+          "index": 4,
+          "shot": "冷面特写",
+          "visual": "Tucking the three Random Teleportation Talismans neatly inside his dark robe, Xu Qing exhales with quiet, pragmatic satisfaction.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "三层保命，勉强安稳。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "离开宗主殿的一瞬，许青立刻戴上紫天无极冠并掐诀隐去，连神识亦难察觉。回到港口驿馆，他一边熟悉七爷所传三术，一边滴血与替命鬼娃结盟，鬼娃打了个哈欠安然沉睡。深觉两层防护尚不够稳妥，许青易容前往天鉴宝宗大铺，忍痛买下三枚极昂贵的无序传送符，凑齐三层保命手段。"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 3,
+      "layout_hint": "3-panel warm-reunion layout: top wide bustling warehouse trio panel, middle letter-handing panel, bottom soft poignant flashback panel",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "zhang_san",
+        "huang_yan"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "广角群像",
+          "visual": "At the sprawling new Transportation Department lined with massive warehouses in crisp black-and-white ink, Zhang San and apple-munching Captain squat atop stacked crates while plump smiling Huang Yan pats his belly holding an ornate mermaid lantern, greeting Xu Qing warmly.",
+          "bubbles": [
+            {
+              "speaker": "黄岩",
+              "type": "speech",
+              "text": "恭喜许青，双命灯啊！"
+            },
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "师尊给啥了，快瞧瞧！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "双人中景",
+          "visual": "After excitedly asking about Xu Qing's exploded dharma ship, Zhang San sighs gently and hands a plain sealed envelope to Xu Qing.",
+          "bubbles": [
+            {
+              "speaker": "张三",
+              "type": "speech",
+              "text": "李子梅被太司仙门带走了。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "回忆剪影格",
+          "visual": "Putting the letter quietly into his storage pouch, Xu Qing's mind flashes softly to a stark ink memory: a thin young girl trembling in humiliation outside a restaurant while clutching leftover food.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "接张三传音，许青前往规模宏大的运输部新址。货堆上蹲着张三与啃苹果的队长，身旁是手提人鱼族之灯、拍肚大笑的黄岩。一番寒暄并谈及重造法船后，张三感慨递出一封信——许青当年同期李子梅因体质契合，已被太司仙门天骄带走。许青收起信未拆，脑海浮现当年餐馆外那个因打包食物被数落、羞愧颤抖的少女。"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 3,
+      "layout_hint": "3-panel banter-to-mystery layout: top earnest Huang Yan panel, middle pear-eating Captain sighing, bottom furtive low-voice huddle panel",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "zhang_san",
+        "huang_yan"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景嘱托",
+          "visual": "Holding up the mermaid-clan lantern earnestly, Huang Yan pleads with Zhang San to forge its flame into a modest hairpin for his Senior Sister while sighing wistfully about South Phoenix Continent.",
+          "bubbles": [
+            {
+              "speaker": "黄岩",
+              "type": "speech",
+              "text": "认识三千三百四十四天了。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "侧面喜剧",
+          "visual": "Tossing aside his apple core and pulling out a crisp pear, Captain sighs dramatically about his aborted heist on the Flame Phoenix's lair as Huang Yan stops leaving out of sheer curiosity.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "可惜，算那炎凰运气好。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "俯身密谈",
+          "visual": "Captain glances furtively around the warehouses and leans in close to whisper; Xu Qing and Zhang San look blank, while Huang Yan blinks innocently—catching a split-second suspicious squint from Captain.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "你们知道执剑者吗？"
+            },
+            {
+              "speaker": "黄岩",
+              "type": "speech",
+              "text": "不知。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "黄岩叮嘱张三将人鱼灯之火移入发钗，作为与师姐相识三千三百四十四天的礼物，叹息怀念南凰洲。队长吃完苹果又摸出个梨，痛惜自己谋划许久欲去炎凰老巢“拿东西”的大计落空，随即话锋一转，四下张望低声问道：“你们知道执剑者吗？”三人皆露茫然，唯队长狐疑地多看了黄岩一眼。"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "3-panel imperial-lore layout: top grand symbolic Swordholder emblem panel, middle comedic wanted-poster fantasy panel, bottom dramatic sky-cleaving sword silhouette panel",
+      "cast_ids": [
+        "captain",
+        "xu_qing",
+        "huang_yan",
+        "zhang_san"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "意象仰视",
+          "visual": "Towering ink-and-gold (#C8A24B) symbolic vision of an imperial human-race Swordholder standing above sect banners, holding an ancient decree sword radiating supreme human imperial authority.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "正统皇域体系，吃皇粮！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中景夸谈",
+          "visual": "Captain gestures grandly with his half-eaten pear, grinning wickedly as he brags about arresting anyone he dislikes under imperial human authority.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "看凌云老祖不爽，通缉他！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "动态剪影",
+          "visual": "A sweeping dry-brush silhouette of a lone Swordholder unleashing an imperial secret slash glowing with thin cold gold (#C8A24B) light that nearly cleaves a colossal Flame Phoenix in half, leaving Huang Yan visibly stunned.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "还有秘法，差点一剑斩炎凰。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "队长低声科普：执剑者隶属人族上玄五部之执剑部，属正统皇域体系，不受宗门法度约束，只要不叛人族便可高人一等，看谁不顺眼直接以人族大旗抓人通缉，外族亦不敢轻动；更能修行玄幽秘法，昔年曾有人一剑差点干死炎凰。听得黄岩一愣。"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "3-panel bombshell-and-departure layout: top raised-brow Captain reveal panel, middle razor-sharp slit-panel of Xu Qing's cold eyes, bottom orange-peeling Captain walking away",
+      "cast_ids": [
+        "captain",
+        "xu_qing",
+        "zhang_san"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "近景挑眉",
+          "visual": "Seeing Xu Qing completely unimpressed, Captain raises an eyebrow with a sharp, serious glint as he drops his real piece of intel.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "圣昀子没死，在冲第五火！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "极近眼神特写",
+          "visual": "Tight horizontal slit-panel on Xu Qing's calm dark eyes—a razor-sharp flash of pure cold killing intent cuts across his pupils in stark black-and-white ink.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "背影挥手",
+          "visual": "Peeling a fresh orange and popping a slice into his mouth, Captain hops off the crates, dusts off his tattered robe, and waves casually as he strolls away into the sunset.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "我的计划，就是当执剑者！"
+            },
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "十年五额，太初离幽柱选拔。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "见许青面色如常，队长眉毛一扬爆出猛料：圣昀子并未身死，已被凌云老祖与盟主耗费极大代价救活，如今正闭关冲击第五火！许青目中寒芒一闪。队长剥开橘子宣布自己的新计划正是成为执剑者，并告知执剑廷每十年仅五个名额，选拔就在太初离幽柱，说完拍拍屁股挥手离去。"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 3,
+      "layout_hint": "3-panel dark-sanctum reveal layout: top wide subterranean eight-swords blood-pool panorama, middle agonizing shriek wave panel, bottom grim hovering Lingyun Ancestor panel",
+      "cast_ids": [
+        "lingyun_ancestor"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)",
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "宏大俯瞰全景",
+          "visual": "Hard cut to a pitch-black subterranean sanctum inside Lingyun Sword Sect: a vast boiling pool of crimson red (#9E1B1B) blood encircled by eight towering ancient stone-and-iron swords, each topped by a meditating Nascent Soul elder weaving a cold gold (#C8A24B) sword-qi net overhead beneath a giant shadowy Golden Crow phantom.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "凌云剑宗秘地，八剑镇血池。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "声浪特写",
+          "visual": "Bubbling crimson red (#9E1B1B) blood erupts violently in the center of the pool as agonizing, inhuman shrieks ripple against the glowing sword-qi net.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "啊——！！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "仰视中景",
+          "visual": "Hovering beside the abyssal blood pool in stark ink shadows, gaunt Lingyun Ancestor gazes downward, his blade-like brows furrowed in bitter pain and cold fury.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "与此同时，凌云剑宗阵法密布的秘地内，一座巨大血池日夜传出不成人音的凄厉哀嚎。血池四周竖立八把古剑，八位元婴修士盘膝催发剑气大网镇压血池，大网之上更有一头巨大的金乌之影汲取维系。一旁漂浮的凌云老祖面色难看而心疼。"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "2-panel horror-cliffhanger layout: 40% top bitter vow of Lingyun Ancestor, 60% bottom nightmare close-up of skeletal Sheng Yunzi rising from the crimson blood pool",
+      "cast_ids": [
+        "lingyun_ancestor",
+        "sheng_yunzi_bloodpool"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "暗影特写",
+          "visual": "Lingyun Ancestor's severe face looms over the dark crimson mist, murmuring a venomous vow to his agonized grandson below.",
+          "bubbles": [
+            {
+              "speaker": "凌云老祖",
+              "type": "speech",
+              "text": "孙儿撑住，他的一切都将归你。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "惊悚特写大图",
+          "visual": "Nightmare high-contrast bottom close-up: emerging from the boiling crimson red (#9E1B1B) blood pool is a horrifying skeletal figure with less than a third of his flesh left—exposed bone and sinew dripping black ink and crimson blood, sunken eyes wide with pure psychotic hatred.",
+          "bubbles": [
+            {
+              "speaker": "圣昀子",
+              "type": "speech",
+              "text": "许青，我要你死！！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "凌云老祖痛心喃喃，许青所下之毒太过特殊，唯有借盟主皇级功法之影种下浓郁生机才勉强平衡，激励孙儿圣昀子注定走古皇之路、绝不可放弃，许青的一切终将归他。血池内，仅剩不到三成血肉的骷髅圣昀子狰狞哀嚎，目中尽是疯狂：“许青，我要你死！！”"
+    }
+  ],
+  "compiled_at": "2026-12-14T11:40:47.930Z",
+  "model": "manual-compile"
+}

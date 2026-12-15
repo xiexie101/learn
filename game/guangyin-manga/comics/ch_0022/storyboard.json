@@ -1,0 +1,406 @@
+{
+  "chapter_id": "ch_0022",
+  "volume": "第四卷·立夏",
+  "title": "第二十二章 剑巫高光",
+  "summary": "紫玄上仙贴身吹气戏弄僵直的许青后，赠予可深入造化之地的令牌踏空离去。三人踏入血湖天钉与盘山骨蛇构成的玄幽造化地，为省灵石延长时间，队长疯狂画饼引导吴剑巫入戏模仿玄幽古皇，吴剑巫一挥长袖喝出“区区小蛇咬本皇”，果真震醒远古妖蛇残魂！与此同时，凌云剑宗血潭中的圣昀子借右眼金乌平衡剧毒，破茧而出开启第一百二十一法窍，成就五团命火。",
+  "glossary_card": [
+    {
+      "term": "紫玄令牌",
+      "brief": "紫玄上仙所赠，可凭此进入玄幽造化地更深处修行。"
+    },
+    {
+      "term": "玄幽血湖骨蛇",
+      "brief": "天钉镇压的远古妖蛇遗骸，盘绕成山，牙留古皇金血。"
+    },
+    {
+      "term": "区区小蛇",
+      "brief": "吴剑巫模仿玄幽古皇吟诗，成功惊动沉睡妖蛇残魂。"
+    },
+    {
+      "term": "圣昀子五火",
+      "brief": "借金乌平衡剧毒，开第一百二十一法窍，踏入五火境。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "xuanyou_bloodlake_bonedragon",
+      "name": "玄幽血湖天钉与骨蛇",
+      "visual_tags": "colossal sealed subterranean xianxia realm with a vast crimson red (#9E1B1B) blood lake at its center, pierced by a sky-propping black iron Heaven Nail pillar crackling with lightning and chained to an impossibly gigantic black-bone serpent whose coiled spine forms concentric mountain ranges and whose jagged right fang bears a dry drop of cold gold (#C8A24B) ancient emperor blood"
+    },
+    {
+      "id": "sheng_yunzi_five_fire",
+      "name": "五火圣昀子（金乌右眼）",
+      "visual_tags": "reborn muscular young male prodigy emerging from a crimson (#9E1B1B) blood pool with flowing red hair and peerless sharp features, his right eye permanently pitch-black housing a tiny hidden cold gold (#C8A24B) Three-Legged Golden Crow silhouette, five blazing cold gold (#C8A24B) Life-Fire flames igniting behind his back"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "Top tense close-up leaning in (35%), middle ear-whisper shock panel (30%), bottom graceful departure with token drop (35%)",
+      "cast_ids": [
+        "xu_qing",
+        "immortal_zixuan",
+        "captain",
+        "wu_jianwu"
+      ],
+      "spot_colors": [
+        "#C8A24B",
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "近景对峙",
+          "visual": "Immortal Zixuan leans slowly in until her breathtaking face is inches from Xu Qing's pale cheek; Xu Qing stands frozen stiff as a wooden statue under overwhelming pressure. In the background, Wu Jianwu looks struck by lightning with a sour, bewildered expression while Captain blinks ruefully.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "那钗子很贵，早来多好……"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "特写",
+          "visual": "Dramatic close-up of Immortal Zixuan's smiling lips gently blowing a breath right beside Xu Qing's ear; sharp dry-brush shock lines radiate around Xu Qing as he jolts in unprecedented flustered panic.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "中大景",
+          "visual": "Laughing merrily, Immortal Zixuan pinches a cold gold (#C8A24B) command token between two slender fingers, tucks it into Xu Qing's chest robe, then turns to ascend into the white sky trailing a wisp of ghostly purple (#6A329F) ethereal mist.",
+          "bubbles": [
+            {
+              "speaker": "紫玄上仙",
+              "type": "speech",
+              "text": "拿我的令牌，可去更深处哦。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "于是紫玄上仙慢慢靠近许青，那张绝美的面孔到了许青的侧脸。队长眨了眨眼，心底心疼那钗子很贵，早来一会多好。下一瞬，紫玄上仙在许青耳边轻轻吹了一口气，使得许青身躯一震，首次有了手足无措之感。紫玄上仙传出笑声，慵懒地伸了一下腰肢，拿出一块令牌两指捏着放在许青怀中轻拍：“小朋友，拿着我的令牌，你可以去这造化之地的更深处哦。”"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 3,
+      "layout_hint": "Top intense comedy-dread glare (30%), middle Dao-heart vow panel (30%), bottom sweeping vortex entry reveal (40%)",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "wu_jianwu"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中近景",
+          "visual": "Once Immortal Zixuan vanishes, Xu Qing gasps sharply and snaps a lethal, dark-shadowed glare straight at Captain; Captain coughs nervously and dives headfirst into the swirling soul vortex at blinding speed.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "时间开始算了，快进去！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景",
+          "visual": "Left behind at the entrance, Wu Jianwu swallows hard while staring up at the empty sky where Zixuan left, then clenches his jaw and forces his Daoist posture straight again before stepping into the vortex.",
+          "bubbles": [
+            {
+              "speaker": "吴剑巫",
+              "type": "speech",
+              "text": "我辈修士，不可亲近女色！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "大远景",
+          "visual": "Emerging from the vortex, the trio stands high in the air overlooking an immense sealed realm as vast as Seven Blood Eyes' main city, ringed by concentric jagged black-ink mountain ranges beneath a sky carved with giant array lines.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "直至紫玄上仙走了，许青的身体才恢复如常，大口呼吸后猛地抬头盯向队长。队长心底发毛，咳嗽一声抢先踏入漩涡：“我们快进去吧，现在都开始算时间了！”吴剑巫咽了一口唾沫，深吸口气喃喃低语：“我辈修士，不可亲近女色……这是玄幽古皇说过的话。”他很快恢复执着，迈步踏入。一片被封印隔离的天地映入面前，一圈圈山脉起伏，天空是阵法形成。"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 2,
+      "layout_hint": "Top 65% breathtaking grand spectacle splash panel, bottom 35% menacing close-up detail on the emperor blood fang",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "xuanyou_bloodlake_bonedragon"
+      ],
+      "spot_colors": [
+        "#9E1B1B",
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "震撼大俯瞰",
+          "visual": "Grand spectacle spread: at the heart of the concentric mountain ranges lies a vast churning blood lake in stark crimson red (#9E1B1B). Rising from its center is a colossal black Heaven Nail pillar crackling with lightning, chained by massive rune-carved iron links to a monstrous black-bone serpent whose coiled spine forms the surrounding mountains.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "特写与反应",
+          "visual": "Close-up on the towering black-bone serpent skull suspended above the pillar, jaws agape with jagged fangs; on the front-right fang gleams a single dry streak of cold gold (#C8A24B) ancient blood radiating tyrannical imperial aura. Below, Captain's eyes bulge wide with breathless greed.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "那莫非就是玄幽古皇的血！！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "正中间是一处巨大的血色湖泊，湖中竖立一根通体黑色、游走闪电的巨大柱子，顶端粗大锁链刻满阵法印记，锁着一条巨大骨蛇！骨蛇一圈圈盘在四周化作山脉，蛇头狰狞悬空，大口长着露出锋利牙齿，前方靠右的大牙上沾染着一丝金色干枯之血，散发出震天动地、霸道尊贵的气势。队长眼睛直了，呼吸强烈：“那莫非就是玄幽古皇的血！！”"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 4,
+      "layout_hint": "Top wide cultivation scan (25%), upper-middle calculation glance (25%), lower-middle Wu Jianwu mid-air recitation (25%), bottom dead-silent anticlimax (25%)",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "wu_jianwu",
+        "xuanyou_bloodlake_bonedragon"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "远景",
+          "visual": "Visible currents of dense soul energy swirl like a sea around Xu Qing in mid-air as dozens of Xuanyou Sect and outer disciples sit cross-legged meditating along the outer bone-mountain ridges.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "三天，远不够开十窍。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "双人中景",
+          "visual": "Xu Qing and Captain simultaneously turn their heads and lock calculating gazes onto Wu Jianwu—their only hope to stir the ancient serpent soul without paying more spirit stones.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "仰视中景",
+          "visual": "Wu Jianwu floats trembling in mid-air, staring fanatically at the cold gold (#C8A24B) carved ancient poem lines etched down the colossal black Heaven Nail pillar, reciting softly with shining eyes.",
+          "bubbles": [
+            {
+              "speaker": "吴剑巫",
+              "type": "speech",
+              "text": "天钉镇蛇妖，皇血炼乾坤！"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "宽幅静默",
+          "visual": "Xu Qing and Captain hold their breath in rigid concentration—yet the blood lake and giant bone serpent remain completely dead still in heavy white negative space.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "……无效？"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青重点感受此地浓郁魂力，扫过数十名在外围骨山盘膝修行的修士。他衡量了一下，就算是去了深处，三天时间也无法支撑他开十个法窍，许青与队长目光飞速落在吴剑巫身上。吴剑巫此刻正在颤抖，直勾勾盯着天钉之柱上刻的一首诗，慢慢升到半空喃喃低语：“天钉镇蛇妖，皇血炼乾坤！”可四周没有丝毫变化，一切如常。“无效？”许青暗叹。"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 4,
+      "layout_hint": "Top dynamic coaching shot (25%), middle two-panel vivid imperial vision (50%), bottom intense hyping climax (25%)",
+      "cast_ids": [
+        "captain",
+        "wu_jianwu"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "仰视中景",
+          "visual": "Refusing to give up, Captain cups his hands around his mouth and shouts dramatic storytelling directions up at floating Wu Jianwu.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "想象！古皇头顶九层华盖！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "意象远景",
+          "visual": "Stark ink-wash vision framed in white space: a towering ancient emperor silhouette wearing an imperial crown and nine-tiered cold gold (#C8A24B) canopy strides across an endless black ocean as towering waves kneel in human shapes.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "特写",
+          "visual": "Wu Jianwu's eyes widen and his breathing turns ragged as the vision deepens: a monstrous sea-serpent lunging to bite the ancient emperor's leg! Anger and imperial arrogance begin to overtake Wu Jianwu's expression.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "这小蛇，竟咬了古皇一口！"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "中近景",
+          "visual": "Captain points fiercely toward the Heaven Nail pillar with blazing eyes, pushing Wu Jianwu over the threshold of total immersion.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "吴剑巫，你看见画面了吗！！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "队长显然不甘心，盯着半空品味古皇诗句的吴剑巫忽然开口：“小剑剑，你脑海想象一下，伟大的玄幽古皇身穿帝袍头戴帝冠，头顶华盖九层从无尽海上走来，一步落下大海凹陷，二步海水跪拜！”吴剑巫身体强烈震动。“更过分的是这小小海蛇，居然咬了古皇腿上一口！古皇低头蔑视，挥手炼五行化作天钉镇压，临走随手写下一首诗！吴剑巫，你看见这个画面了吗！！”"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 2,
+      "layout_hint": "Top 55% iconic sleeve-sweep transformation panel, bottom 45% earth-shattering ancient serpent roar splash panel",
+      "cast_ids": [
+        "wu_jianwu",
+        "xuanyou_bloodlake_bonedragon"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "高光大特写",
+          "visual": "Wu Jianwu's highlight moment: in his mind's eye the ancient emperor merges seamlessly with his own face. Floating in billowing stark-silver robes, Wu Jianwu's expression turns icy, solemn, and supremely disdainful as he sweeps one wide sleeve across the earth below.",
+          "bubbles": [
+            {
+              "speaker": "吴剑巫",
+              "type": "speech",
+              "text": "区区小蛇咬本皇，小心牙断又穿肠。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "震撼大景",
+          "visual": "The instant his words drop, the entire sealed realm erupts in violent dry-brush shockwaves; blinding cold gold (#C8A24B) lightning bolts snap along the Heaven Nail pillar as a terrifying, ancient, hatred-filled serpent roar echoes from across countless ages!",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "吼——！！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "吴剑巫脑海形成的画面里，那从海上走来的古皇模样渐渐成为了他的样子。实在是吴剑巫最喜欢模仿玄幽古皇，已模仿到了骨子里。此刻在队长描绘下他本能地模仿起来，面色低沉肃然，目中露出蔑视，站在半空轻扫大地，一挥衣袖淡淡开口：“区区小蛇咬本皇，小心牙断又穿肠。”话语一出，此地顿时轰鸣，一声从无尽岁月前传来的嘶吼带着恨意、凶残与疯狂，在八方回荡！！"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 3,
+      "layout_hint": "Top dark cavern establishing shot (25%), middle blood-pool eruption (40%), bottom reborn face and Golden Crow eye reveal (35%)",
+      "cast_ids": [
+        "sheng_yunzi_five_fire"
+      ],
+      "spot_colors": [
+        "#9E1B1B",
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "远景",
+          "visual": "Scene shift to the pitch-black stone cavern of Lingyun Sword Sect's Forbidden Ground: a churning crimson red (#9E1B1B) blood pool boils violently as shattering rock dust rains from the ceiling.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "凌云剑宗禁地。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "仰视中景",
+          "visual": "Sheng Yunzi rockets straight out of the crimson (#9E1B1B) blood pool into mid-air, torrents of dark blood streaming off his newly restored muscular frame and wild crimson hair.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "特写",
+          "visual": "Close-up of Sheng Yunzi's peerless, hatred-twisted face: his right eye is permanently pitch-black, hiding a tiny blazing cold gold (#C8A24B) Three-Legged Golden Crow silhouette deep within the pupil.",
+          "bubbles": [
+            {
+              "speaker": "圣昀子",
+              "type": "speech",
+              "text": "许青，我要好好谢谢你！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "与此同时，在八宗联盟的凌云剑宗禁地内一样有一声嘶吼传遍四方，带着凄厉与滔天之恨：“许青，我要好好谢谢你，若非是你使我时刻处于生死之间，痛苦折磨至今，我圣昀子也不可能这么快开启第一百二十一法窍！”洞窟血潭内，原本如骷髅般的圣昀子一冲而出到了半空，大量血水滑落，露出精壮身躯与赤发下的绝世容颜，右眼化作漆黑藏着一只金乌。"
+    },
+    {
+      "page_no": 8,
+      "panel_count": 2,
+      "layout_hint": "Top 65% Five-Fire ignition spectacle panel, bottom 35% chilling Golden Crow eye cliffhanger strip",
+      "cast_ids": [
+        "sheng_yunzi_five_fire"
+      ],
+      "spot_colors": [
+        "#9E1B1B",
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "大格压迫",
+          "visual": "Life and poison reach lethal balance: floating in the dark cavern, Sheng Yunzi opens his 121st Dharma Aperture and ignites FIVE towering Life-Fire flames behind his back—blazing cold gold (#C8A24B) cores edged in crimson red (#9E1B1B) blood-qi, shaking the entire cavern.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "第一百二十一法窍，五火成。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "极端特写",
+          "visual": "Extreme horizontal close-up on Sheng Yunzi's pitch-black right eye gleaming with the hidden cold gold (#C8A24B) Golden Crow spark, brimming with chilling murderous intent aimed outward.",
+          "bubbles": [
+            {
+              "speaker": "圣昀子",
+              "type": "speech",
+              "text": "五团命火……我来了。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "“许青，我要好好谢谢你，若非是你使我时刻处于生死之间，痛苦折磨至今，我圣昀子也不可能这么快开启第一百二十一法窍！”大量血水从圣昀子身上流淌下来，露出了精壮的身躯以及一头赤发下的绝世容颜，只不过其右眼永久的化作了漆黑，被一只藏在深处外人不可查的金乌取代。这金乌为其提供惊人的生机，用来抵消他体内的剧毒。达成了平衡的一刻，也使得圣昀子在这生死之间，找到了一百二十一法窍，将其开启形成了……五团命火。"
+    }
+  ],
+  "compiled_at": "2026-12-15T07:43:05.533Z",
+  "model": "manual-compile"
+}

@@ -1,0 +1,400 @@
+{
+  "chapter_id": "ch_0017",
+  "volume": "第四卷·立夏",
+  "title": "第十七章 玄幽大墓",
+  "summary": "太司度厄山骤起鬼雾将二人隔开，许青仗命灯无视侵袭，携小影循雾寻至半山破木屋，目睹上吊干尸与驼背老妪互换头颅、共喂血粥的诡异一幕。二人露出凶相邀喝血粥，反被许青放出化作千眼巨树的小影一口吞尽；雾散后许青与正啃食诡异黑苹果的队长汇合，二人循异质焦土中突兀延伸的灵草线追查地下暗流，竟在深山尽头撞见一座碑刻血字“玄幽宗”的古老大墓。",
+  "glossary_card": [
+    {
+      "term": "命灯护体",
+      "brief": "许青体内命灯可隔绝寻常诡雾侵袭，护身无碍。"
+    },
+    {
+      "term": "木屋换头诡",
+      "brief": "太司度厄山鬼雾源头，借眨眼显形、互换头颅诱杀生人。"
+    },
+    {
+      "term": "千眼影域",
+      "brief": "小影吞噬同类后威能暴涨，可化千眼巨树展开影域吞鬼。"
+    },
+    {
+      "term": "暗流灵草线",
+      "brief": "仙灵草忌异质，成线生长意味着地下暗引了万古河水。"
+    },
+    {
+      "term": "玄幽大墓",
+      "brief": "藏于太司度厄山深处、碑刻“玄幽宗”血字的神秘古墓。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "wooden_cabin_couple",
+      "name": "木屋换头诡异老夫妇",
+      "visual_tags": "dilapidated hole-riddled wooden cabin on a dark forested slope with a broken rocking chair and hanging noose; a pale desiccated hanging old man corpse and a hunched pale old woman with eerie crimson red (#9E1B1B) lips, holding a stone bowl of crimson blood porridge and swapping severed heads"
+    },
+    {
+      "id": "xuanyou_great_tomb",
+      "name": "玄幽大墓",
+      "visual_tags": "colossal ancient pitch-black mountain tomb built at the end of a subterranean spirit-grass line deep in Mount Taisi Du'e, crowned by a towering weathered stone stele bearing three sinister dripping crimson red (#9E1B1B) blood characters '玄幽宗'"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "3-panel eerie fog-infiltration layout: top wide suffocating fog isolating Xu Qing, middle shadow eagerly drinking mist to clear demon-like trees, bottom tight close-up of Xu Qing reining in his shadow with cold killing intent",
+      "cast_ids": [
+        "xu_qing",
+        "shadow",
+        "taisi_due_mountain"
+      ],
+      "spot_colors": [
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "迷雾远景",
+          "visual": "Thick suffocating white-ink ghost fog blankets the dark woods of taisi_due_mountain, blotting out visibility within a foot; xu_qing stands calm and alone as microscopic shadowy wisps try to seep into his skin, effortlessly repelled by an unseen Life Lamp aura.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "中景",
+          "visual": "At xu_qing's feet, his detached pitch-black shadow—faintly rimmed in ghostly purple (#6A329F)—eagerly inhales the freezing fog like water after a feast, thinning the mist ahead to reveal gnarled trees shaped like grinning demons.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "特写",
+          "visual": "Sharp close-up of xu_qing's narrowed cold eyes hiding murderous intent as eerie overlapping laughter echoes from the dark woods; he subtly checks his shadow back so it will not frighten away the source.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "莫惊了猎物。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "雾气很浓，在这茂密的山林内迅速弥漫开，将许青与队长笼罩，目光无法穿透一尺，队长的气息也被阻隔。但有命灯防护，诡异之雾的一切侵袭都没有丝毫作用。刚刚吃了同类的小影，在这片鬼雾出现后透出饥渴之感，惊喜地吸收着凉意雾气，好似吃饱后有人递来一口水。雾气渐薄，露出狰狞如魑魅魍魉的林木，阵阵男女交错的阴森笑声回荡四周。许青眯起眼控制影子克制吞噬，担心吓跑真正的诡异，目藏杀机继续前行。"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 4,
+      "layout_hint": "4-panel folk-horror blink-progression layout: top-left lonely dilapidated cabin & empty rocking chair, top-right first blink revealing swaying chair and noose, bottom-left repeated blinks manifesting hanging desiccated corpse, bottom-right final blink revealing hunched crimson-lipped crone with blood porridge",
+      "cast_ids": [
+        "xu_qing",
+        "wooden_cabin_couple",
+        "taisi_due_mountain"
+      ],
+      "spot_colors": [
+        "#9E1B1B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "远景",
+          "visual": "Isolated halfway up the dark forested slope stands a dilapidated, hole-riddled wooden cabin (wooden_cabin_couple) choked by withered yard weeds, an empty broken rocking chair sitting silently before the doorway.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "特写",
+          "visual": "Split-beat blink effect: xu_qing blinks once—the empty broken rocking chair begins creaking gently by itself, and a stark vertical hanging noose abruptly appears beneath the rotting eaves.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "中景",
+          "visual": "After xu_qing deliberately blinks several times, the hanging noose contorts to reveal a desiccated white-haired old man corpse dangling limply, skull-like face with hollow black eye sockets and gaping mouth.",
+          "bubbles": []
+        },
+        {
+          "index": 4,
+          "shot": "中景",
+          "visual": "One more blink—the chair stops; a hunched pale old woman rises and shuffles to the hanging corpse carrying a stone bowl of thick crimson red (#9E1B1B) blood porridge, both dead-white faces marked with eerily vivid crimson red (#9E1B1B) lips.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "半个时辰后，半山腰密林中出现一间破败木屋，房门前放着一张破损摇椅。许青记得到来时椅子未动，眨眼后摇椅竟自行轻晃。许青再次眨眼，门前出现一根绳子；他索性多次眨眼，绳子扭曲间吊着一具枯败白发的干尸老头，眼窝凹陷成黑洞，嘴巴大张。又一眨眼，椅子停住，一个驼背老妪起身走到尸体前，捧着一碗血色粥糊一口口送入吊尸口中。二人面色惨白，唯独嘴唇血红。"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 4,
+      "layout_hint": "4-panel grotesque head-swap horror layout: top-left crone twisting off hanging corpse's head, top-right swapping her own head onto the noose, bottom-left old man's head blowing cold wind on blood porridge to feed wife, bottom-right deadpan Xu Qing turning to leave",
+      "cast_ids": [
+        "xu_qing",
+        "wooden_cabin_couple"
+      ],
+      "spot_colors": [
+        "#9E1B1B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "近景",
+          "visual": "After spooning half the crimson red (#9E1B1B) blood porridge into the hanging corpse, the hunched pale crone abruptly seizes the old man's head and twists it cleanly off his dangling neck.",
+          "bubbles": [
+            {
+              "speaker": "诡异老妪",
+              "type": "speech",
+              "text": "老头子，该你喂我了！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "诡异中景",
+          "visual": "Uncanny stark-ink horror: the headless corpse remains floating beneath the empty noose while the crone twists off her own head, mounts it onto the hanging neck, and places the old man's head onto her own hunched shoulders.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "近景",
+          "visual": "Ghostly glints flaring in his hollow eyes, the old man's head on the hunched body lovingly blows a curl of freezing wind over a spoonful of crimson red (#9E1B1B) blood porridge before feeding his hanging wife.",
+          "bubbles": []
+        },
+        {
+          "index": 4,
+          "shot": "中景",
+          "visual": "Standing in clean white negative space, xu_qing watches the macabre couple completely expressionless, sees no hostile move, and calmly turns his back to walk away.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "老太太喂完一半血色粥食，忽然抬手将老头的头颅掰了下来，沙哑刺耳道：“老头子，该你喂我了！”她将自己的头颅掰下安在老头脖子与上吊绳上，又摸起老头头颅安在自己脖子上。互换头颅后，老头眼中露幽芒，端起碗吹去阴风，一口口温柔喂食上吊的老伴。这一幕诡异又怪异，许青面无表情默默看了一会儿，见对方没有出手之意，便打算转身离去。"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "3-panel horror-to-dark-comedy reversal: top warped cabin reappearing with razor-toothed crimson-lipped grins, middle Xu Qing walking straight forward as shadow drools corrosive ink, bottom frozen horrified ghosts vs deadpan Xu Qing",
+      "cast_ids": [
+        "xu_qing",
+        "shadow",
+        "wooden_cabin_couple"
+      ],
+      "spot_colors": [
+        "#9E1B1B",
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "惊悚中景",
+          "visual": "The moment xu_qing takes a few steps, the dilapidated wooden cabin warps directly back across his path; both pale elders snap their necks toward him, splitting crimson red (#9E1B1B) lips into jagged rows of needle-sharp teeth.",
+          "bubbles": [
+            {
+              "speaker": "诡异老夫妇",
+              "type": "speech",
+              "text": "儿子回来啦，喝粥吗？"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景",
+          "visual": "Unfazed, xu_qing walks calmly toward the doorway; beneath his boots, his pitch-black shadow—quivering with ghostly purple (#6A329F) rim glow—leaks sizzling puddles of corrosive black drool onto the dirt as it barely holds back.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "sfx",
+              "text": "咕咚……"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "特写",
+          "visual": "Both razor-toothed elders abruptly freeze as their sinister grins crumble into startled dread; in the foreground, xu_qing speaks two flat, chillingly casual words.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "吃了吧。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "可就在他转身走出几步时，屋舍位置骤变，再次出现在许青面前。老头与老伴瞬间转头，咧开参差锋利的森森大口齐声幽幽道：“儿子回来啦，你要来喝粥吗。”许青平静地向他们走去，脚下传出咽口水之声，一摊摊腐蚀地面的黑色黏液从影子内滴落，那是小影快克制不住的口水。木屋前的老头老太太神色瞬间大变。“吃了吧。”许青淡淡开口。"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 2,
+      "layout_hint": "2-panel monumental eldritch climax: top towering 1000-eyed shadow tree rising behind Xu Qing over tiny terrified cabin ghosts, bottom pitch-black shadow domain devouring the entire hillside before shrinking happily back",
+      "cast_ids": [
+        "xu_qing",
+        "shadow",
+        "wooden_cabin_couple"
+      ],
+      "spot_colors": [
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "巨物震撼大格",
+          "visual": "Dominant monumental ink panel: bursting up behind the calm silhouette of xu_qing, shadow towers into a colossal pitch-black demonic tree covered in a thousand snapping-open eyes rimmed with ghostly purple (#6A329F), splitting a cavernous maw that blasts terrifying gale over the trembling, fleeing wooden cabin couple.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "sfx",
+              "text": "轰——！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "黑域吞噬大格",
+          "visual": "Stark pitch-black shadow domain engulfs the entire hillside cabin with jagged kinetic ink slashes; in the bottom corner cutout, the fog clears as the shrunken shadow curls contentedly around xu_qing's boots.",
+          "bubbles": [
+            {
+              "speaker": "影子",
+              "type": "speech",
+              "text": "好……吃……"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "话语一出，忍耐到极限的影子刹那间从许青背后猛地竖起，化作一棵巨大的黑色树影，密密麻麻上千只眼睛齐齐睁开直勾勾盯着老头老太太，大嘴裂开吹出恐怖阴风。老头老太太浑身一颤，目露惊恐想要逃遁，可还是晚了。小影猛地扑上，黑色影域瞬间覆盖四方，唯有咀嚼与凄厉之音不断传出。片刻后影域缩回许青脚下，传出欢快满足的波动：“好……吃……”四周鬼雾随之飞速消散。"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 4,
+      "layout_hint": "4-panel dark-comedy reunion layout: top-left Captain casually crunching a black ghost-sealed apple, top-right licking lips asking to hunt more, bottom-left shadow shamelessly begging at Xu Qing's hem, bottom-right jealous Vajra Ancestor fuming inside iron skewer",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "shadow",
+        "vajra_ancestor"
+      ],
+      "spot_colors": [
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景",
+          "visual": "With the fog gone, captain strolls up the forest path casually waving while biting into a pitch-black apple faintly rimmed in ghostly purple (#6A329F)—sealed inside the apple's surface is a tiny shrieking ghost face resembling the cabin elders.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "近景",
+          "visual": "Swallowing the final bite and licking his lips with gleeful satisfaction, captain flashes his crooked grin at xu_qing.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "半饱勾起馋虫，再找找？"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "幽默中景",
+          "visual": "At xu_qing's feet, shadow ripples eagerly and nudges xu_qing's robe hem like a shamelessly fawning pet begging for seconds; xu_qing pauses and gives a calm, deadpan nod.",
+          "bubbles": []
+        },
+        {
+          "index": 4,
+          "shot": "喜剧特写",
+          "visual": "Popping out slightly as dark spectral mist from the iron skewer at xu_qing's waist, vajra_ancestor's gaunt face twists in alarmed, indignant jealousy at shadow's upgraded flattery.",
+          "bubbles": [
+            {
+              "speaker": "金刚宗老祖",
+              "type": "speech",
+              "text": "居然还撒娇？恶心！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "鬼雾散尽，许青很快看见前方走来的队长，他一边走一边啃着一个黑色苹果，苹果上封印着一个与老头老太相似的诡异，正凄厉惨叫着被一口口吃掉。吃完苹果，队长意犹未尽舔舔嘴角：“吃了个半饱，勾起了馋虫，要不我们再在这附近找找？”影子立刻向许青传出渴望哀求、好似撒娇的波动，许青点头答应。铁签内的金刚宗老祖危机感大涨，暗骂：“居然还撒娇？过分！恶心！”"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 3,
+      "layout_hint": "3-panel pure black-and-white detective suspense layout: top wide shot of unnatural spirit-grass line cutting across dead ground, middle Xu Qing testing damp soil, bottom Captain's piercing gaze spotting the hidden subterranean channel",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "taisi_due_mountain"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "远景",
+          "visual": "Strictly pure black-and-white ink: strolling through withered blighted woods of taisi_due_mountain, xu_qing and captain halt before a strange narrow line of small pale spirit grass cutting straight from the river's direction deep into the dark mountain.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "此地居然有灵草？"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景",
+          "visual": "xu_qing crouches, plucking a stunted blade of spirit grass and rubbing the damp dark soil between his fingers, his sharp eyes glancing back toward the distant river.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "这下面，有一条暗流。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "特写",
+          "visual": "captain narrows his eyes, piercing through the earth with an eerie dark gleam before breaking into an excited grin and darting along the grass line toward the deep mountain.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "好大胆子，竟敢暗引万古河！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "二人漫步丛林搜寻诡异未果，却在枯萎弥漫异质的地面上发现一片发育不良的仙灵之草，排列成一条长线，一头通向蕴仙万古河，一头蔓延进深山。“此地居然有灵草？”队长诧异。许青蹲下查看灵草与泥土，低沉道：“这下面，有一条暗流。”队长双目微眯透土看去，旋即失笑：“好大的胆子啊，这是从蕴仙万古河引了一条暗道出来。”说罢身形一晃直奔深山尽头。"
+    },
+    {
+      "page_no": 8,
+      "panel_count": 2,
+      "layout_hint": "2-panel monumental dread reveal finale: top crisp narrow strip of frowning Xu Qing catching up to Captain at a shadowed ravine edge, bottom dominant 75%-height vertical splash reveal of the colossal Xuanyou Great Tomb and dripping crimson stele",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "xuanyou_great_tomb",
+        "taisi_due_mountain"
+      ],
+      "spot_colors": [
+        "#9E1B1B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "背影中景",
+          "visual": "Crisp top horizontal strip: xu_qing—brows furrowed in quiet caution—catches up beside captain at the edge of a sunken dark clearing where the subterranean spirit-grass line abruptly terminates.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "巨物震撼大格",
+          "visual": "Dominant 75%-height monumental splash panel: rising out of the oppressive pitch-black mountain valley stands xuanyou_great_tomb, a colossal ancient tomb shrouded in heavy dead stillness; centered on its towering weathered stone stele drip three sinister crimson red (#9E1B1B) blood characters clearly legible as '玄幽宗'.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "暗流尽头，玄幽大墓。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青皱眉，觉得这么做并不稳妥，但见队长已掠身而去，便也跟了上去。沿着那条在异质荒林中突兀生长的灵草暗线深入山腹，很快二人便抵达了这条从蕴仙万古河私引而来的暗流尽头。映入眼帘的，赫然是一座巍峨阴森的古老大墓，孤零零矗立在太司度厄山深处。大墓之前矗立着高大墓碑，碑面之上赫然刻着三个阴森刺目的血字——玄幽宗。"
+    }
+  ],
+  "compiled_at": "2026-12-15T05:33:18.062Z",
+  "model": "manual-compile"
+}

@@ -1,0 +1,423 @@
+{
+  "chapter_id": "ch_0010",
+  "volume": "第四卷·立夏",
+  "title": "第十章 面具下的青年",
+  "summary": "七血瞳新城竣工并重组部司，许青与队长出任安防特司副司；许青以苹果与“八折”免费仙池玉简巧避琐务，只身持欠条玉简逼迫凌云剑宗楚云峰交接联盟阵法权限。黄昏血霞漫天之际，迎皇州死沼中，夜鸠之首向佩戴睁眼神灵面具的烛照主上禀报联盟内应邀看“血色表演”，面具青年望月轻笑，道出七血瞳正是其失散十一年的“阿弟”所在宗门。",
+  "glossary_card": [
+    {
+      "term": "安防特司",
+      "brief": "全称安全与防护特别司务衙，八宗联动，六爷任大司长。"
+    },
+    {
+      "term": "商务大司",
+      "brief": "掌七血瞳内外商贸财富，七爷钦点三师兄任副职。"
+    },
+    {
+      "term": "联盟阵法权限",
+      "brief": "八宗阵法互联权限，须其余七宗齐聚方可完成交接。"
+    },
+    {
+      "term": "巡河任务",
+      "brief": "八宗联盟轮值外勤巡查，由联盟总部统一调派。"
+    },
+    {
+      "term": "烛照",
+      "brief": "迎皇州神秘隐秘组织，成员佩戴睁眼半面神灵面具。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "special_security_dept",
+      "name": "安防特司",
+      "visual_tags": "sprawling triangular compound near the Eight Bridges of Seven Blood Eyes New City, over a hundred sharp-roofed dark-ink pavilions with walled courtyards arranged in stark geometric symmetry, stern stone archway gate"
+    },
+    {
+      "id": "xu_xiaohui",
+      "name": "徐小慧",
+      "visual_tags": "modest friendly young female cultivator in clean simple dark-trimmed robe, warm genuine smile, holding out a smooth jade slip in front of a newly opened modest immortal pool shopfront"
+    },
+    {
+      "id": "ding_xiaohai",
+      "name": "丁霄海",
+      "visual_tags": "neat composed young Foundation Establishment male cultivator in crisp dark sect uniform, lowered head in a deep formal bow, shadowed guarded eyes hiding complicated resignation"
+    },
+    {
+      "id": "chu_yunfeng",
+      "name": "楚云峰",
+      "visual_tags": "proud sharp-featured young Lingyun Sword Sect prodigy in stiff pale-trimmed dark sword robe, bloodshot enraged eyes, clenched jaw and trembling hand gripping a debt jade slip"
+    },
+    {
+      "id": "night_dove_leader",
+      "name": "夜鸠之首",
+      "visual_tags": "gaunt cloaked assassin kneeling deep in shallow swamp water, wearing a chilling carved mask of the Sky God's fragmented half-face with eyes cut wide open revealing fanatical dark pupils, edges dissolving into shadowy ink mist"
+    },
+    {
+      "id": "masked_youth_candlelight",
+      "name": "面具下的青年（烛照主上）",
+      "visual_tags": "slender enigmatic young man in flowing dark wide-sleeved robe lounging casually atop a towering jagged black stone pillar, one leg dangling and one knee propped up, wearing a terrifying carved half-face Sky God mask with wide-open eyes revealing a calm unfathomable gaze and a faint mocking smile visible beneath the lower mask rim"
+    },
+    {
+      "id": "aberrant_pillar_swamp",
+      "name": "迎皇州异质石林死沼",
+      "visual_tags": "desolate sunken death-swamp near the Primordial Liyou Pillar, jagged uneven black stone monoliths thrusting out of still mirror-like floodwater, heavy aberrant mist clinging low, water and sky stained crimson red (#9E1B1B) at dusk"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "顶部横向大全景建立七血瞳新城与安防特司格局，下方左右两格衔接徐小慧赠玉简与许青瞥见线人的克制温情",
+      "cast_ids": [
+        "xu_qing",
+        "special_security_dept",
+        "xu_xiaohui"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "高空俯瞰大远景",
+          "visual": "Sweeping high-angle ink panorama of the newly completed Seven Blood Eyes New City bustling with tiny cloaked cultivators from the allied sects; near the Eight Bridges stands the stark geometric triangular compound of the Special Security Department packed with sharp-roofed dark pavilions, rendered in crisp dry-brush linework and generous white negative space.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "七血瞳新城竣工，并入八宗。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中景平拍",
+          "visual": "On a lively stone street outside a newly opened Immortal Pool shopfront, Xu Qing carrying a small paper-wrapped bundle of apples pauses as Xu Xiaohui steps forward with a warm genuine smile, extending a smooth jade slip toward him with both hands; pure black-and-white ink.",
+          "bubbles": [
+            {
+              "speaker": "徐小慧",
+              "type": "speech",
+              "text": "许师兄，持此玉简免单。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "中近景过肩镜头",
+          "visual": "Silent panel. Over Xu Xiaohui's shoulder, Xu Qing accepts the jade slip calmly; his sharp dark gaze flicks past her to the quiet hooded female informant standing in the shop doorway behind her—acknowledging his silent backing—before he gives a minimal nod and turns away.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "七血瞳的主城，终于全部竣工。随着一次次的传送，联盟的一百三十八宗弟子数量众多，使得这座新的主城看起来熙熙攘攘，很是热闹。七爷将许青与队长安排在了一起，送去了安防特司，大司长是六爷担任，副司一个是队长，一个是许青。其司部修建在靠近八座大桥的地方，整体呈三角形模样。许青上任途中买了些苹果，路过一家新开业的仙池时看见故人徐小慧。徐小慧开心打招呼并送给他一枚免单玉简，许青目光落在她身后另一个女子身上——那是他的线人，徐小慧开店的钱正是许青让线人出的。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, strictly monochrome black and white ink (no spot color on this page).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, tight-lipped emotionless face, messy black hair tied simply, worn dark ink-black Daoist combat robe with high collar, dark iron dagger at waist, calm deadly posture.\n- Special Security Department (安防特司): sprawling triangular compound near the Eight Bridges of Seven Blood Eyes New City, over a hundred sharp-roofed dark-ink pavilions with walled courtyards arranged in stark geometric symmetry.\n- Xu Xiaohui (徐小慧): modest friendly young female cultivator in clean simple dark-trimmed robe, warm genuine smile, holding out a smooth jade slip outside a newly opened Immortal Pool shopfront.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical manga layout (1 wide top establishing panel, 2 side-by-side panels below):\n- Panel 1 (Top wide panoramic establishing shot): High-angle ink panorama of the newly completed Seven Blood Eyes New City bustling with tiny cloaked cultivators from allied sects; near the Eight Bridges stands the stark geometric triangular compound of the Special Security Department packed with sharp-roofed dark pavilions, framed by generous white negative space. Top-right rectangular narration box: \"七血瞳新城竣工，并入八宗。\"\n- Panel 2 (Bottom-left medium shot): On a stone street outside a newly opened Immortal Pool shopfront, Xu Qing [Match attached Reference Image #1] carrying a small paper-wrapped bundle of apples pauses as Xu Xiaohui steps forward with a warm genuine smile, offering a smooth jade slip with both hands. Speech bubble from Xu Xiaohui: \"许师兄，持此玉简免单。\"\n- Panel 3 (Bottom-right over-the-shoulder close-up): Silent panel (no text, no bubbles). Over Xu Xiaohui's shoulder, Xu Qing [Match attached Reference Image #1] calmly accepts the jade slip while his sharp dark eyes glance past her at the quiet hooded female informant standing in the shop doorway behind her; he gives a minimal nod and prepares to walk on.\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 2,
+      "panel_count": 3,
+      "layout_hint": "三段横向递进分格：特司门前旧部狂热行礼 -> 丁霄海低头复杂深拜 -> 许青擦肩而过留白收束",
+      "cast_ids": [
+        "xu_qing",
+        "special_security_dept",
+        "ding_xiaohai"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "仰拍中全景",
+          "visual": "At the imposing dark stone archway of the Special Security Department, rows of black-robed guards—former Murder-Hunting Division veterans—drop into deep synchronized salutes with fierce fanatical devotion in their eyes as Xu Qing walks calmly through the gate in stark monochrome ink.",
+          "bubbles": [
+            {
+              "speaker": "安防队员",
+              "type": "speech",
+              "text": "见过司长！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中近景正反打",
+          "visual": "Inside the courtyard corridor, Ding Xiaohai in a crisp dark sect uniform bows low with clasped fists, his face half-obscured in stark ink shadow, revealing stiff conflicted eyes; Xu Qing stops only for a fraction of a heartbeat, his expression completely impassive.",
+          "bubbles": [
+            {
+              "speaker": "丁霄海",
+              "type": "speech",
+              "text": "见过司长。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "背影远景留白",
+          "visual": "Wide minimalist ink composition: Xu Qing's lean dark silhouette walks steadily away down the empty white-negative-space corridor without looking back, while Ding Xiaohai remains standing alone in the foreground shadow, silently watching him recede.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "乱世之中，各有活法。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "接过玉简后，许青离去，一路来到安防特司的大门。门口的安防特司队员恭敬拜见，目中有狂热，他们曾经都是捕凶司队员。走入安防特司，一路所见大都熟人，甚至他还看到了丁霄海。当年一心想成核心弟子、如今已晋升筑基的丁霄海在看到许青的一刻，神色露出难以形容的复杂，低下头深深一拜。许青看了他一眼，对方虽资质不俗，可看见此人便会想起周青鹏，不过每个人都有自己的活法，于是收回目光走向远处。丁霄海默然目送，心底一声叹息。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, strictly monochrome black and white ink (no spot color on this page).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, tight-lipped emotionless face, messy black hair tied simply, worn dark ink-black Daoist combat robe with high collar, dark iron dagger at waist, calm deadly posture.\n- Special Security Department (安防特司): stern dark stone archway gate and stark walled courtyard corridors lined with black-robed guards.\n- Ding Xiaohai (丁霄海): neat composed young Foundation Establishment male cultivator in crisp dark sect uniform, lowered head in a deep formal bow, shadowed guarded eyes hiding complicated resignation.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical stacked manga layout:\n- Panel 1 (Top wide low-angle shot): At the imposing dark stone archway of the Special Security Department, rows of black-robed guards—former Murder-Hunting Division veterans—drop into deep synchronized salutes with fierce fanatical devotion as Xu Qing [Match attached Reference Image #1] walks calmly through the gate. Bold speech bubble from the guards: \"见过司长！\"\n- Panel 2 (Middle medium shot-reverse-shot composition): Inside the courtyard corridor, Ding Xiaohai bows low with clasped fists, his face half-obscured in stark ink shadow with guarded conflicted eyes; Xu Qing [Match attached Reference Image #1] pauses only a heartbeat, looking down with completely impassive dark eyes. Speech bubble from Ding Xiaohai: \"见过司长。\"\n- Panel 3 (Bottom wide minimalist shot): Xu Qing's lean dark silhouette [Match attached Reference Image #1] walks steadily away down the stark white-negative-space corridor without looking back, while Ding Xiaohai remains standing alone in the foreground shadow watching him recede. Bottom-left rectangular narration box: \"乱世之中，各有活法。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 3,
+      "panel_count": 4,
+      "layout_hint": "四格冷幽默节奏：第1格无字铺垫摸鱼 -> 第2格递苹果反杀 -> 第3格队长识破瞪眼 -> 第4格一本正经送“八折”玉简收尾",
+      "cast_ids": [
+        "xu_qing",
+        "captain"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "全景俯拍",
+          "visual": "Silent panel. Inside the central command hall, Captain sits behind a desk piled high with bamboo scrolls and talisman decrees, furiously issuing orders; Xu Qing quietly places a single crisp apple on the edge of the desk, then settles onto a nearby chair and closes his eyes to meditate with complete serenity.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "双人中景",
+          "visual": "Captain takes a crunch out of the apple, shoots an annoyed sidelong glare at the meditating Xu Qing, and clears his throat sharply; Xu Qing calmly opens his dark eyes and sets two more apples neatly onto the desk without changing expression.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "许副司！"
+            },
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "大师兄，还要苹果吗？"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "近景特写",
+          "visual": "Captain stares at the three apples, then snaps a mock-stern narrow-eyed glare at Xu Qing, pointing a half-eaten apple accusingly with his trademark sly crooked brow.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "少来这套，你学坏了！"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "双人近景特写",
+          "visual": "Xu Qing pauses thoughtfully, then places Xu Xiaohui's free jade slip onto the desk, locking eyes with Captain with utmost deadpan sincerity; Captain freezes mid-chew, his eyes instantly lighting up with surprise and delight.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "给你办的仙池八折玉简。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青一路到了安防特司中心，见队长正不断查看卷宗、发出法旨安排诸事，便拿出一个苹果放在桌上，在一旁心安理得地闭目修行。半晌后队长咬了口苹果，见状不爽，咳嗽一声喊道“许副司”，打算把最难处理的事丢给他。许青睁眼又取出两个苹果，队长严肃斥道“少来这套，小阿青你学坏了”。许青想了想，又取出徐小慧送的免单玉简放在桌上，看着队长的眼睛认真说道，这是给大师兄办的隔壁仙池八折玉简。队长闻言顿时眉开眼笑，小情绪一扫而空。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, strictly monochrome black and white ink (no spot color on this page).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, tight-lipped emotionless face, messy black hair tied simply, worn dark ink-black Daoist combat robe with high collar, dark iron dagger at waist, calm deadpan composure.\n- Captain (队长) [Match attached Reference Image #2]: wiry sly young man, mischievous narrowed eyes with crooked grin, unkempt hair, tattered loose robe, unpredictable eccentric posture, chewing an apple.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n4-panel rhythmic dry-comedy manga layout (1 wide top panel, 2 middle panels side-by-side, 1 wide bottom panel):\n- Panel 1 (Top wide shot): Silent panel (no text, no bubbles). Inside the central command hall, Captain [Match attached Reference Image #2] sits behind a desk piled high with bamboo scrolls and talisman decrees, furiously issuing orders; Xu Qing [Match attached Reference Image #1] silently places one apple on the edge of the desk, then sits in a nearby chair and closes his eyes to meditate serenely.\n- Panel 2 (Middle-left medium two-shot): Captain [Match attached Reference Image #2] takes a bite of the apple, shoots an annoyed sidelong glare at Xu Qing, and clears his throat sharply; Xu Qing [Match attached Reference Image #1] calmly opens his dark eyes and places two more apples neatly on the desk without changing expression. Speech bubble from Captain: \"许副司！\" Speech bubble from Xu Qing: \"大师兄，还要苹果吗？\"\n- Panel 3 (Middle-right close-up): Captain [Match attached Reference Image #2] stares at the three apples, then snaps a mock-stern narrow-eyed glare at Xu Qing, pointing his half-eaten apple accusingly with a sly crooked brow. Speech bubble from Captain: \"少来这套，你学坏了！\"\n- Panel 4 (Bottom wide close-up two-shot): Xu Qing [Match attached Reference Image #1] places the smooth jade slip onto the desk, locking eyes with Captain with utmost deadpan sincerity; Captain [Match attached Reference Image #2] freezes mid-chew, his eyes instantly lighting up with surprise and delight. Speech bubble from Xu Qing: \"给你办的仙池八折玉简。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "三段纵深推进：队长派发“清闲差事”与巡河伏笔 -> 大衍道宫阵法总司各宗惶恐缺凌云 -> 许青冷面递欠条玉简静坐",
+      "cast_ids": [
+        "xu_qing",
+        "captain"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景双人",
+          "visual": "Grinning smugly in good humor, Captain tosses a single bound scroll across the desk to Xu Qing while casually waving a hand as Xu Qing turns toward the doorway.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "阵法权限交接，归你去办。"
+            },
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "过阵子咱俩一起去巡河。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中全景",
+          "visual": "Inside the grand minimalist stone hall of the Alliance Array Department at Great Evolution Dao Palace, representatives from six allied sects hurry forward bowing nervously upon recognizing Xu Qing; a Lingxia Valley female disciple speaks softly beside an empty seat reserved for Lingyun Sword Sect.",
+          "bubbles": [
+            {
+              "speaker": "各宗弟子",
+              "type": "speech",
+              "text": "许师兄久等，凌云宗又未到。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "低机位近景",
+          "visual": "Xu Qing sits cross-legged on the cold stone floor in stark dark-ink stillness, handing a single jade slip to a standing guard at his side; his eyes are narrow and icily flat, radiating silent pressure across the hushed hall.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "送给楚云峰。过今日，我讨债。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "队长心头舒坦，决定不把棘手的外宗矛盾丢给师弟，翻出一卷宗递给许青，让他去办清闲些的联盟阵法权限转移与接入，并顺口提起过段时间轮到七血瞳去巡河，到时候一起溜达。许青率百余队员与三峰弟子直奔大衍道宫的联盟阵法总司。各宗阵法负责人在见到许青后神色剧变、连忙加快脚步拜见，唯独凌云剑宗再次缺席。许青点头，唤过一名队员递去一枚玉简，令其送往凌云剑宗给楚云峰，让他尽快处理，否则过了今天便亲自去找他要账，随即盘膝静坐等待。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, strictly monochrome black and white ink (no spot color on this page).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, tight-lipped emotionless face, messy black hair tied simply, worn dark ink-black Daoist combat robe with high collar, dark iron dagger at waist, icy quiet menace.\n- Captain (队长) [Match attached Reference Image #2]: wiry sly young man, mischievous narrowed eyes with crooked grin, unkempt hair, tattered loose robe, casually tossing a scroll.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical manga layout:\n- Panel 1 (Top medium two-shot): Grinning smugly in high spirits, Captain [Match attached Reference Image #2] tosses a single bound scroll across the desk to Xu Qing [Match attached Reference Image #1] and waves casually as Xu Qing turns toward the doorway. Two speech bubbles from Captain: \"阵法权限交接，归你去办。\" and \"过阵子咱俩一起去巡河。\"\n- Panel 2 (Middle medium wide shot): Inside the grand minimalist stone hall of the Alliance Array Department at Great Evolution Dao Palace, representatives from six allied sects hurry forward bowing nervously upon seeing Xu Qing [Match attached Reference Image #1]; a Lingxia Valley female disciple speaks softly beside an empty seat reserved for Lingyun Sword Sect. Speech bubble from the allied disciples: \"许师兄久等，凌云宗又未到。\"\n- Panel 3 (Bottom low-angle close-up): Xu Qing [Match attached Reference Image #1] sits cross-legged on the cold stone floor in stark dark-ink stillness, handing a single jade slip to a standing guard at his side; his eyes are narrow and icily flat, radiating silent pressure across the hushed hall. Speech bubble from Xu Qing: \"送给楚云峰。过今日，我讨债。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "上两格并列切分楚云峰暴怒低头与冷金阵法交接，底部大幅横向全景骤然切入漫天猩红血霞，气氛由爽快骤转压抑",
+      "cast_ids": [
+        "xu_qing",
+        "chu_yunfeng"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)",
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "近景斜角特写",
+          "visual": "Inside a dim Lingyun Sword Sect meditation chamber, Chu Yunfeng glares with furious bloodshot eyes at the debt jade slip hurled onto the floor before him, jaw clenched tight as lengthening evening shadows creep across his window, forcing him to swallow his rage.",
+          "bubbles": [
+            {
+              "speaker": "楚云峰",
+              "type": "speech",
+              "text": "毒妖许青，欺人太甚！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中景俯拍",
+          "visual": "Back at the Alliance Array hall, flustered Lingyun Sword Sect array disciples bow stiffly as all eight sect jade tokens align above a dark stone dais, interlocking with crisp, restrained cold gold (#C8A24B) geometric array runes.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "日落前，阵法权限顺利交接。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "超宽幅远景背影",
+          "visual": "Silent panel. Atmospheric wide dusk panorama: Xu Qing walks alone along the dark stone road back toward Seven Blood Eyes City, stopping mid-step to tilt his head up; slashing across the stark ink-black horizon are unnatural, burning streaks of crimson red (#9E1B1B) sunset clouds like wet blood painted across the sky.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "玉简很快送到正在打坐的楚云峰手中，他见状双目赤红，怒骂“毒妖许青，欺人太甚”，将玉简狠狠掷于一旁。可半个时辰后眼见天色将晚，一日将尽，他终究憋屈地传音凌云剑宗阵法司一顿喝斥。很快凌云剑宗弟子灰头土脸赶到总部，阵法权限顺利完成转移。做完这一切已是黄昏，这一日的黄昏红霞漫天，宛如有人以血在苍穹作画。许青走在回城路上抬头望向血色红霞，莫名想起抵达望古大陆前夜所做的那个梦。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 10% total area: cold gold #C8A24B on the array runes in Panel 2, crimson red #9E1B1B on the ominous dusk sky streaks in Panel 3).\n\n[CHARACTER & ENTITY ANCHORS]\n- Xu Qing (许青) [Match attached Reference Image #1]: lean stoic young man, sharp cold dark eyes, messy black hair tied simply, worn dark ink-black Daoist combat robe with high collar, dark iron dagger at waist.\n- Chu Yunfeng (楚云峰): proud sharp-featured young Lingyun Sword Sect prodigy in stiff pale-trimmed dark sword robe, bloodshot enraged eyes, clenched jaw glaring at a thrown debt jade slip.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical manga layout (2 side-by-side panels on top, 1 sweeping panoramic bottom panel):\n- Panel 1 (Top-left slanted close-up): Inside a dim Lingyun Sword Sect meditation chamber, Chu Yunfeng glares with furious eyes at the debt jade slip hurled onto the floor before him, jaw clenched tight as lengthening evening shadows creep across his window, forcing him to swallow his rage. Jagged speech bubble from Chu Yunfeng: \"毒妖许青，欺人太甚！\"\n- Panel 2 (Top-right high-angle medium shot): Back at the Alliance Array hall, flustered Lingyun Sword Sect array disciples bow stiffly as all eight sect jade tokens align above a dark stone dais, interlocking with crisp, restrained cold gold (#C8A24B) geometric array runes. Top rectangular narration box: \"日落前，阵法权限顺利交接。\"\n- Panel 3 (Bottom wide atmospheric panorama): Silent panel (no text, no bubbles). Xu Qing [Match attached Reference Image #1] walks alone along the dark stone road back toward Seven Blood Eyes City, stopping mid-step in rear three-quarter silhouette to tilt his head up; slashing across the stark ink-black horizon are unnatural, burning streaks of crimson red (#9E1B1B) sunset clouds like wet blood painted across the sky.\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 6,
+      "panel_count": 3,
+      "layout_hint": "三段压迫感递进：顶部远景建立血水黑石林死沼 -> 中格近景特写睁眼半面神灵面具 -> 底部俯拍跪拜禀报“血色表演”",
+      "cast_ids": [
+        "god_remnant",
+        "aberrant_pillar_swamp",
+        "night_dove_leader",
+        "masked_youth_candlelight"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "超广角远景",
+          "visual": "Desolate sunken death-swamp deep in Yinghuang Province: jagged uneven pitch-black stone monoliths thrust upward from still mirror-like floodwater reflecting the crimson red (#9E1B1B) sky, eerie mist curling over the black stone forest; tiny silhouette of a seated figure perched atop the highest pillar and a kneeling figure below.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "迎皇州深处，异质死沼。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "极近景特写",
+          "visual": "Chilling close-up of the kneeling Night Dove leader's mask: a stark stone-like half-face modeled after the fragmented Sky God face, but horrifically altered with its eyes carved wide open, exposing fanatical dark pupils glinting with a faint crimson red (#9E1B1B) reflection from the swamp water.",
+          "bubbles": [
+            {
+              "speaker": "夜鸠之首",
+              "type": "speech",
+              "text": "白戾已死，南凰夜鸠已弃。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "高角度过肩中景",
+          "visual": "Viewed from behind the perched masked youth on the high black rock looking down at the Night Dove leader kneeling reverently in the shallow crimson-streaked water, heavy pure-black ink shadows swallowing the swamp below.",
+          "bubbles": [
+            {
+              "speaker": "夜鸠之首",
+              "type": "speech",
+              "text": "联盟有人欲入烛照，邀看血戏。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "与此同时，在迎皇州极远处靠近太初离幽柱的异质死沼中，黑色长条石林拔地而起，天空红霞映照积水，水天一色皆染血色。石林间有两道戴着面具的身影，一跪一坐，面具图案赫然是苍穹半张脸的神灵，只不过双眼并非紧闭而是睁开。跪拜的夜鸠之首狂热禀报：南凰洲夜鸠已遵命借七血瞳之手放弃，白戾死于七血瞳第六峰峰主之手；此外八宗联盟内有一人主动联系，欲加入烛照，并邀他们前去观看一场令其鼓掌的“血色表演”。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 10% total area: crimson red #9E1B1B strictly on the blood-tinted sky reflection on swamp water and faint glints inside the open mask eyes).\n\n[CHARACTER & ENTITY ANCHORS]\n- Half-Face God Mask Motif [Match facial carving motif from attached Reference Image #1, adapted with eyes WIDE OPEN instead of closed]: eerie stone-carved mask depicting the colossal fragmented half-face of the Sky God, with hollow eye-slits cut wide open exposing real human pupils underneath.\n- Aberrant Pillar Swamp (迎皇州异质石林死沼): desolate sunken death-swamp with jagged uneven pitch-black stone monoliths thrusting out of still mirror-like floodwater reflecting the crimson red (#9E1B1B) sky, heavy aberrant mist clinging low.\n- Night Dove Leader (夜鸠之首): gaunt cloaked assassin kneeling deep in shallow swamp water, wearing the open-eyed half-face god mask, fanatical dark pupils gleaming within.\n- Masked Youth (面具下的青年): slender enigmatic young man in flowing dark wide-sleeved robe perched casually atop the highest black monolith, wearing the same open-eyed half-face god mask.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n3-panel vertical oppressive manga layout:\n- Panel 1 (Top ultra-wide establishing shot): Desolate sunken death-swamp deep in Yinghuang Province—jagged uneven pitch-black stone monoliths thrust upward from still floodwater streaked with crimson red (#9E1B1B) dusk reflections; tiny silhouette of the seated Masked Youth perched atop the highest black rock and the kneeling Night Dove Leader below. Top-right rectangular narration box: \"迎皇州深处，异质死沼。\"\n- Panel 2 (Middle extreme close-up): Chilling close-up of the kneeling Night Dove Leader's mask modeled after the fragmented half-face motif [Match attached Reference Image #1], horrifically altered with its eyes carved wide open, exposing fanatical dark pupils catching a faint crimson red (#9E1B1B) glint from the water. Speech bubble from Night Dove Leader: \"白戾已死，南凰夜鸠已弃。\"\n- Panel 3 (Bottom high-angle over-the-shoulder shot): Viewed from behind the perched Masked Youth on the high black stone looking down at the Night Dove Leader kneeling reverently in the shallow crimson-streaked water, heavy pure-black ink shadows swallowing the swamp below. Speech bubble from Night Dove Leader: \"联盟有人欲入烛照，邀看血戏。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "史诗章末钩子页（2大格）：上格半身侧仰望向禁海、夜鸠隐入虚无；下格大跨幅纯黑白皓月特写，面具下青年低语“阿弟的宗门”收尾",
+      "cast_ids": [
+        "god_remnant",
+        "masked_youth_candlelight",
+        "night_dove_leader"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "仰拍中全景",
+          "visual": "Atop the towering jagged black stone pillar, the slender masked youth leans back casually propped on one hand, one leg dangling off the edge and the other knee bent up, lazily turning his open-eyed half-face god mask toward the distant Forbidden Sea where a thin dying streak of crimson red (#9E1B1B) lingers on the horizon; below him, the kneeling Night Dove leader dissolves into wisps of pitch-black ink.",
+          "bubbles": [
+            {
+              "speaker": "面具青年",
+              "type": "speech",
+              "text": "去看看，顺便送份血色见面礼。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "纪念碑式大特写",
+          "visual": "Monumental closing splash panel in stark pure black and white (all red gone): a razor-sharp pale full moon hangs alone in the pitch-black night sky behind the jagged monolith; close-up of the masked youth tilting his open-eyed half-face god mask toward the moon, cold moonlight catching the faint, deeply enigmatic smile curving his lips just beneath the mask's lower rim.",
+          "bubbles": [
+            {
+              "speaker": "面具青年",
+              "type": "speech",
+              "text": "阿弟的宗门……十一年没见了。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "夜鸠开口后，此地一片寂静。许久，坐在最高黑岩边缘、单手支撑仰望苍穹的青年缓缓转头望向联盟所在的禁海方向，传出难以捉摸的年轻笑声：“那就去看看吧，顺便也给七血瞳一个血色的见面礼好了。”夜鸠应喏，身影模糊隐于虚无。直至红霞渐淡、皓月升空，面具下的青年凝望明月，意味深长地轻声喃喃：“阿弟所在的宗门……十一年没见了吧，我这一世的羁绊啊。”",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga page, stark pure black shadows, sharp dry-brush linework, generous white negative space, minimalist grim xianxia atmosphere, B5 3:4 vertical comic page layout, clean black panel borders, selective spot color only (under 5% total area: a faint dying streak of crimson red #9E1B1B on the distant horizon in Panel 1; Panel 2 is strictly pure monochrome black and white ink).\n\n[CHARACTER & ENTITY ANCHORS]\n- Half-Face God Mask Motif [Match facial carving motif from attached Reference Image #1, adapted with eyes WIDE OPEN instead of closed]: eerie stone-carved half-face mask of the Sky God with wide-open eyes.\n- Masked Youth (面具下的青年 / 烛照主上): slender enigmatic young man in flowing dark wide-sleeved robe lounging casually atop a towering jagged black stone monolith, one leg dangling off the edge and one knee propped up, leaning back propped on one hand; beneath the lower rim of his open-eyed half-face god mask, a faint, chilling, deeply enigmatic smile curves his lips.\n- Night Dove Leader (夜鸠之首): dark cloaked kneeling figure dissolving into wisps of pitch-black ink mist below the monolith.\n\n[PANEL BREAKDOWN & CHINESE DIALOGUE]\n2-panel monumental chapter-climax manga layout (1 large upper panel, 1 monumental lower splash panel):\n- Panel 1 (Top large low-angle shot): Atop the towering jagged black stone pillar, the slender Masked Youth lounges casually—one leg dangling, one knee bent up, leaning back on one hand—turning his open-eyed half-face god mask [Match attached Reference Image #1] lazily toward the distant Forbidden Sea where a thin dying streak of crimson red (#9E1B1B) lingers on the horizon; below him, the kneeling Night Dove Leader dissolves into pitch-black ink mist. Speech bubble from Masked Youth: \"去看看，顺便送份血色见面礼。\"\n- Panel 2 (Bottom monumental closing splash panel): Strictly pure monochrome black and white (all red gone). A razor-sharp white full moon hangs alone in the pitch-black night sky behind the jagged stone monolith; close-up of the Masked Youth tilting his open-eyed half-face god mask [Match attached Reference Image #1] up toward the bright moon, cold moonlight catching the faint, unreadable smile beneath the mask's lower rim. Quiet chilling speech bubble from Masked Youth: \"阿弟的宗门……十一年没见了。\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender all Chinese characters legibly, sharply, and accurately in clean comic font inside large readable bubbles. Do NOT invent extra dialogue, English text, watermarks, page numbers, or cluttered anime screentones. Maintain grim, oppressive, stark ink contrast throughout."
+    }
+  ],
+  "compiled_at": "2026-12-14T11:53:17.050Z",
+  "model": "manual-compile"
+}

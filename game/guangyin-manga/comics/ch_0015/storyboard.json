@@ -1,0 +1,422 @@
+{
+  "chapter_id": "ch_0015",
+  "volume": "第四卷·立夏",
+  "title": "第十五章 主……我乖……",
+  "summary": "许青擒获小三灵逃遁异族至月下山巅，以紫晶连镇十七次压服其诡影并灭杀异族，借势敲打小影令其吞噬同类进化开花。随后许青归舟巡河月余、开启第一百零二法窍，与队长甲板煞火烤灵鱼之际，忽见苍穹之上红发双天宫老魔抽万民血凝丹逃遁，身后胸绣紫荆花图腾、背负二十七柄大剑的执剑者正御剑追杀。",
+  "glossary_card": [
+    {
+      "term": "影子主奴",
+      "brief": "镇压诡影者为主，无紫晶压制则沦为影子躯壳。"
+    },
+    {
+      "term": "第一百零二法窍",
+      "brief": "许青巡河期间新开法窍，法力底蕴再进一步。"
+    },
+    {
+      "term": "煞魂火",
+      "brief": "许青以煞魂催动的阴寒诡火，队长竟用来烤灵鱼。"
+    },
+    {
+      "term": "双天宫老魔",
+      "brief": "头顶两座黑色天宫的高阶魔修，能抽万民鲜血凝丹。"
+    },
+    {
+      "term": "执剑者",
+      "brief": "胸绣紫荆花图腾的高阶巡察修士，专司斩魔除恶。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "blood_demon_elder",
+      "name": "红发双天宫老魔",
+      "visual_tags": "gaunt ferocious crimson-haired ancient demon cultivator with dark wrinkled face, shredded blood-soaked chest wound, sinister crazed eyes, two colossal pitch-black Heavenly Palaces hovering above his head, sweeping ragged dark robes with crimson red (#9E1B1B) blood-river mist"
+    },
+    {
+      "id": "bauhinia_sword_bearer",
+      "name": "紫荆执剑者",
+      "visual_tags": "handsome noble young cultivator in flowing stark-white Daoist robes, sword-sharp brows and starry eyes, long black hair streaming in high wind, embroidered ghostly purple (#6A329F) bauhinia flower emblem on chest, encircled behind by a colossal rotating wheel of twenty-seven ink-and-gold (#C8A24B) great swords"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "3-panel dynamic vertical chase layout: top wide-angle plunging ambush, middle tight-cropped choke-hold & shadow clash, bottom tall upward-looking breakout through cavern skylight",
+      "cast_ids": [
+        "xu_qing",
+        "shadow",
+        "rogue_winged_shadow"
+      ],
+      "spot_colors": [
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "俯拍中景",
+          "visual": "Inside a bone-strewn dark cavern, xu_qing darts forward like a razor-sharp ink phantom; his detached pitch-black shadow surges across the floor with a subtle ghostly purple (#6A329F) rim glow, unhinging an unseen monstrous maw toward the fleeing winged foreign cultivator (rogue_winged_shadow).",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "特写",
+          "visual": "Tight stark-ink close-up: xu_qing's pale hand clamps ruthlessly around the winged cultivator's throat, dark roaring flame surging from his palm into the captive's body; beneath them, both detached ink shadows violently slam and tear at each other on the stone floor.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "仰拍远景",
+          "visual": "Low-angle tall panel looking up toward a jagged cavern skylight opening into pitch-black night: xu_qing rockets skyward gripping the struggling captive by the neck, leaving rigid silhouettes of Seven Blood Eyes disciples bowing below in stark white negative space.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "此地全杀，回船等我。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青眼睛里寒芒一闪，身体刹那追出，其影子更是无形蔓延，张开外人看不见的大口，带着强烈到前所未有的渴望与疯狂，向着那逃遁的异族，狠狠吞去。那异族刚要反击，可相互之间巨大的修为差距，使得他根本就无法抵抗，眨眼间就被许青追上，一把抓住了脖子。任凭他如何挣扎，也都于事无补，只觉得无穷火焰顺着许青的手，疯狂地涌入其体内，与此同时许青的影子，此刻也带着无尽的凶残与渴望，直接覆盖到了这异族的影子上。“此地全杀，回船等我。”许青留了一句话，抓着手里的异族直奔上方洞天所在，在七血瞳弟子肃然的喏声中，刹那间离开此地。"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 4,
+      "layout_hint": "4-panel grim interrogation & suppression layout: top establishing moonlit peak, middle-left chest crystal flash, middle-right explosive impact smashing enemy shadow, bottom flat-pinned eye-tree shadow",
+      "cast_ids": [
+        "xu_qing",
+        "shadow",
+        "rogue_winged_shadow"
+      ],
+      "spot_colors": [
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "远景俯拍",
+          "visual": "Desolate moonlit mountain summit framed in stark black rock and clean white moonlight: xu_qing stands coldly over the trembling, despairing winged cultivator (rogue_winged_shadow); on the ground, their two pitch-black shadows twist and bite each other like feral beasts.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "特写",
+          "visual": "Sharp close-up of xu_qing's emotionless dark eyes gazing downward as a piercing flash of ghostly purple (#6A329F) crystal light erupts from beneath his dark Daoist combat robe at his chest.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "动态中景",
+          "visual": "Explosive ink motion lines and shattered gravel: invisible waves of ghostly purple (#6A329F) suppression hammer down repeatedly on the enemy shadow; the wild shadow lunges desperately at xu_qing before being slammed flat onto the mountain stone in silent agony.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "sfx",
+              "text": "轰——！"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "中景",
+          "visual": "Pinned helplessly against the pale moonlit rock under a faint ghostly purple (#6A329F) seal glow, the enemy shadow contorts into a gnarled pitch-black tree covered in wide terrified eyes; beside it, xu_qing's own shadow curls eagerly toward xu_qing with weirdly fawning undulating waves.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "此刻外面已是黑夜，许青抓着那异族，速度惊人，到了远处一座山顶，四下查看后低头，冷眼望着浑身颤抖目露绝望的异族其月光下的影子。其影子扭曲，不断挣扎，在许青的目中，自己的影子也在其内，双方正不断地吞噬撕咬，仿佛生死大敌。此刻许青体内紫光一闪，镇压之力瞬间轰去。这一次，不是轰小影，而是轰击那异族之影。许青神色冰冷，挥手间紫光闪耀再次镇压，一连镇了十七次，最终将异族影子镇在地面，使其无法逃走。许青蹲下身，仔细查看月光下被镇压的异族之影，对方幻化成树木的造型，长满了眼睛，每一个眼睛里都散发出恐惧。"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 4,
+      "layout_hint": "4-panel sharp black-humor climax layout: top-left probing shadow, top-right lethal iron-skewer kill with crimson splash, middle-wide trembling shadow pleading, bottom wide split reaction of smirking Vajra Ancestor and deadpan Xu Qing",
+      "cast_ids": [
+        "xu_qing",
+        "shadow",
+        "rogue_winged_shadow",
+        "vajra_ancestor"
+      ],
+      "spot_colors": [
+        "#9E1B1B",
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "近景",
+          "visual": "xu_qing crouches on the moonlit stone, dipping his bare hand into the icy pinned enemy shadow with calm focus, testing whether his purple crystal can seal it.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "凌厉特写",
+          "visual": "Stark kinetic slash across clean white space: with a cold flick of xu_qing's fingers, a pitch-black iron skewer pierces straight through the winged cultivator's skull, throwing a single sharp splash of crimson red (#9E1B1B) blood.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "中景",
+          "visual": "Seeing xu_qing probe the dead cultivator's shadow again, xu_qing's own shadow—rimmed in flickering ghostly purple (#6A329F)—freezes and shivers violently across the ground in pure terror.",
+          "bubbles": [
+            {
+              "speaker": "影子",
+              "type": "speech",
+              "text": "主……我乖……不……"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "近景",
+          "visual": "In the foreground, the gaunt spectral ink phantom of vajra_ancestor emerges slightly from the hovering black iron skewer with eyes gleaming in wicked schadenfreude; beside him, xu_qing glances sideways at his shivering shadow with a completely deadpan, chillingly calm expression.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "先前功劳，今日抵消。"
+            },
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "下次无功，便换了你。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青心底衡量是否要去将对方也如小影一样封在紫色水晶内，抬手深入异族影子内，尝试激发水晶，但还是做不到。思索后，许青一挥手，黑色铁签飞出，刹那从这异族头颅穿梭，这异族直接死亡。他再次尝试要收服，可还是做不到。但小影不知道这一点，似乎也反应过来许青的想法，顿时就哆嗦了，散出焦急的清晰波动：“主……我乖……不……”金刚宗老祖在铁签内，看着这一幕，忍住了去翻译的冲动，心底乐开了花。许青淡淡开口：“看在你曾立下功劳的份上，我今日就不去封它来替换你了，你记住，之前的功劳已抵消，接下来若没有功劳，下一次……我会将你替换。”"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "3-panel comedic-to-eerie escalation: top frantic shadow nodding/shaking with frowning Xu Qing, middle large dramatic devouring splash panel, bottom eerie close-up of evolved shadow-tree blooming ghostly purple buds",
+      "cast_ids": [
+        "xu_qing",
+        "shadow",
+        "rogue_winged_shadow",
+        "vajra_ancestor"
+      ],
+      "spot_colors": [
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景",
+          "visual": "In total panic, xu_qing's pitch-black shadow frantically shakes and nods its shadowy mass in absurd contradiction; vajra_ancestor's spectral phantom grins silently from the black iron skewer, while xu_qing's brow twitches slightly before he gives a cold nod.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "吞了它吧。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "张力大格",
+          "visual": "Dramatic wide ink panel: xu_qing stands upright keeping the enemy shadow pinned; his own shadow unhinges an abyssal jagged black maw edged in ghostly purple (#6A329F) and savagely devours the screaming, eye-covered enemy shadow whole.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "sfx",
+              "text": "嘶嗷——！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "特写",
+          "visual": "Eerie quiet close-up on the moonlit ridge: swollen denser and darker after its feast, xu_qing's shadow-tree unfurls dozens of new narrow half-slit eyes and strange delicate flower buds faintly rimmed in ghostly purple (#6A329F).",
+          "bubbles": [
+            {
+              "speaker": "影子",
+              "type": "speech",
+              "text": "时间……吸收……强……"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "小影反应过来，赶紧眨眼间，接着又是点头又是摇头，显然它在这无比紧张之中，当初被金刚宗老祖种下的关于对错的本能反应左右了行为。好在它还有情绪波动，此刻疯狂的保证起来。许青这才点头，缓缓开口：“吞了它吧。”说着，许青站起身，可镇压没有取消，于是在这异族影子的持续惨叫中，小影张开大口，疯狂的吞噬。整个过程持续了一炷香的时间，异族的影子已经彻底被吞得干干净净，随后它打了个饱嗝，向着许青传出讨好之意。且明显其自身的波动要比之前强悍太多，不但出现了更多露出了缝隙的眼睛，更是在这树影子中，开出了一些花骨朵。“时间……吸收……强……”"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "3-panel pure black-and-white serene breather layout: top wide horizontal shot of warship on night river, middle relaxed deck exchange, bottom expansive atmospheric panel with generous white negative space and windblown hair",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "faceless_nine_tail_ship",
+        "myriad_ages_river"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "横幅远景",
+          "visual": "Pure stark black-and-white ink landscape with no spot color: the colossal pitch-black faceless_nine_tail_ship glides silently over the roaring white-ink waves of myriad_ages_river under a pale moon, as a single crisp streak of light drops onto the deck.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "中景",
+          "visual": "On the dark wooden deck, captain sprawls lazily on his back with hands tucked behind his head, casting a sly crooked grin sideways at xu_qing, who simply gives a quiet nod.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "结束了？"
+            },
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "那就好。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "意境大格",
+          "visual": "Expansive minimalist panel with generous white negative space: xu_qing sits cross-legged meditating while captain gazes up at the night void; cool river wind sweeps both their dark hair across the frame as ink-wash ripples trail behind the warship.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "月余巡河，万古安澜。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "时间不久，许青到了蕴仙万古河上，回到了大船中，看到了队长。那小国的国主已不在船上，之前与许青随行的弟子，也早已归来。“结束了？”队长似笑非笑的看了许青一眼。许青点头。“那就好。”队长没继续问，伸了个懒腰，枕着双手躺在甲板上，遥望夜空。许青盘膝坐下，闭目吐纳。夜风吹来，将他们的发丝都吹起，飘摇间随着船只的前行，河水之声好似大自然的演奏，随风环绕，越飘越远。时间流逝，一晃月余已过，安防特司的大船已经将巡河之事完成了一半，一切都还算太平，速度也自然加快。"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 4,
+      "layout_hint": "4-panel cultivation-to-comedy-to-sudden-alert layout: top-left cold-gold aperture breakthrough, top-right sly captain holding fish, bottom-left roasting fish over terrifying Sha-flame, bottom-right sharp synchronized upward gaze",
+      "cast_ids": [
+        "xu_qing",
+        "captain"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "特写",
+          "visual": "Stark ink silhouette of xu_qing sitting in serene meditation: a single crisp cold gold (#C8A24B) meridian point flares open inside his frame, radiating clean geometric Dao ripples.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "第一百零二法窍，开。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中景",
+          "visual": "captain scoots cheekily right next to the meditating xu_qing on deck, winking with narrowed mischievous eyes while dangling skewered plump river spirit-fish.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "小阿青……"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "中景",
+          "visual": "Deadpan dark comedy: xu_qing opens his eyes helplessly and flicks out a terrifying swirling ball of pitch-black Sha-soul ghost flame; captain gleefully turns the skewered spirit-fish over the ominous black fire with smoke curling into white space.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "还是你这煞火烤得香！"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "双人特写",
+          "visual": "Abrupt tonal shift: both xu_qing and captain freeze mid-motion, their eyes turning razor-sharp as both heads snap upward in unison toward the distant heavens.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "许青的修行也是如此，他的第一百零二个法窍，在这一天终于被他开启，使得自身法力更多了一些。至于队长，自从半个月前吃了几条灵鱼后，就爱上了这一口，每天变着花样吃各种鱼。此刻，队长坐在许青身边，挤眉弄眼：“小阿青……”许青无奈地睁开眼，挥手间散出一团煞魂，队长赶紧将鱼放了上去，熟练的翻烤起来，嘴里传出振奋之声：“还是小阿青你的煞火厉害，使这灵鱼吃起来味道独特。”许青没去理会，正要闭目继续打坐，可突然他神色一动，队长那里也是猛地抬头，二人同时看向苍穹。"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "2-panel monumental dread climax layout: top wide sky-tearing flight of the wounded twin-palace demon, bottom towering vertical catastrophe panel of ten thousand mortals drained into a skyward crimson blood river",
+      "cast_ids": [
+        "blood_demon_elder"
+      ],
+      "spot_colors": [
+        "#9E1B1B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "仰拍全景大格",
+          "visual": "Monumental low-angle sky panorama: streaking across stark ink clouds flees blood_demon_elder, his gaunt wrinkled dark face snarling in ferocity, crimson hair whipping wildly, chest torn into a ragged crimson red (#9E1B1B) wound, with two colossal pitch-black Heavenly Palaces hovering oppressively above his head.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "震撼大格",
+          "visual": "Horrifying vertical catastrophe panel: blood_demon_elder sweeps one claw-like hand over a tiny foreign micro-nation far below; dense tiny silhouettes rise helplessly bleeding from seven orifices, their blood surging skyward as a razor-sharp ribbon of crimson red (#9E1B1B) straight into his palm where it condenses into a blood pill he swallows mid-flight.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "sfx",
+              "text": "轰隆——！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "远处苍穹，赫然有两道长虹，一前一后，追逐疾驰。前方之人，是个红发老者，这老者胸口血肉模糊，存在伤势。自身黑脸，满是皱纹，因其肤色以及目光的凶残，使得他看起来很是狰狞，逃遁时头顶两座黑色天宫，更是散发出撼动八方的气势，极为惊人。他所过之处，下方正是一个异族小国，被他右手抬起猛地一招，顿时那小国内飞出近万异族，一个个绝望中七窍流血，血液纷纷上涌化作血河直奔苍穹，落在这红发黑脸老者手中时，化作一枚血丹，被他一口吞下，胸口伤势肉眼可见恢复了一些。"
+    },
+    {
+      "page_no": 8,
+      "panel_count": 2,
+      "layout_hint": "2-panel grand cliffhanger finale: top dominant 70%-height vertical hero reveal of the white-robed Sword-Bearer and his 27 orbiting great swords, bottom crisp deck reaction strip",
+      "cast_ids": [
+        "bauhinia_sword_bearer",
+        "xu_qing",
+        "captain"
+      ],
+      "spot_colors": [
+        "#6A329F",
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "纵深大格",
+          "visual": "Dominant 70%-height vertical splash panel with breathtaking white negative space: stepping through shattered dark clouds in relentless pursuit appears bauhinia_sword_bearer in crisp flowing white robes, long black hair streaming, sword-sharp brows and starry eyes; behind him orbits a colossal halo of twenty-seven great swords flashing sharp cold gold (#C8A24B) edges as a sky-splitting sword wave roars forward, while a stark ghostly purple (#6A329F) bauhinia flower emblem gleams on his chest.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "sfx",
+              "text": "铮——！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "甲板仰望中景",
+          "visual": "Crisp bottom horizontal strip on the warship deck: xu_qing stands composed with sharp narrowed eyes watching the sky, while captain leaps up beside him with an excited crooked grin pointing skyward.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "紫荆花！执剑者！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "正要继续时，其身后一道剑气滔天而来，使得这老魔低吼一声，不得不放弃，加速逃遁。而那些被其取出了大半鲜血的异族，纷纷落地，有死有伤。传出剑气者，是一个青年，身穿白色长袍，背后二十七把大剑环绕成为圈，不断地旋转，散出一道道剑气轰击前方老魔。而这青年本身，相貌俊朗，眉如剑锋，目若星辰，此刻迈步间一头长发飘散，而他身上最引人注意的，是衣袍上绣着的图腾。这图腾，是一朵紫荆花！“紫荆花！这是一个执剑者！”队长眼看这一幕，顿时振奋。"
+    }
+  ],
+  "compiled_at": "2026-12-15T04:34:32.833Z",
+  "model": "manual-compile"
+}

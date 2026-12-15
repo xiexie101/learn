@@ -1,0 +1,420 @@
+{
+  "chapter_id": "ch_0018",
+  "volume": "第四卷·立夏",
+  "title": "第十八章 又一个玄幽宗",
+  "summary": "许青与队长面对玄幽大墓正欲撤离，忽遭数百墓群拔地而起、古服童子现身将二人卷入漆黑魔殿。暗影老者装作高人威慑二人速走，却被小影在地面画图当场揭穿——原是一邋遢二火老头坐青石嗑石虫催生幻境。二人瞬间破幻拿下老者，方知望古大陆自称正统的玄幽宗多达八千，队长一听对方与玄幽古皇沾边顿时目露幽芒，吓得老者急令弟子抬出宗门至宝。",
+  "glossary_card": [
+    {
+      "term": "影子绘图",
+      "brief": "小影吞鬼进化后可精微变形，直接在地面绘出幻境真相。"
+    },
+    {
+      "term": "生幻青石",
+      "brief": "扎根山林的奇石，配石虫催化可生成逼真幻境气泡。"
+    },
+    {
+      "term": "望古八千玄幽宗",
+      "brief": "望古大陆凡与玄幽古皇沾边的小宗皆自号玄幽正统。"
+    },
+    {
+      "term": "二火老祖",
+      "brief": "山寨玄幽宗掌门仅二火修为，靠青石幻境吓退强敌求生。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "fake_xuanyou_elder",
+      "name": "山寨玄幽宗邋遢老者",
+      "visual_tags": "scruffy unkempt elderly 2-fire Foundation Establishment cultivator in patched tattered robes, clutching a handful of thumb-sized stone-like bugs, nervously shivering and pleading when caught after posing as a towering dark-hall grandmaster"
+    },
+    {
+      "id": "illusion_bubble_stone",
+      "name": "生幻青石",
+      "visual_tags": "seemingly ordinary weathered cyan-gray boulder in a shabby mountain sect courtyard that secretly emits invisible illusion-weaving bubbles when triggered by eating stone bugs"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "3-panel eerie escalation layout: top cautious retreat before black shrine-tomb, middle sudden eruption of hundreds of burial mounds and cracking shrine, bottom pale archaic boy with crimson brow dot bowing crisply",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "xuanyou_great_tomb"
+      ],
+      "spot_colors": [
+        "#9E1B1B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "远景",
+          "visual": "Before the weathered black shrine-like xuanyou_great_tomb housing a faceless seated stone figurine, xu_qing and captain exchange wary glances and slowly step backward to retreat.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "震撼中景",
+          "visual": "Abruptly the mist behind the tomb warps—hundreds of jagged dark burial mounds thrust upward from the earth as the black shrine splits open with a heavy fissure.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "sfx",
+              "text": "轰——！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "诡异近景",
+          "visual": "Stepping smoothly from the cracked tomb emerges a pale archaic boy in ornate ancient robes, a single sharp crimson red (#9E1B1B) dot painted cleanly between his brows as he bows formally.",
+          "bubbles": [
+            {
+              "speaker": "古服童子",
+              "type": "speech",
+              "text": "我家仙师，请二位一见。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青眼睛一凝，队长目有精芒。此墓整体漆黑，造型好似神龛，内里供奉着五官风化、好似无面的盘膝石头小人，诡异更浓。二人相互看了看，慢慢退后打算上报宗门。可就在他们要离开之时，大墓后方突然模糊，至少数百座坟墓拔地而起形成墓群！下一瞬神龛后的墓身轰鸣裂开，一个肤色苍白、眉心红点、身穿华服透出古气的童子走出，向二人一拜脆声道：“两位莫慌，我家仙师请两位道长一见。”"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 3,
+      "layout_hint": "3-panel oppressive dark-hall confrontation: top wide cavernous black palace with crushing shadowed grandmaster on high dais, middle shocked tight close-up of Xu Qing and Captain, bottom imposing low-angle silhouette speaking",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "fake_xuanyou_elder"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "大殿全景",
+          "visual": "Reality snaps from forest to a towering, oppressive pitch-black stone palace lit by tiny dim cold gold (#C8A24B) lantern specks; high on the shadowed dais sits an enigmatic cross-legged silhouette radiating crushing dread.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "双人特写",
+          "visual": "Tight close-up of xu_qing and captain—both pairs of eyes constricting sharply in shock as they exchange a lightning-fast glance while silently probing the space.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "缩地成寸？移形换位？"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "仰拍远景",
+          "visual": "Low-angle shot looking up into pure black darkness on the high dais where the imposing veiled silhouette speaks in a calm, raspy voice.",
+          "bubbles": [
+            {
+              "speaker": "暗影老者",
+              "type": "speech",
+              "text": "二位可是为河水引流而来？"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "不等许青与队长同意，随着童子话语传出，四周天地瞬间改变，刹那模糊又顷刻清晰，墓外丛林已化作一处漆黑阴森的大殿，灯火黯淡，一股惊心动魄的威压从八方汇聚而来，源头正是上首黑暗中盘膝的模糊身影。许青与队长眼眸收缩，飞速对望皆见震惊。“移形换位？挪移虚空？缩地成寸？”上首身影沙哑开口：“两位小友，可是为了蕴仙河水引流之事而来。”"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 4,
+      "layout_hint": "4-panel brilliant comedic reveal layout: top-left sly polite Captain flashing covert back-hand signal, top-right Xu Qing glancing down at purple-rimmed shadow, bottom-left shadow's hilarious crisp ink-diagram of bug-eating scruffy old man on bubble rock, bottom-right Xu Qing staring back deadpan",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "shadow",
+        "fake_xuanyou_elder",
+        "illusion_bubble_stone"
+      ],
+      "spot_colors": [
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景",
+          "visual": "captain bows with a smoothly respectful grin while blinking rapidly toward the shadows, his right hand hidden behind his back flashing a covert signal to xu_qing.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "前辈炼丹要紧，晚辈绝不上报。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "特写",
+          "visual": "xu_qing glances casually down at his boots: his pitch-black shadow—edged in crisp ghostly purple (#6A329F)—is swiftly shifting its ink contour into a vivid live diagram on the dark floor.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "图解特写",
+          "visual": "Hilarious stark-ink diagram formed by shadow: a timid, scruffy little old man (fake_xuanyou_elder) sitting on a boulder (illusion_bubble_stone) frantically stuffing thumb-sized stone bugs into his mouth while the rock puffs illusion bubbles around xu_qing and captain, with seven gaunt anxious figures peeking outside.",
+          "bubbles": []
+        },
+        {
+          "index": 4,
+          "shot": "特写",
+          "visual": "xu_qing's eyes widen slightly at the floor diagram, then he slowly raises his head to stare deadpan and deeply meaningfully at the 'terrifying grandmaster' shrouded in darkness.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "暗影老者称正炼玄冥造化丹需引河水半旬。队长笑呵呵满口答应绝不上报，却在背后向许青打了个隐晦手势。许青低头望向脚下影子——影子飞速摆出惟妙惟肖的图案：一个畏畏缩缩的老者盘膝坐在一块冒气泡的大石上，越紧张越猛吃拇指大的虫子，四周气泡外还围着七八个紧张身影。许青睁大眼细看后抬头，大有深意地望向高坐黑暗、装作世外高人的身影。"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "3-panel illusion-shattering ambush: top ominous fake cannibal threat with flickering lanterns, middle Captain's purple-glinting eyes bursting into action, bottom Xu Qing's roaring black Sha-fire shattering palace and tombs",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "fake_xuanyou_elder"
+      ],
+      "spot_colors": [
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "阴森中景",
+          "visual": "The dark palace lanterns flicker violently as the shadowed figure tries to sound maximally menacing, adding an eerie exaggerated gulp to scare them off.",
+          "bubbles": [
+            {
+              "speaker": "暗影老者",
+              "type": "speech",
+              "text": "莫回头，怕我忍不住吃了你俩！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "特写",
+          "visual": "captain's eyes flash with a wicked ghostly purple (#6A329F) glint as he drops the act completely, bursting forward like a predator straight into the dark dais.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "装得挺像！差点瞒过我！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "爆裂大格",
+          "visual": "Simultaneously xu_qing detonates a roaring ring of pitch-black Sha-soul fire outward—cracking and shattering the entire dark palace and hundreds of phantom tombs like fragile ink glass.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "sfx",
+              "text": "轰隆——！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "暗处身影幽幽道：“你们转身向前走百步便可离开，记得莫回头，我担心我有点忍不住，吃了你俩。快走！”说话间还夹杂咽口水声，大殿灯光摇晃营造恐怖气氛。队长眨眼越来越快，目露幽芒突然暴起：“你妹的，装的还挺像！差点把我瞒过去！”直冲暗处一把抓去。许青同时出手，煞火轰隆爆发，四周轰鸣，大殿与数百坟墓瞬间土崩瓦解。"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "3-panel pure black-and-white comedic deflation: top wide reveal of shabby 7-hut wooden sect behind '玄幽宗' stele, middle panicked bug-clutching scruffy old man & scattering gaunt disciples, bottom calm Xu Qing inspecting ordinary boulder while Captain slams old man in background",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "fake_xuanyou_elder",
+        "illusion_bubble_stone"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "远景",
+          "visual": "Strictly pure black-and-white ink with generous white negative space: the grand tomb vanishes completely, exposing a dilapidated tiny mountain sect of seven or eight rickety wooden huts behind a lone weathered stone stele carved with '玄幽宗'.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "喜剧近景",
+          "visual": "Stumbling backward in sheer panic is fake_xuanyou_elder—a scruffy, unkempt old man still clutching a fistful of thumb-sized stone bugs—while seven or eight gaunt yellow-faced disciples scatter wildly in terror.",
+          "bubbles": [
+            {
+              "speaker": "邋遢老者",
+              "type": "speech",
+              "text": "同为人族，师兄手下留情！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "中景",
+          "visual": "In the foreground, xu_qing calmly inspects the plain cyan-gray boulder (illusion_bubble_stone) with narrowed eyes; in the background, captain effortlessly grabs the 2-fire old man by the throat and slams him onto the dirt.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "四周轰鸣，大殿与坟墓骤然消失，这里依旧是太司度厄山的丛林，原地露出一座仅有七八间破败木屋的小宗门，唯独门外石碑上确确实实写着“玄幽宗”三个大字。二人前方，一个满身邋遢、修为不过二火的老头抓着一把如石头般的虫子满脸骇然地急速倒退，四周七八个面黄肌瘦的弟子惊恐四散，老者连忙高呼：“两位师兄手下留情，看在都是人族的份上！”队长刹那冲出将其重重摔地，许青则冷静盯住了那块寻常青石。"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 4,
+      "layout_hint": "4-panel interrogation & comedic turn: top-left Captain stomping old man's dantian with wide cannibal grin, top-right trembling blood-lipped old man pointing at boulder, bottom-left Xu Qing questioning sect name, bottom-right bewildered old man getting stomped harder",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "fake_xuanyou_elder",
+        "illusion_bubble_stone"
+      ],
+      "spot_colors": [
+        "#9E1B1B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "凌厉近景",
+          "visual": "captain plants his boot firmly onto fake_xuanyou_elder's dantian, leaning down with a terrifying wide-mouthed grin as a thin trickle of crimson red (#9E1B1B) blood leaks from the trembling old man's lip.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "不是要吃我吗？我吃了你！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中景",
+          "visual": "While gaunt disciples kowtow desperately nearby, the shivering old man hastily points a trembling finger toward the plain boulder (illusion_bubble_stone) in terror.",
+          "bubbles": [
+            {
+              "speaker": "邋遢老者",
+              "type": "speech",
+              "text": "饶命！全靠那块青石生幻！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "特写",
+          "visual": "After examining the boulder closely, xu_qing turns his sharp cold gaze directly onto the pinned old man.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "你们为何叫做玄幽宗？"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "喜剧特写",
+          "visual": "The old man and his disciples blink in genuine clueless confusion—immediately interrupted as captain presses his boot down a notch harder with a deadpan glare.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "好好说话。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "老者落地后，队长右脚抬起直接踩在其丹田，张开大口露出狞笑：“老小子，敢骗我？你不是要吃我吗，我吃了你！”四周弟子连连哀求，老者嘴角带血浑身颤抖，忙指着不远处青石坦白此物以特殊之法催化可形成幻境，小宗只为混口饭吃才不得已引流河水。许青走近仔细观察大石后转头问道：“你们为何叫做玄幽宗？”老者一愣，刚脱口莫非师兄刚来望古大陆，便被队长用力一踏：“好好说话。”"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 3,
+      "layout_hint": "3-panel pure black-and-white deadpan comedy: top terrified old man blurting out the 8000 Xuanyou Sects fact, middle rare surprised reaction from Xu Qing contrasted with greedy Captain, bottom Captain leaning close swallowing saliva",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "fake_xuanyou_elder"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "近景",
+          "visual": "Strictly pure black-and-white ink: shivering flat under captain's boot, fake_xuanyou_elder spills the truth in a frantic, trembling rush.",
+          "bubbles": [
+            {
+              "speaker": "邋遢老者",
+              "type": "speech",
+              "text": "望古玄幽宗，没有一万也有八千！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "双人反差",
+          "visual": "Clean negative-space reaction shot: xu_qing pauses with a rare look of genuine surprise, while captain beside him completely ignores the naming trivia as his eyes narrow with sharp predatory interest.",
+          "bubbles": [
+            {
+              "speaker": "邋遢老者",
+              "type": "speech",
+              "text": "沾点古皇边，都自称正统……"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "特写",
+          "visual": "captain crouches right over the pinned old man's face, visibly gulping saliva with an eerily sincere expression of struggling not to eat him.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "功法？宝物？怎么沾的边？"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "老者立刻哆嗦，更为敬畏地解释道：“是这样的两位师兄，望古大陆玄幽宗没有一万也有八千了，但凡与玄幽古皇沾点边，都可以叫玄幽宗，大家都说自己是正统。”对于这个回答，许青有些意外；而队长关注的重点却完全不在这里，他目露幽芒、咽了口唾沫，一副努力克制不去吃了对方的模样追问：“你们与玄幽古皇，怎么沾边？功法？宝物？传承？”"
+    },
+    {
+      "page_no": 8,
+      "panel_count": 2,
+      "layout_hint": "2-panel comedic-terror cliffhanger: top dominant chilling macro close-up of Captain's ghostly-purple hungry gaze towering over tiny terrified old man, bottom wide scramble as old man roars for disciples to haul out the sect's supreme treasure",
+      "cast_ids": [
+        "captain",
+        "xu_qing",
+        "fake_xuanyou_elder"
+      ],
+      "spot_colors": [
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "压迫特写大格",
+          "visual": "Dominant menacing close-up: captain's narrowed eyes glow with unmistakable ghostly purple (#6A329F) predatory hunger, looming like an apex monster over the tiny sweat-drenched silhouette of fake_xuanyou_elder.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "悬念远景大格",
+          "visual": "Terrified out of his wits, the pinned old man twists his neck and roars desperately toward his gaunt disciples scrambling toward the rickety wooden huts, while xu_qing stands calmly watching in clean white space.",
+          "bubbles": [
+            {
+              "speaker": "邋遢老者",
+              "type": "speech",
+              "text": "快把宗门至宝抬过来！！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "队长眼睛里露出令人毛骨悚然的幽芒，咽了口唾沫，整个人散出一种正拼命克制才没有一口把眼前老头吞掉的恐怖气息。面对队长目中的幽芒，本就重伤受制的邋遢老者吓得魂飞魄散，再不敢有半点保留，连忙扭头冲着四周瑟瑟发抖的弟子凄厉低吼：“你们快把宗门至宝抬过来！！”许青立于一旁神色平静，静观这座山寨玄幽宗究竟藏着何种与古皇沾边的至宝。"
+    }
+  ],
+  "compiled_at": "2026-12-15T05:58:27.414Z",
+  "model": "manual-compile"
+}

@@ -1,0 +1,397 @@
+{
+  "chapter_id": "ch_0024",
+  "volume": "第四卷·立夏",
+  "title": "第二十四章 谁与争锋",
+  "summary": "许青离去前暗自临摹血湖天钉轮廓，三日期满三人满载遗憾被漩涡送出玄幽造化地。下山惊闻圣昀子已在道玄山约战两天，许青决意应战并图谋吞噬其灭蒙，黄昏登顶道玄山一声闷雷喝战！圣昀子裹挟漫天血云与五团外显命火踏空而至，引发全盟瞩目。隔着天地人三香道坛，许青当众一脚踢飞唯二两枚保命传送符，以绝然心机逼圣昀子同弃保命玉简，双雄同瞬暴起，锋不可当！",
+  "glossary_card": [
+    {
+      "term": "临摹天钉之意",
+      "brief": "许青效仿悟太苍一刀之法，在心神埋下天钉模糊轮廓。"
+    },
+    {
+      "term": "道玄山道场",
+      "brief": "玄幽宗辖内联盟讲道与切磋圣地，坛燃天地人三巨香。"
+    },
+    {
+      "term": "弃保命物",
+      "brief": "许青当众踢飞传送符，以心机逼圣昀子同弃保命玉简。"
+    },
+    {
+      "term": "吞噬灭蒙",
+      "brief": "皇级功法进阶捷径，许青亦欲借生死战吞圣昀子精血。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "daoxuan_mountain_arena",
+      "name": "道玄山道场与天地人三香坛",
+      "visual_tags": "grand hilltop Dao arena of the Eight-Sect Alliance paved in carved pale stone and jade tiles, centered on a colossal stone altar burning three towering Heaven-Earth-Man incense pillars whose thick ink-smoke plumes rise endlessly into the twilight sky"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "Top quiet meditation panel (30%), middle awe-struck Heaven Nail contemplation (40%), bottom forced vortex ejection (30%)",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "wu_jianwu",
+        "xuanyou_bloodlake_bonedragon"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景",
+          "visual": "Xu Qing sits motionless in meditation beside the blood lake for another hour, maintaining his failed-breakthrough facade while inwardly sensing his surging 4-Fire prowess and the elusive missing 121st aperture.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "百二十窍，尚缺生死一窍。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "大仰视",
+          "visual": "Rising to depart, Xu Qing locks his gaze onto the colossal black Heaven Nail pillar; a faint cold gold (#C8A24B) Dao-intent outline flickers in his eyes as he strives to imprint its terrifying silhouette into his mind.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "中景",
+          "visual": "Time expires—three swirling teleportation vortices abruptly materialize and swallow Xu Qing, fang-staring Captain, and wistful Wu Jianwu out of the sealed realm.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "三日之期已满。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青不动声色又打坐了半个多时辰，感受四团命火后战力突飞猛进，也隐隐觉得缺少了师尊所说生死之间才可开启的第一百二十一法窍。刚要起身，他目光落在血湖中心的天钉上，依稀间有一种当初看太苍一刀的感觉，努力在心神内埋下一个模糊的轮廓。直至停留时间到了极限，三道漩涡瞬间将许青、始终盯着牙齿的队长与一脸惆怅的吴剑巫笼罩带出。"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 4,
+      "layout_hint": "Top wide synchronized sigh walk (25%), upper-middle jade slip chill close-up (25%), lower-middle Captain grin (25%), bottom razor-calm reply (25%)",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "wu_jianwu"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中远景",
+          "visual": "Leaving Xuanyou Sect's mountain gate, all three walk down the stone steps sighing in unison—each nursing his own regret against crisp white negative space.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "特写",
+          "visual": "Halfway down the mountain, Xu Qing's communication jade slip floods with urgent messages; his face darkens instantly and stark black killing intent radiates behind his shoulders.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "两日前，圣昀子约战道玄山。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "中近景",
+          "visual": "Captain checks his own jade slip and breaks into a sly, amused grin while glancing sideways at Xu Qing.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "五火圣昀子，要师兄帮忙吗？"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "近景",
+          "visual": "Xu Qing lifts his cold eyes toward the distant twilight sky and pivots cleanly toward Daoxuan Mountain, his posture calm yet deadly.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "能败他一次，就能败第二次。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "出来的时候三人情绪一样，都是遗憾居多，各自叹息地离开了玄幽宗。可在下山的一瞬，许青传音玉简内突然出现大量留言，都是关于圣昀子两天前出关，在道玄山挑战许青之事。许青目光冰冷，杀意升起。队长查看消息后忽然笑了：“小阿青，这圣昀子应该是突破到了五火，需要师兄帮忙吗？”“多谢师兄，我能让他败一次，就可让他败第二次。”"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 3,
+      "layout_hint": "Top grand twilight arrival at Daoxuan Mountain (40%), middle calm seated poise (25%), bottom thunderous challenge shout (35%)",
+      "cast_ids": [
+        "xu_qing",
+        "daoxuan_mountain_arena"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "大远景",
+          "visual": "At dusk, Xu Qing arrives atop Daoxuan Mountain's grand Dao arena paved in pale jade tiles; at its heart stands the huge altar where three towering Heaven-Earth-Man incense sticks send thick ink smoke curling into cold gold (#C8A24B) twilight clouds as seated disciples erupt in whispers.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "黄昏，道玄山道场。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中景",
+          "visual": "Ignoring the commotion, Xu Qing sits calmly cross-legged before the smoking incense altar and gazes steadily toward the distant peaks of Lingyun Sword Sect.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "压迫特写",
+          "visual": "Gathering Dharma power into his throat, Xu Qing speaks in a low rolling thunderclap—stark dry-brush shockwaves ripple across the dusk sky toward Lingyun Sword Sect.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "圣昀子，要战，此刻便来战！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青直奔道玄山而去，队长与吴剑巫跟随在后。此山山顶有大气的道场，青玉为砖白岩为雕，中心道坛三根代表天地人的巨香日夜点燃，烟气冲天不散。许青到来时已是黄昏，立刻引起四周联盟弟子哗然。许青盘膝坐下，抬头遥望凌云剑宗方向，传出低沉如闷雷之声：“圣昀子，无需明日，你要战，此刻便来战！”声音天雷滚滚，轰鸣半个联盟。"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 2,
+      "layout_hint": "Top 65% apocalyptic crimson-sky arrival splash panel, bottom 35% sweeping alliance-wide convergence panorama",
+      "cast_ids": [
+        "sheng_yunzi_five_fire",
+        "seven_sects_citadel"
+      ],
+      "spot_colors": [
+        "#9E1B1B",
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "震撼大远景",
+          "visual": "Grand spectacle spread: a colossal pillar of crimson red (#9E1B1B) blood-light erupts from Lingyun Sword Sect, dyeing the entire sky into a devouring maw of burning red clouds. Streaking across the heavens with hands behind his back is golden-robed Sheng Yunzi, wild hair whipping, black right eye eerie, surrounded by FIVE orbiting cold gold (#C8A24B) Life-Fire flames!",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "轰——！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "俯瞰中景",
+          "visual": "Across the Eight-Sect Alliance citadel, hundreds of streaks of light shoot skyward as disciples race toward Daoxuan Mountain, while shadowy silhouettes of ancient sect ancestors open their eyes in the depths.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "前后两任首席，旷世之争。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "下一瞬一道血光从凌云剑宗冲天而起，苍穹色变晚霞成了红霞，一身金色长袍的圣昀子背着手呼啸而来！所过之处苍穹红云压顶化作吞天噬地的血盆大口，他体内五团命火幻化在外环绕自身，声势赫奕！联盟各宗弟子无不震动，从四面八方升空直奔道玄山。这是前后两任首席天骄之战，必定是旷世之争，甚至联盟老祖与各宗强者也各自睁眼看去。"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 2,
+      "layout_hint": "Top 65% iconic across-the-incense-altar face-off splash, bottom 35% crowd clearing and crazed rival glare",
+      "cast_ids": [
+        "xu_qing",
+        "sheng_yunzi_five_fire",
+        "daoxuan_mountain_arena",
+        "captain",
+        "wu_jianwu"
+      ],
+      "spot_colors": [
+        "#9E1B1B",
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "震撼横幅跨景",
+          "visual": "Fiery crimson red (#9E1B1B) clouds crash onto Daoxuan Mountain as golden-robed Sheng Yunzi lands directly opposite dark-robed Xu Qing, his five cold gold (#C8A24B) Life-Fire flames blazing behind him. Between the two stands the towering three-incense altar, thick smoke curling as their razor-sharp gazes collide!",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "中景对峙",
+          "visual": "Countless watching disciples hover packed in the outer air without daring to step onto the mountain; Captain and Wu Jianwu swiftly pull back while Sheng Yunzi's face twists into manic, bottomless hatred locked solely on Xu Qing.",
+          "bubbles": [
+            {
+              "speaker": "圣昀子",
+              "type": "speech",
+              "text": "许青！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "火烧之云带着万钧之势临近，化作金色身影落在道玄山上，出现在许青前方！二人之间隔着天地人三香道坛，在那烟雾缭绕间目光瞬息碰触，丝毫不让，各自凌厉。四周一道道长虹不敢踏入此山，在半空全神贯注；道玄山上原本之修与队长、吴剑巫飞速退开。圣昀子眼中只有许青一人，脑海浮现这段时间的痛苦与折磨，神色露出癫狂：“许青！”"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 4,
+      "layout_hint": "Top narrow calculating eyes strip (20%), upper-middle talisman reveal (25%), lower-middle decisive kick action (30%), bottom stunned crowd reaction (25%)",
+      "cast_ids": [
+        "xu_qing",
+        "sheng_yunzi_five_fire",
+        "daoxuan_mountain_arena"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "特写",
+          "visual": "Pure black-and-white close-up of Xu Qing's utterly icy, analytical eyes scanning the watching crowd and unseen elders above—calculating every angle to cut off Sheng Yunzi's survival.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "人多眼杂，当以势逼杀。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景",
+          "visual": "Calm and deliberate, Xu Qing lifts two disordered teleportation talismans between his fingers so every watcher in the sky can see clearly.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "这是我唯二两件保命之物。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "动态特写",
+          "visual": "Without a flicker of hesitation, Xu Qing drops both talismans to the jade tiles and kicks them cleanly far off the edge of the Dao arena with crisp dry-brush motion streaks!",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "啪！"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "中景",
+          "visual": "The hovering crowd of alliance disciples erupts in shock at such ruthless resolve; across the rising incense smoke, Sheng Yunzi's crazed expression freezes, caught completely off guard.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "许青冷眼看向圣昀子与四周关注之人，心底飞速判断：凌云老祖必定关注，可以利用圣昀子的性格提前算计，一步步削弱其活命的可能！许青淡淡开口：“圣昀子，这是我身上，唯二的两件保命之物。”说着取出两枚无序传送符，毫不迟疑地扔在一旁，一脚踢开到了道场之外。四周顿时哗然，其内蕴含的决然极具冲击力，圣昀子显然没想到许青竟会如此。"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 3,
+      "layout_hint": "Top sneering pride reaction (35%), middle discarded jade slip close-up (30%), bottom razor-sharp split eyes duel strip (35%)",
+      "cast_ids": [
+        "xu_qing",
+        "sheng_yunzi_five_fire"
+      ],
+      "spot_colors": [
+        "#9E1B1B",
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "近景",
+          "visual": "Cornered by pride under countless watching eyes, Sheng Yunzi lets out a cold sneer—his pitch-black right eye gleaming faintly with cold gold (#C8A24B)—and pulls out a soft-glowing life-saving jade slip.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "特写",
+          "visual": "Close-up of the glowing jade slip tumbling onto the cold stone tiles far to the side as Sheng Yunzi flings it away, walking straight into Xu Qing's trap.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "双方保命之物，尽数弃去。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "双人眼部对切",
+          "visual": "Split horizontal eye close-ups stacked tight: top strip shows Xu Qing's dead-calm ink-black eyes locked in lethal focus; bottom strip shows Sheng Yunzi's eerie crimson-veined (#9E1B1B) and cold gold (#C8A24B) Golden Crow glare. Absolute silence before detonation.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "许青这举动一出，四周顿时哗然。虽这举动不大，可其内蕴含的决然极具冲击力，其对面的圣昀子显然没想到许青竟会如此。此刻在四周无数人的关注下，圣昀子冷笑一声，直接将一枚玉简取出扔在一旁。那玉简散出柔和之力，一看就是保命之物。此刻双方保命之物看似都扔了的瞬间，隔着道坛日夜不散的缭绕香烟，两股滔天杀意轰然锁定彼此！"
+    },
+    {
+      "page_no": 8,
+      "panel_count": 2,
+      "layout_hint": "Top 70% explosive head-on clash splash panel, bottom 30% stark high-contrast title-worthy climax strip",
+      "cast_ids": [
+        "xu_qing",
+        "sheng_yunzi_five_fire",
+        "daoxuan_mountain_arena"
+      ],
+      "spot_colors": [
+        "#9E1B1B",
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "震撼大格碰撞",
+          "visual": "Explosive chapter climax: the very instant both life-saving items hit the ground, Xu Qing and Sheng Yunzi launch simultaneously! Pitch-black ink shockwaves from Xu Qing collide violently head-on with Sheng Yunzi's crimson red (#9E1B1B) blood-qi and five roaring cold gold (#C8A24B) Life-Fire flames right across the three-incense altar, cleaving the towering smoke plumes in half!",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "轰——！！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "宽幅留白定格",
+          "visual": "Stark minimalist final strip: against blinding white negative space and shattered dry-brush smoke shards, the two unstoppable silhouettes clash mid-air above Daoxuan Mountain.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "声势烜赫，锋不可当！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "此刻在四周无数人的关注下，圣昀子冷笑一声将保命玉简扔在一旁。双方保命之物看似都扔了的瞬间，许青与圣昀子，同时动了！二人瞬间化作两道绝世惊虹，隔着天地人三香道坛轰然相撞，恐怖气浪将日夜不散的冲天香烟瞬间撕裂，整座道玄山在万众瞩目之下剧烈震颤。下一瞬，轰鸣之声顿时爆发！整个道玄山风云色变，声势烜赫！锋不可当！"
+    }
+  ],
+  "compiled_at": "2026-12-15T10:41:42.443Z",
+  "model": "manual-compile"
+}

@@ -1,0 +1,427 @@
+{
+  "chapter_id": "ch_0016",
+  "volume": "第四卷·立夏",
+  "title": "第十六章 为何作死",
+  "summary": "双天宫红发老魔逃亡途经蕴仙万古河，分身袭击联盟船队却遭许青毒引与队长冰镜暗算，被执剑者重创斩首并留给二人收尾。许青借影子察觉老魔于太司度厄山谷假死重生，与队长联手以啸海九叠、枯萎咒指及漩涡吞噬将其彻底镇杀，许青连破一百零三至一百零八六处法窍并令金乌吞尸成灰；正待调侃之际，密林骤起诡雾阴风。",
+  "glossary_card": [
+    {
+      "term": "上玄五部·执剑者",
+      "brief": "皇都直辖巡察机构，七郡设执剑宫、各州设执剑廷。"
+    },
+    {
+      "term": "百毒船引",
+      "brief": "许青暗布船身的百余种潜毒，遇敌可瞬间引爆。"
+    },
+    {
+      "term": "啸海九叠",
+      "brief": "队长冰墙化海、九重巨浪叠加轰杀的强横术法。"
+    },
+    {
+      "term": "吞噬漩涡",
+      "brief": "队长施展的诡异大口漩涡，与七爷吞丹之术同源。"
+    },
+    {
+      "term": "连破六窍",
+      "brief": "许青焚老魔残魂，连开一百零三至一百零八法窍。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "taisi_due_mountain",
+      "name": "太司度厄山密林",
+      "visual_tags": "jagged ominous dark-ink mountain range shrouded in dense black forest valleys, abruptly engulfed by thick suffocating white-ink eerie fog and chilling ghost wind"
+    },
+    {
+      "id": "captain_devour_vortex",
+      "name": "队长啸海九叠与吞噬漩涡",
+      "visual_tags": "towering phantom ink-white ice walls morphing into a roaring nine-tiered tsunami with a giant ice hand bearing captain's closed-eyed devouring face, and an abyssal pitch-black swirling vortex jaw"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "3-panel high-stakes ambush layout: top wide sky-to-river plunge of demon avatars onto shielded fleet, middle split counterattack by Xu Qing and Captain, bottom explosive shattering of the attacking avatar",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "blood_demon_elder",
+        "faceless_nine_tail_ship",
+        "myriad_ages_river",
+        "nether_curse_finger"
+      ],
+      "spot_colors": [
+        "#C8A24B",
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "仰拍全景",
+          "visual": "Over the surging myriad_ages_river, blood_demon_elder splits into a dozen pitch-black windborne avatars diving down onto the Alliance fleet (faceless_nine_tail_ship); protective ship array domes flare cold gold (#C8A24B) under crushing black-hole-like distortion while lesser disciples buckle inside.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "两座天宫……"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "动作中景",
+          "visual": "Unfazed on their deck, xu_qing drives a sharp punch outward releasing a hair-thin wisp of ghostly purple (#6A329F) poison catalyst while his left hand summons the colossal withered nether_curse_finger from dark sky clouds; beside him, captain hurls a razor-sharp ink-white ice spear.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "爆裂中景",
+          "visual": "Right outside the ship barrier, the descending withered finger and piercing ice spear collide with the demon's avatar, shattering it into violently recoiling black ink mist.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "sfx",
+              "text": "轰——！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "“两座天宫……”许青喃喃间，苍穹上前方老魔正要横渡蕴仙万古河逃去太司度厄山，可目光一扫下方联盟船只，竟化作十几道分身卷起黑风直奔舟船吞噬气血。七血瞳舟船阵法刹那开启形成防护，老魔分身轰下，船内弟子纷纷喷血。唯有许青与队长无视威压，各自出手。许青毫不迟疑向防护外一拳轰去，将这段时间积攒的毒引借拳风弥漫而出，左手掐诀唤落枯萎手指；队长一挥手甩出冰矛。瞬息间枯萎手指落下、冰矛穿透，那老魔分身轰然崩溃，化作雾气倒卷。"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 4,
+      "layout_hint": "4-panel lethal chain-reaction layout: top-left frost mirrors trapping demon, top-right black-purple poison detonation, middle-wide sky-splitting sword strike piercing chest, bottom distant mountain plunge",
+      "cast_ids": [
+        "blood_demon_elder",
+        "bauhinia_sword_bearer",
+        "taisi_due_mountain"
+      ],
+      "spot_colors": [
+        "#6A329F",
+        "#9E1B1B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "动态中景",
+          "visual": "As the re-merged blood_demon_elder accelerates in midair, dozens of razor-sharp frost mirrors snap shut around him, each mirror reflecting eerie shrieking silhouettes that jar his soul and break his stride.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "sfx",
+              "text": "咔咔——！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "特写",
+          "visual": "Close-up of blood_demon_elder's dark wrinkled face turning even blacker as over a hundred latent poisons erupt inside him; he coughs up a violent spray of dark ghostly purple (#6A329F) tainted blood, clawing at his throat.",
+          "bubbles": [
+            {
+              "speaker": "红发老魔",
+              "type": "speech",
+              "text": "毒……该死！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "凌厉大格",
+          "visual": "Seizing the split-second slowdown, a blinding white-ink sword wave unleashed by bauhinia_sword_bearer skewers clean through blood_demon_elder's chest, bursting a stark splash of crimson red (#9E1B1B) blood across white space.",
+          "bubbles": []
+        },
+        {
+          "index": 4,
+          "shot": "远景",
+          "visual": "Screaming silently, the wounded demon and his white-robed pursuer plunge as two streaking ink trails into the jagged dark peaks of taisi_due_mountain on the horizon.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "老魔分身融合后冷哼加速逃遁，可四周突然出现大量冰寒气息，咔咔冰封成无数冰镜，折射出诡异之影无声嘶吼，令他神魂一瞬模糊，速度受阻。下一瞬他本就黑色的面孔更黑了，喷出一口黑血：“毒！”一百七八十种毒引爆发，使其气血不稳、全身瘙痒咳嗽不止，速度再次缓慢。一道剑气刹那临近，老魔躲避不及直接被贯穿胸口，发出凄厉之音疯狂逃向太司度厄山，执剑者毫不迟疑继续追击，二人身影消失在山内。"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 4,
+      "layout_hint": "4-panel intrigue & pivot layout: top hovering Sword-Bearer holding severed head, middle-left twitching headless corpse & shadow eye in sunlight, middle-right twin scheming close-up on deck, bottom twin streaks launching toward mountain",
+      "cast_ids": [
+        "bauhinia_sword_bearer",
+        "xu_qing",
+        "captain",
+        "shadow",
+        "blood_demon_elder",
+        "taisi_due_mountain"
+      ],
+      "spot_colors": [
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "仰拍中景",
+          "visual": "bauhinia_sword_bearer glides above the fleet clutching the demon's severed head by its red hair, his chest bauhinia emblem glinting ghostly purple (#6A329F); he nods faintly to xu_qing and captain, casting one meaningful glance back toward taisi_due_mountain before vanishing.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "诡异特写",
+          "visual": "Inside a quiet sunlit ravine on taisi_due_mountain, the headless corpse of blood_demon_elder lies motionless—except one gnarled finger twitches subtly; in the dark shadow beside the body, a single eerie eye opens silently with a hair-thin ghostly purple (#6A329F) rim (shadow's covert surveillance).",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "双人近景",
+          "visual": "Back on the warship deck, xu_qing narrows his eyes receiving his shadow's feedback and turns to captain; both lock gazes in chillingly synchronized intent.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "是个隐患。"
+            },
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "他身上有宝贝。"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "远景",
+          "visual": "Rising in perfect unison, xu_qing and captain shoot off the deck as twin crisp ink streaks straight toward the dark forest slopes of taisi_due_mountain.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "片刻后，一道剑光从太司度厄山飞出，正是那执剑者。他手里拎着一个头颅，到了联盟船队半空时低头看了眼许青与队长，微微点头，随后又意味深长地看了眼太司度厄山，一瞬远去。太司度厄山内，一具无头尸体躺在那里，手指微微动了一下；阳光下其身侧的影子里，此刻睁开了一只眼。蕴仙万古河上，许青眯起眼，与队长对望。“是个隐患。”“他身上有宝贝。”二人几乎同时开口，瞬间起身化作两道长虹直奔太司度厄山。"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "3-panel spine-chilling horror reveal: top grotesque headless demon sprouting neck eyeball, middle ominous arrival of Xu Qing and Captain at valley mouth, bottom extreme close-up of Captain's pupil-within-pupil demonic grin",
+      "cast_ids": [
+        "blood_demon_elder",
+        "xu_qing",
+        "captain",
+        "taisi_due_mountain"
+      ],
+      "spot_colors": [
+        "#9E1B1B",
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "诡谲中景",
+          "visual": "Inside a shadowed ravine of taisi_due_mountain, the headless blood_demon_elder struggles upright forming trembling seals; squirming crimson red (#9E1B1B) raw flesh on his severed neck parts to sprout a single terrified, bloodshot eyeball staring in shock toward the valley entrance.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "压迫双人中景",
+          "visual": "Framed against stark black forest silhouettes, xu_qing walks in completely expressionless as if viewing a corpse, while captain strolls beside him with an eerie crooked grin.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "好好的逃命，何必惹我们？"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "极致特写",
+          "visual": "Unnerving macro close-up of captain's widened eye: inside the pitch-black pupil manifests a tiny identical face of captain grinning manically, rimmed with an unsettling faint ghostly purple (#6A329F) glint.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "二人进入太司度厄山密林深处的山谷，看见一具无头尸体正艰难坐起，双手掐诀，脖子上血肉蠕动，好似要重新长出一个头。下一瞬他身体猛地一颤，脖子血肉里钻出一只眼睛，惊恐地看向山谷外走来的许青与队长。“你说你好好的逃命，别来招惹我们，我们也不会对你出手。何必呢。”队长咧嘴一笑，目中露出幽芒，瞳孔内出现了与他一模一样的面孔一样在狞笑，散出可怕波动。许青则面无表情，目光平静如看死人，从对方出手的一刻，他就准备弄死此人了。"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "3-panel relentless beatdown layout: top massive nine-tiered tsunami ice wall slamming demon, middle giant ice hand with Captain's face crushing begging demon, bottom Xu Qing's lethal punch and falling withered curse finger",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "blood_demon_elder",
+        "captain_devour_vortex",
+        "nether_curse_finger"
+      ],
+      "spot_colors": [
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "动作大格",
+          "visual": "The headless blood_demon_elder leaps to flee, only for towering jagged ice walls to erupt behind him and morph into a roaring phantom sea (captain_devour_vortex), nine stacked tsunami waves hammering him back.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "sfx",
+              "text": "轰隆——！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "诡异中景",
+          "visual": "From the crashing ink-white waves surges a colossal ice hand bearing captain's closed-eyed, wide-mouthed face lunging to crush the reeling demon; the eyeball on the demon's severed neck bulges in sheer panic.",
+          "bubbles": [
+            {
+              "speaker": "红发老魔",
+              "type": "speech",
+              "text": "两位小友，方才是我不对……"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "凌厉中景",
+          "visual": "Cutting off the plea, xu_qing blurs in with a devastating close-range punch while his left hand invokes black sky clouds, driving the colossal withered nether_curse_finger—wreathed in ghostly purple (#6A329F) curse mist—straight down onto the demon's neck.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "老魔猛地跳起就要逃遁，但其身后瞬间出现一面面冰墙，更幻化出一片大海，轰鸣间掀起九叠浪涛如海啸轰击而来。啸海九叠中一只巨大的冰手伸出，冰手内浮现队长闭着眼张大口的面孔，狠狠一抓一吞。老魔脖子上的眼睛恐惧焦急，急促传出神念：“两位小友，方才是我不对，我……”没等说完，许青已刹那临近一拳轰出，左手掐诀苍穹黑云弥漫，枯萎手指轰然落下，直接按在这老魔脖子上的血肉内。"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 4,
+      "layout_hint": "4-panel grotesque-to-comedy reversal layout: top wide abyssal vortex jaw chomping demon, middle-left spitting out mangled torso in crimson splatter, middle-right Captain emerging gagging, bottom Captain furiously crunching an apple while Xu Qing steps forward",
+      "cast_ids": [
+        "captain",
+        "xu_qing",
+        "blood_demon_elder",
+        "captain_devour_vortex"
+      ],
+      "spot_colors": [
+        "#9E1B1B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "震撼大格",
+          "visual": "Behind the shattering headless blood_demon_elder opens a pitch-black swirling abyssal vortex (captain_devour_vortex) forming a monstrous shadowy maw that chomps down cleanly over half the demon's torso.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "sfx",
+              "text": "咔嚓——！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "狼狈中景",
+          "visual": "With a violent retching heave, the shadowy vortex jaw spits the chewed, nearly-bisected demon back onto the rocky valley floor in a stark crimson red (#9E1B1B) splatter.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "喜剧近景",
+          "visual": "The vortex dissolves; captain staggers out hunched over, gagging dramatically with a hilariously disgusted scowl.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "不好吃！太馊了！"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "冷幽默近景",
+          "visual": "captain immediately pulls out a crisp apple and crunches it furiously to wash away the taste, while in the background xu_qing walks calmly past him toward the dying demon.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "唉，有小点心就好了！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "老魔神念凄厉，身体都要碎开，下一刻其身后出现了一个漩涡，化作一张大口猛地一吞。咔嚓一声，老魔的半个身体直接没入大口中，随着咀嚼，下一瞬作呕之声传出，大口向外一吐，将老魔吐了出来。老魔无比凄惨，腰部都快要断了，神念被吞了大半。许青看了一眼那个漩涡，这术法他之前见过七爷施展，一口吞了三个金丹。“不好吃！太馊了！我要缓和一下，唉，有小点心就好了，好恶心！”漩涡消失，队长一边走一边吐，赶紧取出一个苹果咔嚓咔嚓地吃了起来缓解。"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "2-panel monumental harvesting climax: top crisp cold-gold 6-aperture chain breakthrough over burning soul, bottom towering ink-and-gold Golden Crow phantom inhaling the demon's corpse into pure ash",
+      "cast_ids": [
+        "xu_qing",
+        "blood_demon_elder"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "压迫大格",
+          "visual": "xu_qing presses his palm coldly onto the dying demon; roaring pitch-black Sha-soul fire consumes the lingering soul, while six crisp cold gold (#C8A24B) Dharma aperture nodes ignite in rapid succession inside xu_qing's dark silhouette.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "一百零三至百零八窍，连开！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "巨物绝杀大格",
+          "visual": "Monumental bottom splash panel: behind xu_qing manifests a colossal, terrifying ink-and-gold (#C8A24B) three-legged Golden Crow phantom unleashing a violent inhalation—draining the demon's entire lifeless body into swirling ink ash that scatters cleanly across white negative space, leaving nothing behind.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "sfx",
+              "text": "呼——！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青没去理会队长，走到奄奄一息的老魔面前，右手抬起一按，煞火轰然爆发直接焚烧，很快魂力汇聚，咔咔声中他的第一百零三、一百零四以及一百零五法窍瞬间开启。没有结束，接着是一百零六、一百零七……直至第一百零八法窍也开启后，那老魔身体一颤，许青背后金乌幻化猛地一吸，将失去了魂与神念之力的老魔肉身气血彻底吞噬，化作飞灰消散开来，一点不剩。"
+    },
+    {
+      "page_no": 8,
+      "panel_count": 2,
+      "layout_hint": "2-panel pure black-and-white comedy-to-horror cliffhanger: top clean negative-space banter over spotless ground, bottom sweeping ominous forest fog swallowing both figures",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "taisi_due_mountain"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "双人中景",
+          "visual": "Pure black-and-white ink with generous white negative space: standing over the spotless empty dirt where the demon vanished, captain grins slyly at xu_qing, while xu_qing actually tilts his head in earnest, deadpan contemplation.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "小阿青，到底谁是老魔啊？"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "诡谲远景大格",
+          "visual": "Strict pure black-and-white horror cliffhanger: before xu_qing can reply, thick suffocating white-ink fog abruptly surges through the pitch-black trees of taisi_due_mountain; gnarled branches whip in a chilling gust as eerie shadows close in around their twin silhouettes.",
+          "bubbles": [
+            {
+              "speaker": "",
+              "type": "narration_box",
+              "text": "密林起雾，阴风阵阵。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "做完这些，许青站起身，队长看了看老魔消散之地，冲着许青笑了笑。“小阿青，你说他是老魔，还是我俩是老魔啊，这……干干净净的。”许青闻言认真地思索了一下，正要开口，可就在这时，这片密林内，突然……起了雾！阴风，阵阵！四周古木阴影在突如其来的浓雾中摇曳扭曲，方才轻松诡谲的余韵瞬间被莫名寒意吞没，太司度厄山深处的未知凶险悄然逼近。"
+    }
+  ],
+  "compiled_at": "2026-12-15T05:18:07.082Z",
+  "model": "manual-compile"
+}

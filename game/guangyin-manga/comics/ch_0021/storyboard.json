@@ -1,0 +1,443 @@
+{
+  "chapter_id": "ch_0021",
+  "volume": "第四卷·立夏",
+  "title": "第二十一章 用心良苦",
+  "summary": "灵霞谷接防后，蜕皮解封的队长携许青随七血瞳顺流返城。许青小黑虫将醒、苦于第一百一十一法窍魂丹不足，队长打探到玄幽造化地开放却要五百万灵石，拼命怂恿许青去向紫玄上仙撒娇免单未果。次日吴剑巫携两头远古神性金色小熊归来，为玄幽古皇遗迹毫不犹豫砸钱催行。三人刚在六天宫守门老者前滴血缴费，紫玄上仙却踏空而降，微笑称赞许青送的礼物，许青杀气余光瞬间锁定装傻的队长。",
+  "glossary_card": [
+    {
+      "term": "意境",
+      "brief": "高阶功法悟道之境，海尸皇与太司仙门皆涉此道。"
+    },
+    {
+      "term": "升窍丹",
+      "brief": "高阶开窍稀缺魂丹，许青开第一百一十一法窍急需。"
+    },
+    {
+      "term": "玄幽造化地",
+      "brief": "玄幽宗魂力秘境，外宗需五百万灵石，限时三天。"
+    },
+    {
+      "term": "吴剑巫与金熊",
+      "brief": "七血瞳二火殿下，携两头远古神性金熊自凰禁归来。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "wu_jianwu",
+      "name": "吴剑巫",
+      "visual_tags": "proud eccentric young 2-fire Foundation Establishment prince of Seven Blood Eyes in billowing stark-silver Daoist robes, dramatic swept black hair, scholarly-swordsman poise reciting poetry aloud yet instantly turning into a wide-eyed trembling fanatic whenever ancient emperor poetry is mentioned"
+    },
+    {
+      "id": "golden_divine_bear_cubs",
+      "name": "金色神性小熊幼崽",
+      "visual_tags": "two dog-sized ancient-bloodline bear cubs trotting at Wu Jianwu's heels, bristling dark-ink fur laced with sharp cold gold (#C8A24B) glints, fierce tiny claws, radiating an oppressive ancient divinity aura far beyond their small cub stature"
+    },
+    {
+      "id": "xuanyou_gate_elder",
+      "name": "玄幽造化地六天宫守门老者",
+      "visual_tags": "gaunt intimidating 6-Heavenly-Palace elder of Xuanyou Sect sitting cross-legged with closed eyes atop a colossal weathered boulder at the back-mountain entrance, overwhelming silent xianxia pressure, abruptly rising to bow deeply toward the sky when Immortal Zixuan arrives"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "Top wide atmospheric opening panel (30%), middle close-up character beat (35%), bottom sweeping downstream voyage panel (35%)",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "seven_sects_citadel"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "远景宽幅",
+          "visual": "Xu Qing standing alone on the misty bank of the vast Myriad Ages River, dark ink robe fluttering gently in the wind as the distant silhouette of the Taisi fleet vanishes into white negative space. Stark dry-brush ripples across the black water, quiet reflective mood.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "一月后，灵霞谷接防。"
+            },
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "意境……感悟吗。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中近景",
+          "visual": "Captain strides back into camp grinning smugly with hands behind his head; his face looks strangely refreshed and lustrous as if freshly molted, while razor-sharp dry-brush ink streaks around his shoulders convey a newly heightened, dangerous aura. Xu Qing watches him silently from the foreground edge.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "我又解开了一道封印！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "中远景",
+          "visual": "Seven Blood Eyes' dark warship ark slices swiftly downstream along the roaring river after handing over the garrison banner to Lingxia Valley, dramatic white-ink spray arcing off the hull as the distant towering silhouette of the Eight-Sect Alliance citadel rises on the horizon.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "“意境？”许青目露思索，抬头望了一眼主河上，已渐渐看不见踪迹的太司仙门船队。接下来的时间，一切顺利，直至又过去了一个多月，八宗联盟的灵霞谷安防特司到来了。队长也在这个时候归来，肤色更好了一些，像是经历了蜕皮，身上的气息也比曾经更凌厉。“结束啦，哈哈小阿青我和你说，现在我们俩打一架，胜负可就未知啦，我又解开了一道封印。”七血瞳递交旗帜后顺流而下，一段时日后，八宗联盟的雄城映入目中。"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 4,
+      "layout_hint": "Top-left close-up (25%) and top-right quiet cabin panel (25%), middle-wide intrusion panel (25%), bottom tense reaction panel (25%)",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "seven_blood_eye_city"
+      ],
+      "spot_colors": [
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "特写",
+          "visual": "Extreme close-up of Xu Qing's steady pale palm inside his quiet berth at Seven Blood Eyes; several tiny pitch-black bugs stir subtly from slumber, faint ghostly purple (#6A329F) aura glinting along their shells, far more concealed and lethal than before.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "仙冻小黑虫，将醒。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中景",
+          "visual": "Xu Qing sits cross-legged meditating in his stark ink-shadowed cabin, pushing against the bottleneck of his 111th Dharma Aperture; several empty soul-pill vials rest beside his knee, his brows faintly knitted.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "中景",
+          "visual": "Captain leaps onto Xu Qing's boat deck and drops cross-legged right across from him, eyes gleaming with urgent news, gesturing briskly with his fingers.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "吴剑巫正从凰禁赶回！"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "近景",
+          "visual": "Captain rubs his hands together with a mix of greedy excitement and sharp financial pain, leaning closer to Xu Qing as he drops the staggering price of Xuanyou Sect's Ancestral Ground.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "玄幽造化地，一次五百万！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "望着熟悉的七血瞳，许青心底松了口气，回了自己泊位，检查了吸收仙冻的小黑虫。它们终于有了苏醒的征兆，气息明显比曾经强了太多，且更为隐匿。许青也在努力开第一百一十一法窍，寻常魂丹无法支撑，升窍丹有价无市。这时队长带来好消息：“联系到吴剑巫了，他正从凰禁赶回宗门。玄幽宗的造化之地对其他宗门弟子开放，进入一次需缴纳五百万灵石，且只有三天时间！一般都是三火冲击四火的天骄才舍得去。”"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 4,
+      "layout_hint": "2x2 crisp comedic rhythm grid with stark ink contrast and dynamic diagonal panel gutter in the bottom row",
+      "cast_ids": [
+        "xu_qing",
+        "captain"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中近景",
+          "visual": "Captain leans right into Xu Qing's personal space with shameless sparkling eyes and a sly crooked grin, coaxing him shamelessly on the boat deck.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "小阿青，去找紫玄上仙撒个娇？"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "特写",
+          "visual": "Sharp close-up of Xu Qing's icy, slightly tensed eyes glancing sideways at Captain, tight-lipped and instinctively repelled by the mere mention of Immortal Zixuan.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "当日她看的是大师兄你。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "夸张中景",
+          "visual": "Captain slaps his own thigh with dramatic dry-brush impact lines, throwing his head back in tragic heartfelt preaching as if mourning a wasted fortune.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "这是一个笑弱不笑娇的时代啊！"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "双人近景",
+          "visual": "Captain waves both arms earnestly in a wild rhetorical gesture on the left, while on the right Xu Qing sits rigid and stone-faced against stark white negative space, completely ignoring every word.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "青春就那么几年，和老三学啊！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "队长搓了搓手，眼睛里带着光：“小阿青，你帮师兄个忙呗，要不你去找一下紫玄上仙？你去撒个娇，说不定直接就给我们免除了费用。”许青一想到紫玄上仙就莫名紧张：“当日紫玄前辈所看不是我，是大师兄你，你去吧。”队长急了，拍着大腿长吁短叹：“青春就那么几年，你怎么这么傻！这是一个笑弱不笑娇的时代啊。我要是你这样，宗门里全是我的子嗣，你要和老三学啊。”许青一言不发，心中本能排斥。"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "Top crisp deadpan close-up (25%), middle frantic debt-collection panel (35%), bottom wide quiet comedic punchline panel (40%)",
+      "cast_ids": [
+        "xu_qing",
+        "captain"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "近景",
+          "visual": "Xu Qing delivers a freezing, flat refusal without even turning his head, crisp black shadows framing his impassive profile.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "要去你自己去。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中景",
+          "visual": "Captain beats his chest in theatrical despair, then snaps a finger directly at Xu Qing's nose with a desperate mercenary glare.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "那你还我五百万灵石！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "宽幅反差中景",
+          "visual": "Two-beat silent visual gag in one wide panel: Xu Qing calmly glances up and down at Captain measuring his combat strength, then serenely shuts his eyes and enters deep meditation; beside him, Captain slumps over in defeated, heartbroken silence as white negative space isolates them.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "“小阿青，你怎么想不明白呢，我要是你这样，给我几百年时间，七宗联盟说不定都是我的，你要和老三学啊。”“要去你自己去。”许青不想去理会队长。队长捶胸顿足，长叹一声：“你要不去也行，那你借我点钱，不对，你还我钱，你还欠我五百万灵石！”许青扫了队长一眼，衡量了一下彼此的战力后，闭目打坐，置若罔闻。队长无奈，发现许青都开始入定了，只能无奈离去，对于要花出去的五百万灵石心疼不已。"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "Top towering arrival panel (40%), middle dramatic low-angle beast-cub reveal (30%), bottom frantic jade-slip close-up (30%)",
+      "cast_ids": [
+        "wu_jianwu",
+        "golden_divine_bear_cubs",
+        "seven_blood_eye_city"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "仰视中大景",
+          "visual": "Cold gold (#C8A24B) teleportation array runes flare beneath the grand plaza of Seven Blood Eyes; Wu Jianwu strides out dramatically in billowing stark-silver Daoist robes, long ink hair sweeping behind him, head tilted skyward reciting poetry with proud 2-fire aura.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "次日，吴剑巫归来。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "低角度特写",
+          "visual": "At Wu Jianwu's silver boots trot two dog-sized ancient bear cubs, their dark-ink fur edged in crackling cold gold (#C8A24B) divinity wisps; the sheer ancient bloodline pressure makes nearby Fourth Peak beast-taming disciples stagger back in stunned silhouettes.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "轰！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "中近景",
+          "visual": "Breaking all his aloof poetic poise, Wu Jianwu frantically clutches a glowing communication jade slip with both hands, eyes wide and body visibly trembling with fanatic excitement while ignoring the crowd behind him.",
+          "bubbles": [
+            {
+              "speaker": "吴剑巫",
+              "type": "speech",
+              "text": "玄幽古皇的诗，是真的么？！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "就在队长心疼持续了一天后，吴剑巫比想象中还要快地到来了。他走出传送阵时吟诗着一身银色长袍，二火修为波动，更引起轰动的是他脚下跟着两头与狗差不多大的金色小熊幼崽，散发出浓郁的神性波动与远古血脉，让第四峰驭兽一脉轰动。可吴剑巫无心出风头，第一时间就给队长和许青传音：“你们说的玄幽古皇遗迹，在哪在哪！还有玄幽古皇写的诗，是真的么！！！”"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 4,
+      "layout_hint": "Top split comedic panel (20%), upper-middle oppressive wide mountain shot (30%), lower-middle payment contrast (25%), bottom vortex eruption (25%)",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "wu_jianwu",
+        "xuanyou_gate_elder"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "分镜中近景",
+          "visual": "Split panel: left side shows Xu Qing giving a calm confirming nod into his jade slip and Wu Jianwu instantly agreeing to pay 5 million without blinking; right side shows Captain freezing stiff in bitter regret, muttering under his breath.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "说少了……"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "压迫远景",
+          "visual": "Xuanyou Sect's desolate back-mountain cliffside in heavy pure black ink shadows: atop a massive weathered boulder sits the gaunt 6-Heavenly-Palace elder with eyes tightly shut, radiating silent mountain-crushing xianxia pressure as the tiny figures of Xu Qing, Wu Jianwu, and sluggish Captain approach below.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "玄幽后山，六天宫镇守。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "中景",
+          "visual": "Xu Qing and eager Wu Jianwu briskly hand over their spirit-stone storage pouches; behind them, Captain stares tragically up at the empty white sky, clutching his chest as if bleeding out while reluctantly surrendering his pouch.",
+          "bubbles": []
+        },
+        {
+          "index": 4,
+          "shot": "中大景",
+          "visual": "The boulder elder opens his sharp ancient eyes and sweeps one wide ink sleeve; a colossal swirling vortex of dense soul energy erupts open in the cliff face, ringed by thin crackling cold gold (#C8A24B) seal lines.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "轰隆！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "直至许青也给出肯定的答案后，吴剑巫才相信，身体颤抖地催促尽快过去，哪怕花费五百万灵石都眉头不皱一下，这让队长觉得自己说少了。当天三人来到玄幽宗后山造化之地入口，大石上坐着一位六座天宫的老者，气势惊天，眼皮都没睁开。许青与吴剑巫飞快缴纳灵石，队长长叹一声眼巴巴看了看天空，心头滴血地交完钱。老者一挥手，一个巨大漩涡轰隆隆出现，浓郁魂力散出。"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "Top narrow tension-break strip (25%), bottom commanding 75% grand descent climax splash panel",
+      "cast_ids": [
+        "xu_qing",
+        "immortal_zixuan",
+        "xuanyou_gate_elder"
+      ],
+      "spot_colors": [
+        "#C8A24B",
+        "#6A329F"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "横幅中景",
+          "visual": "Right as Xu Qing lifts his foot toward the swirling soul vortex, the terrifying 6-Heavenly-Palace elder abruptly rises from the boulder and bows deeply with utmost reverence toward the open sky; Xu Qing's back tenses instantly.",
+          "bubbles": [
+            {
+              "speaker": "守门老者",
+              "type": "speech",
+              "text": "拜见老祖。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "大格震撼仰视",
+          "visual": "Grand climax splash panel: Xu Qing stands frozen mid-step like a rigid statue in the lower foreground, forced to turn around. Descending effortlessly step by step through the vast white negative-space sky is Immortal Zixuan in a fresh flowing silk floral gown, loose ink-black hair cascading over her shoulders, a gleaming cold gold (#C8A24B) phoenix-wing hairpin crowning her hair and a whisper of ghostly purple (#6A329F) ethereal mist trailing her hem, wearing a meltingly graceful, all-encompassing smile.",
+          "bubbles": [
+            {
+              "speaker": "紫玄上仙",
+              "type": "speech",
+              "text": "小朋友不要动，转过身来。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青与吴剑巫正要踏入，一旁的老者忽然起身，向着天空一拜：“拜见老祖。”许青身体一颤，迈步间就要踏进漩涡，可还是晚了，一个优雅动听带着笑意的声音从天空传来：“小朋友不要动，转过身来。”瞬息，许青抬起的脚无法放下，只能硬着头皮转身，看到了从天空一步步走来、绝代风华的紫玄上仙。今天她一身青罗芳华裙，头戴凤鸟展翅钗，秀发披肩，容颜透出一抹微红，目中笑意似能将一切融化。"
+    },
+    {
+      "page_no": 8,
+      "panel_count": 2,
+      "layout_hint": "Top 60% intimate-dread confrontation panel, bottom 40% razor-sharp silent comedic cliffhanger wide panel",
+      "cast_ids": [
+        "xu_qing",
+        "immortal_zixuan",
+        "captain",
+        "wu_jianwu"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "大格近景对峙",
+          "visual": "Immortal Zixuan steps right in front of board-stiff Xu Qing, her cold gold (#C8A24B) phoenix hairpin glinting delicately as she leans slightly closer with deep bottomless eyes and a tenderly satisfied smile; in the soft-ink background, Wu Jianwu stands utterly dumbfounded with his jaw slightly open.",
+          "bubbles": [
+            {
+              "speaker": "紫玄上仙",
+              "type": "speech",
+              "text": "你的礼物，姐姐很喜欢。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "特写喜剧收尾横幅",
+          "visual": "Razor-sharp comedic cliffhanger in stark black-and-white ink: on the left, Xu Qing's eyes snap sideways in a lethal, icy sidelong glare aimed straight like a dagger; on the right, Captain blinks rapidly with exaggerated innocence, looking left and right at the clouds and ground as if this whole disaster has zero connection to him.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "紫玄上仙一步步走到浑身僵硬的许青面前。一旁的吴剑巫有些懵，呆呆地看着这一切。至于队长，则是眨了眨眼，暗道不会是故意等我们花了钱才出现的吧。紫玄上仙秀美嘴唇微扬，流露出满意的神情，轻笑传出如泉水般温柔的声音：“小朋友这么会讨女人喜欢吗，还知道送姐姐礼物，你的礼物，姐姐很喜欢。”许青听到这话，余光瞬间扫向队长。队长眨了眨眼，顾左顾右，一副和他没关系的样子。"
+    }
+  ],
+  "compiled_at": "2026-12-15T07:27:04.966Z",
+  "model": "manual-compile"
+}

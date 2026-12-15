@@ -1,0 +1,404 @@
+{
+  "chapter_id": "ch_0023",
+  "volume": "第四卷·立夏",
+  "title": "第二十三章 多年不见小妖蛇，可曾后悔咬过我！",
+  "summary": "圣昀子借凌云老祖封印法窍防毒防熄，向许青发出震动八宗联盟的生死战书。身处玄幽造化地的许青不知外界风云，先用“拍熊肚子”留影玉简镇住入戏过深的吴剑巫，继而借紫玄令牌直入血湖核心连破法窍。待魂力衰减，吴剑巫再度升空吟出惊天损诗激怒妖蛇残魂，魂海暴涨助许青强行吞噬八方魂力冲开第一百二十法窍，以影子幕布遮掩成就四团命火与少年古皇异象，仅以一声“还是差了一点”瞒过众人，唯独队长隐约察觉他在藏拙。",
+  "glossary_card": [
+    {
+      "term": "生死战书",
+      "brief": "圣昀子封住全身法窍，向许青发出宗门生死战书。"
+    },
+    {
+      "term": "拍熊肚子玉简",
+      "brief": "许青握有吴剑巫昔日窘态留影，一亮即震慑师弟。"
+    },
+    {
+      "term": "嘲讽古蛇魂",
+      "brief": "吴剑巫狂吟损诗激怒妖蛇残魂，引发魂力暴涨。"
+    },
+    {
+      "term": "影子遮四火",
+      "brief": "许青破百二十窍成四火，以影子幕布遮掩瞒天过海。"
+    }
+  ],
+  "new_entities": [],
+  "pages": [
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "Top wide dark cavern setup (35%), middle tense seal pact close-up (35%), bottom dramatic challenge scroll dispatch (30%)",
+      "cast_ids": [
+        "sheng_yunzi_five_fire",
+        "lingyun_ancestor"
+      ],
+      "spot_colors": [
+        "#9E1B1B",
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中远景",
+          "visual": "Inside Lingyun Sword Sect's grim cavern, eight Nascent Soul elders sit exhausted in a circle while Lingyun Ancestor looks weary yet relieved, gazing up at Sheng Yunzi floating with five roaring cold gold (#C8A24B) Life-Fire flames.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "近景",
+          "visual": "Sheng Yunzi hovers coldly, dark-crimson hair swaying, his pitch-black Golden Crow right eye glinting with cold gold (#C8A24B) and murderous hate as Lingyun Ancestor reluctantly places a sealing mark over his apertures.",
+          "bubbles": [
+            {
+              "speaker": "圣昀子",
+              "type": "speech",
+              "text": "请祖父下封印，封住我法窍！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "特写意象",
+          "visual": "A crimson red (#9E1B1B) and black challenge letter streaks from Lingyun Sword Sect straight toward Seven Blood Eyes' towering citadel, sending shockwaves across the Eight-Sect Alliance.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "圣昀子下生死战书，盟内轰动。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "五团命火在圣昀子体内燃烧，身边凌云剑宗的八个元婴修士都在闭目打坐。凌云老祖目中疲惫：“昀儿，你接下来准备如何？”“祖父，我要挑战许青，我失去的，要亲手拿回！还请祖父在我体内下一封印，封住我的全身法窍，使其不可被熄灭。我承受的痛苦，要让他数倍品尝！！”很快，一封战书从凌云剑宗送到了七血瞳！圣昀子欲挑战许青，生死战！整个八宗联盟瞬间轰动。"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 4,
+      "layout_hint": "Top shockwave awakening (25%), upper-middle arrogant sky recitation (25%), lower-middle trembling mountain warning (25%), bottom haughty glare (25%)",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "wu_jianwu",
+        "xuanyou_bloodlake_bonedragon"
+      ],
+      "spot_colors": [
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "远景",
+          "visual": "Back inside the Xuanyou realm, swirling torrents of soul energy surge several-fold; startled outer disciples snap their eyes open in awe, then immediately meditate faster.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "造化地内，魂力数倍暴涨。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "仰视中景",
+          "visual": "Completely absorbed in his emperor persona, Wu Jianwu floats with hands clasped behind his back and chest puffed out, sneering down at the giant bone-serpent skull over the lake.",
+          "bubbles": [
+            {
+              "speaker": "吴剑巫",
+              "type": "speech",
+              "text": "天地玄黄任我行，小小妖蛇真不行！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "中大景",
+          "visual": "Violent quakes ripple across the mountain ranges as the colossal bone-serpent skull trembles on the cold gold (#C8A24B) lightning-lit Heaven Nail; Captain sweats nervously below.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "小剑剑可以了，不用念了！"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "特写",
+          "visual": "Wu Jianwu frowns imperiously and gazes down at Captain with three parts disdain, five parts arrogance, and two parts ancient imperial tyranny.",
+          "bubbles": [
+            {
+              "speaker": "吴剑巫",
+              "type": "speech",
+              "text": "大胆刁民，敢与本皇分高下？"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "外界之事许青并不知晓，古蛇的魂居然真的苏醒了一丝，无穷魂力数倍爆发。半空中的吴剑巫已经彻底入戏，背着手挺着胸，蔑视地望着妖蛇头骨淡淡开口：“天地玄黄任我行，小小妖蛇真不行！”四周山脉地动山摇，柱子上的蛇头微微抖动。队长心底衡量，飞速开口：“小剑剑可以了，不用念了。”吴剑巫皱眉低头冷冷看去：“大胆刁民怎说话，敢与本皇分高下？”"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 3,
+      "layout_hint": "Top anxious plea (25%), middle deadpan jade-slip blackmail freeze (40%), bottom hilarious instant attitude flip (35%)",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "wu_jianwu"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "近景",
+          "visual": "Captain sighs helplessly and elbows/glances at stone-faced Xu Qing as the realm keeps shaking violently above them.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "许青你来处理，他玩大了！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "特写对切",
+          "visual": "Xu Qing looks up coldly and holds up one small recording jade slip in two fingers; mid-air, Wu Jianwu freezes like struck stone, sweating buckets as memories of patting a bear's belly flash behind him.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "留影玉简，拍熊肚子。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "中近景",
+          "visual": "Every ounce of imperial majesty evaporates in a blink; Wu Jianwu drops swiftly to the ground bowing and grinning ingratiatingly at Xu Qing, yet still gleaming with secret thrill.",
+          "bubbles": [
+            {
+              "speaker": "吴剑巫",
+              "type": "speech",
+              "text": "许师兄有话好说……真过瘾！！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "队长叹了口气看向许青：“许青你来处理，我担心这傻子玩大了把自己弄死。”许青抬头冷冷看了眼吴剑巫，取出一个曾经留影的玉简。看到玉简的一刻，吴剑巫瞬间哆嗦了一下，神色飞快露出讨好之意，之前一切气质与眼神刹那消失无影，身体落下：“许师兄有话好说，哈哈，有话好说。”松气之余他内心充满振奋，忍不住开口：“真过瘾！！”"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 3,
+      "layout_hint": "Top rapid breakthrough and token dive (35%), middle Captain drooling over golden fang (35%), bottom quiet signal to Wu Jianwu (30%)",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "wu_jianwu",
+        "xuanyou_bloodlake_bonedragon"
+      ],
+      "spot_colors": [
+        "#9E1B1B",
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景",
+          "visual": "Opening his 111th Dharma Aperture, Xu Qing flashes Immortal Zixuan's token and darts straight into the inner core beside the churning crimson red (#9E1B1B) blood lake to meditate.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "百一十一窍开，直入核心。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "中近景",
+          "visual": "Stuck in the outer ring, Captain sits absorbing soul energy while drooling shamelessly, eyes glued to the single fang tipped with cold gold (#C8A24B) emperor blood in the distant serpent skull.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "回头得想办法把这牙掰下来……"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "近景",
+          "visual": "Having swiftly unlocked up to his 116th aperture as ambient soul energy dips, Xu Qing calmly opens his dark eyes and looks toward eager Wu Jianwu waiting on standby.",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "随着吴剑巫不再装扮成古皇，妖蛇之魂慢慢恢复平静。许青闭目全力吐纳，时间不久第一百一十一法窍蓦然开启。他利用紫玄上仙给予的令牌，直奔造化之地核心，靠近血色湖水盘膝吸收。队长虽没有权限靠近核心，可眼睛就没离开过妖蛇口中沾着金色血液的牙齿，咽着口水：“回头要想个办法将这牙齿掰下来。”直至第一百一十六个法窍冲开，魂力下降，许青睁眼看向吴剑巫。"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 2,
+      "layout_hint": "Top 50% hilarious high-altitude trash-talk pose, bottom 50% catastrophic crimson-and-gold serpent wrath splash",
+      "cast_ids": [
+        "wu_jianwu",
+        "xuanyou_bloodlake_bonedragon",
+        "xu_qing"
+      ],
+      "spot_colors": [
+        "#9E1B1B",
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "仰视大格",
+          "visual": "Highlight comedy-power panel: Wu Jianwu rockets back into the sky with hands behind his back, silver robes whipping in the wind, looking down at the colossal serpent skeleton with supreme petty imperial mockery.",
+          "bubbles": [
+            {
+              "speaker": "吴剑巫",
+              "type": "speech",
+              "text": "多年不见小妖蛇，可曾后悔咬过我！"
+            },
+            {
+              "speaker": "吴剑巫",
+              "type": "speech",
+              "text": "吃喝拉撒都在此，骨头一样全是屎！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "震撼大景",
+          "visual": "Cataclysmic response: the crimson red (#9E1B1B) blood lake erupts skyward in towering waves, cold gold (#C8A24B) lightning forks wildly off the Heaven Nail, outer boulders tear loose and float as a wrathful ancient voice grinds out through clenched fangs!",
+          "bubbles": [
+            {
+              "speaker": "妖蛇之魂",
+              "type": "speech",
+              "text": "玄幽！！"
+            },
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "够了！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "吴剑巫早就等待这一刻，二话不说身体蓦然升空，轻蔑地扫了眼妖蛇骸骨，背着手淡淡开口：“多年不见小妖蛇，可曾后悔咬过我！吃喝拉撒都在此，骨头一样全是屎！”话语一出，安静下来的妖蛇之魂再次传来滔天嘶吼，化作咬牙切齿的声音回荡八方：“玄幽！！”最外围其身躯所化山脉无数山石脱离震动，许青吸了口气飞速开口：“够了！”"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 3,
+      "layout_hint": "Top rapid pore-absorption + Captain awe (30%), middle triple-aperture breakthrough rush (35%), bottom terrifying black-flame vortex devouring all soul energy (35%)",
+      "cast_ids": [
+        "xu_qing",
+        "captain"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景",
+          "visual": "Wu Jianwu drops swiftly back down grinning to himself; across the realm, soul mist grows so dense it pours directly through Xu Qing's pores while Captain stares at Wu Jianwu like a god.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "这么好用？下次我也试试！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "特写",
+          "visual": "Sharp close-up of Xu Qing's intense dark eyes as consecutive inner booms shatter his 117th, 118th, and 119th apertures within just an hour and a half.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "百一十九窍，一鼓作气。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "震撼大景",
+          "visual": "Unleashing his Abyssal Flame in full, Xu Qing summons a colossal spinning pitch-black ink-flame vortex that forcibly rips every wisp of ambient soul energy away from the stunned nearby disciples and swallows it down in a dragon-serpent torrent!",
+          "bubbles": []
+        }
+      ],
+      "source_excerpt": "吴剑巫连忙收声下沉，队长如看神人一样看向吴剑巫：“这么好用？下次我也试试！”魂力浓郁到了不主动去吸都会顺着汗毛孔钻入的程度。半个时辰后第一百一十七法窍开启，刹那间一百一十八法窍开启，一个时辰后一百一十九法窍彻底开启！“最后一个！”许青将体内煞火全力散开，黑色火焰形成巨大漩涡，将此地一切魂力强行吸扯汇聚，张口一吞化作龙蛇之影冲向第一百二十法窍！"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 2,
+      "layout_hint": "Top 65% inner-curtain Young Ancient Emperor manifestation splash, bottom 35% instant calm concealment panel",
+      "cast_ids": [
+        "xu_qing",
+        "shadow",
+        "xu_qing_imperial_regalia"
+      ],
+      "spot_colors": [
+        "#6A329F",
+        "#C8A24B"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "大格神圣显威",
+          "visual": "Grand inner revelation: the 120th aperture snaps open! Outside, Shadow weaves a pitch-black curtain rimmed in ghostly purple (#6A329F) blocking all prying eyes. Inside, Xu Qing's fourth Life-Fire blazes skyward—two imperial canopies (one ominous black, one radiant) crown his head while ferocious cold gold (#C8A24B) Golden Crow wings spread behind him, tail-flames draping him like a young Ancient Emperor!",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "百二十窍开，四团命火成。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "近景",
+          "visual": "In the next heartbeat every trace of imperial flame vanishes; Shadow retreats seamlessly underfoot as Xu Qing opens his eyes wearing a faint, perfectly staged expression of regret for all onlookers.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "还是差了一点。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "下一瞬，第一百二十法窍顺利开启！在开启的一刹，许青操控影子将法窍盖住笼罩全身，第四团命火一样被影子幕布盖住。唯有许青自己感知体内第四团命火冲天，两顶华盖显露，黑色华盖诡异森然，七彩华盖流光成海，背后金乌翅膀展翅目露凶残，尾焰披上帝袍好似少年古皇！下一瞬一切刹那消失，许青浮现一抹遗憾轻叹：“还是差了一点。”"
+    },
+    {
+      "page_no": 8,
+      "panel_count": 2,
+      "layout_hint": "Top relaxed crowd & Wu Jianwu relief panel (40%), bottom sharp suspicious Captain cliffhanger close-up (60%)",
+      "cast_ids": [
+        "captain",
+        "wu_jianwu"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "中景",
+          "visual": "Fooled completely, nearby disciples sigh in pity that Xu Qing fell just short; Wu Jianwu exhales a huge wave of relief, secretly glad he didn't have to watch Xu Qing reach 4-Fire.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "大格特写悬念",
+          "visual": "Stark black-and-white cliffhanger: Captain pulls his gaze completely away from the golden emperor fang, narrows his sly eyes sharply at Xu Qing in the distance, blinking slowly as sudden competitive pressure hits him.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "感觉不对，这小子应该在藏！！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "声音模糊地落入所有观察他的联盟弟子耳中，使得他们所看，是许青冲击失败，终究还是差了一些。吴剑巫松了口气，觉得若是亲眼看到许青四团命火形成，自己一定是不开心的，至于现在觉得还不错。唯有队长的目光从妖蛇牙齿上挪开，落在了许青身上，眨了眨眼：“感觉不对，这小子应该在藏！！”队长忽然觉得自己应该考虑再开一道封印了。"
+    }
+  ],
+  "compiled_at": "2026-12-15T08:02:30.736Z",
+  "model": "manual-compile"
+}

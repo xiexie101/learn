@@ -1,0 +1,490 @@
+{
+  "chapter_id": "ch_0001",
+  "volume": "第四卷·立夏",
+  "title": "想吃独食？",
+  "summary": "七血瞳启程出访七宗联盟并途经海尸族本土休整一日，许青识破队长偷取尸祖石鼻的私心，二人与影子在峡谷内疯狂抢食，许青一举开启至第101道法窍，队长吃撑瘫倒。",
+  "glossary_card": [
+    {
+      "term": "七血瞳迁移令",
+      "brief": "缴纳十年以上灵税者可自费传送至望古大陆，全城振奋。"
+    },
+    {
+      "term": "七血瞳禁忌",
+      "brief": "镇压海尸族本土的青铜古镜与十四尊七目闭眼尸祖雕像。"
+    },
+    {
+      "term": "尸祖石鼻",
+      "brief": "队长从博物馆顺走的雕像遗鼻，离宗后神韵惊人，堪比大补。"
+    },
+    {
+      "term": "法窍突破",
+      "brief": "许青借石鼻神韵连破九窍，体内法窍已开启至第101个。"
+    }
+  ],
+  "new_entities": [
+    {
+      "id": "seven_blood_ark",
+      "name": "七血瞳紫色巨轮",
+      "visual_tags": "colossal 3000-zhang dark warship ark lined with armored plates and intricate array runes, massive menacing crimson blood-eye emblem at the bow, nine eerie writhing colossal tails at the stern, dark oppressive xianxia silhouette"
+    },
+    {
+      "id": "bronze_mirror_taboo",
+      "name": "青铜古镜与尸祖雕像",
+      "visual_tags": "titanic ancient weathered bronze mirror floating monumentally over desolate coast, towering above fourteen colossal stone corpse-ancestor statues reaching into dark clouds, each statue carved with seven eerily shut vertical eyes"
+    },
+    {
+      "id": "corpse_ancestor_nose",
+      "name": "尸祖神像鼻子",
+      "visual_tags": "boulder-sized weathered broken stone nose carved from an ancient god statue, radiating heavy ominous ripples and faint cold gold ancient aura"
+    },
+    {
+      "id": "vajra_ancestor",
+      "name": "金刚宗老祖",
+      "visual_tags": "fierce spectral ink-drawn ancient cultivator phantom emerging like black mist alongside the shadow, sharp gaunt features"
+    }
+  ],
+  "pages": [
+    {
+      "page_no": 0,
+      "panel_count": 5,
+      "layout_hint": "Top title header (12%), upper half two stacked wide recap panels (38%), bottom half three vertical cast index cards side-by-side (50%)",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "shadow",
+        "god_remnant"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)",
+        "ghostly purple (#6A329F)",
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "极低视角全景",
+          "visual": "Colossal fragmented god face looming in pitch-black sky over ruined silhouettes with faint crimson aberrant veins",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "残面悬空，异质蚀世。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "广角背影远景",
+          "visual": "Xu Qing standing on windswept dark stone ridge facing distant ominous clouds with thin cold gold horizon glare",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "执剑前行，岁至立夏，暗潮再起。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "左侧角色定妆卡片",
+          "visual": "Xu Qing bust portrait, cold deadpan eyes, subtle ghostly purple crystal glint",
+          "bubbles": [
+            {
+              "speaker": "索引",
+              "type": "narration_box",
+              "text": "许青 · 冷静狠辣"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "中间角色定妆卡片",
+          "visual": "Captain bust portrait, crooked scheming grin, subtle cold gold talisman glint",
+          "bubbles": [
+            {
+              "speaker": "索引",
+              "type": "narration_box",
+              "text": "队长 · 诡谲莫测"
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "shot": "右侧角色定妆卡片",
+          "visual": "The Shadow rising pitch-black ink silhouette with thin ghostly purple rim glow",
+          "bubbles": [
+            {
+              "speaker": "索引",
+              "type": "narration_box",
+              "text": "影子 · 贪婪诡影"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "【卷首前情备忘】\n此处可粘贴你整理的前三卷核心节点备忘（如许青当前修为、与队长的动向、手头底牌与进入《立夏》的契机）。默认翻页时完全隐身，只在按 R 打开原文抽屉时供快速回忆。",
+      "custom_prompt": "[STYLE & FORMAT]\nHigh-contrast Chinese dark ink manga opening index page (inspired by Biao Ren sharp dry-brush linework and Sin City stark pure black shadows), vertical 3:4 B5 comic page layout, clean thick black panel borders, generous crisp white negative space, zero anime screentones, zero soft gradients.\nStrict selective spot color ONLY (under 10% total page area): dark crimson red (#9E1B1B), ghostly purple (#6A329F), and cold gold (#C8A24B). Everything else must remain stark pure black and crisp white.\n\n[REFERENCE IMAGE BINDING]\n- Xu Qing [Match Reference Image #1]: lean stoic young man, sharp cold dark eyes, unsmiling, messy black hair tied simply, worn ink-black high-collar combat robe.\n- Captain [Match Reference Image #2]: wiry sly young man, mischievous narrowed fox-like eyes, shameless crooked grin, unkempt hair, loose tattered robe.\n- The Shadow [Match Reference Image #3]: pitch-black sentient undulating ink silhouette with jagged brush-stroke edges.\n- Environment & God Remnant [Match Reference Image #4]: colossal terrifying fragmented dead god face looming in a pitch-black sky over ruined desolate architecture.\n\n[PAGE LAYOUT — TOP-TO-BOTTOM STRUCTURE]\n1. Top Title Header (top 12% height):\n   Clean white negative-space banner with bold, powerful traditional Chinese ink-brush calligraphy title: \"光阴之外 · 卷四 立夏\". Add a tiny crisp crimson red (#9E1B1B) square ink seal accent beside the title and a thin horizontal black divider rule below.\n\n2. Upper Half — Minimalist Recap (middle-top 38% height, two stacked wide horizontal panels):\n   - Panel 1 (upper wide panel): Extreme low-angle panoramic shot matching Reference Image #4. The colossal fragmented god face looms across a pitch-black sky over tiny desolate black silhouettes of ancient ruins, with faint crimson red (#9E1B1B) aberrant veins seeping through the sky cracks. Place a sharp rectangular black-bordered narration box in the top-left corner with crisp bold Simplified Chinese text: \"残面悬空，异质蚀世。\"\n   - Panel 2 (lower wide panel): Atmospheric wide back-view shot. Xu Qing [Reference Image #1] stands alone on a dark windswept stone ridge in stark black silhouette, looking ahead toward distant towering ominous clouds lit by a razor-thin horizon line of cold gold (#C8A24B). Place a sharp rectangular narration box in the bottom-right corner with crisp bold Simplified Chinese text: \"执剑前行，岁至立夏，暗潮再起。\"\n\n3. Lower Half — Core Cast Index (bottom 50% height, three equal vertical portrait cards side-by-side inside thick black frames):\n   - Left Card: Close-up bust portrait of Xu Qing [Match Reference Image #1], cold deadpan stare, hand near dark-iron dagger hilt, a tiny ghostly purple (#6A329F) glint on a crystal shard near his collar. Clean white footer strip at bottom of card with crisp bold Simplified Chinese label: \"许青 · 冷静狠辣\"\n   - Center Card: Close-up bust portrait of Captain [Match Reference Image #2], shameless crooked scheming grin, slouching shoulder, a faint cold gold (#C8A24B) rune glint on a tattered talisman edge. Clean white footer strip at bottom of card with crisp bold Simplified Chinese label: \"队长 · 诡谲莫测\"\n   - Right Card: Dramatic rising upper-body silhouette of The Shadow [Match Reference Image #3], violent pitch-black liquid ink flames on pure white background, outlined with a razor-thin ghostly purple (#6A329F) rim glow and two sinister tiny purple pinprick eyes. Clean white footer strip at bottom of card with crisp bold Simplified Chinese label: \"影子 · 贪婪诡影\"\n\n[NEGATIVE & QUALITY CONSTRAINTS]\nRender every Simplified Chinese character cleanly, legibly, and accurately with generous padding inside boxes and footer strips. Do NOT add extra paragraphs, English text, numbers, watermarks, or messy background textures. Keep all three portraits visually distinct and faithful to their respective reference sheets."
+    },
+    {
+      "page_no": 1,
+      "panel_count": 3,
+      "layout_hint": "Top narrow atmospheric strip (20%), middle massive panoramic showcase panel (55%), bottom wide crowd-reaction panel (25%)",
+      "cast_ids": [
+        "seven_blood_ark"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)",
+        "ghostly purple (#6A329F)",
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "高空俯瞰大远景",
+          "visual": "Crisp clear autumn sky above the bustling Seven Blood Eyes main fortress city rendered in stark black ink roofs and clean white negative space, wisps of ink-brush clouds streaking across the top.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "十月金秋，七血瞳主城。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "极低角度仰拍全景",
+          "visual": "Seven colossal 3000-zhang warships lined up ominously outside First Harbor in sheer megalophobic scale. Dark armored hulls tinted with faint ghostly purple (#6A329F) highlights and cold gold (#C8A24B) array lines; each bow bears a terrifying giant crimson red (#9E1B1B) blood-eye emblem while nine grotesque colossal tails writhe at the stern.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "七宗联盟，巨轮启航。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "码头群像中景",
+          "visual": "Elite robed disciples from different peaks boarding the towering gangplanks with imposing spiritual aura, while silhouettes of awestruck onlookers point excitedly from the dock.",
+          "bubbles": [
+            {
+              "speaker": "众弟子",
+              "type": "speech",
+              "text": "各峰殿下都出关了！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "十月，金秋。南凰洲北部，七血瞳山门主城。主城内洋溢热闹与繁华，因为七血瞳已经公布此番确定迁移的计划。但凡七血瞳内缴纳十年以上灵税者，都可申请前往望古大陆。第一港外，有七艘大船浩浩荡荡的排列在那里，这些船造型统一，都是紫色，且大小足足三千多丈，如巨轮一般。船头竖立巨大血瞳，散出凶残。船尾更有九尾挥舞，怪异的同时，又带着一股让人触目惊心的可怕。岸边有七血瞳的弟子正在登船，围观弟子传出振奋之声：第一峰二殿下、第三第四峰大殿下、第二第五峰殿下都出现了。"
+    },
+    {
+      "page_no": 2,
+      "panel_count": 4,
+      "layout_hint": "Top-left medium panel (25%), top-right close-up panel (25%), middle wide two-shot panel (28%), bottom wide departure panel (22%)",
+      "cast_ids": [
+        "captain",
+        "xu_qing",
+        "seven_blood_ark"
+      ],
+      "spot_colors": [
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "甲板中近景",
+          "visual": "On the deck of the seventh giant warship, Captain leans casually against the dark railing taking a loud bite out of a crisp apple with a tiny crimson red (#9E1B1B) skin accent, shooting a sly scheming sideways grin toward Xu Qing meditating cross-legged nearby.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "去找黄一坤报仇如何？"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "许青眼部特写",
+          "visual": "Xu Qing opens his sharp cold dark eyes calmly, suppressing fleeting dark dream shadows behind his gaze, expression completely deadpan and matter-of-fact.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "牢费没结，有字据，去要账。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "双人互动中景",
+          "visual": "Captain's eyes light up with delight as he tosses another apple through the air toward Xu Qing, laughing shamelessly while gesturing animatedly; Xu Qing catches the apple effortlessly with an unbothered blank stare.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "师出有名！我最欣赏你这点。"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "海面远景",
+          "visual": "The seven colossal warships rumble into motion, slicing through pitch-black waves as they pull out of the harbor into the Forbidden Sea under stark ink clouds.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "七艘巨轮，驶入禁海。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "第七艘船上，队长撇了撇嘴，拿着一个苹果吃了一口，看向身旁盘膝打坐的许青：“小阿青，你说我们要不要也找小坤坤去报仇，他还有个哥哥，说不定也有玄幽指！”许青睁开眼，压下昨日梦境，沉吟一番：“他走的时候，还有一些牢房的费用没结清，写了个字据，这一次去可以去要一要。”队长眼睛一亮，扔给许青一个苹果：“没错，我们要去要账的，小阿青我就欣赏你这一点，做什么事情都师出有名。”很快各峰登船完毕，七艘巨轮轰鸣开动，于禁海启航前往望古大陆。"
+    },
+    {
+      "page_no": 3,
+      "panel_count": 2,
+      "layout_hint": "Top dynamic horizontal warp panel (30%), bottom towering full-bleed monumental reveal panel (70%)",
+      "cast_ids": [
+        "seven_blood_ark",
+        "bronze_mirror_taboo",
+        "xu_qing"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)",
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "空间扭曲广角镜头",
+          "visual": "The seven giant warships blur violently across pitch-black space as razor-sharp cold gold (#C8A24B) teleportation array rings ignite around them, tearing open ink-black spatial rifts across distant island coastlines.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "连番阵移，抵海尸本土。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "超广角仰视巨物大景",
+          "visual": "Breathtaking cosmic-scale reveal viewed past the tiny black silhouette of Xu Qing standing on the ship bow in the lower foreground. Rising over the desolate Sea Corpse mainland is a titanic weathered ancient bronze mirror glowing faintly with cold gold (#C8A24B) rim fractures, towering over fourteen colossal stone corpse-ancestor statues piercing the pitch-black clouds—each massive statue face features seven eerie vertical shut eyes traced with faint dark crimson (#9E1B1B) cracks.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "七血瞳禁忌——青铜古镜。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "七艘巨轮刚刚离开港口就全部模糊，借助宗门阵法协同开启，先后借人鱼族岛屿与海尸族副岛阵法多次挪移，很快来到曾经的海尸族本土岸边。众弟子有一天的自由时间可以下船观摩自家禁忌。许青遥望远方，惊人无比的青铜古镜映入目中，下方是十四尊高耸入云的尸祖雕像，最为诡异的是其上竖着的七个闭着的眼睛。七血瞳禁忌诞生后，海尸族从此成为附属族群，渺尘已被放回。"
+    },
+    {
+      "page_no": 4,
+      "panel_count": 4,
+      "layout_hint": "2x2 sharp asymmetric manga grid with slanted gutter between top and bottom rows",
+      "cast_ids": [
+        "captain",
+        "xu_qing"
+      ],
+      "spot_colors": [],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "船舷近景",
+          "visual": "While tiny distant figures fly toward the colossal bronze mirror, Captain furtively scans the empty deck and leans in with an exaggeratedly solemn fake-emotional expression before slipping down the ship side.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "我去见个故人，别告诉外人。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "无声跟拍中景",
+          "visual": "Silent panel: Xu Qing calmly glances up from the deck, rises smoothly in a sharp black ink sweep, and glides silently after Captain with completely unreadable eyes.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "荒原疾行侧景",
+          "visual": "Captain whirls around suspiciously mid-stride across barren ink-black rock terrain, forcing an overly helpful grin as he flings a small jade slip back toward Xu Qing.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "去杀渺尘吧，玉简给你！"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "shot": "特写反差镜头",
+          "visual": "Xu Qing pockets the jade slip smoothly without breaking stride, walking right behind Captain's shoulder; Captain sweats anxiously, looking back in guilty panic.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "怎么还跟着我？！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "队长飞速探查四周，发现其他船的人都去了禁忌法宝的地方后，向许青传音一脸凝重地说要去见当年帮他逃出此地的女故人，让许青别告诉外人，随后独自下船直奔远处。许青面色如常追了上去。队长察觉后顿时警惕，见许青说自己也有私事，便扔出一个记载渺尘下落的玉简想支开他。许青接住收进怀里，继续不紧不慢跟着，队长顿时急了，隐隐透着心虚。"
+    },
+    {
+      "page_no": 5,
+      "panel_count": 3,
+      "layout_hint": "Top wide canyon standoff panel (32%), middle close-up reaction panel (28%), bottom dramatic impact panel (40%)",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "corpse_ancestor_nose"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "隐蔽峡谷对峙中景",
+          "visual": "Inside a secluded dark rocky canyon walled by heavy black ink shadows, Xu Qing lands smoothly blocking the path, gazing directly at Captain with cold unblinking bluntness; Captain steps back with wide startled eyes.",
+          "bubbles": [
+            {
+              "speaker": "许青",
+              "type": "speech",
+              "text": "博物馆鼻子没了，想吃独食？"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "队长特写",
+          "visual": "Captain freezes for a split second, then instantly shifts gears into a shameless beaming laugh, coughing awkwardly while clutching his storage pouch with pained reluctance.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "哈哈，正打算咱俩一起吃！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "低角度重物落地大格",
+          "visual": "A boulder-sized weathered stone nose from a corpse-ancestor statue slams violently onto the canyon floor, kicking up stark black ink dust and shockwaves while intense ancient cold gold (#C8A24B) spiritual ripples radiate outward from its stone pores.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "轰！！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青落在一处隐蔽峡谷内看向队长：“大师兄拿出来吧，就一天时间，我们要抓紧，在这里吃吧。吃鼻子啊，我昨天晚上去了博物馆，发现鼻子没了，不是你拿的？还是你要吃独食？”队长默然，随后哈哈一笑假装原本就打算一起吃，忍着心痛从储物袋取出尸祖神像的鼻子。轰的一声落地，它一出现就散发出惊人的波动与流转神韵。"
+    },
+    {
+      "page_no": 6,
+      "panel_count": 3,
+      "layout_hint": "Top intense power-unleash panel (35%), middle sharp horizontal panic close-up (20%), bottom terrifying grotesque climax panel (45%)",
+      "cast_ids": [
+        "xu_qing",
+        "shadow",
+        "vajra_ancestor",
+        "captain",
+        "corpse_ancestor_nose"
+      ],
+      "spot_colors": [
+        "ghostly purple (#6A329F)",
+        "cold gold (#C8A24B)",
+        "crimson red (#9E1B1B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "爆发中远景",
+          "visual": "Xu Qing drops cross-legged instantly before the giant stone nose; two towering imperial canopies manifest above him with a fierce golden-outlined three-legged Golden Crow (#C8A24B) inhaling violently, while his pitch-black Shadow with ghostly purple (#6A329F) rim glow and the gaunt ink-phantom of the Vajra Ancestor surge out simultaneously to devour the energy.",
+          "bubbles": []
+        },
+        {
+          "index": 2,
+          "shot": "失态特写",
+          "visual": "Captain's eyes turn bloodshot with tiny crimson red (#9E1B1B) veins as he dives forward, desperately wrapping both arms around the stone nose in frantic panic.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "过分！太过分了！"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "shot": "克苏鲁式诡异张力大格",
+          "visual": "Darkly grotesque and absurd high-contrast ink climax: Captain sinks his own teeth directly into the stone nose while dozens of eerie jagged gaping mouths split open across his arms, torso, and robe to bite and crunch chunks off the giant stone simultaneously amid violent ink splatter and flying rock shards.",
+          "bubbles": [
+            {
+              "speaker": "音效",
+              "type": "sfx",
+              "text": "咔嚓！咔嚓！"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青立刻盘膝坐下，两顶华盖同时爆发，更有金乌在上幻化狠狠一吸，金刚宗老祖与影子也都飞速冲出一起吸收。队长眼看许青吞得凶残，连忙过去一把抱住眼睛都红了，急喊：“过分过分太过分！”索性一口咬在石头上，甚至身体也都长出了一张张大嘴同时去啃，咔嚓之声回荡间，两人疯狂吸收。"
+    },
+    {
+      "page_no": 7,
+      "panel_count": 3,
+      "layout_hint": "Top vertical-split breakthrough panel (38%), middle swift quiet action panel (27%), bottom wide deadpan comedic finale panel (35%)",
+      "cast_ids": [
+        "xu_qing",
+        "captain",
+        "corpse_ancestor_nose"
+      ],
+      "spot_colors": [
+        "cold gold (#C8A24B)"
+      ],
+      "panels": [
+        {
+          "index": 1,
+          "shot": "修为突破近景",
+          "visual": "A day later under dusk ink shadows, Xu Qing sits serene and razor-sharp as faint constellations of cold gold (#C8A24B) Dharma Apertures ignite brightly along his dark silhouette, marking his breakthrough to the 101st aperture.",
+          "bubbles": [
+            {
+              "speaker": "旁白",
+              "type": "narration_box",
+              "text": "一日后，第一百零一法窍开！"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "shot": "冷淡收尾动作中景",
+          "visual": "Silent panel: Observing the stone nose now half-eaten and hollowed out by teeth marks, Xu Qing calmly waves a sleeve and swiftly stows the remaining half away into his storage pouch.",
+          "bubbles": []
+        },
+        {
+          "index": 3,
+          "shot": "全景喜剧定格",
+          "visual": "Wide deadpan contrast shot on the canyon floor: Captain lies flat on his back sprawled out helplessly with a ridiculously bloated round belly letting out a faint burp puff, looking utterly weak, while Xu Qing stands over him straight-backed and stone-faced.",
+          "bubbles": [
+            {
+              "speaker": "队长",
+              "type": "speech",
+              "text": "吃太撑了……小阿青扶我一把。"
+            }
+          ]
+        }
+      ],
+      "source_excerpt": "许青体内法窍从第九十三个陆续开启，一天过去，当各峰殿下大都回到船上时，许青的法窍开到了一百零一个！而尸祖的鼻子已被队长艰难吞掉一半，余下部分神韵变少，许青立刻出手将鼻子收起。队长打了个饱嗝，肚子高高鼓起，四仰八叉躺在那里透出虚弱感：“吃的太撑了……小阿青扶我一把，我起不来了。”"
+    }
+  ],
+  "compiled_at": "2026-12-14T05:48:00.000Z",
+  "model": "manual-compile"
+}
