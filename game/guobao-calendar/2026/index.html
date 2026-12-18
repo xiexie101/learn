@@ -2,6 +2,15 @@
 <html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    /* 尾斜杠自愈：以 /2026（无斜杠）打开时，videos/ 与 images/ 会解析到上一级目录而全部 404 */
+    (function () {
+      var path = location.pathname;
+      if (path.charAt(path.length - 1) !== "/" && !/\.html?$/i.test(path)) {
+        location.replace(path + "/" + location.search + location.hash);
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
   <title>寻美五千年 · 国宝有声策展馆</title>
