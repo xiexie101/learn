@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>光阴之外 · 编年史与金句典藏</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<canvas id="atmoCanvas"></canvas>
+<div class="vignette-overlay"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" id="brandHome" title="回到顶部">
+      <div class="brand-seal">光</div>
+      <div class="brand-text">
+        <h1>光阴之外</h1>
+        <span id="reviewCounterText">复盘 0 / 44</span>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="主导航">
+      <button type="button" class="nav-tab active" data-view="timeline">时间线长卷</button>
+      <button type="button" class="nav-tab" data-view="quotes">金句典藏</button>
+      <button type="button" class="nav-tab" data-view="characters">人物羁绊</button>
+      <button type="button" class="nav-tab" data-view="notebook">光阴留痕</button>
+    </nav>
+
+    <div class="toolbar-controls">
+      <button type="button" class="pill-btn" id="sourceToggleBtn" title="切换全书完整版或仅原文核验1-603章">双源：全书完整</button>
+      <button type="button" class="pill-btn" id="spoilerToggleBtn" title="开启后自动模糊折叠第604章以后的公开补全剧情">防剧透：关</button>
+      <button type="button" class="pill-btn gold-accent" id="blindBoxBtn">✦ 金句盲盒</button>
+      <div class="audio-wrap">
+        <button type="button" class="pill-btn" id="audioToggleBtn" title="开启/关闭 Web Audio 合成血雨与古琴氛围音">🔇 氛围音</button>
+        <input type="range" id="volSlider" class="vol-slider" min="0" max="100" value="45" aria-label="氛围音量">
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="app-shell">
+  <section class="hero">
+    <div class="hero-kicker">残面血雨 · 二十四节气长卷 · 许青问道复盘录</div>
+    <h2 class="hero-title">光阴之外</h2>
+    <p class="hero-quote">“天地是万物众生的客舍，光阴是古往今来的过客。只要不死，终会相见，我希望再见你的那一天，你已成才。”</p>
+    <div class="stats-strip" id="statsStrip"></div>
+  </section>
+
+  <!-- Ancient Wanggu Era Ruler -->
+  <section class="era-ruler" aria-label="望古远古纪元标尺">
+    <div class="era-ruler-head">
+      <span class="era-ruler-title">望古大纪元标尺（点击查看纪元背景）</span>
+      <span style="font-size:11px;color:var(--text-muted);" id="sourceBoundaryHint">前 603 章原文核验 · 后半部公开资料补全</span>
+    </div>
+    <div class="era-track" id="eraTrack"></div>
+    <div class="era-detail-box" id="eraDetailBox"></div>
+  </section>
+
+  <!-- VIEW 1: TIMELINE -->
+  <section id="view-timeline">
+    <div class="stage-nav" id="stageNav"></div>
+    <div class="filter-bar">
+      <div class="search-box">
+        <input type="search" id="timelineSearch" placeholder="搜索章节、故事、人物或关键词（如：队长、柏大师、执剑者、丹九）…">
+      </div>
+      <div class="filter-pills" id="moodFilterPills">
+        <button type="button" class="pill-btn active" data-mood="all">全部气质</button>
+        <button type="button" class="pill-btn" data-mood="inspiring">燃血励志</button>
+        <button type="button" class="pill-btn" data-mood="humor">幽默名场面</button>
+        <button type="button" class="pill-btn" data-mood="grim">冷峻残酷</button>
+        <button type="button" class="pill-btn" data-mood="turning">宿命转折</button>
+      </div>
+      <div id="activeCharFilterWrap" class="hidden">
+        <button type="button" class="pill-btn active" id="clearCharFilterBtn">人物筛选 ✕</button>
+      </div>
+    </div>
+    <div id="timelineContainer"></div>
+  </section>
+
+  <!-- VIEW 2: QUOTES -->
+  <section id="view-quotes" class="hidden">
+    <div class="filter-bar">
+      <div class="search-box">
+        <input type="search" id="quoteSearch" placeholder="搜索金句原文、说话人或出处章节…">
+      </div>
+      <div class="filter-pills" id="quoteFilterPills">
+        <button type="button" class="pill-btn active" data-qfilter="all">全部金句</button>
+        <button type="button" class="pill-btn" data-qfilter="fav">♥ 已收藏</button>
+        <button type="button" class="pill-btn" data-qfilter="inspiring">燃血励志</button>
+        <button type="button" class="pill-btn" data-qfilter="humor">幽默爆梗</button>
+        <button type="button" class="pill-btn" data-qfilter="grim">冷峻苍凉</button>
+      </div>
+    </div>
+    <div class="quotes-grid" id="quotesContainer"></div>
+  </section>
+
+  <!-- VIEW 3: CHARACTERS -->
+  <section id="view-characters" class="hidden">
+    <div class="chars-grid" id="charsContainer"></div>
+  </section>
+
+  <!-- VIEW 4: NOTEBOOK -->
+  <section id="view-notebook" class="hidden">
+    <div class="notebook-grid">
+      <div class="panel-box">
+        <h3>光阴复盘进度</h3>
+        <p style="font-size:13px;color:var(--text-secondary);" id="nbProgressText"></p>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="nbProgressFill" style="width:0%"></div></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+          <button type="button" class="pill-btn gold-accent" id="exportNotesBtn">导出复盘笔记 (.json)</button>
+          <button type="button" class="pill-btn" id="importNotesBtn">导入复盘笔记 (.json)</button>
+          <input type="file" id="importNotesInput" accept="application/json" class="hidden">
+        </div>
+        <h3 style="margin-top:12px;">我的故事批注</h3>
+        <div id="nbNotesList" style="display:flex;flex-direction:column;gap:10px;margin-top:10px;"></div>
+      </div>
+      <div class="panel-box">
+        <h3>收藏的心头好金句</h3>
+        <div id="nbFavQuotesList" style="display:flex;flex-direction:column;gap:10px;margin-top:10px;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Slide-over Story Detail Drawer -->
+<div class="drawer-backdrop" id="storyDrawer">
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <div>
+        <div class="stage-badges" id="drawerBadges" style="margin-bottom:8px;"></div>
+        <h2 class="drawer-title" id="drawerTitle"></h2>
+      </div>
+      <button type="button" class="icon-btn" id="closeDrawerBtn">关闭 ✕</button>
+    </div>
+    <div id="drawerBody" style="display:flex;flex-direction:column;gap:14px;"></div>
+    <div style="border-top:1px solid var(--border-subtle);padding-top:14px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <strong style="font-size:13px;font-family:var(--font-serif);">光阴留痕 · 私人复盘</strong>
+        <button type="button" class="pill-btn" id="drawerReviewBtn">标记已复盘</button>
+      </div>
+      <textarea id="drawerNoteArea" class="drawer-note-area" placeholder="写下你对这一段剧情的回忆、触动或复盘思考（自动保存在本地浏览器）…"></textarea>
+    </div>
+  </aside>
+</div>
+
+<!-- Blind Box Modal -->
+<div class="modal-backdrop" id="blindModal">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="金句盲盒">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <strong style="font-family:var(--font-serif);font-size:18px;color:#f4cb77;">✦ 残面盲盒 · 金句考场</strong>
+      <button type="button" class="icon-btn" id="closeBlindBtn">关闭 ✕</button>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);">随机抽取一句《光阴之外》名台词，试着回忆说话人与名场面，再点击翻牌揭晓。</p>
+    <div class="blind-quote" id="blindQuoteText"></div>
+    <div class="blind-answer hidden-ans" id="blindAnswerBox">点击翻牌揭晓出处与语境</div>
+    <div style="display:flex;justify-content:space-between;gap:10px;">
+      <button type="button" class="pill-btn" id="blindJumpBtn">直达对应阶段 →</button>
+      <button type="button" class="pill-btn gold-accent" id="blindNextBtn">再抽一签 ↻</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+  <script src="data/archive.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/atmo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
