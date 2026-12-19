@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>完美世界 · 荒天帝编年史与金句典藏</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="era-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-aura" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Command Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brand-home" title="回到顶部">
+          <div class="brand-seal">荒</div>
+          <div class="brand-text">
+            <h1>完美世界 · 编年史</h1>
+            <span>石昊纪元长卷 · 回忆与复盘馆</span>
+          </div>
+        </div>
+
+        <nav class="view-tabs" aria-label="视图切换">
+          <button type="button" class="view-tab active" data-view="chronicle">编年长卷</button>
+          <button type="button" class="view-tab" data-view="quotes">金句典藏馆</button>
+        </nav>
+
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="搜故事、人物、宝术、金句或章节..." aria-label="全文搜索" />
+          <button type="button" class="search-clear" id="search-clear" aria-label="清空搜索">×</button>
+        </div>
+
+        <div class="top-actions">
+          <button type="button" class="btn btn-gold" id="btn-random">✦ 岁月初照</button>
+          <button type="button" class="btn" id="btn-review-center">
+            我的复盘 <span class="review-pill-count" id="review-pill-count">0/45</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero & Macro Era Ruler -->
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-eyebrow">PERFECT WORLD · CHRONICLE &amp; ARCHIVE</div>
+        <h2 class="hero-title">独断万古 · 荒天帝编年史</h2>
+        <p class="hero-quote">「一粒尘可填海，一根草斩尽日月星辰，弹指间天翻地覆。」</p>
+        <div class="hero-stats">
+          <div class="stat-chip"><strong>5</strong> 大世界纪元</div>
+          <div class="stat-chip"><strong>7</strong> 大成长阶段</div>
+          <div class="stat-chip"><strong>45</strong> 核心里程碑故事</div>
+          <div class="stat-chip"><strong>64</strong> 原著经典金句</div>
+          <div class="stat-chip"><strong>10</strong> 核心羁绊人物</div>
+        </div>
+
+        <div class="macro-ruler-wrap">
+          <div class="macro-ruler-label">
+            <span>大世界纪元标尺（点击查看纪元脉络）</span>
+            <span>原著：辰东 · 约 658 万字 · 2014 章</span>
+          </div>
+          <div class="macro-ruler" id="macro-ruler"></div>
+          <div class="macro-detail" id="macro-detail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Macro Dashboard -->
+    <section class="dashboard-section">
+      <div class="dashboard-panel">
+        <div class="dashboard-header" id="dashboard-toggle">
+          <h2>宏观复盘仪表盘 · 境界心境双轨曲线 &amp; 界域迁徙星图</h2>
+          <span id="dashboard-toggle-label">收起宏观视图 ▲</span>
+        </div>
+        <div class="dashboard-body" id="dashboard-body">
+          <div class="viz-card">
+            <div class="viz-card-head">
+              <h3>石昊境界跃迁 × 心境起伏双轨曲线</h3>
+              <div class="viz-legend">
+                <span><i class="legend-dot" style="background:#f5d77f"></i>境界跃迁</span>
+                <span><i class="legend-dot" style="background:#fb7185"></i>心境起伏</span>
+              </div>
+            </div>
+            <div class="svg-viz-wrap">
+              <div id="dual-curve-viz" style="width:100%;height:100%;"></div>
+              <div class="viz-tooltip" id="curve-tooltip"></div>
+            </div>
+          </div>
+
+          <div class="viz-card">
+            <div class="viz-card-head">
+              <h3>界域迁徙星图（大荒 → 界海尽头）</h3>
+              <div class="viz-legend">
+                <span>点击星域节点直达对应篇章</span>
+              </div>
+            </div>
+            <div class="svg-viz-wrap">
+              <div id="realms-map-viz" style="width:100%;height:100%;"></div>
+              <div class="viz-tooltip" id="map-tooltip"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Ribbon -->
+    <section class="filters-section">
+      <div class="filter-bar">
+        <div class="filter-row">
+          <span class="filter-label">情绪维度</span>
+          <div class="filter-row" id="tag-filters"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">人物羁绊</span>
+          <div class="filter-row" id="char-filters"></div>
+        </div>
+      </div>
+      <div class="active-character-banner" id="active-character-banner"></div>
+    </section>
+
+    <!-- View 1: Chronicle Scroll -->
+    <main class="chronicle-view" id="chronicle-view">
+      <div class="chronicle-layout">
+        <aside class="era-rail" aria-label="纪元星轨导航">
+          <div class="era-rail-title">纪元 · 境界星轨</div>
+          <div class="era-rail-list" id="era-rail-list"></div>
+        </aside>
+        <div id="chronicle-stream"></div>
+      </div>
+    </main>
+
+    <!-- View 2: Quotes Gallery -->
+    <section class="quotes-view" id="quotes-view" aria-label="金句典藏馆">
+      <div class="quotes-grid" id="quotes-grid"></div>
+    </section>
+  </div>
+
+  <!-- Right Immersive Reading Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="故事详读抽屉">
+    <div class="drawer-head">
+      <strong id="drawer-era-label" style="font-family:var(--font-serif);color:var(--gold-bright);"></strong>
+      <div class="drawer-nav">
+        <button type="button" class="btn" id="drawer-prev">← 上一幕</button>
+        <button type="button" class="btn" id="drawer-next">下一幕 →</button>
+        <button type="button" class="btn" id="drawer-close">关闭</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Modal: Random Recall -->
+  <div class="modal-backdrop" id="random-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>✦ 岁月初照 · 随机重温</h3>
+        <button type="button" class="btn" id="random-close">关闭</button>
+      </div>
+      <div id="random-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Vertical Ink Quote Poster -->
+  <div class="modal-backdrop" id="poster-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>竖版水墨金句签预览</h3>
+        <button type="button" class="btn" id="poster-close">关闭</button>
+      </div>
+      <div class="poster-preview-wrap">
+        <img id="poster-img" alt="完美世界金句签预览" />
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn btn-gold" id="poster-download">下载高清 PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Personal Review Manager -->
+  <div class="modal-backdrop" id="review-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>我的回忆与复盘记录</h3>
+        <button type="button" class="btn" id="review-close">关闭</button>
+      </div>
+      <div id="review-stats-summary"></div>
+      <p style="font-size:13px;color:var(--text-secondary);margin:0 0 16px;">
+        你的「已重温」「意难平」「最燃」标记和每幕读后批注均自动保存在本地浏览器中。你可以随时导出备份为 JSON，或在其他设备导入恢复。
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-gold" id="btn-export-review">导出复盘 JSON</button>
+        <button type="button" class="btn" id="btn-import-review">导入复盘 JSON</button>
+        <input type="file" id="import-review-file" accept=".json,application/json" style="display:none;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Full-Bleed Era Ink Artwork Lightbox -->
+  <div class="modal-backdrop" id="art-modal">
+    <div class="modal-card art-modal-card">
+      <div class="modal-head">
+        <h3 id="art-modal-title">卷首水墨概念画</h3>
+        <button type="button" class="btn" id="art-close">关闭</button>
+      </div>
+      <img class="art-modal-img" id="art-modal-img" alt="卷首水墨概念画大图" />
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <p id="art-modal-caption" style="margin:0;font-family:var(--font-serif);font-size:14px;color:var(--text-secondary);"></p>
+        <button type="button" class="btn btn-gold" id="art-modal-download">下载卷首画</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modular Data & Scripts (Zero External Dependencies) -->
+  <script src="data/archive_data.js"></script>
+  <script src="js/canvas_engine.js"></script>
+  <script src="js/charts_svg.js"></script>
+  <script src="js/review_store.js"></script>
+  <script src="js/quote_poster.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
