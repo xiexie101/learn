@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>灵境行者 · 编年史与金句典藏终端</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="atmo-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- 顶栏终端导航 -->
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <div class="brand" id="brand-home" title="返回编年史首页">
+          <div class="brand-sigil">灵</div>
+          <div class="brand-text">
+            <h1>灵境行者 · 终极编年史</h1>
+            <span>NIGHT WALKER ARCHIVE // 438.5W VERIFIED</span>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="主视图切换">
+          <button class="nav-tab active" data-tab="timeline">双轨时间轴 (44)</button>
+          <button class="nav-tab" data-tab="quotes">原著金句墙 (62)</button>
+          <button class="nav-tab" data-tab="characters">核心人物志 (12)</button>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="ctrl-btn" id="btn-spoiler" title="一键加密核心反转与大结局剧透">🛡️ 防剧透：关闭</button>
+          <button class="ctrl-btn" id="btn-sound" title="开启或关闭 Web Audio 合成夜雨声景">🔇 夜雨声景：关</button>
+        </div>
+      </div>
+
+      <!-- 境界晋升仪与 8 阶段跃迁导轨 -->
+      <div class="ascension-bar">
+        <div class="ascension-inner">
+          <div class="realm-status">
+            <span class="realm-pill" id="hud-realm">1级超凡 → 2级夜游神</span>
+            <span id="hud-stage-title" style="color:#cbd5e1;font-weight:600;">阶段 1 · 夜游初醒</span>
+          </div>
+          <div class="stage-rail" id="stage-rail"></div>
+          <div class="review-stats">
+            <span>已复盘 <strong id="stat-reviewed">0/44</strong></span>
+            <span>收藏 <strong id="stat-favs">0</strong></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- 视图 1：双轨时间轴与故事档案 -->
+      <section class="view-panel active" id="view-timeline">
+        <div class="hero-panel">
+          <div class="hero-kicker">EPUB 原著全本核验 · 卖报小郎君 · 暗夜都市 × 灵境终端</div>
+          <h2 class="hero-title">从松海一张黑卡，到点亮星河的灵境之主</h2>
+          <p class="hero-sub">
+            全量核验自原著上下册 438.5 万字（四卷正文 + 7 篇完整后记）。收录 5 大远古与魔君前史暗线、8 大成长阶段定制概念画、44 个高燃/爆笑/反转名场面，以及 62 条原著原话金句，专为回忆与复盘打造。
+          </p>
+          <div class="hero-metrics">
+            <div class="metric-box"><div class="metric-val">438.5万</div><div class="metric-lbl">原著核验总字数</div></div>
+            <div class="metric-box"><div class="metric-val">5 + 8</div><div class="metric-lbl">暗线前史 + 成长阶段</div></div>
+            <div class="metric-box"><div class="metric-val">44</div><div class="metric-lbl">核心副本与名场面</div></div>
+            <div class="metric-box"><div class="metric-val">62</div><div class="metric-lbl">原著核验金句</div></div>
+            <div class="metric-box"><div class="metric-val">12</div><div class="metric-lbl">核心人物羁绊档</div></div>
+          </div>
+          <div class="hero-cta-row">
+            <button class="btn-primary" id="cta-start-review">从「0079 佘灵隧道」开始复盘 →</button>
+            <button class="btn-ghost" id="cta-random-quote">🎲 随机抽取一条灵境金句</button>
+          </div>
+        </div>
+
+        <!-- 暗线前史折叠标尺 -->
+        <div class="prehistory-box">
+          <button class="prehistory-header" id="prehistory-toggle" type="button">
+            <div class="prehistory-title-wrap">
+              <span class="prehistory-badge">DARK TRACK · 暗线前史标尺</span>
+              <strong>远古灵境起源、光明罗盘之战与「魔君二周目」布局</strong>
+            </div>
+            <span id="prehistory-arrow" style="font-size:12px;color:#c084fc;font-weight:600;">展开 5 大暗线 ▼</span>
+          </button>
+          <div class="prehistory-grid collapsed" id="prehistory-grid"></div>
+        </div>
+
+        <!-- 多维筛选工具栏 -->
+        <div class="filter-bar">
+          <div class="filter-row">
+            <input type="search" class="search-input" id="story-search" placeholder="搜索副本名、人物、章节或名梗（如：佘灵隧道、丑八怪、傅青阳、一号审判庭）…" />
+            <select class="filter-select" id="story-faction" aria-label="阵营筛选">
+              <option value="全部">全部阵营</option>
+              <option value="守序">守序阵营</option>
+              <option value="邪恶">邪恶阵营</option>
+              <option value="双阵营">双阵营对抗</option>
+              <option value="中立">中立 / 民间</option>
+            </select>
+            <select class="filter-select" id="story-rank" aria-label="副本评级筛选">
+              <option value="全部">全部场景评级</option>
+              <option value="S">S 级高危副本</option>
+              <option value="A">A 级副本</option>
+              <option value="B">B 级副本</option>
+              <option value="现实">现实主线</option>
+              <option value="终局">终局决战</option>
+            </select>
+            <button class="pill" id="story-fav-only">★ 仅看收藏</button>
+          </div>
+          <div class="filter-row" id="story-tag-pills">
+            <button class="pill active" data-val="全部">全部标签</button>
+            <button class="pill" data-val="搞笑骚话">😂 搞笑骚话</button>
+            <button class="pill" data-val="热血励志">🔥 热血励志</button>
+            <button class="pill" data-val="悬疑反转">🌀 悬疑反转</button>
+            <button class="pill" data-val="羁绊泪点">💧 羁绊泪点</button>
+            <span class="result-count" id="story-result-count">显示 44 / 44 个故事</span>
+          </div>
+        </div>
+
+        <!-- 8 大成长阶段渲染容器 -->
+        <div id="timeline-stages"></div>
+      </section>
+
+      <!-- 视图 2：原著金句典藏墙 -->
+      <section class="view-panel" id="view-quotes">
+        <div class="gacha-card">
+          <div class="gacha-top">
+            <span class="gacha-label" id="gacha-cat">灵境语录终端 · 随机抽卡</span>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-primary" id="btn-gacha-draw" style="padding:7px 14px;font-size:12.5px;">🎲 再抽一条</button>
+              <button class="btn-ghost" id="btn-gacha-copy" style="padding:7px 12px;font-size:12.5px;">📋 复制这条</button>
+            </div>
+          </div>
+          <p class="gacha-text" id="gacha-text"></p>
+          <div class="gacha-meta">
+            <span id="gacha-meta-left"></span>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-row">
+            <input type="search" class="search-input" id="quote-search" placeholder="检索原著金句、说话人或出处章节（如：以德服人、红鸡哥、匹夫一怒、兵哥）…" />
+            <button class="pill" id="quote-fav-only">★ 仅看收藏</button>
+          </div>
+          <div class="filter-row" id="quote-cat-pills">
+            <button class="pill active" data-val="全部">全部金句</button>
+            <button class="pill" data-val="搞笑骚话">😂 搞笑骚话</button>
+            <button class="pill" data-val="热血励志">🔥 热血励志</button>
+            <button class="pill" data-val="悬疑反转">🌀 悬疑反转</button>
+            <button class="pill" data-val="羁绊泪点">💧 羁绊泪点</button>
+            <span class="result-count" id="quote-result-count">显示 62 / 62 条金句</span>
+          </div>
+        </div>
+
+        <div class="quotes-grid" id="quotes-grid"></div>
+      </section>
+
+      <!-- 视图 3：核心人物职业与羁绊档案 -->
+      <section class="view-panel" id="view-characters">
+        <div class="filter-bar">
+          <div class="filter-row" id="char-faction-pills">
+            <button class="pill active" data-val="全部">全部阵营 (12)</button>
+            <button class="pill" data-val="守序">守序阵营</button>
+            <button class="pill" data-val="中立">中立 / 止杀宫</button>
+            <button class="pill" data-val="邪恶">邪恶阵营</button>
+            <span class="result-count">点击任意角色卡展开人物志与高光跳转</span>
+          </div>
+        </div>
+        <div class="chars-grid" id="chars-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      《灵境行者》编年史与金句典藏交互复盘终端 · 零外部依赖 · 全量核验自原著上下册 EPUB（438.5 万字）
+    </footer>
+  </div>
+
+  <!-- 沉浸式详情抽屉模态框 -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="modal-close" aria-label="关闭弹窗">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/archive.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/atmo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
