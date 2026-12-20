@@ -7,6 +7,542 @@
   },
   "issues": [
     {
+      "id": "vol-018",
+      "vol": "VOL.018",
+      "title": "暗夜建馆",
+      "subtitle": "给热爱盖展厅 · 十二天，把喜欢都盖成房",
+      "dateRange": "2026.12.08–12.19",
+      "cover": "assets/vol-018/p1.webp",
+      "accent": "#E86A33",
+      "tags": [
+        "暗夜建馆",
+        "空间策展",
+        "练肩呼吸",
+        "12/12全勤"
+      ],
+      "summary": "12 天从单点小工具跃迁到数字展厅：纸绘分身动起来、国宝有声馆与水墨漫改齐发、第一集音乐短剧破茧；也在眼酸急刹与池塘落叶之间，重新听见留白与呼吸。",
+      "colophon": {
+        "motto": "完整是幸运，留白才好呼吸",
+        "edition": "第 18 期 · 四幕手绘 Risograph 微刊",
+        "note": "所有外部作品链接与多媒体素材均可在 issues.json 中一键替换为真实地址。"
+      },
+      "pages": [
+        {
+          "id": "p1",
+          "pageNumber": 1,
+          "act": "起 · 封面",
+          "title": "暗夜建馆：给热爱盖展厅",
+          "image": "assets/vol-018/p1.webp",
+          "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoYACAAPu1mqk8ppaOiKA1RMB2JaQDOAAdQIjmJ635ntk037QAA/u3mphQHH1sqs8O02/BVbvI6AeTAeD53CqdZGOnk2DxXigd4hZivTPlIGI34AbHg5VfrsiQan6K+CU6zT4Gc+6UPMNoMBVnAZMdOY/W5IKW5+AAAAA==",
+          "hotspots": [
+            {
+              "id": "p1-title",
+              "x": 24,
+              "y": 12.5,
+              "w": 52,
+              "h": 16.5,
+              "label": "VOL.018 本期总览",
+              "kicker": "卷首语 · 2026.12.08–12.19",
+              "mediaTypes": [
+                "text",
+                "metrics",
+                "quote"
+              ],
+              "blocks": [
+                {
+                  "type": "text",
+                  "body": "如果说上一期是在跨入造物期，这 12 天则完成了一次更深的跃迁：从做单点小工具，升级为「为读过的书、跳过的舞、看过的国宝建造可反复走进去的数字展厅」。"
+                },
+                {
+                  "type": "metrics",
+                  "items": [
+                    {
+                      "label": "跨度天数",
+                      "value": "12 天",
+                      "accent": true
+                    },
+                    {
+                      "label": "节律打卡",
+                      "value": "12 / 12"
+                    },
+                    {
+                      "label": "成片展厅",
+                      "value": "6+ 座上线"
+                    }
+                  ]
+                },
+                {
+                  "type": "quote",
+                  "text": "把读过的东西变成可以反复走进去的东西。",
+                  "cite": "VOL.018 复盘主题"
+                }
+              ]
+            },
+            {
+              "id": "p1-museum",
+              "x": 19,
+              "y": 56,
+              "w": 17,
+              "h": 20,
+              "label": "国宝有声馆与漫改页",
+              "kicker": "外链 · 空间化策展",
+              "mediaTypes": [
+                "image",
+                "text",
+                "link"
+              ],
+              "blocks": [
+                {
+                  "type": "image",
+                  "src": "",
+                  "crop": {
+                    "pageId": "p1",
+                    "x": 19,
+                    "y": 56,
+                    "w": 17,
+                    "h": 20
+                  },
+                  "caption": "画面局部放大 · 迷你文物馆与漫画页"
+                },
+                {
+                  "type": "text",
+                  "body": "不再满足于把喜欢的书和文物留在扁平的收藏夹里：本期把 53 件国宝音频收进有声策展馆，水墨漫改推进至 24 章 180 页，还把三卷小说做成带纪元标尺与防剧透开关的编年馆。"
+                },
+                {
+                  "type": "links",
+                  "items": [
+                    {
+                      "label": "访问国宝 2026 有声周历馆",
+                      "url": "https://www.laoxiewendao.xyz/guobao-calendar/2026",
+                      "meta": "在线展厅 · 53 件文物音频归档",
+                      "primary": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "p1-arches",
+              "x": 61,
+              "y": 51,
+              "w": 21,
+              "h": 22,
+              "label": "建馆蓝图与秩序炼金",
+              "kicker": "心法 · 可见标尺",
+              "mediaTypes": [
+                "text",
+                "quote"
+              ],
+              "blocks": [
+                {
+                  "type": "text",
+                  "body": "无论是舞蹈的「意识—发力—控制—协调」四层框架、小说的双源核验徽章，还是把第一性原理压成 17 项检查清单，底层都在做同一件事：给模糊、凭感觉的东西补上可见的标尺与护栏。"
+                },
+                {
+                  "type": "quote",
+                  "text": "定点是刹车，连线是油门；两者都稳，动作才有呼吸感。",
+                  "cite": "舞蹈基本功复盘笔记"
+                }
+              ]
+            },
+            {
+              "id": "p1-laptop",
+              "x": 56,
+              "y": 74,
+              "w": 23,
+              "h": 12,
+              "label": "成本主权与方法论收敛",
+              "kicker": "思考 · AI 工程观",
+              "mediaTypes": [
+                "text",
+                "quote",
+                "checklist"
+              ],
+              "blocks": [
+                {
+                  "type": "quote",
+                  "text": "今天的主线不是「又一个更强的模型」，而是「每个任务到底花多少钱、能不能被验证、跑在谁的机器上」。",
+                  "cite": "12 月中旬 AI 复盘笔记"
+                },
+                {
+                  "type": "text",
+                  "body": "技术关注重心从「模型有多炫」正式转向「去冗余 + 可验证 + 成本可控」，并开始把本地 30B 模型纳入第三条腿。"
+                },
+                {
+                  "type": "checklist",
+                  "title": "本期收敛的三条工程原则",
+                  "items": [
+                    "删掉多余堆砌：界面和功能先做减法再谈惊艳",
+                    "写清 Spec 再开工：让模型反向提问面试自己",
+                    "有 API 就不抢键盘：优先确定性工作流"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "pageNumber": 2,
+          "act": "承 · 2×2 四格",
+          "title": "暗夜建馆的四个高能切片",
+          "image": "assets/vol-018/p2.webp",
+          "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADQBACdASoYACAAPu1urFEppiQiqAqpMB2JaRwADnLRN3KIJTUN4vxuDeC494XR0AD+7dd6uT9Yr/XQEgO81/zQ56e6fKHe1ZCWi/kLxx0iFS9NJcmDwTEUmwuK4eNEFZQOPB2X+OHWGhQF0l7/QGAN3pYqEJzmAVAZdM9d9Em+Gtc3g+BdRviXQt0Bv4a9fGBZtYZGy89dPVxYTOAAAA==",
+          "hotspots": [
+            {
+              "id": "p2-live2d",
+              "x": 30,
+              "y": 22,
+              "w": 16,
+              "h": 18,
+              "label": "纸片分身动起来 · Live2D",
+              "kicker": "图文 · IP 动效工坊",
+              "mediaTypes": [
+                "image",
+                "text"
+              ],
+              "blocks": [
+                {
+                  "type": "image",
+                  "src": "",
+                  "crop": {
+                    "pageId": "p2",
+                    "x": 30,
+                    "y": 22,
+                    "w": 16,
+                    "h": 18
+                  },
+                  "caption": "画面局部放大 · 跟着鼠标招手的纸绘分身"
+                },
+                {
+                  "type": "text",
+                  "body": "把平面角色插画拆成独立图层，用两千多行前端代码做出纸绘 Live2D 交互网页。当专属小人第一次跟着鼠标歪头挥手时，个人品牌视觉终于从静态贴纸活了过来。"
+                }
+              ]
+            },
+            {
+              "id": "p2-museums",
+              "x": 77,
+              "y": 17,
+              "w": 15,
+              "h": 26,
+              "label": "连盖国宝馆与水墨漫改馆",
+              "kicker": "数据 + 外链 · 成片爆发",
+              "mediaTypes": [
+                "metrics",
+                "text",
+                "link"
+              ],
+              "blocks": [
+                {
+                  "type": "metrics",
+                  "items": [
+                    {
+                      "label": "国宝音频",
+                      "value": "53 件",
+                      "accent": true
+                    },
+                    {
+                      "label": "水墨漫改",
+                      "value": "24 章 / 180 页"
+                    },
+                    {
+                      "label": "编年展厅",
+                      "value": "三卷齐发"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "body": "流程彻底跑通后，产出速度明显跃升：漫改流水线压缩成三步、国宝周历修复移动端音频路径上线、三部小说同步建成可检索的时间线展馆。"
+                },
+                {
+                  "type": "links",
+                  "items": [
+                    {
+                      "label": "打开国宝 2026 有声周历",
+                      "url": "https://www.laoxiewendao.xyz/guobao-calendar/2026",
+                      "meta": "移动端音频路径已修复",
+                      "primary": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "p2-musical",
+              "x": 29,
+              "y": 58,
+              "w": 18,
+              "h": 21,
+              "label": "搓出第一集音乐剧 · 问剑",
+              "kicker": "破茧 · Inbox 唯一兑现",
+              "mediaTypes": [
+                "text",
+                "checklist"
+              ],
+              "blocks": [
+                {
+                  "type": "text",
+                  "body": "在连续躺了十几天的旧清单里，AI 音乐短剧是唯一杀出重围变成成品的项目——从带着问号的一个灵感，落地为国风玄幻短剧第一集试映，体验出乎意料地顺畅。"
+                },
+                {
+                  "type": "checklist",
+                  "title": "短剧 PoC 踩坑后的护栏",
+                  "items": [
+                    "Song-First 硬约束：先锁定情绪与节拍，再配分镜",
+                    "防脸崩锚点卡：跨镜头保持角色视觉统一",
+                    "允许第一集先小步试水，再迭代第二集"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "p2-dance",
+              "x": 73,
+              "y": 59,
+              "w": 19,
+              "h": 29,
+              "label": "对着镜子练肩与呼吸",
+              "kicker": "视频 + 心法 · 具身律动",
+              "mediaTypes": [
+                "video",
+                "text",
+                "quote"
+              ],
+              "blocks": [
+                {
+                  "type": "text",
+                  "body": "把舞蹈学习彻底「科学化」的一周：课前一小时专注基本功，引入「热身 + 呼吸发力」方法论，还定稿了四段式拆解与护膝降阶版 HUD 规格。"
+                },
+                {
+                  "type": "video",
+                  "src": "",
+                  "demoPreset": "boombox",
+                  "title": "肩部隔离与呼吸节拍练习示意",
+                  "duration": "00:12",
+                  "caption": "示例动态演示（可在 issues.json 填入实拍练舞视频路径）"
+                },
+                {
+                  "type": "quote",
+                  "text": "课前的一小时基本功不错，热身加呼吸动起来的方法真管用。",
+                  "cite": "12 月中旬练舞小记"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "pageNumber": 3,
+          "act": "转 · 上1下2",
+          "title": "护眼急刹、独处缝隙与池塘落叶",
+          "image": "assets/vol-018/p3.webp",
+          "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACwBACdASoYACAAPuVgqE2pJaQiMAwBIByJaQAAW+uM4B5ZF8QEWPfb2iISkbqAAP7t4JAPQy77aWYuAnTFxDnPSclNiDprQDb0O92MM1tEiWdfH3fduGy5SpOgpI644SS6a00gqMxRFpH2oO1MIyROCZj7jmNyiv2HAFVsKoSXOrMRl3hVpmHfBB+bRCvAAAA=",
+          "hotspots": [
+            {
+              "id": "p3-alarm",
+              "x": 38,
+              "y": 23,
+              "w": 13,
+              "h": 13,
+              "label": "眼酸退后两步，定个休息闹钟",
+              "kicker": "体感 · 及时止损",
+              "mediaTypes": [
+                "image",
+                "text",
+                "quote"
+              ],
+              "blocks": [
+                {
+                  "type": "image",
+                  "src": "",
+                  "crop": {
+                    "pageId": "p3",
+                    "x": 38,
+                    "y": 23,
+                    "w": 13,
+                    "h": 13
+                  },
+                  "caption": "画面局部放大 · 每小时响一次的柿子橙闹钟"
+                },
+                {
+                  "type": "text",
+                  "body": "连续高强度盯屏建馆之后，身体发出了温柔警报：离屏幕太近、看东西微微模糊。没有硬扛，立刻把椅子往后拉远两步，并给自己定下每小时休息一次的硬规矩。"
+                },
+                {
+                  "type": "quote",
+                  "text": "哪怕做歪了也不内耗，气恼两分钟就回到问题本身；眼睛酸了就拉远屏幕定闹钟。",
+                  "cite": "身体信号记录"
+                }
+              ]
+            },
+            {
+              "id": "p3-thoughts",
+              "x": 29,
+              "y": 62,
+              "w": 18,
+              "h": 17,
+              "label": "独处念头有时挺无聊",
+              "kicker": "心智切片 · 真实缝隙",
+              "mediaTypes": [
+                "quote",
+                "text"
+              ],
+              "blocks": [
+                {
+                  "type": "quote",
+                  "text": "毕竟，每天一个人和脑海里的那些念头相处，有时候也挺无聊的 ^_^",
+                  "cite": "12 月 17 日随笔原声"
+                },
+                {
+                  "type": "text",
+                  "body": "后半段作品越盖越大，日记里留给「我今天感觉怎样」的格子却悄悄变空。这句带着笑脸的轻叹，恰恰是高密度屏幕创造背后最真实的人间温度——别让日记滑成冷冰冰的更新日志。"
+                }
+              ]
+            },
+            {
+              "id": "p3-pond",
+              "x": 72,
+              "y": 59,
+              "w": 20,
+              "h": 29,
+              "label": "出门散步看池塘落叶",
+              "kicker": "烟火 · 现实回血 & 做减法",
+              "mediaTypes": [
+                "text",
+                "checklist"
+              ],
+              "blocks": [
+                {
+                  "type": "text",
+                  "body": "把人稳稳拉回地面的，是 12 天全勤的早睡午睡与日常散步：小花园里新添了池塘，街头银杏落叶正好，顺手帮亲友办妥了日常手续。至于连续复制 12 天的积灰清单，不如先折成纸飞机放飞几张。"
+                },
+                {
+                  "type": "checklist",
+                  "title": "现实世界的三枚定心锚",
+                  "items": [
+                    "日行不断：走路 9 天 + 街舞与基本功 3 天，稳住身体底盘",
+                    "真实联结：凡是有具体人与身体反馈的事，愉悦度都很高",
+                    "勇敢剪枝：问问自己，哪 75% 的旧待办其实可以放心删掉"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "pageNumber": 4,
+          "act": "合 · 本期结账",
+          "title": "12 天能量账单、三枚勋章与留白",
+          "image": "assets/vol-018/p4.webp",
+          "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBACdASoYACAAPu1mpk2ppaMiMBgMATAdiWcnABR+Ab7SjLjOj+qStLwAAP7t17KJUH7UFgM1Ne7KOdbzsTyoklYI4g/yzUG0gOKdhYqtg70f/9MP+QYXBoKeTN5O7Ft3X8ZTyMW/p9wx0JEviPRtbQAAAA==",
+          "hotspots": [
+            {
+              "id": "p4-energy",
+              "x": 18,
+              "y": 14,
+              "w": 64,
+              "h": 17,
+              "label": "12 天能量分配与充放电",
+              "kicker": "数据 · 时间权重估算",
+              "mediaTypes": [
+                "metrics",
+                "text"
+              ],
+              "blocks": [
+                {
+                  "type": "metrics",
+                  "items": [
+                    {
+                      "label": "数字策展",
+                      "value": "44%",
+                      "accent": true
+                    },
+                    {
+                      "label": "AI 方法论",
+                      "value": "26%"
+                    },
+                    {
+                      "label": "舞蹈律动",
+                      "value": "18%"
+                    },
+                    {
+                      "label": "生活烟火",
+                      "value": "12%"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "body": "充电主力依然是「把热爱盖成展厅」与「让身体跟着呼吸动起来」；主要耗电来自长时间近距离盯屏和原地滚动的积灰清单。"
+                }
+              ]
+            },
+            {
+              "id": "p4-badges",
+              "x": 18,
+              "y": 33,
+              "w": 64,
+              "h": 19,
+              "label": "本期三枚人格勋章",
+              "kicker": "画像 · 暗夜策展馆长",
+              "mediaTypes": [
+                "checklist",
+                "quote"
+              ],
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "title": "解锁成就解说",
+                  "items": [
+                    "暗夜馆长：不甘心让喜欢停在收藏夹，硬生生搭出 6+ 座有声有色的数字展厅",
+                    "早睡全勤：12 天早睡早起、午睡与运动 100% 不断档，托住高密度创作",
+                    "护眼急刹：发现眼酸立刻拉远距离设闹钟，自愈力极稳"
+                  ]
+                },
+                {
+                  "type": "quote",
+                  "text": "有时候的回顾跟停顿更有效果，用自己的思路跟自身结合起来的回忆，感觉更有真实感。",
+                  "cite": "12 月 9 日日记原声"
+                }
+              ]
+            },
+            {
+              "id": "p4-whitespace",
+              "x": 34,
+              "y": 55,
+              "w": 36,
+              "h": 36,
+              "label": "完整是幸运，留白才好呼吸",
+              "kicker": "结语 · 留给下期的三个问题",
+              "mediaTypes": [
+                "quote",
+                "checklist"
+              ],
+              "blocks": [
+                {
+                  "type": "quote",
+                  "text": "完整是幸运，残缺才是常态。脸没有了，身体就开口说话了。",
+                  "cite": "汉白玉残像深读共振"
+                },
+                {
+                  "type": "checklist",
+                  "title": "下期轻轻带走的 3 个小问题",
+                  "items": [
+                    "展厅与空房间：给那个什么都不想建、只想发呆的自己留一张椅子",
+                    "完整与残缺：遇到没法拆成步骤清单的事，试着在没底的状态里待一会儿",
+                    "删掉 75% 的勇气：对连续复制 12 天的旧清单，勇敢挥一次剪刀"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "vol-017",
       "vol": "VOL.017",
       "title": "造物狂飙",
@@ -65,7 +601,7 @@
                     },
                     {
                       "label": "核心切片",
-                      "value": "4 幕 · 13 彩蛋"
+                      "value": "4 幕 · 14 彩蛋"
                     }
                   ]
                 },
@@ -459,7 +995,7 @@
               ]
             }
           ],
-          "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBACdASoYACAAPu1qr1CppaQiqAqpMB2JZwDLpDTval+JO7xC27Y+xbLSN5iNeAD+88jrVOv+82Pm21CKhIQ3kah+O5rnjUTmr7zAbgu4t8QWUjSkCF/ywu2lmoLjivizeBtAN6+OMCREEIvISuPXNDvPWOhYwvC3r3vdNUX/berXLttUEVa+mecx2eO627EhXzxErIAAAA=="
+          "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBACdASoYACAAPu1qr1CppaQiqAqpMB2JZwDLpDTval+JO7xC27Y+xbLSN5iNeAD+88jrVOv+82Pm21CKhIQ3kah+O5rnjUTmr7zAbgu4t8QWUjSkCF/ywu2lmoLjivizeBtAN6+OMCREEIvISuPXNDvPWOhYwvC3r3vdNUX/berXLttUEVa+mecx2eO627EhXzxErIAAAA="
         },
         {
           "id": "p4",

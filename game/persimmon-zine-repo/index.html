@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <link rel="preload" as="image" href="assets/vol-017/p1.webp" fetchpriority="high" />
-  <title>柿子周报微刊 · VOL.017 造物狂飙</title>
+  <link rel="preload" as="image" href="assets/vol-018/p1.webp" fetchpriority="high" />
+  <title>柿子周报微刊 · VOL.018 暗夜建馆</title>
   <style>
     :root {
       /* Risograph Paper & Ink Design Tokens */
@@ -1533,9 +1533,9 @@
       </button>
 
       <div class="center-status" id="center-status">
-        <span class="status-vol" id="status-vol">VOL.017</span>
+        <span class="status-vol" id="status-vol">VOL.018</span>
         <span class="status-sep"></span>
-        <span class="status-title" id="status-title">造物狂飙</span>
+        <span class="status-title" id="status-title">暗夜建馆</span>
         <span class="status-sep"></span>
         <span id="status-page">起 · 封面</span>
       </div>
@@ -1668,8 +1668,8 @@
       <div class="studio-field"><label>道具标题 (label)</label><input id="st-label" type="text" placeholder="如：复古录音机" /></div>
       <div class="studio-field"><label>分类角标 (kicker)</label><input id="st-kicker" type="text" placeholder="如：视频 · 律动切片" /></div>
       <div class="studio-field"><label>正文内容 (text)</label><textarea id="st-text" placeholder="输入彩蛋纯文本说明..."></textarea></div>
-      <div class="studio-field"><label>图片地址 (可选 image src)</label><input id="st-img" type="text" placeholder="assets/vol-017/photo.jpg" /></div>
-      <div class="studio-field"><label>视频地址 (可选 MP4 / WebM)</label><input id="st-video" type="text" placeholder="assets/vol-017/clip.mp4" /></div>
+      <div class="studio-field"><label>图片地址 (可选 image src)</label><input id="st-img" type="text" placeholder="assets/vol-018/photo.jpg" /></div>
+      <div class="studio-field"><label>视频地址 (可选 MP4 / WebM)</label><input id="st-video" type="text" placeholder="assets/vol-018/clip.mp4" /></div>
       <div class="studio-field"><label>外部作品链接 (可选 URL)</label><input id="st-url" type="text" placeholder="https://..." /></div>
       <div class="studio-actions">
         <button class="studio-btn primary" id="btn-st-save" type="button">保存热区</button>
@@ -1692,227 +1692,541 @@
   <script>
     /* ==================== DEFAULT EMBEDDED DATA ==================== */
     const DEFAULT_ZINE_DATA = {
-      schemaVersion: "1.0.0",
-      bookshelf: {
-        title: "柿子周报微刊",
-        subtitle: "把日常造物、律动与心智切片装订成可翻阅的纸本小书",
-        author: "柿子君"
+  "schemaVersion": "1.0.0",
+  "bookshelf": {
+    "title": "柿子周报微刊",
+    "subtitle": "把日常造物、律动与心智切片装订成可翻阅的纸本小书",
+    "author": "柿子君"
+  },
+  "issues": [
+    {
+      "id": "vol-018",
+      "vol": "VOL.018",
+      "title": "暗夜建馆",
+      "subtitle": "给热爱盖展厅 · 十二天，把喜欢都盖成房",
+      "dateRange": "2026.12.08–12.19",
+      "cover": "assets/vol-018/p1.webp",
+      "accent": "#E86A33",
+      "tags": [
+        "暗夜建馆",
+        "空间策展",
+        "练肩呼吸",
+        "12/12全勤"
+      ],
+      "summary": "12 天从单点小工具跃迁到数字展厅：纸绘分身动起来、国宝有声馆与水墨漫改齐发、第一集音乐短剧破茧；也在眼酸急刹与池塘落叶之间，重新听见留白与呼吸。",
+      "colophon": {
+        "motto": "完整是幸运，留白才好呼吸",
+        "edition": "第 18 期 · 四幕手绘 Risograph 微刊",
+        "note": "所有外部作品链接与多媒体素材均可在 issues.json 中一键替换为真实地址。"
       },
-      issues: [
+      "pages": [
         {
-          id: "vol-017",
-          vol: "VOL.017",
-          title: "造物狂飙",
-          subtitle: "把热爱做成可玩产品 · 当律动撞上代码脑洞",
-          dateRange: "2026.11.16–12.08",
-          cover: "assets/vol-017/p1.webp",
-          accent: "#E86A33",
-          tags: ["体感街机", "防呆设计", "造物复盘", "23/23全勤"],
-          summary: "23 天高能造物切片：从把街舞练习改造成体感街机，到用精准词汇驯服代码混沌，再在云端写码与人间包饺子之间寻找微小的物理确定性。",
-          colophon: {
-            motto: "在有限处创造表达，生活别忘即兴",
-            edition: "第 17 期 · 四幕手绘 Risograph 微刊",
-            note: "所有外部作品链接与多媒体素材均可在 issues.json 中一键替换为真实地址。"
-          },
-          pages: [
+          "id": "p1",
+          "pageNumber": 1,
+          "act": "起 · 封面",
+          "title": "暗夜建馆：给热爱盖展厅",
+          "image": "assets/vol-018/p1.webp",
+          "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoYACAAPu1mqk8ppaOiKA1RMB2JaQDOAAdQIjmJ635ntk037QAA/u3mphQHH1sqs8O02/BVbvI6AeTAeD53CqdZGOnk2DxXigd4hZivTPlIGI34AbHg5VfrsiQan6K+CU6zT4Gc+6UPMNoMBVnAZMdOY/W5IKW5+AAAAA==",
+          "hotspots": [
             {
-              id: "p1",
-              pageNumber: 1,
-              act: "起 · 封面",
-              title: "造物狂飙：当律动撞上代码脑洞",
-              image: "assets/vol-017/p1.webp",
-              lqip: "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwBACdASoYACAAPu1or1CppaSiqAqpMB2JZwAAkCd67iJv+vsb5fiXiTgqIGGBYUgA/vPD64QmSs2AtG2BOi6Mc0/XMf/jGCZbvO7pm3wM+kJP6SlCb3tvCrKrte+mxgKyBNz5kY3BPeAs3UUQuVsVsbasx82Sq2eJO+irydTi//qIP8KjHsWDWbDdNS2o7yFF+ENcc9xUwYAA",
-              hotspots: [
+              "id": "p1-title",
+              "x": 24,
+              "y": 12.5,
+              "w": 52,
+              "h": 16.5,
+              "label": "VOL.018 本期总览",
+              "kicker": "卷首语 · 2026.12.08–12.19",
+              "mediaTypes": [
+                "text",
+                "metrics",
+                "quote"
+              ],
+              "blocks": [
                 {
-                  id: "p1-title",
-                  x: 22, y: 11.5, w: 63, h: 17,
-                  label: "VOL.017 本期总览",
-                  kicker: "卷首语 · 2026.11.16–12.08",
-                  mediaTypes: ["text", "metrics"],
-                  blocks: [
-                    { type: "text", body: "这一期横跨 23 天，主题只有一个：把「觉得好玩」的瞬间立刻做成能摸、能玩、能跑起来的小产品。从体感街舞游戏到防烂尾手作工坊，代码与手工在桌面上奇妙地汇流了。" },
-                    { type: "metrics", items: [{ label: "跨度天数", value: "23 天", accent: true }, { label: "节律打卡", value: "23 / 23" }, { label: "核心切片", value: "4 幕 · 14 彩蛋" }] },
-                    { type: "quote", text: "把热爱做成可玩产品，而不是停留在收藏夹里的灵感截图。", cite: "VOL.017 卷首笔记" }
+                  "type": "text",
+                  "body": "如果说上一期是在跨入造物期，这 12 天则完成了一次更深的跃迁：从做单点小工具，升级为「为读过的书、跳过的舞、看过的国宝建造可反复走进去的数字展厅」。"
+                },
+                {
+                  "type": "metrics",
+                  "items": [
+                    {
+                      "label": "跨度天数",
+                      "value": "12 天",
+                      "accent": true
+                    },
+                    {
+                      "label": "节律打卡",
+                      "value": "12 / 12"
+                    },
+                    {
+                      "label": "成片展厅",
+                      "value": "6+ 座上线"
+                    }
                   ]
                 },
                 {
-                  id: "p1-boombox",
-                  x: 11, y: 60.5, w: 24, h: 17.5,
-                  label: "复古录音机与律动歌单",
-                  kicker: "视频 · 律动切片",
-                  mediaTypes: ["video", "text", "link"],
-                  blocks: [
-                    { type: "text", body: "街舞训练与写代码其实共享同一种底层快乐——在固定节拍（BPM / 架构约束）里玩出即兴切分。点击下方播放器预览律动节拍动效，或在 issues.json 中填入你的练舞短视频路径。" },
-                    { type: "video", src: "", demoPreset: "boombox", title: "96 BPM Hip-Hop Groove 律动节拍演示", duration: "00:12", caption: "示例动态演示（在 issues.json 填入 src: \"assets/vol-017/dance.mp4\" 即可播放本地实拍视频）" },
-                    { type: "links", items: [{ label: "打开 Hip-Hop 训练复盘看板", url: "https://example.com/hiphop-board", meta: "外部作品链接 · 可在 issues.json 替换", primary: true }] }
-                  ]
+                  "type": "quote",
+                  "text": "把读过的东西变成可以反复走进去的东西。",
+                  "cite": "VOL.018 复盘主题"
+                }
+              ]
+            },
+            {
+              "id": "p1-museum",
+              "x": 19,
+              "y": 56,
+              "w": 17,
+              "h": 20,
+              "label": "国宝有声馆与漫改页",
+              "kicker": "外链 · 空间化策展",
+              "mediaTypes": [
+                "image",
+                "text",
+                "link"
+              ],
+              "blocks": [
+                {
+                  "type": "image",
+                  "src": "",
+                  "crop": {
+                    "pageId": "p1",
+                    "x": 19,
+                    "y": 56,
+                    "w": 17,
+                    "h": 20
+                  },
+                  "caption": "画面局部放大 · 迷你文物馆与漫画页"
                 },
                 {
-                  id: "p1-laptop",
-                  x: 63, y: 39.5, w: 27, h: 23.5,
-                  label: "代码窗与造物工作台",
-                  kicker: "外链 · 开源实验",
-                  mediaTypes: ["image", "text", "link"],
-                  blocks: [
-                    { type: "image", src: "", crop: { pageId: "p1", x: 63, y: 39.5, w: 27, h: 23.5 }, caption: "画面局部放大 · 点击可进入暗房灯箱全屏查看（可替换为产品截图）" },
-                    { type: "text", body: "本期把多个零散点子收束成了轻量化单页工具：坚持零重型依赖、打开即玩、把复杂度藏在背后，只把爽感留给第一次点开的人。" },
-                    { type: "links", items: [{ label: "访问个人造物实验仓库", url: "https://github.com/example/maker-lab", meta: "GitHub · 代码与在线 Demo", primary: true }] }
-                  ]
+                  "type": "text",
+                  "body": "不再满足于把喜欢的书和文物留在扁平的收藏夹里：本期把 53 件国宝音频收进有声策展馆，水墨漫改推进至 24 章 180 页，还把三卷小说做成带纪元标尺与防剧透开关的编年馆。"
                 },
                 {
-                  id: "p1-craft",
-                  x: 62.5, y: 62.5, w: 28, h: 17,
-                  label: "毛线球与折纸鹤",
-                  kicker: "图文 · 线下手作",
-                  mediaTypes: ["text", "quote"],
-                  blocks: [
-                    { type: "text", body: "在长时间屏幕工作之后，触碰毛线、纸张与折痕带来了极佳的感官复位。这一期系统梳理了「为什么成年人学手作容易半途而废」，并反推出一套防烂尾结构。" },
-                    { type: "quote", text: "好的手作教程不是炫技，而是把第一次正反馈压缩到 15 分钟以内。", cite: "零挫败手作笔记" }
+                  "type": "links",
+                  "items": [
+                    {
+                      "label": "访问国宝 2026 有声周历馆",
+                      "url": "https://www.laoxiewendao.xyz/guobao-calendar/2026",
+                      "meta": "在线展厅 · 53 件文物音频归档",
+                      "primary": true
+                    }
                   ]
                 }
               ]
             },
             {
-              id: "p2",
-              pageNumber: 2,
-              act: "承 · 2×2 四格",
-              title: "造物狂飙的四个高光切面",
-              image: "assets/vol-017/p2.webp",
-              lqip: "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAADQBQCdASoYACAAPu1kqk2ppaQiMAgBMB2JZwDM2HJxSWSjR9bLZB72LahgjTg/Ecip0ROreAAAAP6xYTexYhH8GqxyzddKdbsgZaIxk4cYFmikswCR3u2Q/eDjwo168LypoeZHIWTnffL+uodpZkrRT7EWSwbtYuA1cFw9KdCiui27Of0fnIw4Bi1H/NV1McHcRi4dau/m+p9O7j6PGo5WcroX3CknUr0yfb8AAAA=",
-              hotspots: [
+              "id": "p1-arches",
+              "x": 61,
+              "y": 51,
+              "w": 21,
+              "h": 22,
+              "label": "建馆蓝图与秩序炼金",
+              "kicker": "心法 · 可见标尺",
+              "mediaTypes": [
+                "text",
+                "quote"
+              ],
+              "blocks": [
                 {
-                  id: "p2-beatfreeze",
-                  x: 6.5, y: 29, w: 21.5, h: 13,
-                  label: "街舞变体感街机 · BeatFreeze",
-                  kicker: "视频 + 外链 · 互动游戏",
-                  mediaTypes: ["video", "text", "link"],
-                  blocks: [
-                    { type: "text", body: "把日常练舞时最枯燥的「卡点定格（Freeze）」训练，改造成了打开摄像头就能玩的浏览器体感街机：音乐停顿瞬间锁定骨骼姿态，实时打分并生成剪影海报。" },
-                    { type: "video", src: "", demoPreset: "beatfreeze", title: "BeatFreeze 体感卡点判定回放演示", duration: "00:15", caption: "交互式画面演示（在 issues.json 填入真实录屏 MP4 链接即可直接播放）" },
-                    { type: "links", items: [{ label: "试玩 BeatFreeze 线上版", url: "https://example.com/beatfreeze", meta: "Web 体感游戏 · 外部作品链接", primary: true }, { label: "查看 Hip-Hop 复盘看板", url: "https://example.com/hiphop-dashboard", meta: "训练数据与动作拆解" }] }
+                  "type": "text",
+                  "body": "无论是舞蹈的「意识—发力—控制—协调」四层框架、小说的双源核验徽章，还是把第一性原理压成 17 项检查清单，底层都在做同一件事：给模糊、凭感觉的东西补上可见的标尺与护栏。"
+                },
+                {
+                  "type": "quote",
+                  "text": "定点是刹车，连线是油门；两者都稳，动作才有呼吸感。",
+                  "cite": "舞蹈基本功复盘笔记"
+                }
+              ]
+            },
+            {
+              "id": "p1-laptop",
+              "x": 56,
+              "y": 74,
+              "w": 23,
+              "h": 12,
+              "label": "成本主权与方法论收敛",
+              "kicker": "思考 · AI 工程观",
+              "mediaTypes": [
+                "text",
+                "quote",
+                "checklist"
+              ],
+              "blocks": [
+                {
+                  "type": "quote",
+                  "text": "今天的主线不是「又一个更强的模型」，而是「每个任务到底花多少钱、能不能被验证、跑在谁的机器上」。",
+                  "cite": "12 月中旬 AI 复盘笔记"
+                },
+                {
+                  "type": "text",
+                  "body": "技术关注重心从「模型有多炫」正式转向「去冗余 + 可验证 + 成本可控」，并开始把本地 30B 模型纳入第三条腿。"
+                },
+                {
+                  "type": "checklist",
+                  "title": "本期收敛的三条工程原则",
+                  "items": [
+                    "删掉多余堆砌：界面和功能先做减法再谈惊艳",
+                    "写清 Spec 再开工：让模型反向提问面试自己",
+                    "有 API 就不抢键盘：优先确定性工作流"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "pageNumber": 2,
+          "act": "承 · 2×2 四格",
+          "title": "暗夜建馆的四个高能切片",
+          "image": "assets/vol-018/p2.webp",
+          "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADQBACdASoYACAAPu1urFEppiQiqAqpMB2JaRwADnLRN3KIJTUN4vxuDeC494XR0AD+7dd6uT9Yr/XQEgO81/zQ56e6fKHe1ZCWi/kLxx0iFS9NJcmDwTEUmwuK4eNEFZQOPB2X+OHWGhQF0l7/QGAN3pYqEJzmAVAZdM9d9Em+Gtc3g+BdRviXQt0Bv4a9fGBZtYZGy89dPVxYTOAAAA==",
+          "hotspots": [
+            {
+              "id": "p2-live2d",
+              "x": 30,
+              "y": 22,
+              "w": 16,
+              "h": 18,
+              "label": "纸片分身动起来 · Live2D",
+              "kicker": "图文 · IP 动效工坊",
+              "mediaTypes": [
+                "image",
+                "text"
+              ],
+              "blocks": [
+                {
+                  "type": "image",
+                  "src": "",
+                  "crop": {
+                    "pageId": "p2",
+                    "x": 30,
+                    "y": 22,
+                    "w": 16,
+                    "h": 18
+                  },
+                  "caption": "画面局部放大 · 跟着鼠标招手的纸绘分身"
+                },
+                {
+                  "type": "text",
+                  "body": "把平面角色插画拆成独立图层，用两千多行前端代码做出纸绘 Live2D 交互网页。当专属小人第一次跟着鼠标歪头挥手时，个人品牌视觉终于从静态贴纸活了过来。"
+                }
+              ]
+            },
+            {
+              "id": "p2-museums",
+              "x": 77,
+              "y": 17,
+              "w": 15,
+              "h": 26,
+              "label": "连盖国宝馆与水墨漫改馆",
+              "kicker": "数据 + 外链 · 成片爆发",
+              "mediaTypes": [
+                "metrics",
+                "text",
+                "link"
+              ],
+              "blocks": [
+                {
+                  "type": "metrics",
+                  "items": [
+                    {
+                      "label": "国宝音频",
+                      "value": "53 件",
+                      "accent": true
+                    },
+                    {
+                      "label": "水墨漫改",
+                      "value": "24 章 / 180 页"
+                    },
+                    {
+                      "label": "编年展厅",
+                      "value": "三卷齐发"
+                    }
                   ]
                 },
                 {
-                  id: "p2-words",
-                  x: 69, y: 14, w: 24, h: 31,
-                  label: "精准词汇驯服混沌",
-                  kicker: "金句 · 工程表达",
-                  mediaTypes: ["quote", "text", "checklist"],
-                  blocks: [
-                    { type: "quote", text: "知道正确的词语非常有力量——当你准确叫出一个结构或设计模式的名字，一团乱麻瞬间就变成了可拼接的积木。", cite: "VOL.017 心智笔记" },
-                    { type: "text", body: "无论是和 AI 协作写架构，还是做视觉微调，从模糊的「看起来更舒服一点」升级为精确的「负空间呼吸感、状态机不变量、Risograph 网点质感」，返工率直接减半。" },
-                    { type: "checklist", title: "本期沉淀的 3 个高频驯服词", items: ["不变量（Invariant）：先锁死不可能出现的非法状态", "首屏正反馈（Time to First Delight）：让用户 10 秒内摸到核心乐趣", "渐进式披露（Progressive Disclosure）：默认干净，点开再深展"] }
-                  ]
+                  "type": "text",
+                  "body": "流程彻底跑通后，产出速度明显跃升：漫改流水线压缩成三步、国宝周历修复移动端音频路径上线、三部小说同步建成可检索的时间线展馆。"
                 },
                 {
-                  id: "p2-craft",
-                  x: 7.5, y: 73.5, w: 38, h: 16.5,
-                  label: "设计零挫败手作",
-                  kicker: "图文 · 防烂尾心法",
-                  mediaTypes: ["image", "text", "checklist"],
-                  blocks: [
-                    { type: "image", src: "", crop: { pageId: "p2", x: 7.5, y: 73.5, w: 38, h: 16.5 }, caption: "毛线与折纸工作台细节 · 点击放大（可替换为实拍成品图）" },
-                    { type: "text", body: "在构思纸翻花与成人棒针工坊时，把软件工程里的「防呆设计（Poka-yoke）」搬进了手作流程：预裁剪起步件、色标区分正反针、每 10 分钟一个可见小里程碑。" },
-                    { type: "checklist", title: "防烂尾三原则", items: ["容错率优先：允许轻微歪斜依然好看的造型结构", "材料极简：桌面同时不超过 3 种工具，降低启动阻力", "即刻可带走：单次体验结束时一定拥有完整成品"] }
-                  ]
-                },
-                {
-                  id: "p2-output",
-                  x: 72, y: 68, w: 21.5, h: 21.5,
-                  label: "23 天高能造物清单",
-                  kicker: "数据 + 外链 · 阶段产出",
-                  mediaTypes: ["metrics", "text", "link"],
-                  blocks: [
-                    { type: "metrics", items: [{ label: "可玩原型", value: "4 个", accent: true }, { label: "设计方案", value: "6 份" }, { label: "连续推进", value: "23 天" }] },
-                    { type: "text", body: "把 23 天的零散提交摊在桌面上才发现：每天看似只推进一步的小实验，连起来已经摞成了厚厚一叠可复用的作品卡片。" },
-                    { type: "links", items: [{ label: "查看 VOL.017 全部作品索引", url: "https://example.com/vol-017-index", meta: "作品归档页 · 外部链接", primary: true }] }
+                  "type": "links",
+                  "items": [
+                    {
+                      "label": "打开国宝 2026 有声周历",
+                      "url": "https://www.laoxiewendao.xyz/guobao-calendar/2026",
+                      "meta": "移动端音频路径已修复",
+                      "primary": true
+                    }
                   ]
                 }
               ]
             },
             {
-              id: "p3",
-              pageNumber: 3,
-              act: "转 · 上1下2",
-              title: "云端与人间、微小耗电与自我觉察",
-              image: "assets/vol-017/p3.webp",
-              lqip: "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBACdASoYACAAPu1qr1CppaQiqAqpMB2JZwDLpDTval+JO7xC27Y+xbLSN5iNeAD+88jrVOv+82Pm21CKhIQ3kah+O5rnjUTmr7zAbgu4t8QWUjSkCF/ywu2lmoLjivizeBtAN6+OMCREEIvISuPXNDvPWOhYwvC3r3vdNUX/berXLttUEVa+mecx2eO627EhXzxErIAAAA==",
-              hotspots: [
+              "id": "p2-musical",
+              "x": 29,
+              "y": 58,
+              "w": 18,
+              "h": 21,
+              "label": "搓出第一集音乐剧 · 问剑",
+              "kicker": "破茧 · Inbox 唯一兑现",
+              "mediaTypes": [
+                "text",
+                "checklist"
+              ],
+              "blocks": [
                 {
-                  id: "p3-dumplings",
-                  x: 50.5, y: 37.5, w: 28, h: 11,
-                  label: "云端写码，人间包饺子",
-                  kicker: "日记 · 脱敏节选",
-                  mediaTypes: ["image", "text", "quote"],
-                  blocks: [
-                    { type: "image", src: "", crop: { pageId: "p3", x: 50.5, y: 37.5, w: 28, h: 11 }, caption: "一盘刚出锅的饺子与两颗橙子 · 物理世界的锚点" },
-                    { type: "text", body: "一整天都在云端调参、改代码、追异步任务，大脑容易产生一种轻飘飘的「数字悬浮感」。直到晚上站在桌前擀皮、捏褶、听锅里水开，手感与香气把人稳稳拉回地面。" },
-                    { type: "quote", text: "用物理世界的微观确定性，去对冲数字世界里的无限悬浮感。", cite: "11 月末厨房随笔（已脱敏）" }
-                  ]
+                  "type": "text",
+                  "body": "在连续躺了十几天的旧清单里，AI 音乐短剧是唯一杀出重围变成成品的项目——从带着问号的一个灵感，落地为国风玄幻短剧第一集试映，体验出乎意料地顺畅。"
                 },
                 {
-                  id: "p3-risk",
-                  x: 33.5, y: 62.5, w: 12, h: 10.5,
-                  label: "洗牙与风控的微小耗电",
-                  kicker: "心智带宽 · 脱敏记录",
-                  mediaTypes: ["text", "quote"],
-                  blocks: [
-                    { type: "text", body: "真正消耗能量的往往不是宏大难题，而是接连冒出来的琐碎「小弹窗」：洗牙时的酸胀紧绷、账号偶发的风控校验。把它们标记为「微小耗电」而不是「糟糕的一天」，情绪就能很快回正。" },
-                    { type: "quote", text: "承认小事也会耗电，允许自己按一下暂停键，比硬扛更能保护创造力带宽。", cite: "能量账本备注" }
-                  ]
-                },
-                {
-                  id: "p3-ticket",
-                  x: 80.5, y: 64, w: 12.5, h: 11,
-                  label: "窗外飘走的聚会门票",
-                  kicker: "自省 · 真实在场",
-                  mediaTypes: ["text", "checklist"],
-                  blocks: [
-                    { type: "text", body: "当造物进入心流状态时，屏幕里的世界太可控、太温柔，以至于很容易下意识用「手头正好做到一半」作为借口，推掉一场本来可以和真实朋友大笑的聚会。" },
-                    { type: "checklist", title: "下期给自己的 2 个校准提醒", items: ["警惕用「造物避风港」替代真实的线下在场", "代码随时可以 commit，但朋友间的即兴夜晚不可复现"] }
+                  "type": "checklist",
+                  "title": "短剧 PoC 踩坑后的护栏",
+                  "items": [
+                    "Song-First 硬约束：先锁定情绪与节拍，再配分镜",
+                    "防脸崩锚点卡：跨镜头保持角色视觉统一",
+                    "允许第一集先小步试水，再迭代第二集"
                   ]
                 }
               ]
             },
             {
-              id: "p4",
-              pageNumber: 4,
-              act: "合 · 本期结账",
-              title: "23/23 全勤结账与三枚勋章",
-              image: "assets/vol-017/p4.webp",
-              lqip: "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBQCdASoYACAAPu1qqE8ppiOiMBgIATAdiWcAxNg1f2bDujg+7/OUEhc5RSwz4wMAAP7t6q2JJ+s7GkDTvm91P9jjy4pn1cZp0qnYyBKIPCbnasuqwlce8uuzwy6r3qo9bG4shp6KM/rpt9tC9maLibXJLSPE+Z6RDKto0WBsa6utsk8+7gEugAA=",
-              hotspots: [
+              "id": "p2-dance",
+              "x": 73,
+              "y": 59,
+              "w": 19,
+              "h": 29,
+              "label": "对着镜子练肩与呼吸",
+              "kicker": "视频 + 心法 · 具身律动",
+              "mediaTypes": [
+                "video",
+                "text",
+                "quote"
+              ],
+              "blocks": [
                 {
-                  id: "p4-flag",
-                  x: 66.5, y: 29.5, w: 15.5, h: 13.5,
-                  label: "23 / 23 全勤小红旗",
-                  kicker: "数据 · 日常节律",
-                  mediaTypes: ["metrics", "text"],
-                  blocks: [
-                    { type: "metrics", items: [{ label: "连续记录", value: "23 / 23 天", accent: true }, { label: "中断次数", value: "0 次" }, { label: "复盘完成度", value: "100%" }] },
-                    { type: "text", body: "全勤的秘诀不是意志力爆发，而是把最低门槛降到「就算很累，也能写下三行事实」。稳定的微节奏，才托得住偶尔的造物狂飙。" }
+                  "type": "text",
+                  "body": "把舞蹈学习彻底「科学化」的一周：课前一小时专注基本功，引入「热身 + 呼吸发力」方法论，还定稿了四段式拆解与护膝降阶版 HUD 规格。"
+                },
+                {
+                  "type": "video",
+                  "src": "",
+                  "demoPreset": "boombox",
+                  "title": "肩部隔离与呼吸节拍练习示意",
+                  "duration": "00:12",
+                  "caption": "示例动态演示（可在 issues.json 填入实拍练舞视频路径）"
+                },
+                {
+                  "type": "quote",
+                  "text": "课前的一小时基本功不错，热身加呼吸动起来的方法真管用。",
+                  "cite": "12 月中旬练舞小记"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "pageNumber": 3,
+          "act": "转 · 上1下2",
+          "title": "护眼急刹、独处缝隙与池塘落叶",
+          "image": "assets/vol-018/p3.webp",
+          "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACwBACdASoYACAAPuVgqE2pJaQiMAwBIByJaQAAW+uM4B5ZF8QEWPfb2iISkbqAAP7t4JAPQy77aWYuAnTFxDnPSclNiDprQDb0O92MM1tEiWdfH3fduGy5SpOgpI644SS6a00gqMxRFpH2oO1MIyROCZj7jmNyiv2HAFVsKoSXOrMRl3hVpmHfBB+bRCvAAAA=",
+          "hotspots": [
+            {
+              "id": "p3-alarm",
+              "x": 38,
+              "y": 23,
+              "w": 13,
+              "h": 13,
+              "label": "眼酸退后两步，定个休息闹钟",
+              "kicker": "体感 · 及时止损",
+              "mediaTypes": [
+                "image",
+                "text",
+                "quote"
+              ],
+              "blocks": [
+                {
+                  "type": "image",
+                  "src": "",
+                  "crop": {
+                    "pageId": "p3",
+                    "x": 38,
+                    "y": 23,
+                    "w": 13,
+                    "h": 13
+                  },
+                  "caption": "画面局部放大 · 每小时响一次的柿子橙闹钟"
+                },
+                {
+                  "type": "text",
+                  "body": "连续高强度盯屏建馆之后，身体发出了温柔警报：离屏幕太近、看东西微微模糊。没有硬扛，立刻把椅子往后拉远两步，并给自己定下每小时休息一次的硬规矩。"
+                },
+                {
+                  "type": "quote",
+                  "text": "哪怕做歪了也不内耗，气恼两分钟就回到问题本身；眼睛酸了就拉远屏幕定闹钟。",
+                  "cite": "身体信号记录"
+                }
+              ]
+            },
+            {
+              "id": "p3-thoughts",
+              "x": 29,
+              "y": 62,
+              "w": 18,
+              "h": 17,
+              "label": "独处念头有时挺无聊",
+              "kicker": "心智切片 · 真实缝隙",
+              "mediaTypes": [
+                "quote",
+                "text"
+              ],
+              "blocks": [
+                {
+                  "type": "quote",
+                  "text": "毕竟，每天一个人和脑海里的那些念头相处，有时候也挺无聊的 ^_^",
+                  "cite": "12 月 17 日随笔原声"
+                },
+                {
+                  "type": "text",
+                  "body": "后半段作品越盖越大，日记里留给「我今天感觉怎样」的格子却悄悄变空。这句带着笑脸的轻叹，恰恰是高密度屏幕创造背后最真实的人间温度——别让日记滑成冷冰冰的更新日志。"
+                }
+              ]
+            },
+            {
+              "id": "p3-pond",
+              "x": 72,
+              "y": 59,
+              "w": 20,
+              "h": 29,
+              "label": "出门散步看池塘落叶",
+              "kicker": "烟火 · 现实回血 & 做减法",
+              "mediaTypes": [
+                "text",
+                "checklist"
+              ],
+              "blocks": [
+                {
+                  "type": "text",
+                  "body": "把人稳稳拉回地面的，是 12 天全勤的早睡午睡与日常散步：小花园里新添了池塘，街头银杏落叶正好，顺手帮亲友办妥了日常手续。至于连续复制 12 天的积灰清单，不如先折成纸飞机放飞几张。"
+                },
+                {
+                  "type": "checklist",
+                  "title": "现实世界的三枚定心锚",
+                  "items": [
+                    "日行不断：走路 9 天 + 街舞与基本功 3 天，稳住身体底盘",
+                    "真实联结：凡是有具体人与身体反馈的事，愉悦度都很高",
+                    "勇敢剪枝：问问自己，哪 75% 的旧待办其实可以放心删掉"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "pageNumber": 4,
+          "act": "合 · 本期结账",
+          "title": "12 天能量账单、三枚勋章与留白",
+          "image": "assets/vol-018/p4.webp",
+          "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBACdASoYACAAPu1mpk2ppaMiMBgMATAdiWcnABR+Ab7SjLjOj+qStLwAAP7t17KJUH7UFgM1Ne7KOdbzsTyoklYI4g/yzUG0gOKdhYqtg70f/9MP+QYXBoKeTN5O7Ft3X8ZTyMW/p9wx0JEviPRtbQAAAA==",
+          "hotspots": [
+            {
+              "id": "p4-energy",
+              "x": 18,
+              "y": 14,
+              "w": 64,
+              "h": 17,
+              "label": "12 天能量分配与充放电",
+              "kicker": "数据 · 时间权重估算",
+              "mediaTypes": [
+                "metrics",
+                "text"
+              ],
+              "blocks": [
+                {
+                  "type": "metrics",
+                  "items": [
+                    {
+                      "label": "数字策展",
+                      "value": "44%",
+                      "accent": true
+                    },
+                    {
+                      "label": "AI 方法论",
+                      "value": "26%"
+                    },
+                    {
+                      "label": "舞蹈律动",
+                      "value": "18%"
+                    },
+                    {
+                      "label": "生活烟火",
+                      "value": "12%"
+                    }
                   ]
                 },
                 {
-                  id: "p4-energy",
-                  x: 6.5, y: 59.5, w: 42.5, h: 21.5,
-                  label: "本期能量收支账单",
-                  kicker: "复盘 · 充放电比例",
-                  mediaTypes: ["metrics", "text"],
-                  blocks: [
-                    { type: "metrics", items: [{ label: "跳舞造物充电", value: "94%", accent: true }, { label: "琐事风控耗电", value: "46%" }] },
-                    { type: "text", body: "净能量盈余依然很充沛！高密度创造并没有掏空自己，反而是因为把兴趣直接转化成了可交互的作品，形成了持续的正向回血循环。" }
+                  "type": "text",
+                  "body": "充电主力依然是「把热爱盖成展厅」与「让身体跟着呼吸动起来」；主要耗电来自长时间近距离盯屏和原地滚动的积灰清单。"
+                }
+              ]
+            },
+            {
+              "id": "p4-badges",
+              "x": 18,
+              "y": 33,
+              "w": 64,
+              "h": 19,
+              "label": "本期三枚人格勋章",
+              "kicker": "画像 · 暗夜策展馆长",
+              "mediaTypes": [
+                "checklist",
+                "quote"
+              ],
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "title": "解锁成就解说",
+                  "items": [
+                    "暗夜馆长：不甘心让喜欢停在收藏夹，硬生生搭出 6+ 座有声有色的数字展厅",
+                    "早睡全勤：12 天早睡早起、午睡与运动 100% 不断档，托住高密度创作",
+                    "护眼急刹：发现眼酸立刻拉远距离设闹钟，自愈力极稳"
                   ]
                 },
                 {
-                  id: "p4-badges",
-                  x: 51, y: 59.5, w: 42.5, h: 21.5,
-                  label: "本期三枚人格勋章",
-                  kicker: "画像 · 本期关键词",
-                  mediaTypes: ["checklist", "quote"],
-                  blocks: [
-                    { type: "checklist", title: "解锁成就解说", items: ["温柔造物主：做工具和手作时，始终替第一次上手的人着想", "防呆架构师：擅长用清晰命名与边界约束驯服复杂混沌", "饺子大户：在写代码间隙靠热气腾腾的厨房烟火气稳住内心"] },
-                    { type: "quote", text: "在有限处创造表达，生活别忘即兴。", cite: "VOL.017 结语" }
+                  "type": "quote",
+                  "text": "有时候的回顾跟停顿更有效果，用自己的思路跟自身结合起来的回忆，感觉更有真实感。",
+                  "cite": "12 月 9 日日记原声"
+                }
+              ]
+            },
+            {
+              "id": "p4-whitespace",
+              "x": 34,
+              "y": 55,
+              "w": 36,
+              "h": 36,
+              "label": "完整是幸运，留白才好呼吸",
+              "kicker": "结语 · 留给下期的三个问题",
+              "mediaTypes": [
+                "quote",
+                "checklist"
+              ],
+              "blocks": [
+                {
+                  "type": "quote",
+                  "text": "完整是幸运，残缺才是常态。脸没有了，身体就开口说话了。",
+                  "cite": "汉白玉残像深读共振"
+                },
+                {
+                  "type": "checklist",
+                  "title": "下期轻轻带走的 3 个小问题",
+                  "items": [
+                    "展厅与空房间：给那个什么都不想建、只想发呆的自己留一张椅子",
+                    "完整与残缺：遇到没法拆成步骤清单的事，试着在没底的状态里待一会儿",
+                    "删掉 75% 的勇气：对连续复制 12 天的旧清单，勇敢挥一次剪刀"
                   ]
                 }
               ]
@@ -1920,7 +2234,575 @@
           ]
         }
       ]
-    };
+    },
+    {
+      "id": "vol-017",
+      "vol": "VOL.017",
+      "title": "造物狂飙",
+      "subtitle": "把热爱做成可玩产品 · 当律动撞上代码脑洞",
+      "dateRange": "2026.11.16–12.08",
+      "cover": "assets/vol-017/p1.webp",
+      "accent": "#E86A33",
+      "tags": [
+        "体感街机",
+        "防呆设计",
+        "造物复盘",
+        "23/23全勤"
+      ],
+      "summary": "23 天高能造物切片：从把街舞练习改造成体感街机，到用精准词汇驯服代码混沌，再在云端写码与人间包饺子之间寻找微小的物理确定性。",
+      "colophon": {
+        "motto": "在有限处创造表达，生活别忘即兴",
+        "edition": "第 17 期 · 四幕手绘 Risograph 微刊",
+        "note": "所有外部作品链接与多媒体素材均可在 issues.json 中一键替换为真实地址。"
+      },
+      "pages": [
+        {
+          "id": "p1",
+          "pageNumber": 1,
+          "act": "起 · 封面",
+          "title": "造物狂飙：当律动撞上代码脑洞",
+          "image": "assets/vol-017/p1.webp",
+          "hotspots": [
+            {
+              "id": "p1-title",
+              "x": 22,
+              "y": 11.5,
+              "w": 63,
+              "h": 17,
+              "label": "VOL.017 本期总览",
+              "kicker": "卷首语 · 2026.11.16–12.08",
+              "mediaTypes": [
+                "text",
+                "metrics"
+              ],
+              "blocks": [
+                {
+                  "type": "text",
+                  "body": "这一期横跨 23 天，主题只有一个：把「觉得好玩」的瞬间立刻做成能摸、能玩、能跑起来的小产品。从体感街舞游戏到防烂尾手作工坊，代码与手工在桌面上奇妙地汇流了。"
+                },
+                {
+                  "type": "metrics",
+                  "items": [
+                    {
+                      "label": "跨度天数",
+                      "value": "23 天",
+                      "accent": true
+                    },
+                    {
+                      "label": "节律打卡",
+                      "value": "23 / 23"
+                    },
+                    {
+                      "label": "核心切片",
+                      "value": "4 幕 · 14 彩蛋"
+                    }
+                  ]
+                },
+                {
+                  "type": "quote",
+                  "text": "把热爱做成可玩产品，而不是停留在收藏夹里的灵感截图。",
+                  "cite": "VOL.017 卷首笔记"
+                }
+              ]
+            },
+            {
+              "id": "p1-boombox",
+              "x": 11,
+              "y": 60.5,
+              "w": 24,
+              "h": 17.5,
+              "label": "复古录音机与律动歌单",
+              "kicker": "视频 · 律动切片",
+              "mediaTypes": [
+                "video",
+                "text",
+                "link"
+              ],
+              "blocks": [
+                {
+                  "type": "text",
+                  "body": "街舞训练与写代码其实共享同一种底层快乐——在固定节拍（BPM / 架构约束）里玩出即兴切分。点击下方播放器预览律动节拍器动效，或在 issues.json 中填入你的练舞短视频路径。"
+                },
+                {
+                  "type": "video",
+                  "src": "",
+                  "demoPreset": "boombox",
+                  "title": "96 BPM Hip-Hop Groove 律动节拍演示",
+                  "duration": "00:12",
+                  "caption": "示例动态演示（在 issues.json 填入 src: \"assets/vol-017/dance.mp4\" 即可播放本地实拍视频）"
+                },
+                {
+                  "type": "links",
+                  "items": [
+                    {
+                      "label": "打开 Hip-Hop 训练复盘看板",
+                      "url": "https://example.com/hiphop-board",
+                      "meta": "外部作品链接 · 可在 issues.json 替换",
+                      "primary": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "p1-laptop",
+              "x": 63,
+              "y": 39.5,
+              "w": 27,
+              "h": 23.5,
+              "label": "代码窗与造物工作台",
+              "kicker": "外链 · 开源实验",
+              "mediaTypes": [
+                "image",
+                "text",
+                "link"
+              ],
+              "blocks": [
+                {
+                  "type": "image",
+                  "src": "",
+                  "crop": {
+                    "pageId": "p1",
+                    "x": 63,
+                    "y": 39.5,
+                    "w": 27,
+                    "h": 23.5
+                  },
+                  "caption": "画面局部放大 · 代码与笔记本（可在 issues.json 替换为真实产品截图）"
+                },
+                {
+                  "type": "text",
+                  "body": "本期把多个零散点子收束成了轻量化单页工具：坚持零重型依赖、打开即玩、把复杂度藏在背后，只把爽感留给第一次点开的人。"
+                },
+                {
+                  "type": "links",
+                  "items": [
+                    {
+                      "label": "访问个人造物实验仓库",
+                      "url": "https://github.com/example/maker-lab",
+                      "meta": "GitHub · 代码与在线 Demo",
+                      "primary": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "p1-craft",
+              "x": 62.5,
+              "y": 62.5,
+              "w": 28,
+              "h": 17,
+              "label": "毛线球与折纸鹤",
+              "kicker": "图文 · 线下手作",
+              "mediaTypes": [
+                "text",
+                "quote"
+              ],
+              "blocks": [
+                {
+                  "type": "text",
+                  "body": "在长时间屏幕工作之后，触碰毛线、纸张与折痕带来了极佳的感官复位。这一期系统梳理了「为什么成年人学手作容易半途而废」，并反推出一套防烂尾结构。"
+                },
+                {
+                  "type": "quote",
+                  "text": "好的手作教程不是炫技，而是把第一次正反馈压缩到 15 分钟以内。",
+                  "cite": "零挫败手作笔记"
+                }
+              ]
+            }
+          ],
+          "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwBACdASoYACAAPu1or1CppaSiqAqpMB2JZwAAkCd67iJv+vsb5fiXiTgqIGGBYUgA/vPD64QmSs2AtG2BOi6Mc0/XMf/jGCZbvO7pm3wM+kJP6SlCb3tvCrKrte+mxgKyBNz5kY3BPeAs3UUQuVsVsbasx82Sq2eJO+irydTi//qIP8KjHsWDWbDdNS2o7yFF+ENcc9xUwYAA"
+        },
+        {
+          "id": "p2",
+          "pageNumber": 2,
+          "act": "承 · 2×2 四格",
+          "title": "造物狂飙的四个高光切面",
+          "image": "assets/vol-017/p2.webp",
+          "hotspots": [
+            {
+              "id": "p2-beatfreeze",
+              "x": 6.5,
+              "y": 29,
+              "w": 21.5,
+              "h": 13,
+              "label": "街舞变体感街机 · BeatFreeze",
+              "kicker": "视频 + 外链 · 互动游戏",
+              "mediaTypes": [
+                "video",
+                "text",
+                "link"
+              ],
+              "blocks": [
+                {
+                  "type": "text",
+                  "body": "把日常练舞时最枯燥的「卡点定格（Freeze）」训练，改造成了打开摄像头就能玩的浏览器体感街机：音乐停顿瞬间锁定骨骼姿态，实时打分并生成剪影海报。"
+                },
+                {
+                  "type": "video",
+                  "src": "",
+                  "demoPreset": "beatfreeze",
+                  "title": "BeatFreeze 体感卡点判定回放演示",
+                  "duration": "00:15",
+                  "caption": "交互式画面演示（填入真实录屏 MP4 链接即可直接播放）"
+                },
+                {
+                  "type": "links",
+                  "items": [
+                    {
+                      "label": "试玩 BeatFreeze 线上版",
+                      "url": "https://example.com/beatfreeze",
+                      "meta": "Web 体感游戏 · 外部作品链接",
+                      "primary": true
+                    },
+                    {
+                      "label": "查看 Hip-Hop 复盘看板",
+                      "url": "https://example.com/hiphop-dashboard",
+                      "meta": "训练数据与动作拆解"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "p2-words",
+              "x": 69,
+              "y": 14,
+              "w": 24,
+              "h": 31,
+              "label": "精准词汇驯服混沌",
+              "kicker": "金句 · 工程表达",
+              "mediaTypes": [
+                "quote",
+                "text",
+                "checklist"
+              ],
+              "blocks": [
+                {
+                  "type": "quote",
+                  "text": "知道正确的词语非常有力量——当你准确叫出一个结构或设计模式的名字，一团乱麻瞬间就变成了可拼接的积木。",
+                  "cite": "VOL.017 心智笔记"
+                },
+                {
+                  "type": "text",
+                  "body": "无论是和 AI 协作写架构，还是做视觉微调，从模糊的「看起来更舒服一点」升级为精确的「负空间呼吸感、状态机不变量、Risograph 网点质感」，返工率直接减半。"
+                },
+                {
+                  "type": "checklist",
+                  "title": "本期沉淀的 3 个高频驯服词",
+                  "items": [
+                    "不变量（Invariant）：先锁死不可能出现的非法状态",
+                    "首屏正反馈（Time to First Delight）：让用户 10 秒内摸到核心乐趣",
+                    "渐进式披露（Progressive Disclosure）：默认干净，点开再深展"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "p2-craft",
+              "x": 7.5,
+              "y": 73.5,
+              "w": 38,
+              "h": 16.5,
+              "label": "设计零挫败手作",
+              "kicker": "图文 · 防烂尾心法",
+              "mediaTypes": [
+                "image",
+                "text",
+                "checklist"
+              ],
+              "blocks": [
+                {
+                  "type": "image",
+                  "src": "",
+                  "crop": {
+                    "pageId": "p2",
+                    "x": 7.5,
+                    "y": 73.5,
+                    "w": 38,
+                    "h": 16.5
+                  },
+                  "caption": "毛线与折纸工作台细节 · 可替换为实拍成品图"
+                },
+                {
+                  "type": "text",
+                  "body": "在构思纸翻花与成人棒针工坊时，把软件工程里的「防呆设计（Poka-yoke）」搬进了手作流程：预裁剪起步件、色标区分正反针、每 10 分钟一个可见小里程碑。"
+                },
+                {
+                  "type": "checklist",
+                  "title": "防烂尾三原则",
+                  "items": [
+                    "容错率优先：允许轻微歪斜依然好看的造型结构",
+                    "材料极简：桌面同时不超过 3 种工具，降低启动阻力",
+                    "即刻可带走：单次体验结束时一定拥有完整成品"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "p2-output",
+              "x": 72,
+              "y": 68,
+              "w": 21.5,
+              "h": 21.5,
+              "label": "23 天高能造物清单",
+              "kicker": "数据 + 外链 · 阶段产出",
+              "mediaTypes": [
+                "metrics",
+                "text",
+                "link"
+              ],
+              "blocks": [
+                {
+                  "type": "metrics",
+                  "items": [
+                    {
+                      "label": "可玩原型",
+                      "value": "4 个",
+                      "accent": true
+                    },
+                    {
+                      "label": "设计方案",
+                      "value": "6 份"
+                    },
+                    {
+                      "label": "连续推进",
+                      "value": "23 天"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "body": "把 23 天的零散提交摊在桌面上才发现：每天看似只推进一步的小实验，连起来已经摞成了厚厚一叠可复用的作品卡片。"
+                },
+                {
+                  "type": "links",
+                  "items": [
+                    {
+                      "label": "查看 VOL.017 全部作品索引",
+                      "url": "https://example.com/vol-017-index",
+                      "meta": "作品归档页 · 外部链接",
+                      "primary": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAADQBQCdASoYACAAPu1kqk2ppaQiMAgBMB2JZwDM2HJxSWSjR9bLZB72LahgjTg/Ecip0ROreAAAAP6xYTexYhH8GqxyzddKdbsgZaIxk4cYFmikswCR3u2Q/eDjwo168LypoeZHIWTnffL+uodpZkrRT7EWSwbtYuA1cFw9KdCiui27Of0fnIw4Bi1H/NV1McHcRi4dau/m+p9O7j6PGo5WcroX3CknUr0yfb8AAAA="
+        },
+        {
+          "id": "p3",
+          "pageNumber": 3,
+          "act": "转 · 上1下2",
+          "title": "云端与人间、微小耗电与自我觉察",
+          "image": "assets/vol-017/p3.webp",
+          "hotspots": [
+            {
+              "id": "p3-dumplings",
+              "x": 50.5,
+              "y": 37.5,
+              "w": 28,
+              "h": 11,
+              "label": "云端写码，人间包饺子",
+              "kicker": "日记 · 脱敏节选",
+              "mediaTypes": [
+                "image",
+                "text",
+                "quote"
+              ],
+              "blocks": [
+                {
+                  "type": "image",
+                  "src": "",
+                  "crop": {
+                    "pageId": "p3",
+                    "x": 50.5,
+                    "y": 37.5,
+                    "w": 28,
+                    "h": 11
+                  },
+                  "caption": "一盘刚出锅的饺子与两颗橙子 · 物理世界的锚点"
+                },
+                {
+                  "type": "text",
+                  "body": "一整天都在云端调参、改代码、追异步任务，大脑容易产生一种轻飘飘的「数字悬浮感」。直到晚上站在桌前擀皮、捏褶、听锅里水开，手感与香气把人稳稳拉回地面。"
+                },
+                {
+                  "type": "quote",
+                  "text": "用物理世界的微观确定性，去对冲数字世界里的无限悬浮感。",
+                  "cite": "11 月末厨房随笔（已脱敏）"
+                }
+              ]
+            },
+            {
+              "id": "p3-risk",
+              "x": 33.5,
+              "y": 62.5,
+              "w": 12,
+              "h": 10.5,
+              "label": "洗牙与风控的微小耗电",
+              "kicker": "心智带宽 · 脱敏记录",
+              "mediaTypes": [
+                "text",
+                "quote"
+              ],
+              "blocks": [
+                {
+                  "type": "text",
+                  "body": "真正消耗能量的往往不是宏大难题，而是接连冒出来的琐碎「小弹窗」：洗牙时的酸胀紧绷、账号偶发的风控校验。把它们标记为「微小耗电」而不是「糟糕的一天」，情绪就能很快回正。"
+                },
+                {
+                  "type": "quote",
+                  "text": "承认小事也会耗电，允许自己按一下暂停键，比硬扛更能保护创造力带宽。",
+                  "cite": "能量账本备注"
+                }
+              ]
+            },
+            {
+              "id": "p3-ticket",
+              "x": 80.5,
+              "y": 64,
+              "w": 12.5,
+              "h": 11,
+              "label": "窗外飘走的聚会门票",
+              "kicker": "自省 · 真实在场",
+              "mediaTypes": [
+                "text",
+                "checklist"
+              ],
+              "blocks": [
+                {
+                  "type": "text",
+                  "body": "当造物进入心流状态时，屏幕里的世界太可控、太温柔，以至于很容易下意识用「手头正好做到一半」作为借口，推掉一场本来可以和真实朋友大笑的聚会。"
+                },
+                {
+                  "type": "checklist",
+                  "title": "下期给自己的 2 个校准提醒",
+                  "items": [
+                    "警惕用「造物避风港」替代真实的线下在场",
+                    "代码随时可以 commit，但朋友间的即兴夜晚不可复现"
+                  ]
+                }
+              ]
+            }
+          ],
+          "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBACdASoYACAAPu1qr1CppaQiqAqpMB2JZwDLpDTval+JO7xC27Y+xbLSN5iNeAD+88jrVOv+82Pm21CKhIQ3kah+O5rnjUTmr7zAbgu4t8QWUjSkCF/ywu2lmoLjivizeBtAN6+OMCREEIvISuPXNDvPWOhYwvC3r3vdNUX/berXLttUEVa+mecx2eO627EhXzxErIAAAA="
+        },
+        {
+          "id": "p4",
+          "pageNumber": 4,
+          "act": "合 · 本期结账",
+          "title": "23/23 全勤结账与三枚勋章",
+          "image": "assets/vol-017/p4.webp",
+          "hotspots": [
+            {
+              "id": "p4-flag",
+              "x": 66.5,
+              "y": 29.5,
+              "w": 15.5,
+              "h": 13.5,
+              "label": "23 / 23 全勤小红旗",
+              "kicker": "数据 · 日常节律",
+              "mediaTypes": [
+                "metrics",
+                "text"
+              ],
+              "blocks": [
+                {
+                  "type": "metrics",
+                  "items": [
+                    {
+                      "label": "连续记录",
+                      "value": "23 / 23 天",
+                      "accent": true
+                    },
+                    {
+                      "label": "中断次数",
+                      "value": "0 次"
+                    },
+                    {
+                      "label": "复盘完成度",
+                      "value": "100%"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "body": "全勤的秘诀不是意志力爆发，而是把最低门槛降到「就算很累，也能写下三行事实」。稳定的微节奏，才托得住偶尔的造物狂飙。"
+                }
+              ]
+            },
+            {
+              "id": "p4-energy",
+              "x": 6.5,
+              "y": 59.5,
+              "w": 42.5,
+              "h": 21.5,
+              "label": "本期能量收支账单",
+              "kicker": "复盘 · 充放电比例",
+              "mediaTypes": [
+                "metrics",
+                "text"
+              ],
+              "blocks": [
+                {
+                  "type": "metrics",
+                  "items": [
+                    {
+                      "label": "跳舞造物充电",
+                      "value": "94%",
+                      "accent": true
+                    },
+                    {
+                      "label": "琐事风控耗电",
+                      "value": "46%"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "body": "净能量盈余依然很充沛！高密度创造并没有掏空自己，反而是因为把兴趣直接转化成了可交互的作品，形成了持续的正向回血循环。"
+                }
+              ]
+            },
+            {
+              "id": "p4-badges",
+              "x": 51,
+              "y": 59.5,
+              "w": 42.5,
+              "h": 21.5,
+              "label": "本期三枚人格勋章",
+              "kicker": "画像 · 本期关键词",
+              "mediaTypes": [
+                "checklist",
+                "quote"
+              ],
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "title": "解锁成就解说",
+                  "items": [
+                    "温柔造物主：做工具和手作时，始终替第一次上手的人着想",
+                    "防呆架构师：擅长用清晰命名与边界约束驯服复杂混沌",
+                    "饺子大户：在写代码间隙靠热气腾腾的厨房烟火气稳住内心"
+                  ]
+                },
+                {
+                  "type": "quote",
+                  "text": "在有限处创造表达，生活别忘即兴。",
+                  "cite": "VOL.017 结语"
+                }
+              ]
+            }
+          ],
+          "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBQCdASoYACAAPu1qqE8ppiOiMBgIATAdiWcAxNg1f2bDujg+7/OUEhc5RSwz4wMAAP7t6q2JJ+s7GkDTvm91P9jjy4pn1cZp0qnYyBKIPCbnasuqwlce8uuzwy6r3qo9bG4shp6KM/rpt9tC9maLibXJLSPE+Z6RDKto0WBsa6utsk8+7gEugAA="
+        }
+      ]
+    }
+  ]
+};
 
     /* ==================== ZERO-ALLOCATION WEB AUDIO ENGINE ==================== */
     class ZineAudio {
@@ -2239,7 +3121,6 @@
       mountedDesktop = false;
       mountedMobile = false;
 
-      // Only mount the active viewport layout on initial load (zero wasted double image fetches!)
       if (isMobileLayout()) {
         mountMobileTrack(issue);
         syncMobileTrack(false);
@@ -2292,7 +3173,6 @@
         img.src = page.image;
         if (img.complete && img.naturalWidth > 0) markReady();
       } else {
-        // Defer non-cover pages until cover finishes painting so Page 1 gets 100% bandwidth
         img.loading = "lazy";
         img.dataset.src = page.image;
       }
@@ -2556,7 +3436,6 @@
         if (!lockedHorizontal) return;
 
         const maxIdx = currentIssue().pages.length;
-        // Rubber-band damping at first & last page
         if ((state.mobileIndex === 0 && rawDx > 0) || (state.mobileIndex === maxIdx && rawDx < 0)) {
           dx = rawDx * 0.28;
         } else {
@@ -2573,7 +3452,7 @@
         if (!lockedHorizontal) return;
 
         const dt = Math.max(1, performance.now() - startTime);
-        const velocity = Math.abs(dx) / dt; // px per ms
+        const velocity = Math.abs(dx) / dt;
         const width = elMobileViewport.clientWidth || 360;
         const threshold = velocity > 0.35 ? 28 : width * 0.22;
         const maxIdx = currentIssue().pages.length;
@@ -2655,6 +3534,7 @@
       elStatusVol.textContent = issue.vol;
       elStatusTitle.textContent = issue.title;
       elEggCounter.textContent = `${found}/${all.length}`;
+      document.title = `${state.data.bookshelf?.title || "柿子周报微刊"} · ${issue.vol} ${issue.title}`;
 
       if (isMobileLayout()) {
         const p = issue.pages[state.mobileIndex];
@@ -2708,8 +3588,8 @@
       addCard.className = "shelf-add-card";
       addCard.innerHTML = `
         <div class="shelf-add-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
-        <h3>上架下一期（VOL.018+）</h3>
-        <p>把新期漫画放入 <code>assets/vol-018/</code>，在 <code>issues.json</code> 追加配置，或按 <strong>H</strong> 键用标定工作台画框导出。</p>
+        <h3>上架下一期（VOL.019+）</h3>
+        <p>把新期漫画放入 <code>assets/vol-019/</code>，在 <code>issues.json</code> 追加配置，或按 <strong>H</strong> 键用标定工作台画框导出。</p>
       `;
       elShelfGrid.appendChild(addCard);
     }
