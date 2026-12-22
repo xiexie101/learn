@@ -1,0 +1,3221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>人头形器口彩陶瓶 · 可交互文物观察台</title>
+<style>
+  :root {
+    --bg-deep: #0c0b0a;
+    --bg-panel: rgba(22, 20, 18, 0.92);
+    --bg-card: rgba(34, 30, 27, 0.86);
+    --bg-card-hover: rgba(46, 40, 36, 0.95);
+    --border-subtle: rgba(214, 186, 152, 0.14);
+    --border-active: rgba(212, 105, 63, 0.58);
+    --terracotta: #d4693f;
+    --terracotta-bright: #e98357;
+    --terracotta-dim: rgba(212, 105, 63, 0.2);
+    --ink-black: #2b2623;
+    --clay-ivory: #e9d9c4;
+    --text-main: #efe6da;
+    --text-muted: #a6998a;
+    --text-dim: #73685d;
+    --ruler-gold: #cbb48e;
+    --evidence-support: #5ab094;
+    --evidence-doubt: #e05e4a;
+    --fire-amber: #ff8e3c;
+    --font-serif: "Songti SC", "Noto Serif SC", "STSong", "SimSun", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --topbar-h: 54px;
+    --bottombar-h: 64px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-deep);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    user-select: none;
+  }
+
+  /* Subtle museum wall texture */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 36% 48%, rgba(212, 105, 63, 0.08) 0%, rgba(12, 11, 10, 0) 56%),
+      radial-gradient(circle at 80% 18%, rgba(203, 180, 142, 0.04) 0%, transparent 45%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ================= TOP BAR ================= */
+  .topbar {
+    height: var(--topbar-h);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(14, 13, 12, 0.85);
+    backdrop-filter: blur(12px);
+    z-index: 30;
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--clay-ivory);
+    white-space: nowrap;
+  }
+
+  .brand-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tool-btn {
+    appearance: none;
+    background: rgba(32, 28, 25, 0.78);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .tool-btn:hover {
+    color: var(--text-main);
+    border-color: rgba(214, 186, 152, 0.35);
+    background: rgba(48, 42, 37, 0.9);
+  }
+
+  .tool-btn.active {
+    color: var(--clay-ivory);
+    border-color: var(--border-active);
+    background: rgba(212, 105, 63, 0.22);
+  }
+
+  .tool-btn.fire-active {
+    color: #ffd8b5;
+    border-color: rgba(255, 142, 60, 0.7);
+    background: rgba(255, 118, 40, 0.22);
+  }
+
+  .tool-btn.subtle {
+    background: transparent;
+    border-color: rgba(214, 186, 152, 0.1);
+    color: var(--text-dim);
+  }
+
+  .tool-btn.subtle:hover {
+    color: var(--text-muted);
+    border-color: rgba(214, 186, 152, 0.26);
+  }
+
+  .tool-btn svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ================= MAIN WORKSPACE ================= */
+  .workspace {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stage-wrap {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  #stageCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+  }
+
+  #stageCanvas:active {
+    cursor: grabbing;
+  }
+
+  /* Stage floating badges */
+  .stage-hud-top {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    pointer-events: none;
+    z-index: 10;
+    transition: opacity 0.45s ease;
+  }
+
+  .hud-pill {
+    pointer-events: auto;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(18, 16, 14, 0.78);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    backdrop-filter: blur(8px);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hud-pill.clickable {
+    cursor: pointer;
+  }
+
+  .hud-pill.clickable:hover {
+    border-color: rgba(214, 186, 152, 0.35);
+    color: var(--text-main);
+  }
+
+  .dot-live {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--terracotta-bright);
+    box-shadow: 0 0 8px var(--terracotta-bright);
+  }
+
+  .dot-fallback {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ruler-gold);
+  }
+
+  .stage-hint {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: var(--text-muted);
+    background: rgba(16, 14, 13, 0.72);
+    border: 1px solid var(--border-subtle);
+    padding: 5px 14px;
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+    white-space: nowrap;
+    transition: opacity 0.45s ease;
+  }
+
+  /* ================= RIGHT INSPECTOR PANEL ================= */
+  .inspector {
+    width: 410px;
+    max-width: 44vw;
+    height: 100%;
+    border-left: 1px solid var(--border-subtle);
+    background: var(--bg-panel);
+    backdrop-filter: blur(14px);
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+    transition: width 0.35s ease, opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  .inspector.wide-mode {
+    width: 520px;
+    max-width: 52vw;
+  }
+
+  .drawer-handle {
+    display: none;
+  }
+
+  .inspector-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 22px 26px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(203, 180, 142, 0.25) transparent;
+  }
+
+  .inspector-scroll::-webkit-scrollbar { width: 5px; }
+  .inspector-scroll::-webkit-scrollbar-thumb {
+    background: rgba(203, 180, 142, 0.22);
+    border-radius: 4px;
+  }
+
+  .module-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--terracotta-bright);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .module-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--clay-ivory);
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+
+  .module-lead {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  /* Cards & Controls */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--clay-ivory);
+    letter-spacing: 0.03em;
+  }
+
+  .tag {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .tag-fact {
+    background: rgba(203, 180, 142, 0.14);
+    color: var(--ruler-gold);
+    border: 1px solid rgba(203, 180, 142, 0.28);
+  }
+
+  .tag-hypo {
+    background: rgba(212, 105, 63, 0.16);
+    color: #f09e7a;
+    border: 1px solid rgba(212, 105, 63, 0.34);
+  }
+
+  .tag-support {
+    background: rgba(90, 176, 148, 0.16);
+    color: #82d4b8;
+    border: 1px solid rgba(90, 176, 148, 0.35);
+  }
+
+  .tag-doubt {
+    background: rgba(224, 94, 74, 0.16);
+    color: #f49587;
+    border: 1px solid rgba(224, 94, 74, 0.35);
+  }
+
+  /* Toggle row */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .seg-btn {
+    flex: 1;
+    min-width: 96px;
+    appearance: none;
+    background: rgba(20, 18, 16, 0.72);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+
+  .seg-btn:hover {
+    color: var(--text-main);
+    border-color: rgba(214, 186, 152, 0.32);
+  }
+
+  .seg-btn.active {
+    background: rgba(212, 105, 63, 0.22);
+    border-color: var(--terracotta);
+    color: var(--clay-ivory);
+    font-weight: 500;
+  }
+
+  /* Hotspot list */
+  .hotspot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .hs-chip {
+    appearance: none;
+    text-align: left;
+    background: rgba(20, 18, 16, 0.65);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: var(--text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.2s ease;
+  }
+
+  .hs-chip:hover {
+    border-color: rgba(214, 186, 152, 0.35);
+    color: var(--text-main);
+  }
+
+  .hs-chip.active {
+    background: rgba(212, 105, 63, 0.18);
+    border-color: var(--terracotta);
+    color: var(--clay-ivory);
+  }
+
+  .hs-num {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(203, 180, 142, 0.16);
+    color: var(--ruler-gold);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .hs-chip.active .hs-num {
+    background: var(--terracotta);
+    color: #fff;
+  }
+
+  .detail-box {
+    background: rgba(16, 14, 13, 0.68);
+    border-left: 2px solid var(--terracotta);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--text-main);
+  }
+
+  .detail-box h4 {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--clay-ivory);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .detail-box p {
+    color: var(--text-muted);
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+
+  /* Sliders */
+  .slider-group {
+    margin-bottom: 14px;
+  }
+
+  .slider-group:last-child { margin-bottom: 0; }
+
+  .slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+  }
+
+  .slider-val {
+    font-family: var(--font-mono);
+    color: var(--terracotta-bright);
+    font-size: 13px;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(203, 180, 142, 0.2);
+    outline: none;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--terracotta-bright);
+    border: 2px solid var(--clay-ivory);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(212, 105, 63, 0.55);
+  }
+
+  /* Telemetry grid */
+  .telemetry-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .metric-box {
+    background: rgba(15, 13, 12, 0.72);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 3px;
+  }
+
+  .metric-num {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: var(--clay-ivory);
+    font-weight: 600;
+  }
+
+  .metric-unit {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-left: 3px;
+  }
+
+  .status-banner {
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    border: 1px solid var(--border-subtle);
+    background: rgba(20, 18, 16, 0.7);
+    color: var(--text-muted);
+    transition: all 0.25s ease;
+  }
+
+  .status-banner.leaking {
+    border-color: rgba(224, 94, 74, 0.55);
+    background: rgba(224, 94, 74, 0.14);
+    color: #ffd3cb;
+  }
+
+  .status-banner.safe {
+    border-color: rgba(90, 176, 148, 0.4);
+    background: rgba(90, 176, 148, 0.1);
+    color: #c8efe1;
+  }
+
+  .footnote {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* Pattern Unroll Canvas Wrap (Module 03) */
+  .unroll-container {
+    position: relative;
+    background: #14110f;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin-bottom: 12px;
+    scrollbar-width: thin;
+  }
+
+  #unrollCanvas {
+    display: block;
+    width: 100%;
+    min-width: 430px;
+    height: 225px;
+    cursor: crosshair;
+  }
+
+  .tier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tier-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: rgba(18, 16, 14, 0.65);
+    border: 1px solid var(--border-subtle);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tier-item:hover, .tier-item.highlighted {
+    border-color: var(--terracotta);
+    background: rgba(212, 105, 63, 0.14);
+  }
+
+  .tier-check {
+    margin-top: 2px;
+    accent-color: var(--terracotta);
+    cursor: pointer;
+  }
+
+  .tier-info strong {
+    display: block;
+    font-size: 12.5px;
+    color: var(--clay-ivory);
+    margin-bottom: 2px;
+  }
+
+  .tier-info span {
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  /* Hypothesis Cards (Module 04) */
+  .evidence-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .evidence-item {
+    font-size: 12.5px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: rgba(16, 14, 13, 0.72);
+    border-left: 3px solid transparent;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .evidence-item.support { border-left-color: var(--evidence-support); }
+  .evidence-item.doubt { border-left-color: var(--evidence-doubt); }
+
+  .evidence-item strong {
+    color: var(--clay-ivory);
+    font-weight: 500;
+  }
+
+  .finale-btn {
+    width: 100%;
+    margin-top: 6px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 142, 60, 0.5);
+    background: linear-gradient(135deg, rgba(212, 105, 63, 0.28), rgba(255, 118, 40, 0.16));
+    color: #ffe2c7;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+  }
+
+  .finale-btn:hover {
+    background: linear-gradient(135deg, rgba(212, 105, 63, 0.42), rgba(255, 118, 40, 0.28));
+    box-shadow: 0 0 24px rgba(255, 126, 46, 0.28);
+  }
+
+  /* ================= BOTTOM STEP BAR ================= */
+  .bottombar {
+    height: var(--bottombar-h);
+    border-top: 1px solid var(--border-subtle);
+    background: rgba(14, 13, 12, 0.9);
+    backdrop-filter: blur(12px);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 30;
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  .step-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    max-width: 820px;
+  }
+
+  .step-tab {
+    flex: 1;
+    appearance: none;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+  }
+
+  .step-tab:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-main);
+  }
+
+  .step-tab.active {
+    background: rgba(212, 105, 63, 0.16);
+    border-color: rgba(212, 105, 63, 0.45);
+    color: var(--clay-ivory);
+  }
+
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .step-tab.active .step-num {
+    color: var(--terracotta-bright);
+  }
+
+  .step-label {
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .next-btn {
+    appearance: none;
+    background: rgba(212, 105, 63, 0.18);
+    border: 1px solid rgba(212, 105, 63, 0.45);
+    color: var(--clay-ivory);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .next-btn:hover {
+    background: rgba(212, 105, 63, 0.32);
+  }
+
+  /* ================= QUIET / CONTEMPLATION MODE ================= */
+  .quiet-exit {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(18, 16, 14, 0.72);
+    border: 1px solid rgba(214, 186, 152, 0.22);
+    padding: 8px 16px;
+    border-radius: 999px;
+    backdrop-filter: blur(10px);
+    transition: all 0.55s ease;
+  }
+
+  .quiet-caption {
+    position: fixed;
+    top: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 55;
+    transition: opacity 0.8s ease;
+  }
+
+  .quiet-caption h2 {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    color: rgba(233, 217, 196, 0.78);
+    margin-bottom: 4px;
+  }
+
+  .quiet-caption p {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: rgba(166, 153, 138, 0.65);
+  }
+
+  body.quiet-mode .topbar {
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+
+  body.quiet-mode .bottombar {
+    opacity: 0;
+    transform: translateY(100%);
+    pointer-events: none;
+  }
+
+  body.quiet-mode .inspector {
+    opacity: 0;
+    transform: translateX(40px);
+    pointer-events: none;
+    width: 0;
+    border-left: none;
+    overflow: hidden;
+  }
+
+  body.quiet-mode .stage-hud-top,
+  body.quiet-mode .stage-hint {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  body.quiet-mode .quiet-exit {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+  }
+
+  body.quiet-mode .quiet-caption {
+    opacity: 1;
+  }
+
+  .hidden { display: none !important; }
+
+  /* ================= MOBILE RESPONSIVE (< 768px) ================= */
+  @media (max-width: 767px) {
+    :root {
+      --topbar-h: 48px;
+      --bottombar-h: 58px;
+    }
+
+    .topbar { padding: 0 12px; }
+    .brand-title { font-size: 15px; }
+    .brand-meta { display: none; }
+    .tool-btn span.lbl { display: none; }
+    .tool-btn { padding: 6px 8px; }
+
+    .workspace {
+      flex-direction: column;
+    }
+
+    .stage-wrap {
+      flex: none;
+      height: 55%;
+      width: 100%;
+      transition: height 0.3s ease;
+    }
+
+    .inspector, .inspector.wide-mode {
+      width: 100%;
+      max-width: 100%;
+      height: 45%;
+      border-left: none;
+      border-top: 1px solid var(--border-subtle);
+      transition: height 0.3s ease, opacity 0.45s ease;
+    }
+
+    .workspace.drawer-collapsed .stage-wrap { height: calc(100% - 36px); }
+    .workspace.drawer-collapsed .inspector { height: 36px; }
+
+    .drawer-handle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 36px;
+      flex-shrink: 0;
+      border-bottom: 1px solid rgba(214, 186, 152, 0.08);
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .drawer-bar {
+      width: 34px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(203, 180, 142, 0.32);
+    }
+
+    .inspector-scroll {
+      padding: 12px 14px 20px;
+    }
+
+    .module-title { font-size: 18px; }
+    .bottombar { padding: 0 8px; }
+    .step-tabs { gap: 4px; }
+    .step-tab {
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+    .step-label { font-size: 11px; }
+    .next-btn { display: none; }
+
+    body.quiet-mode .stage-wrap { height: 100%; }
+    body.quiet-mode .inspector { height: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">人头形器口彩陶瓶</div>
+      <div class="brand-meta">新石器时代 · 仰韶文化庙底沟类型 · 甘肃秦安大地湾出土</div>
+    </div>
+    <div class="toolbar">
+      <button class="tool-btn" id="btnLightMode" title="切换展厅射灯 / 史前篝火">
+        <svg viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/><circle cx="12" cy="12" r="4"/></svg>
+        <span class="lbl" id="lblLightMode">展厅射灯</span>
+      </button>
+      <button class="tool-btn" id="btnRuler" title="开启/关闭考古实测标尺">
+        <svg viewBox="0 0 24 24"><path d="M21.3 8.7 8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z"/><path d="m7.5 10.5 2 2m1-5 2 2m1-5 2 2m-11 7 2 2"/></svg>
+        <span class="lbl">实测标尺</span>
+      </button>
+      <button class="tool-btn" id="btnSound" title="开启/静音 Web Audio 交互拟音">
+        <svg viewBox="0 0 24 24" id="iconSound"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <span class="lbl" id="lblSound">拟音开</span>
+      </button>
+      <button class="tool-btn" id="btnQuiet" title="静观模式：隐去全部面板">
+        <svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="lbl">静观</span>
+      </button>
+      <button class="tool-btn subtle" id="btnUploadPhoto" title="本地载入或替换实拍参考图 (image_782ac2.png)">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span class="lbl">载入实拍图</span>
+      </button>
+      <input type="file" id="fileInput" accept="image/*" class="hidden" />
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace" id="workspace">
+    <!-- ARTIFACT STAGE -->
+    <section class="stage-wrap" id="stageWrap">
+      <div class="stage-hud-top">
+        <div class="hud-pill clickable" id="pillSource" title="点击切换真迹实拍与矢量线绘兜底层">
+          <span class="dot-fallback" id="dotSource"></span>
+          <span id="txtSource">精绘兜底层（点击可载入实拍）</span>
+        </div>
+        <div class="hud-pill clickable hidden" id="pillCleanMask" title="切换展厅净化遮罩 / 完整原拍画面">
+          <span id="txtCleanMask">展厅净化遮罩：开</span>
+        </div>
+      </div>
+
+      <canvas id="stageCanvas"></canvas>
+
+      <div class="stage-hint" id="stageHint">拖动光点调整光影 · 拖动 X 光透视镜观察内腔 · 点击微光点查看考据</div>
+    </section>
+
+    <!-- RIGHT / BOTTOM INSPECTOR -->
+    <aside class="inspector" id="inspector">
+      <div class="drawer-handle" id="drawerHandle">
+        <span class="drawer-bar"></span>
+        <span id="drawerHint">收起 / 展开考据面板</span>
+      </div>
+
+      <div class="inspector-scroll" id="inspectorScroll">
+        <!-- MODULE 01 -->
+        <div class="module-pane" id="pane-0">
+          <div class="module-kicker">MODULE 01 · ARCHAEOLOGICAL SCAN</div>
+          <h2 class="module-title">凝视真迹与剖面透视</h2>
+          <p class="module-lead">拖动舞台上的圆形 X 光透视镜，比对“考古实测外形”与“估算中空内腔”。也可直接点击瓶身 6 处微光考据点。</p>
+
+          <div class="card">
+            <div class="card-title-row">
+              <span class="card-title">透视视图控制</span>
+              <span class="tag tag-fact">实测外形 / 推算内腔</span>
+            </div>
+            <div class="btn-row">
+              <button class="seg-btn active" id="btnXrayLens">圆形 X 光镜</button>
+              <button class="seg-btn" id="btnXrayFull">一键全剖面</button>
+              <button class="seg-btn" id="btnXrayOff">关闭透视</button>
+            </div>
+            <p class="footnote">注：暂无公开医用 CT 断层数据，剖面中虚线阴影带表示细泥红陶常见器壁厚度（约 0.6–1.0 cm）的推算误差区间。</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <span class="card-title">6 处实测特征考据</span>
+              <span class="tag tag-fact">考古实测层</span>
+            </div>
+            <div class="hotspot-grid" id="hotspotGrid"></div>
+            <div class="detail-box" id="hotspotDetail"></div>
+          </div>
+        </div>
+
+        <!-- MODULE 02 -->
+        <div class="module-pane hidden" id="pane-1">
+          <div class="module-kicker">MODULE 02 · HYDROSTATIC TEST</div>
+          <h2 class="module-title">眼嘴为何镂空？</h2>
+          <p class="module-lead">人头双眼与小口并非表面刻画，而是向内贯通器腔的真实孔洞。通过注水与倾倒实验，验证它作为“日常水器”的物理边界。</p>
+
+          <div class="card">
+            <div class="card-title-row">
+              <span class="card-title">一键实验预设</span>
+              <span class="tag tag-hypo">物理反证实验</span>
+            </div>
+            <div class="btn-row">
+              <button class="seg-btn active" data-preset="safe">安全蓄水</button>
+              <button class="seg-btn" data-preset="overflow">漫过口眼</button>
+              <button class="seg-btn" data-preset="tilt">45° 倾倒</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <span class="card-title">自由参数调节</span>
+              <span class="tag tag-fact">联动陶腔共鸣音</span>
+            </div>
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>注水量（占内腔高度）</span>
+                <span class="slider-val" id="valWater">58%</span>
+              </div>
+              <input type="range" id="rngWater" min="0" max="100" value="58" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>瓶身倾角</span>
+                <span class="slider-val" id="valTilt">0°</span>
+              </div>
+              <input type="range" id="rngTilt" min="-55" max="55" value="0" />
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <span class="card-title">实时几何读数</span>
+              <span class="tag tag-hypo">几何推算 · 非馆方实测</span>
+            </div>
+            <div class="telemetry-grid">
+              <div class="metric-box">
+                <div class="metric-label">估算液面高度</div>
+                <div class="metric-num"><span id="metHeight">17.8</span><span class="metric-unit">cm</span></div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">估算储水容积</div>
+                <div class="metric-num"><span id="metVol">820</span><span class="metric-unit">mL</span></div>
+              </div>
+            </div>
+            <div class="status-banner safe" id="waterBanner">
+              当前液面低于嘴部镂空高度，水体可稳定储存在鼓腹内腔中。尝试继续注水或倾斜瓶身，观察眼嘴孔洞的泄水现象。
+            </div>
+            <p class="footnote">推算说明：容积基于高 31.8 cm、底径 6.8 cm、最大腹径约 15.0 cm 及估算壁厚 0.8 cm 旋转体近似积分得出，仅用于物理机制演示，非博物馆实测值。</p>
+          </div>
+        </div>
+
+        <!-- MODULE 03 -->
+        <div class="module-pane hidden" id="pane-2">
+          <div class="module-kicker">MODULE 03 · MIAODIGOU MOTIFS</div>
+          <h2 class="module-title">瓶身画了什么？</h2>
+          <p class="module-lead">瓶腹通体以黑彩绘制三层紧密呼应的变体纹饰。左右滑动展开带并拖动对比滑块，观察斑驳原貌与复原线稿的对应关系。</p>
+
+          <div class="card" style="padding: 12px;">
+            <div class="card-title-row">
+              <span class="card-title">360° 瓶腹黑彩平面展开带</span>
+              <span class="tag tag-fact">左右双向联动</span>
+            </div>
+            <div class="unroll-container">
+              <canvas id="unrollCanvas" width="520" height="225"></canvas>
+            </div>
+            <div class="slider-group" style="margin-bottom: 4px;">
+              <div class="slider-header">
+                <span>现存斑驳原貌 ↔ 复原黑彩线稿</span>
+                <span class="slider-val" id="valWipe">50%</span>
+              </div>
+              <input type="range" id="rngWipe" min="0" max="100" value="50" />
+            </div>
+            <p class="footnote">虚线框区域为背面 180° 推演区：<strong>基于庙底沟彩陶二方连续回旋构图推测补全，非本张实拍可见面</strong>。悬停或点击展开带与瓶身可双向高亮。</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <span class="card-title">三层纹样母题分拆</span>
+              <span class="tag tag-fact">勾选显隐 / 悬停高亮</span>
+            </div>
+            <div class="tier-list" id="tierList">
+              <label class="tier-item" data-tier="upper">
+                <input type="checkbox" class="tier-check" checked data-tier-toggle="upper" />
+                <div class="tier-info">
+                  <strong>上层 · 溜肩垂弧与圆点纹</strong>
+                  <span>沿溜肩收束排布弧线与圆点，衔接人头颈部与肩部修复接缝，形成自上而下的视觉导流。</span>
+                </div>
+              </label>
+              <label class="tier-item" data-tier="middle">
+                <input type="checkbox" class="tier-check" checked data-tier-toggle="middle" />
+                <div class="tier-info">
+                  <strong>中层 · 错位弧边三角与叶形留白</strong>
+                  <span>最宽鼓腹区以黑彩涂绘弧边三角与圆弧，反向“挤出”橙红陶底的杏叶与圆瓣意象，学界常将其视为花瓣或鸟羽变体。</span>
+                </div>
+              </label>
+              <label class="tier-item" data-tier="lower">
+                <input type="checkbox" class="tier-check" checked data-tier-toggle="lower" />
+                <div class="tier-info">
+                  <strong>下层 · 斜向条带与素面红陶收底</strong>
+                  <span>斜弧条带收束黑彩视野，下腹留出大片素面细泥红陶，平衡重心并避免日常置放磨损彩绘。</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 04 -->
+        <div class="module-pane hidden" id="pane-3">
+          <div class="module-kicker">MODULE 04 · ACADEMIC HYPOTHESES</div>
+          <h2 class="module-title">她究竟是谁？</h2>
+          <p class="module-lead">五千年前没有留下铭文。切换不同学术假说，左侧瓶身将同步以<span style="color:#82d4b8">青绿实线（支持线索）</span>与<span style="color:#f49587">朱红虚线（存疑/反证点）</span>标示证据分布。</p>
+
+          <div class="card">
+            <div class="card-title-row">
+              <span class="card-title">维度一 · 器物用途争议</span>
+              <span class="tag tag-hypo">学术假说层</span>
+            </div>
+            <div class="btn-row" id="useSwitch">
+              <button class="seg-btn active" data-use="vessel">实用水器说</button>
+              <button class="seg-btn" data-use="ritual">祭祀礼器说</button>
+            </div>
+            <ul class="evidence-list" id="useEvidence"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <span class="card-title">维度二 · 人物身份解读</span>
+              <span class="tag tag-hypo">学术假说层</span>
+            </div>
+            <div class="btn-row" id="idSwitch">
+              <button class="seg-btn active" data-identity="maiden">氏族少女</button>
+              <button class="seg-btn" data-identity="chief">女性首领/巫师</button>
+              <button class="seg-btn" data-identity="nuwa">女娲/孕育崇拜</button>
+            </div>
+            <ul class="evidence-list" id="idEvidence"></ul>
+          </div>
+
+          <button class="finale-btn" id="btnBonfireFinale">
+            <span>熄灯 · 进入篝火静观</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <footer class="bottombar">
+    <nav class="step-tabs" id="stepTabs">
+      <button class="step-tab active" data-step="0">
+        <span class="step-num">01</span>
+        <span class="step-label">凝视真迹</span>
+      </button>
+      <button class="step-tab" data-step="1">
+        <span class="step-num">02</span>
+        <span class="step-label">眼嘴为何镂空</span>
+      </button>
+      <button class="step-tab" data-step="2">
+        <span class="step-num">03</span>
+        <span class="step-label">瓶身画了什么</span>
+      </button>
+      <button class="step-tab" data-step="3">
+        <span class="step-num">04</span>
+        <span class="step-label">她究竟是谁</span>
+      </button>
+    </nav>
+    <button class="next-btn" id="btnNextStep">下一幕 →</button>
+  </footer>
+</div>
+
+<!-- QUIET MODE OVERLAYS -->
+<div class="quiet-caption">
+  <h2>人头形器口彩陶瓶</h2>
+  <p>约公元前 3500 年 · 甘肃秦安大地湾 · 拖动火光与五千年前对视</p>
+</div>
+<div class="quiet-exit">
+  <button class="tool-btn fire-active" id="btnQuietLight">切换火光 / 射灯</button>
+  <button class="tool-btn active" id="btnExitQuiet">退出静观</button>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+     1. DATA MODEL (Archaeological Facts vs. Academic Hypotheses)
+     ========================================================================= */
+  const VIRTUAL_W = 600;
+  const VIRTUAL_H = 800;
+
+  // Vessel silhouette geometry calibrated precisely to image_782ac2.png (600x800 virtual space)
+  // Format: [y, halfWidth] relative to center x = 294
+  const VESSEL_CX = 294;
+  const PROFILE_PTS = [
+    [164, 42], // 0: top rim (口径 4.5cm -> ~84px)
+    [176, 44], // bangs edge
+    [192, 46], // temples / upper face
+    [212, 43], // cheeks (ears extend outside separately)
+    [232, 34], // chin / jaw
+    [244, 34], // neck top
+    [274, 44], // neck flare
+    [310, 64], // upper shoulder
+    [350, 86], // repair seam line (y=350)
+    [400, 106],
+    [455, 118],
+    [512, 122], // max belly (~15cm)
+    [568, 116],
+    [622, 102],
+    [672, 82],
+    [716, 62],
+    [740, 52]  // flat base (底径 6.8cm)
+  ];
+
+  // Key anatomical anchors in virtual 600x800 coordinates
+  const ANCHORS = {
+    rim:      { x: 294, y: 166 },
+    bangs:    { x: 294, y: 181 },
+    leftEye:  { x: 277, y: 199 }, // viewer's left
+    rightEye: { x: 311, y: 199 }, // viewer's right
+    nose:     { x: 294, y: 212 },
+    mouth:    { x: 294, y: 227 },
+    earLeftV: { x: 247, y: 211 }, // viewer's left ear (器物自身右耳，穿孔清晰)
+    earRightV:{ x: 342, y: 210 }, // viewer's right ear (器物自身左耳，较残)
+    seam:     { x: 294, y: 350 },
+    belly:    { x: 294, y: 505 },
+    base:     { x: 294, y: 740 }
+  };
+
+  const HOTSPOTS = [
+    {
+      id: 'bangs', num: 1, name: '齐刘海短发', x: 294, y: 179,
+      tag: '考古实测',
+      title: '齐刘海与披发圆雕',
+      desc: '额前以密集短阴线刻出整齐刘海，两侧与脑后垂发齐耳。这是仰韶文化中极为罕见的写实雕塑发型，让器物自带生动的人格温度。'
+    },
+    {
+      id: 'rim', num: 2, name: '头顶器口', x: 294, y: 162,
+      tag: '实测口径 4.5 cm',
+      title: '头顶平齐小口',
+      desc: '器口直接开设于人头顶部，口沿略内敛修整。将器口藏入头冠轮廓，既维持了瓶身自下而上的流畅剪影，也让注水与插置仪仗成为可能。'
+    },
+    {
+      id: 'face', num: 3, name: '镂空眼与口', x: 294, y: 212,
+      tag: '关键物理线索',
+      title: '贯通内腔的镂空眼嘴',
+      desc: '双眼呈细长橄榄形、小口微张，三处均为直接戳穿陶胎的镂空孔洞。这一工艺不仅强化了面部光影深邃感，也直接限制了盛液上限与倾倒方式。'
+    },
+    {
+      id: 'ear', num: 4, name: '穿孔耳部', x: 247, y: 211,
+      tag: '实测左右有别',
+      title: '穿孔小耳（单侧完整、对侧残损）',
+      desc: '正视画面左侧（即器物自身右耳）保留清晰圆形耳洞，正视右侧（器物自身左耳）局部残损。穿孔被推测用于悬佩细小耳饰，或象征当时的穿耳习俗。'
+    },
+    {
+      id: 'seam', num: 5, name: '肩部修复接缝', x: 350, y: 350,
+      tag: '出土保存实况',
+      title: '肩部横向拼接修复痕',
+      desc: '实拍中清晰可见一道环绕肩部的横向细裂接缝，为出土碎裂后文物修复拼接的真实痕迹。保留此细节而非“磨皮美化”，是区分文物真迹与工艺复刻的重要标志。'
+    },
+    {
+      id: 'body', num: 6, name: '红陶胎与黑彩', x: 240, y: 515,
+      tag: '通高 31.8 cm',
+      title: '细泥红陶胎体与三层黑彩',
+      desc: '胎土经精细淘洗呈暖橙红色，表面打磨光洁。腹部以氧化铁/锰矿料绘三层黑彩，下腹素面收束为 6.8 cm 小平底，重心沉稳、亭亭玉立。'
+    }
+  ];
+
+  const HYPOTHESES = {
+    use: {
+      vessel: {
+        name: '实用水器说',
+        evidence: [
+          { type: 'support', title: '器型脱胎于尖底/小口平底瓶', text: '鼓腹收底、头顶设 4.5 cm 小口，符合仰韶时期贮水或汲水容器的基本流体力学比例。', area: { x: 294, y: 520, r: 92, label: '鼓腹蓄水腔' } },
+          { type: 'support', title: '下腹素面防磨损', text: '黑彩止于下腹，靠近底部留白，符合频繁置放于土地或器座上的实用习惯。', area: { x: 294, y: 705, r: 52, label: '素面收底' } },
+          { type: 'doubt', title: '眼嘴镂空导致满装与倾倒泄水', text: '正如模块 02 实验所示：一旦液面越过颈部或大幅倾倒，水流会直接从镂空口眼溢出，作为日常汲水/倾注器并不顺手。', area: { x: 294, y: 211, r: 42, label: '眼嘴泄水反证' } },
+          { type: 'doubt', title: '精塑工艺远超普通日用陶', text: '全器泥质细腻且附写实圆雕人头，在同期遗址中仅此孤品，制作成本与珍稀程度远高于日常炊汲器。', area: { x: 294, y: 178, r: 46, label: '稀缺孤品雕塑' } }
+        ]
+      },
+      ritual: {
+        name: '祭祀礼器说',
+        evidence: [
+          { type: 'support', title: '人神沟通的“通灵”孔窍', text: '镂空眼、嘴贯通器腔，在篝火映照或焚香/盛酒仪式中可形成透光与溢香效果，具强烈原始宗教感染力。', area: { x: 294, y: 211, r: 44, label: '镂空通灵眼嘴' } },
+          { type: 'support', title: '大地湾高规格聚落出土背景', text: '秦安大地湾遗址曾发掘出 F901 殿堂式大房址等重要礼仪建筑，孕育此类专职祭祀器物具备充分社会基础。', area: { x: 294, y: 470, r: 98, label: '三层繁复彩绘' } },
+          { type: 'doubt', title: '缺乏直接祭祀伴出实证', text: '该器为 1973 年秦安邵店村群众平整土地时偶然发现，缺少完整原位地层与祭坛伴出物记录，礼器定位仍属综合推论。', area: { x: 294, y: 350, r: 54, label: '非科学发掘原位' } }
+        ]
+      }
+    },
+    identity: {
+      maiden: {
+        name: '氏族少女塑像',
+        evidence: [
+          { type: 'support', title: '齐刘海、穿耳孔与秀气五官', text: '眉目舒展、鼻梁挺直、额前短发齐整并饰穿耳孔，整体神态恬静稚雅，贴近青年女性写实肖像。', area: { x: 294, y: 196, r: 52, label: '写实少女面容' } },
+          { type: 'doubt', title: '性别与年龄特征并未绝对明示', text: '雕塑未刻画明确第二性征，短发与耳洞在部分史前族群中亦可能跨越性别存在。', area: { x: 247, y: 211, r: 26, label: '穿耳习俗存多元可能' } }
+        ]
+      },
+      chief: {
+        name: '女性首领 / 巫师',
+        evidence: [
+          { type: 'support', title: '母系氏族鼎盛期的精神核心', text: '庙底沟时期常被视为母系氏族社会繁荣阶段，将人物塑像置于礼器之巅，契合对氏族女首领或女巫的崇敬。', area: { x: 294, y: 185, r: 50, label: '器巅崇高位置' } },
+          { type: 'support', title: '满腹繁复彩绘如盛装礼服', text: '三层对称流畅的黑彩包裹器身，常被解读为披挂盛装纹饰或礼服的威严象征。', area: { x: 294, y: 495, r: 96, label: '礼服式彩绘意象' } },
+          { type: 'doubt', title: '缺乏权威法器或阶层标识', text: '头部未见冠冕、羽毛或特殊图腾额饰，难以单凭造型确证其“首领”或“神职”身份。', area: { x: 294, y: 164, r: 34, label: '无冠冕法器标识' } }
+        ]
+      },
+      nuwa: {
+        name: '女娲始祖 / 孕育崇拜',
+        evidence: [
+          { type: 'support', title: '人面与饱满鼓腹的“孕育”联结', text: '圆润丰满的器腹酷似孕妇身姿，人首与母体容器合二为一，象征先民对繁衍生息的祈愿。', area: { x: 294, y: 515, r: 105, label: '丰满鼓腹意象' } },
+          { type: 'support', title: '秦安地缘与女娲传说重叠', text: '出土地甘肃秦安古称成纪，与后世文献中伏羲、女娲传说核心流传区高度重合。', area: { x: 294, y: 205, r: 44, label: '陇东南文化地缘' } },
+          { type: 'doubt', title: '相隔数千年的文化回溯风险', text: '仰韶文化距战国两汉文献记载的“女娲”形象相隔逾三千年，并无直接文字链条，属后世浪漫化假说而非考古定论。', area: { x: 294, y: 350, r: 62, label: '无同期文献链条' } }
+        ]
+      }
+    }
+  };
+
+  /* =========================================================================
+     2. APPLICATION STATE
+     ========================================================================= */
+  const state = {
+    step: 0, // 0, 1, 2, 3
+    lightMode: 'gallery', // 'gallery' | 'bonfire'
+    lightPos: { x: 165, y: 215 }, // virtual coords
+    showRuler: false,
+    soundEnabled: true,
+    quietMode: false,
+
+    // Real photo integration
+    photoImg: null,
+    photoLoaded: false,
+    usePhoto: true,
+    cleanMask: true,
+
+    // Module 01
+    xrayMode: 'lens', // 'lens' | 'full' | 'off'
+    lensPos: { x: 294, y: 255 },
+    lensRadius: 96,
+    activeHotspot: 'face',
+
+    // Module 02
+    waterLevel: 58, // 0..100
+    tiltDeg: 0,     // -55..55
+    leakingMouth: false,
+    leakingLeftEye: false,
+    leakingRightEye: false,
+    particles: [],
+
+    // Module 03
+    wipeRatio: 0.5, // 0 = extant faded, 1 = restored linework
+    tiers: { upper: true, middle: true, lower: true },
+    hoverTier: null, // 'upper' | 'middle' | 'lower' | null
+
+    // Module 04
+    hypoUse: 'vessel',
+    hypoId: 'maiden',
+
+    // Pointer interaction
+    dragging: null, // 'light' | 'lens' | null
+    time: 0
+  };
+
+  /* =========================================================================
+     3. WEB AUDIO PROCEDURAL FOLEY ENGINE
+     ========================================================================= */
+  const AudioEngine = {
+    ctx: null,
+    waterGain: null,
+    waterFilter: null,
+    waterOsc: null,
+    waterOscGain: null,
+    initialized: false,
+
+    init() {
+      if (this.initialized) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.ctx = new AC();
+
+        // Continuous subtle water stream + Helmholtz cavity resonance nodes (gain = 0 by default)
+        const bufSize = this.ctx.sampleRate * 2;
+        const noiseBuf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+        const data = noiseBuf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = noiseBuf;
+        noise.loop = true;
+
+        this.waterFilter = this.ctx.createBiquadFilter();
+        this.waterFilter.type = 'bandpass';
+        this.waterFilter.frequency.value = 950;
+        this.waterFilter.Q.value = 3.2;
+
+        this.waterGain = this.ctx.createGain();
+        this.waterGain.gain.value = 0;
+
+        noise.connect(this.waterFilter);
+        this.waterFilter.connect(this.waterGain);
+        this.waterGain.connect(this.ctx.destination);
+        noise.start();
+
+        // Cavity resonance hum during water changes
+        this.waterOsc = this.ctx.createOscillator();
+        this.waterOsc.type = 'sine';
+        this.waterOsc.frequency.value = 240;
+        this.waterOscGain = this.ctx.createGain();
+        this.waterOscGain.gain.value = 0;
+        this.waterOsc.connect(this.waterOscGain);
+        this.waterOscGain.connect(this.ctx.destination);
+        this.waterOsc.start();
+
+        this.initialized = true;
+      } catch (e) {}
+    },
+
+    resume() {
+      if (!state.soundEnabled) return;
+      if (!this.initialized) this.init();
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    },
+
+    // Damped terracotta knock (pitch adapts to virtual y: head higher, belly lower)
+    playClayTap(virtualY = 420) {
+      if (!state.soundEnabled) return;
+      this.resume();
+      if (!this.ctx) return;
+
+      const now = this.ctx.currentTime;
+      const t = Math.max(0, Math.min(1, (virtualY - 165) / 575));
+      const baseFreq = 410 - t * 175; // 410Hz at head -> 235Hz at belly
+
+      const osc = this.ctx.createOscillator();
+      const osc2 = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      const filter = this.ctx.createBiquadFilter();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(baseFreq * 1.15, now);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.85, now + 0.08);
+
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(baseFreq * 2.1, now);
+      osc2.frequency.exponentialRampToValueAtTime(baseFreq * 1.6, now + 0.045);
+
+      filter.type = 'lowpass';
+      filter.frequency.value = 920;
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.14);
+
+      osc.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.ctx.destination);
+
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + 0.16);
+      osc2.stop(now + 0.16);
+    },
+
+    // Brief Helmholtz resonance chirp when adjusting water level
+    pulseWaterResonance(waterPct) {
+      if (!state.soundEnabled) return;
+      this.resume();
+      if (!this.ctx || !this.waterOsc || !this.waterOscGain) return;
+      const now = this.ctx.currentTime;
+      const freq = 165 + Math.pow(waterPct / 100, 1.45) * 340;
+      this.waterOsc.frequency.setTargetAtTime(freq, now, 0.04);
+      this.waterOscGain.gain.cancelScheduledValues(now);
+      this.waterOscGain.gain.setValueAtTime(this.waterOscGain.gain.value, now);
+      this.waterOscGain.gain.linearRampToValueAtTime(0.045, now + 0.03);
+      this.waterOscGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.24);
+    },
+
+    setLeakFlow(intensity, waterPct) {
+      if (!this.initialized || !this.ctx || !this.waterGain) return;
+      const now = this.ctx.currentTime;
+      const target = (state.soundEnabled && state.step === 1 && !state.quietMode) ? intensity * 0.085 : 0;
+      this.waterGain.gain.setTargetAtTime(target, now, 0.08);
+      if (this.waterFilter) {
+        this.waterFilter.frequency.setTargetAtTime(750 + waterPct * 7, now, 0.1);
+      }
+    }
+  };
+
+  /* =========================================================================
+     4. GEOMETRY & SILHOUETTE HELPERS
+     ========================================================================= */
+  function getHalfWidthAtY(y) {
+    if (y <= PROFILE_PTS[0][0]) return PROFILE_PTS[0][1];
+    if (y >= PROFILE_PTS[PROFILE_PTS.length - 1][0]) return PROFILE_PTS[PROFILE_PTS.length - 1][1];
+    for (let i = 0; i < PROFILE_PTS.length - 1; i++) {
+      const [y0, w0] = PROFILE_PTS[i];
+      const [y1, w1] = PROFILE_PTS[i + 1];
+      if (y >= y0 && y <= y1) {
+        const t = (y - y0) / (y1 - y0);
+        // smoothstep blend
+        const s = t * t * (3 - 2 * t);
+        return w0 + (w1 - w0) * s;
+      }
+    }
+    return 50;
+  }
+
+  function traceOuterSilhouette(ctx, includeEars = true) {
+    ctx.beginPath();
+    // Top rim left to right
+    ctx.moveTo(VESSEL_CX - PROFILE_PTS[0][1], PROFILE_PTS[0][0]);
+    ctx.quadraticCurveTo(VESSEL_CX, PROFILE_PTS[0][0] - 6, VESSEL_CX + PROFILE_PTS[0][1], PROFILE_PTS[0][0]);
+
+    // Right side top-to-bottom
+    for (let i = 1; i < PROFILE_PTS.length; i++) {
+      const [y, w] = PROFILE_PTS[i];
+      if (includeEars && i === 3) {
+        // Right ear (viewer's right, slightly worn/smaller)
+        ctx.lineTo(VESSEL_CX + 46, 200);
+        ctx.quadraticCurveTo(VESSEL_CX + 55, 209, VESSEL_CX + 46, 219);
+      }
+      ctx.lineTo(VESSEL_CX + w, y);
+    }
+
+    // Bottom base curve
+    const last = PROFILE_PTS[PROFILE_PTS.length - 1];
+    ctx.quadraticCurveTo(VESSEL_CX, last[0] + 10, VESSEL_CX - last[1], last[0]);
+
+    // Left side bottom-to-top
+    for (let i = PROFILE_PTS.length - 2; i >= 0; i--) {
+      const [y, w] = PROFILE_PTS[i];
+      if (includeEars && i === 2) {
+        // Left ear (viewer's left, intact pierced ear)
+        ctx.lineTo(VESSEL_CX - 44, 221);
+        ctx.quadraticCurveTo(VESSEL_CX - 60, 212, VESSEL_CX - 46, 198);
+      }
+      ctx.lineTo(VESSEL_CX - w, y);
+    }
+    ctx.closePath();
+  }
+
+  function traceInnerCavity(ctx, wallThickness = 14) {
+    ctx.beginPath();
+    // Cavity opens at top rim y=164 and extends down to y=740 - wallThickness*1.2
+    const topW = Math.max(14, PROFILE_PTS[0][1] - wallThickness * 0.9);
+    ctx.moveTo(VESSEL_CX - topW, 165);
+    ctx.lineTo(VESSEL_CX + topW, 165);
+
+    for (let i = 1; i < PROFILE_PTS.length; i++) {
+      const [y, w] = PROFILE_PTS[i];
+      if (y > 722) break;
+      const wt = y < 260 ? wallThickness * 0.8 : wallThickness;
+      ctx.lineTo(VESSEL_CX + Math.max(12, w - wt), y);
+    }
+    ctx.quadraticCurveTo(VESSEL_CX, 728, VESSEL_CX - Math.max(12, getHalfWidthAtY(720) - wallThickness), 720);
+
+    for (let i = PROFILE_PTS.length - 2; i >= 0; i--) {
+      const [y, w] = PROFILE_PTS[i];
+      if (y > 720) continue;
+      const wt = y < 260 ? wallThickness * 0.8 : wallThickness;
+      ctx.lineTo(VESSEL_CX - Math.max(12, w - wt), y);
+    }
+    ctx.closePath();
+  }
+
+  /* =========================================================================
+     5. PROCEDURAL TERRACOTTA FALLBACK RENDERER (Aligned to real photo)
+     ========================================================================= */
+  const offPatternCanvas = document.createElement('canvas');
+  offPatternCanvas.width = VIRTUAL_W;
+  offPatternCanvas.height = VIRTUAL_H;
+  const offCtx = offPatternCanvas.getContext('2d');
+
+  function buildFallbackVesselBuffer() {
+    const c = offCtx;
+    c.clearRect(0, 0, VIRTUAL_W, VIRTUAL_H);
+    c.save();
+    traceOuterSilhouette(c, true);
+    c.clip();
+
+    // Base terracotta cylindrical gradient
+    const baseGrad = c.createLinearGradient(VESSEL_CX - 130, 0, VESSEL_CX + 130, 0);
+    baseGrad.addColorStop(0.0, '#6a2e1a');
+    baseGrad.addColorStop(0.18, '#b65432');
+    baseGrad.addColorStop(0.42, '#dd7a4e');
+    baseGrad.addColorStop(0.68, '#be5c37');
+    baseGrad.addColorStop(0.92, '#79351e');
+    baseGrad.addColorStop(1.0, '#4f2112');
+    c.fillStyle = baseGrad;
+    c.fillRect(140, 150, 320, 610);
+
+    // Subtle vertical terracotta firing variation
+    const vGrad = c.createLinearGradient(0, 160, 0, 750);
+    vGrad.addColorStop(0, 'rgba(255, 226, 200, 0.14)');
+    vGrad.addColorStop(0.24, 'rgba(0,0,0,0.06)');
+    vGrad.addColorStop(0.62, 'rgba(255, 190, 145, 0.08)');
+    vGrad.addColorStop(0.92, 'rgba(20, 10, 6, 0.35)');
+    c.fillStyle = vGrad;
+    c.fillRect(140, 150, 320, 610);
+
+    // Three-tier black-paint motifs on belly (matching real mottled photo distribution)
+    c.save();
+    c.fillStyle = 'rgba(48, 43, 39, 0.58)';
+    c.strokeStyle = 'rgba(42, 37, 34, 0.65)';
+
+    // Upper tier (shoulder y: 270 - 360)
+    c.beginPath();
+    c.moveTo(210, 355); c.quadraticCurveTo(255, 305, 275, 275); c.lineTo(298, 282); c.quadraticCurveTo(268, 330, 232, 360); c.closePath(); c.fill();
+    c.beginPath();
+    c.moveTo(318, 282); c.quadraticCurveTo(342, 316, 388, 356); c.lineTo(364, 362); c.quadraticCurveTo(332, 330, 304, 294); c.closePath(); c.fill();
+    c.beginPath(); c.arc(296, 326, 13, 0, Math.PI * 2); c.fill();
+
+    // Middle tier (main belly y: 356 - 585): Miaodigou sweeping curved triangles & reserved orange ovals
+    const drawCurvedTri = (pts) => {
+      c.beginPath();
+      c.moveTo(pts[0][0], pts[0][1]);
+      c.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]);
+      c.quadraticCurveTo(pts[3][0], pts[3][1], pts[4][0], pts[4][1]);
+      c.quadraticCurveTo(pts[5][0], pts[5][1], pts[0][0], pts[0][1]);
+      c.closePath();
+      c.fill();
+    };
+    drawCurvedTri([[190, 385], [248, 405], [295, 370], [268, 425], [288, 456], [230, 440]]);
+    drawCurvedTri([[292, 368], [346, 392], [398, 378], [372, 430], [395, 472], [334, 444]]);
+    drawCurvedTri([[178, 470], [238, 464], [285, 490], [250, 526], [262, 566], [198, 540]]);
+    drawCurvedTri([[288, 488], [350, 466], [412, 495], [380, 546], [404, 582], [330, 558]]);
+
+    // Horizontal inner eye-like slashes inside reserved orange ovals (seen clearly on real photo)
+    c.lineWidth = 6;
+    c.beginPath(); c.moveTo(196, 482); c.quadraticCurveTo(234, 474, 268, 486); c.stroke();
+    c.beginPath(); c.moveTo(202, 578); c.quadraticCurveTo(242, 570, 276, 582); c.stroke();
+
+    // Lower tier diagonal sweeping bands (y: 565 - 658)
+    c.beginPath();
+    c.moveTo(206, 588); c.quadraticCurveTo(276, 616, 376, 574); c.lineTo(392, 600); c.quadraticCurveTo(286, 650, 214, 618); c.closePath(); c.fill();
+    c.beginPath();
+    c.moveTo(222, 628); c.quadraticCurveTo(298, 662, 384, 624); c.lineTo(372, 652); c.quadraticCurveTo(290, 682, 232, 654); c.closePath(); c.fill();
+    c.restore();
+
+    // Subtle organic pottery mottling / aging texture
+    for (let i = 0; i < 650; i++) {
+      const rx = 165 + ((i * 73) % 260);
+      const ry = 165 + ((i * 137) % 575);
+      const rr = 0.8 + (i % 3) * 0.9;
+      c.fillStyle = i % 2 === 0 ? 'rgba(255, 224, 194, 0.045)' : 'rgba(24, 14, 10, 0.065)';
+      c.beginPath();
+      c.arc(rx, ry, rr, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    // Horizontal shoulder restoration seam (real photo feature at y=350)
+    c.strokeStyle = 'rgba(25, 16, 12, 0.72)';
+    c.lineWidth = 1.6;
+    c.beginPath();
+    c.moveTo(205, 350);
+    c.bezierCurveTo(252, 347, 336, 352, 382, 349);
+    c.stroke();
+
+    // Sculpted Head & Face Details
+    // Bangs shelf (齐刘海)
+    const bangsGrad = c.createLinearGradient(250, 164, 340, 192);
+    bangsGrad.addColorStop(0, '#a65a3c');
+    bangsGrad.addColorStop(0.5, '#e29e78');
+    bangsGrad.addColorStop(1, '#8c4429');
+    c.fillStyle = bangsGrad;
+    c.beginPath();
+    c.moveTo(248, 166);
+    c.lineTo(340, 166);
+    c.lineTo(342, 189);
+    c.quadraticCurveTo(294, 184, 246, 189);
+    c.closePath();
+    c.fill();
+
+    // Vertical incised hair strands
+    c.strokeStyle = 'rgba(72, 32, 18, 0.62)';
+    c.lineWidth = 1.5;
+    for (let hx = 254; hx <= 334; hx += 7.5) {
+      c.beginPath();
+      c.moveTo(hx, 167);
+      c.lineTo(hx + (hx - 294) * 0.04, 188);
+      c.stroke();
+    }
+    // Shadow beneath bangs
+    c.fillStyle = 'rgba(42, 18, 10, 0.34)';
+    c.fillRect(250, 188, 88, 4);
+
+    // Face highlight plane
+    const faceGrad = c.createRadialGradient(294, 208, 6, 294, 210, 42);
+    faceGrad.addColorStop(0, 'rgba(252, 215, 192, 0.45)');
+    faceGrad.addColorStop(0.65, 'rgba(222, 148, 115, 0.16)');
+    faceGrad.addColorStop(1, 'rgba(72, 28, 16, 0.15)');
+    c.fillStyle = faceGrad;
+    c.beginPath();
+    c.ellipse(294, 210, 36, 28, 0, 0, Math.PI * 2);
+    c.fill();
+
+    // Sculpted nose bridge
+    c.fillStyle = 'rgba(255, 224, 200, 0.42)';
+    c.beginPath();
+    c.moveTo(294, 196);
+    c.lineTo(298, 216);
+    c.quadraticCurveTo(294, 220, 290, 216);
+    c.closePath();
+    c.fill();
+    c.strokeStyle = 'rgba(65, 26, 14, 0.38)';
+    c.lineWidth = 1.2;
+    c.beginPath();
+    c.moveTo(290, 216);
+    c.quadraticCurveTo(294, 220, 298, 216);
+    c.stroke();
+
+    // Hollowed eyes & mouth (deep dark apertures into hollow cavity)
+    c.fillStyle = '#180d09';
+    // Viewer's left eye
+    c.beginPath();
+    c.ellipse(ANCHORS.leftEye.x, ANCHORS.leftEye.y, 10, 3.2, 0.04, 0, Math.PI * 2);
+    c.fill();
+    // Viewer's right eye
+    c.beginPath();
+    c.ellipse(ANCHORS.rightEye.x, ANCHORS.rightEye.y, 10, 3.2, -0.04, 0, Math.PI * 2);
+    c.fill();
+    // Hollowed mouth
+    c.beginPath();
+    c.ellipse(ANCHORS.mouth.x, ANCHORS.mouth.y, 8.5, 3.6, 0, 0, Math.PI * 2);
+    c.fill();
+
+    // Pierced ear hole (viewer's left ear)
+    c.fillStyle = '#1d100b';
+    c.beginPath();
+    c.arc(ANCHORS.earLeftV.x, ANCHORS.earLeftV.y, 3.2, 0, Math.PI * 2);
+    c.fill();
+
+    // Neck shadow under chin
+    const chinShadow = c.createRadialGradient(294, 240, 4, 294, 244, 34);
+    chinShadow.addColorStop(0, 'rgba(32, 13, 8, 0.55)');
+    chinShadow.addColorStop(1, 'rgba(32, 13, 8, 0)');
+    c.fillStyle = chinShadow;
+    c.fillRect(255, 228, 78, 36);
+
+    c.restore();
+  }
+  buildFallbackVesselBuffer();
+
+  /* =========================================================================
+     6. REAL PHOTO LOADER (Auto-try ./image_782ac2.png + manual local replace)
+     ========================================================================= */
+  function attachRealPhoto(img) {
+    state.photoImg = img;
+    state.photoLoaded = true;
+    state.usePhoto = true;
+    updateSourcePill();
+  }
+
+  function tryLoadDefaultPhoto() {
+    const img = new Image();
+    img.onload = () => attachRealPhoto(img);
+    img.onerror = () => {
+      state.photoLoaded = false;
+      state.usePhoto = false;
+      updateSourcePill();
+    };
+    img.src = './image_782ac2.png';
+  }
+
+  function updateSourcePill() {
+    const dot = document.getElementById('dotSource');
+    const txt = document.getElementById('txtSource');
+    const pillClean = document.getElementById('pillCleanMask');
+
+    if (state.photoLoaded && state.usePhoto) {
+      dot.className = 'dot-live';
+      txt.textContent = '真迹实拍基准（点击切换线绘）';
+      pillClean.classList.remove('hidden');
+    } else if (state.photoLoaded && !state.usePhoto) {
+      dot.className = 'dot-fallback';
+      txt.textContent = '精绘对照层（点击切回实拍）';
+      pillClean.classList.add('hidden');
+    } else {
+      dot.className = 'dot-fallback';
+      txt.textContent = '精绘兜底层（点击载入实拍图）';
+      pillClean.classList.add('hidden');
+    }
+  }
+
+  /* =========================================================================
+     7. MAIN STAGE RENDERER (Canvas 2D)
+     ========================================================================= */
+  const stageCanvas = document.getElementById('stageCanvas');
+  const ctx = stageCanvas.getContext('2d');
+  let stageTransform = { scale: 1, ox: 0, oy: 0 };
+
+  function resizeStage() {
+    const wrap = document.getElementById('stageWrap');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = wrap.clientWidth;
+    const h = wrap.clientHeight;
+    stageCanvas.width = Math.max(1, Math.floor(w * dpr));
+    stageCanvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const pad = state.quietMode ? 18 : 26;
+    const sx = (w - pad * 2) / VIRTUAL_W;
+    const sy = (h - pad * 2) / VIRTUAL_H;
+    const scale = Math.min(sx, sy);
+    stageTransform = {
+      scale,
+      ox: (w - VIRTUAL_W * scale) / 2,
+      oy: (h - VIRTUAL_H * scale) / 2
+    };
+  }
+
+  function clientToVirtual(clientX, clientY) {
+    const rect = stageCanvas.getBoundingClientRect();
+    const lx = clientX - rect.left;
+    const ly = clientY - rect.top;
+    return {
+      x: (lx - stageTransform.ox) / stageTransform.scale,
+      y: (ly - stageTransform.oy) / stageTransform.scale
+    };
+  }
+
+  function drawBaseVessel(c) {
+    if (state.photoLoaded && state.usePhoto && state.photoImg) {
+      // Draw real photo aligned to virtual 600x800
+      const img = state.photoImg;
+      const imgAspect = img.naturalWidth / img.naturalHeight;
+      const virtAspect = VIRTUAL_W / VIRTUAL_H;
+      let dw = VIRTUAL_W, dh = VIRTUAL_H, dx = 0, dy = 0;
+      if (imgAspect > virtAspect) {
+        dh = VIRTUAL_H;
+        dw = dh * imgAspect;
+        dx = (VIRTUAL_W - dw) / 2;
+      } else {
+        dw = VIRTUAL_W;
+        dh = dw / imgAspect;
+        dy = (VIRTUAL_H - dh) / 2;
+      }
+
+      if (state.cleanMask) {
+        c.save();
+        traceOuterSilhouette(c, true);
+        c.clip();
+        c.drawImage(img, dx, dy, dw, dh);
+
+        // Gently attenuate the thin white exhibition anti-seismic nylon lines without AI redrawing
+        c.save();
+        c.globalCompositeOperation = 'multiply';
+        c.strokeStyle = 'rgba(178, 128, 102, 0.32)';
+        c.lineWidth = 4;
+        c.beginPath(); c.moveTo(195, 585); c.lineTo(355, 315); c.stroke();
+        c.beginPath(); c.moveTo(222, 315); c.lineTo(425, 515); c.stroke();
+        c.restore();
+
+        // Soft edge vignette so photo melts into the dark exhibition stage
+        const edgeGrad = c.createRadialGradient(VESSEL_CX, 450, 120, VESSEL_CX, 450, 320);
+        edgeGrad.addColorStop(0, 'rgba(0,0,0,0)');
+        edgeGrad.addColorStop(1, 'rgba(12,11,10,0.38)');
+        c.fillStyle = edgeGrad;
+        c.fillRect(0, 0, VIRTUAL_W, VIRTUAL_H);
+        c.restore();
+      } else {
+        c.save();
+        c.globalAlpha = 0.96;
+        c.drawImage(img, dx, dy, dw, dh);
+        c.restore();
+      }
+    } else {
+      c.drawImage(offPatternCanvas, 0, 0);
+    }
+  }
+
+  function drawDynamicLighting(c, flicker) {
+    const lx = state.lightPos.x;
+    const ly = state.lightPos.y;
+    const isFire = state.lightMode === 'bonfire';
+
+    // Stage floor shadow beneath base
+    c.save();
+    const shadowShift = (VESSEL_CX - lx) * 0.12;
+    const floorGrad = c.createRadialGradient(VESSEL_CX + shadowShift, 748, 14, VESSEL_CX + shadowShift, 750, 128);
+    floorGrad.addColorStop(0, 'rgba(0, 0, 0, 0.85)');
+    floorGrad.addColorStop(0.65, 'rgba(0, 0, 0, 0.32)');
+    floorGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    c.fillStyle = floorGrad;
+    c.beginPath();
+    c.ellipse(VESSEL_CX + shadowShift, 750, 130, 22, 0, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+
+    // Directional lighting across vessel surface
+    c.save();
+    traceOuterSilhouette(c, true);
+    c.clip();
+
+    const rMain = isFire ? (370 + flicker * 26) : 440;
+    const lightGrad = c.createRadialGradient(lx, ly, 16, lx, ly, rMain);
+    if (isFire) {
+      lightGrad.addColorStop(0, `rgba(255, 168, 88, ${0.42 + flicker * 0.1})`);
+      lightGrad.addColorStop(0.45, `rgba(235, 108, 42, ${0.18 + flicker * 0.05})`);
+      lightGrad.addColorStop(0.82, 'rgba(18, 11, 8, 0.25)');
+      lightGrad.addColorStop(1, 'rgba(8, 5, 4, 0.62)');
+    } else {
+      lightGrad.addColorStop(0, 'rgba(255, 249, 240, 0.24)');
+      lightGrad.addColorStop(0.5, 'rgba(255, 248, 238, 0.05)');
+      lightGrad.addColorStop(1, 'rgba(8, 8, 9, 0.48)');
+    }
+    c.globalCompositeOperation = 'source-atop';
+    c.fillStyle = lightGrad;
+    c.fillRect(0, 0, VIRTUAL_W, VIRTUAL_H);
+
+    // Opposite rim shadow to accentuate cylindrical volume
+    const oppX = VESSEL_CX + (VESSEL_CX - lx) * 0.65;
+    const oppGrad = c.createLinearGradient(lx, ly, oppX, ly + 80);
+    oppGrad.addColorStop(0, 'rgba(0,0,0,0)');
+    oppGrad.addColorStop(1, isFire ? 'rgba(10, 5, 3, 0.56)' : 'rgba(6, 7, 10, 0.36)');
+    c.fillStyle = oppGrad;
+    c.fillRect(0, 0, VIRTUAL_W, VIRTUAL_H);
+    c.restore();
+
+    // Dramatic Bonfire Effect: Warm inner firelight glowing through hollowed eyes, mouth & top rim!
+    if (isFire) {
+      c.save();
+      const glowAlpha = 0.58 + flicker * 0.28;
+      const drawApertureGlow = (ax, ay, rx, ry) => {
+        const g = c.createRadialGradient(ax, ay, 1, ax, ay, rx * 2.6);
+        g.addColorStop(0, `rgba(255, 198, 112, ${glowAlpha})`);
+        g.addColorStop(0.45, `rgba(255, 108, 32, ${glowAlpha * 0.65})`);
+        g.addColorStop(1, 'rgba(255, 80, 15, 0)');
+        c.fillStyle = g;
+        c.beginPath();
+        c.ellipse(ax, ay, rx * 2.6, ry * 2.6, 0, 0, Math.PI * 2);
+        c.fill();
+      };
+      drawApertureGlow(ANCHORS.leftEye.x, ANCHORS.leftEye.y, 10, 5);
+      drawApertureGlow(ANCHORS.rightEye.x, ANCHORS.rightEye.y, 10, 5);
+      drawApertureGlow(ANCHORS.mouth.x, ANCHORS.mouth.y, 9, 5);
+      drawApertureGlow(ANCHORS.rim.x, ANCHORS.rim.y - 2, 26, 8);
+      c.restore();
+    }
+
+    // Draggable Light Orb Handle
+    if (state.step !== 1) {
+      c.save();
+      const orbR = isFire ? (16 + flicker * 4) : 14;
+      const halo = c.createRadialGradient(lx, ly, 2, lx, ly, orbR * 3.4);
+      if (isFire) {
+        halo.addColorStop(0, 'rgba(255, 228, 165, 0.95)');
+        halo.addColorStop(0.28, 'rgba(255, 134, 48, 0.55)');
+        halo.addColorStop(1, 'rgba(255, 92, 22, 0)');
+      } else {
+        halo.addColorStop(0, 'rgba(255, 252, 245, 0.9)');
+        halo.addColorStop(0.3, 'rgba(235, 226, 210, 0.3)');
+        halo.addColorStop(1, 'rgba(235, 226, 210, 0)');
+      }
+      c.fillStyle = halo;
+      c.beginPath();
+      c.arc(lx, ly, orbR * 3.4, 0, Math.PI * 2);
+      c.fill();
+
+      c.strokeStyle = isFire ? 'rgba(255, 215, 155, 0.85)' : 'rgba(255, 250, 240, 0.72)';
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.arc(lx, ly, 10, 0, Math.PI * 2);
+      c.stroke();
+
+      if (!state.quietMode) {
+        c.font = '10px ' + getComputedStyle(document.body).fontFamily;
+        c.fillStyle = isFire ? 'rgba(255, 210, 160, 0.8)' : 'rgba(220, 212, 200, 0.7)';
+        c.textAlign = 'center';
+        c.fillText(isFire ? '篝火源' : '射灯源', lx, ly + 23);
+      }
+      c.restore();
+    }
+  }
+
+  /* ================= MODULE 01: X-RAY CROSS SECTION ================= */
+  function drawXrayLayer(c) {
+    // Draws measured exterior contour + estimated wall-thickness uncertainty band + interior hollow cavity
+    c.save();
+    // Dark x-ray radiograph backdrop inside vessel
+    traceOuterSilhouette(c, true);
+    c.fillStyle = '#151210';
+    c.fill();
+
+    // Outer solid measured contour
+    c.strokeStyle = '#e9d9c4';
+    c.lineWidth = 2.2;
+    c.stroke();
+
+    // Wall thickness uncertainty band (between 10px and 19px wall thickness)
+    c.save();
+    traceInnerCavity(c, 10);
+    c.fillStyle = 'rgba(212, 105, 63, 0.26)';
+    c.fill();
+    c.setLineDash([4, 4]);
+    c.strokeStyle = 'rgba(233, 131, 87, 0.72)';
+    c.lineWidth = 1.2;
+    c.stroke();
+
+    // Inner conservative cavity
+    traceInnerCavity(c, 19);
+    c.fillStyle = '#0c0b0a';
+    c.fill();
+    c.strokeStyle = 'rgba(203, 180, 142, 0.52)';
+    c.stroke();
+    c.restore();
+
+    // Subtle horizontal scanlines inside cavity
+    c.save();
+    traceInnerCavity(c, 19);
+    c.clip();
+    c.strokeStyle = 'rgba(203, 180, 142, 0.08)';
+    c.lineWidth = 1;
+    for (let y = 172; y < 720; y += 12) {
+      c.beginPath(); c.moveTo(150, y); c.lineTo(440, y); c.stroke();
+    }
+    c.restore();
+
+    // Explicitly show eye & mouth channels piercing the front wall into cavity
+    c.save();
+    c.fillStyle = '#ff9861';
+    const drawPierce = (ax, ay, r, label) => {
+      c.beginPath(); c.arc(ax, ay, r, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = 'rgba(255, 198, 150, 0.9)';
+      c.lineWidth = 1.2;
+      c.beginPath(); c.arc(ax, ay, r + 4, 0, Math.PI * 2); c.stroke();
+    };
+    drawPierce(ANCHORS.leftEye.x, ANCHORS.leftEye.y, 4.5);
+    drawPierce(ANCHORS.rightEye.x, ANCHORS.rightEye.y, 4.5);
+    drawPierce(ANCHORS.mouth.x, ANCHORS.mouth.y, 4.5);
+
+    // Shoulder restoration seam callout inside X-ray
+    c.setLineDash([6, 3]);
+    c.strokeStyle = 'rgba(235, 195, 145, 0.7)';
+    c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(208, 350); c.lineTo(380, 350); c.stroke();
+
+    // Internal annotations
+    c.setLineDash([]);
+    c.font = '11px ' + getComputedStyle(document.body).fontFamily;
+    c.fillStyle = '#e9d9c4';
+    c.textAlign = 'center';
+    c.fillText('估算中空内腔', VESSEL_CX, 470);
+    c.font = '10px ' + getComputedStyle(document.body).fontFamily;
+    c.fillStyle = 'rgba(233, 131, 87, 0.9)';
+    c.fillText('虚线带：壁厚推算误差区 (0.6–1.0cm)', VESSEL_CX, 488);
+    c.fillStyle = 'rgba(255, 185, 135, 0.95)';
+    c.fillText('眼嘴贯通内腔', VESSEL_CX, 250);
+    c.restore();
+
+    c.restore();
+  }
+
+  function drawXrayOverlay(c) {
+    if (state.step !== 0 || state.xrayMode === 'off' || state.quietMode) return;
+
+    if (state.xrayMode === 'full') {
+      drawXrayLayer(c);
+    } else if (state.xrayMode === 'lens') {
+      const { x, y } = state.lensPos;
+      const r = state.lensRadius;
+      c.save();
+      c.beginPath();
+      c.arc(x, y, r, 0, Math.PI * 2);
+      c.clip();
+      drawXrayLayer(c);
+      c.restore();
+
+      // Lens frame ring
+      c.save();
+      c.strokeStyle = 'rgba(233, 217, 196, 0.85)';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.arc(x, y, r, 0, Math.PI * 2);
+      c.stroke();
+
+      c.setLineDash([4, 4]);
+      c.strokeStyle = 'rgba(212, 105, 63, 0.7)';
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.arc(x, y, r + 6, 0, Math.PI * 2);
+      c.stroke();
+      c.setLineDash([]);
+
+      // Lens tag
+      c.fillStyle = 'rgba(18, 16, 14, 0.86)';
+      c.strokeStyle = 'rgba(212, 105, 63, 0.65)';
+      c.lineWidth = 1;
+      const tw = 92, th = 22;
+      c.beginPath();
+      c.roundRect(x - tw / 2, y + r + 10, tw, th, 11);
+      c.fill();
+      c.stroke();
+      c.fillStyle = '#efe6da';
+      c.font = '10.5px ' + getComputedStyle(document.body).fontFamily;
+      c.textAlign = 'center';
+      c.fillText('拖动 X 光透视镜', x, y + r + 24.5);
+      c.restore();
+    }
+  }
+
+  function drawHotspots(c) {
+    if (state.step !== 0 || state.quietMode) return;
+    const pulse = 0.5 + 0.5 * Math.sin(state.time * 3.2);
+
+    HOTSPOTS.forEach(hs => {
+      const isAct = state.activeHotspot === hs.id;
+      c.save();
+      c.beginPath();
+      c.arc(hs.x, hs.y, isAct ? (16 + pulse * 5) : (12 + pulse * 3), 0, Math.PI * 2);
+      c.fillStyle = isAct ? 'rgba(212, 105, 63, 0.32)' : 'rgba(203, 180, 142, 0.16)';
+      c.fill();
+
+      c.beginPath();
+      c.arc(hs.x, hs.y, isAct ? 10 : 8.5, 0, Math.PI * 2);
+      c.fillStyle = isAct ? '#d4693f' : 'rgba(22, 19, 17, 0.88)';
+      c.fill();
+      c.strokeStyle = isAct ? '#efe6da' : '#cbb48e';
+      c.lineWidth = 1.6;
+      c.stroke();
+
+      c.fillStyle = isAct ? '#fff' : '#e9d9c4';
+      c.font = '600 10px ' + getComputedStyle(document.body).fontFamily;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(String(hs.num), hs.x, hs.y + 0.5);
+      c.restore();
+    });
+  }
+
+  /* ================= ARCHAEOLOGICAL RULER OVERLAY ================= */
+  function drawRulerOverlay(c) {
+    if (!state.showRuler || state.quietMode || state.step === 1) return;
+    c.save();
+    c.strokeStyle = 'rgba(203, 180, 142, 0.68)';
+    c.fillStyle = '#cbb48e';
+    c.lineWidth = 1;
+    c.font = '11px ui-monospace, monospace';
+
+    // Total height 31.8 cm on right side (x = 468)
+    const rx = 468;
+    c.beginPath();
+    c.moveTo(rx, 164); c.lineTo(rx, 740);
+    c.moveTo(rx - 8, 164); c.lineTo(rx + 8, 164);
+    c.moveTo(rx - 8, 740); c.lineTo(rx + 8, 740);
+    c.stroke();
+
+    // Dashed guide lines to vessel
+    c.setLineDash([3, 4]);
+    c.strokeStyle = 'rgba(203, 180, 142, 0.3)';
+    c.beginPath();
+    c.moveTo(VESSEL_CX + 46, 164); c.lineTo(rx, 164);
+    c.moveTo(VESSEL_CX + 56, 740); c.lineTo(rx, 740);
+    c.stroke();
+    c.setLineDash([]);
+
+    // Minor ticks every 5cm (576px = 31.8cm -> 18.11 px/cm)
+    const pxPerCm = (740 - 164) / 31.8;
+    for (let cm = 5; cm < 31.8; cm += 5) {
+      const ty = 740 - cm * pxPerCm;
+      c.strokeStyle = 'rgba(203, 180, 142, 0.55)';
+      c.beginPath(); c.moveTo(rx - 4, ty); c.lineTo(rx + 4, ty); c.stroke();
+    }
+    c.textAlign = 'left';
+    c.fillText('通高 31.8 cm', rx + 12, 454);
+
+    // Top rim diameter 4.5 cm
+    c.strokeStyle = 'rgba(203, 180, 142, 0.68)';
+    c.beginPath();
+    c.moveTo(VESSEL_CX - 42, 136); c.lineTo(VESSEL_CX + 42, 136);
+    c.moveTo(VESSEL_CX - 42, 130); c.lineTo(VESSEL_CX - 42, 142);
+    c.moveTo(VESSEL_CX + 42, 130); c.lineTo(VESSEL_CX + 42, 142);
+    c.stroke();
+    c.textAlign = 'center';
+    c.fillText('口径 4.5 cm', VESSEL_CX, 126);
+
+    // Base diameter 6.8 cm
+    c.beginPath();
+    c.moveTo(VESSEL_CX - 52, 766); c.lineTo(VESSEL_CX + 52, 766);
+    c.moveTo(VESSEL_CX - 52, 760); c.lineTo(VESSEL_CX - 52, 772);
+    c.moveTo(VESSEL_CX + 52, 760); c.lineTo(VESSEL_CX + 52, 772);
+    c.stroke();
+    c.fillText('底径 6.8 cm', VESSEL_CX, 785);
+    c.restore();
+  }
+
+  /* ================= MODULE 02: HYDROSTATIC PHYSICS ================= */
+  function rotatePt(px, py, cx, cy, rad) {
+    const dx = px - cx, dy = py - cy;
+    const cos = Math.cos(rad), sin = Math.sin(rad);
+    return { x: cx + dx * cos - dy * sin, y: cy + dx * sin + dy * cos };
+  }
+
+  function updateAndDrawWaterPhysics(c, dt) {
+    const rad = (state.tiltDeg * Math.PI) / 180;
+    const pivotX = VESSEL_CX;
+    const pivotY = 515; // vessel center of mass
+
+    // Compute world-space inner cavity bottom and top bounds under tilt
+    let minWorldY = Infinity, maxWorldY = -Infinity;
+    for (let y = 166; y <= 722; y += 8) {
+      const w = Math.max(12, getHalfWidthAtY(y) - 15);
+      const pL = rotatePt(VESSEL_CX - w, y, pivotX, pivotY, rad);
+      const pR = rotatePt(VESSEL_CX + w, y, pivotX, pivotY, rad);
+      minWorldY = Math.min(minWorldY, pL.y, pR.y);
+      maxWorldY = Math.max(maxWorldY, pL.y, pR.y);
+    }
+
+    // Water surface y in world space based on fill percentage
+    const fillFrac = state.waterLevel / 100;
+    // Slight non-linear mapping because belly is wider than neck
+    const heightFrac = Math.pow(fillFrac, 0.88);
+    const surfaceWorldY = maxWorldY - heightFrac * (maxWorldY - minWorldY);
+
+    // Aperture positions in world space
+    const wMouth = rotatePt(ANCHORS.mouth.x, ANCHORS.mouth.y, pivotX, pivotY, rad);
+    const wLeftEye = rotatePt(ANCHORS.leftEye.x, ANCHORS.leftEye.y, pivotX, pivotY, rad);
+    const wRightEye = rotatePt(ANCHORS.rightEye.x, ANCHORS.rightEye.y, pivotX, pivotY, rad);
+    const wRimL = rotatePt(VESSEL_CX - 30, 165, pivotX, pivotY, rad);
+    const wRimR = rotatePt(VESSEL_CX + 30, 165, pivotX, pivotY, rad);
+
+    state.leakingMouth = fillFrac > 0.02 && surfaceWorldY < wMouth.y + 4;
+    state.leakingLeftEye = fillFrac > 0.02 && surfaceWorldY < wLeftEye.y + 3;
+    state.leakingRightEye = fillFrac > 0.02 && surfaceWorldY < wRightEye.y + 3;
+    const leakingRim = fillFrac > 0.02 && (surfaceWorldY < Math.min(wRimL.y, wRimR.y) + 2);
+
+    const anyLeak = state.leakingMouth || state.leakingLeftEye || state.leakingRightEye;
+    const leakCount = (state.leakingMouth ? 1 : 0) + (state.leakingLeftEye ? 1 : 0) + (state.leakingRightEye ? 1 : 0);
+    AudioEngine.setLeakFlow(leakCount / 3, state.waterLevel);
+
+    // Spawn water stream particles from leaking apertures
+    const spawnFrom = (pt, dirX, power) => {
+      for (let i = 0; i < 2; i++) {
+        state.particles.push({
+          x: pt.x + (Math.random() - 0.5) * 4,
+          y: pt.y + (Math.random() - 0.5) * 3,
+          vx: dirX * (45 + Math.random() * 55) * power + (Math.random() - 0.5) * 20,
+          vy: 10 + Math.random() * 25,
+          life: 1.0,
+          r: 2.2 + Math.random() * 2.4
+        });
+      }
+    };
+
+    const tiltDir = state.tiltDeg === 0 ? 0 : Math.sign(state.tiltDeg);
+    if (state.leakingMouth) {
+      const head = Math.max(0.35, Math.min(1.4, (wMouth.y - surfaceWorldY) / 55));
+      spawnFrom(wMouth, tiltDir !== 0 ? tiltDir * 1.15 : (Math.random() < 0.5 ? -0.45 : 0.45), head);
+    }
+    if (state.leakingLeftEye) {
+      const head = Math.max(0.35, Math.min(1.4, (wLeftEye.y - surfaceWorldY) / 55));
+      spawnFrom(wLeftEye, tiltDir !== 0 ? tiltDir * 1.1 - 0.3 : -0.75, head);
+    }
+    if (state.leakingRightEye) {
+      const head = Math.max(0.35, Math.min(1.4, (wRightEye.y - surfaceWorldY) / 55));
+      spawnFrom(wRightEye, tiltDir !== 0 ? tiltDir * 1.1 + 0.3 : 0.75, head);
+    }
+
+    // Update particles
+    for (let i = state.particles.length - 1; i >= 0; i--) {
+      const p = state.particles[i];
+      p.vy += 420 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= dt * 0.85;
+      if (p.life <= 0 || p.y > 790) state.particles.splice(i, 1);
+    }
+
+    // Draw rotated vessel with translucent cutaway showing real-time horizontal water level
+    c.save();
+    c.translate(pivotX, pivotY);
+    c.rotate(rad);
+    c.translate(-pivotX, -pivotY);
+
+    // Draw dimmed exterior vessel
+    c.save();
+    c.globalAlpha = 0.42;
+    drawBaseVessel(c);
+    c.restore();
+
+    // Draw crisp cutaway walls
+    traceOuterSilhouette(c, true);
+    c.strokeStyle = 'rgba(233, 217, 196, 0.8)';
+    c.lineWidth = 2;
+    c.stroke();
+
+    // Wall thickness hatched band
+    traceInnerCavity(c, 15);
+    c.fillStyle = 'rgba(14, 12, 11, 0.82)';
+    c.fill();
+    c.setLineDash([4, 4]);
+    c.strokeStyle = 'rgba(212, 105, 63, 0.62)';
+    c.lineWidth = 1.4;
+    c.stroke();
+    c.setLineDash([]);
+
+    // Clip to inner cavity, then unrotate to draw strictly horizontal liquid!
+    c.save();
+    traceInnerCavity(c, 15);
+    c.clip();
+
+    c.translate(pivotX, pivotY);
+    c.rotate(-rad);
+    c.translate(-pivotX, -pivotY);
+
+    if (fillFrac > 0.005) {
+      const waterGrad = c.createLinearGradient(0, surfaceWorldY, 0, maxWorldY);
+      waterGrad.addColorStop(0, anyLeak ? 'rgba(92, 192, 224, 0.82)' : 'rgba(84, 178, 206, 0.78)');
+      waterGrad.addColorStop(0.4, 'rgba(42, 124, 158, 0.84)');
+      waterGrad.addColorStop(1, 'rgba(22, 72, 102, 0.92)');
+
+      c.fillStyle = waterGrad;
+      c.beginPath();
+      c.moveTo(0, surfaceWorldY);
+      for (let wx = 0; wx <= VIRTUAL_W; wx += 14) {
+        const wave = Math.sin(wx * 0.045 + state.time * 4.5) * (anyLeak ? 3.2 : 1.8);
+        c.lineTo(wx, surfaceWorldY + wave);
+      }
+      c.lineTo(VIRTUAL_W, VIRTUAL_H + 80);
+      c.lineTo(0, VIRTUAL_H + 80);
+      c.closePath();
+      c.fill();
+
+      // Bright meniscus line
+      c.strokeStyle = 'rgba(186, 238, 255, 0.88)';
+      c.lineWidth = 2;
+      c.beginPath();
+      for (let wx = 0; wx <= VIRTUAL_W; wx += 14) {
+        const wave = Math.sin(wx * 0.045 + state.time * 4.5) * (anyLeak ? 3.2 : 1.8);
+        if (wx === 0) c.moveTo(wx, surfaceWorldY + wave);
+        else c.lineTo(wx, surfaceWorldY + wave);
+      }
+      c.stroke();
+    }
+    c.restore();
+
+    // Highlight eye & mouth apertures in vessel local space
+    const markAperture = (pt, leaking) => {
+      c.save();
+      c.fillStyle = leaking ? '#7ad8ff' : '#180d09';
+      c.strokeStyle = leaking ? '#e05e4a' : '#cbb48e';
+      c.lineWidth = leaking ? 2.4 : 1.3;
+      c.beginPath();
+      c.arc(pt.x, pt.y, leaking ? 6.5 : 5, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+      c.restore();
+    };
+    markAperture(ANCHORS.leftEye, state.leakingLeftEye);
+    markAperture(ANCHORS.rightEye, state.leakingRightEye);
+    markAperture(ANCHORS.mouth, state.leakingMouth);
+
+    c.restore();
+
+    // Draw world-space leak water particles
+    c.save();
+    for (const p of state.particles) {
+      c.fillStyle = `rgba(132, 218, 248, ${Math.max(0, p.life * 0.88)})`;
+      c.beginPath();
+      c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    // Safe water level reference dashed line when upright
+    if (Math.abs(state.tiltDeg) < 3) {
+      c.setLineDash([5, 5]);
+      c.strokeStyle = 'rgba(224, 94, 74, 0.55)';
+      c.lineWidth = 1.1;
+      c.beginPath();
+      c.moveTo(155, ANCHORS.mouth.y);
+      c.lineTo(435, ANCHORS.mouth.y);
+      c.stroke();
+      c.setLineDash([]);
+      c.fillStyle = 'rgba(244, 149, 135, 0.9)';
+      c.font = '10.5px ' + getComputedStyle(document.body).fontFamily;
+      c.textAlign = 'right';
+      c.fillText('口部镂空泄水临界线', 435, ANCHORS.mouth.y - 6);
+    }
+    c.restore();
+
+    // Update live telemetry panel
+    updateWaterTelemetry(anyLeak, leakingRim);
+  }
+
+  let lastTelemetryKey = '';
+  function updateWaterTelemetry(anyLeak, leakingRim) {
+    // Approximate physical height (0..30.2 cm inside cavity) & estimated volume (max ~1450 mL)
+    const fill = state.waterLevel / 100;
+    const estHeightCm = (fill * 30.2).toFixed(1);
+    // Volumetric integral approximation (belly holds more per cm than neck)
+    const volFrac = fill < 0.72 ? (fill / 0.72) * 0.88 : (0.88 + ((fill - 0.72) / 0.28) * 0.12);
+    const estVolMl = Math.round(volFrac * 1420);
+
+    const key = `${estHeightCm}|${estVolMl}|${anyLeak}|${state.leakingMouth}|${state.leakingLeftEye}|${state.leakingRightEye}|${state.tiltDeg}`;
+    if (key === lastTelemetryKey) return;
+    lastTelemetryKey = key;
+
+    document.getElementById('metHeight').textContent = estHeightCm;
+    document.getElementById('metVol').textContent = estVolMl;
+
+    const banner = document.getElementById('waterBanner');
+    if (anyLeak) {
+      banner.className = 'status-banner leaking';
+      const holes = [];
+      if (state.leakingMouth) holes.push('嘴部');
+      if (state.leakingLeftEye || state.leakingRightEye) holes.push('眼部');
+      if (Math.abs(state.tiltDeg) >= 18) {
+        banner.innerHTML = `<strong>发生倾倒泄水（${holes.join('、')}镂空溢出）：</strong>即使蓄水量并未装满，一旦大幅倾斜倒水，液体仍会先从低侧眼嘴孔洞涌出——直接反证其不便作为常规倾倒式水器使用。`;
+      } else {
+        banner.innerHTML = `<strong>越过镂空临界线（${holes.join('、')}泄水）：</strong>液面已高于口/眼穿孔位置，水体无法蓄满至头顶器口，有效蓄水高度被迫止于颈部以下。`;
+      }
+    } else if (state.waterLevel === 0) {
+      banner.className = 'status-banner';
+      banner.textContent = '当前内腔为空。向右拖动“注水量”滑块，聆听随水位变化的陶腔共鸣音并观察液面变化。';
+    } else {
+      banner.className = 'status-banner safe';
+      banner.textContent = '安全蓄水区间：液面仍低于口眼镂空位置。尝试继续注水至 85% 以上，或将瓶身倾斜 35°–45° 验证泄水边界。';
+    }
+  }
+
+  /* ================= MODULE 03: PATTERN HIGHLIGHT ON STAGE + UNROLL CANVAS ================= */
+  const TIER_BANDS = {
+    upper:  { y0: 274, y1: 362, label: '上层：垂弧与圆点' },
+    middle: { y0: 362, y1: 585, label: '中层：弧边三角与叶形' },
+    lower:  { y0: 585, y1: 668, label: '下层：斜向条带过渡' }
+  };
+
+  function drawStageTierHighlight(c) {
+    if (state.step !== 2 || state.quietMode) return;
+    c.save();
+    traceOuterSilhouette(c, false);
+    c.clip();
+
+    Object.entries(TIER_BANDS).forEach(([key, band]) => {
+      const active = state.hoverTier === key;
+      const enabled = state.tiers[key];
+      if (!enabled) {
+        c.fillStyle = 'rgba(12, 11, 10, 0.45)';
+        c.fillRect(140, band.y0, 320, band.y1 - band.y0);
+      } else if (active) {
+        c.fillStyle = 'rgba(233, 131, 87, 0.24)';
+        c.fillRect(140, band.y0, 320, band.y1 - band.y0);
+        c.strokeStyle = 'rgba(255, 185, 140, 0.92)';
+        c.lineWidth = 2;
+        c.strokeRect(145, band.y0 + 1, 310, band.y1 - band.y0 - 2);
+      }
+    });
+    c.restore();
+
+    // Label hovered band cleanly outside vessel
+    if (state.hoverTier && TIER_BANDS[state.hoverTier]) {
+      const band = TIER_BANDS[state.hoverTier];
+      const my = (band.y0 + band.y1) / 2;
+      c.save();
+      c.strokeStyle = '#e98357';
+      c.lineWidth = 1.4;
+      c.beginPath();
+      c.moveTo(VESSEL_CX + getHalfWidthAtY(my) + 6, my);
+      c.lineTo(VESSEL_CX + getHalfWidthAtY(my) + 34, my);
+      c.stroke();
+      c.fillStyle = '#efe6da';
+      c.font = '11.5px ' + getComputedStyle(document.body).fontFamily;
+      c.textAlign = 'left';
+      c.fillText(band.label, VESSEL_CX + getHalfWidthAtY(my) + 40, my + 4);
+      c.restore();
+    }
+  }
+
+  const unrollCanvas = document.getElementById('unrollCanvas');
+  const uCtx = unrollCanvas.getContext('2d');
+
+  function renderUnrollBand() {
+    const w = unrollCanvas.width;
+    const h = unrollCanvas.height;
+    const c = uCtx;
+    c.clearRect(0, 0, w, h);
+
+    // Coordinate layout:
+    // x: 0..w/2 = Front 180° (Extant Visible), w/2..w = Back 180° (Hypothetical Reconstruction)
+    // y bands: 0..24 header, 24..72 upper tier, 72..162 middle tier, 162..200 lower tier, 200..225 plain red base
+    const midX = w * 0.5;
+    const wipeX = w * state.wipeRatio;
+
+    const drawPatternPass = (isRestored) => {
+      // Terracotta background
+      c.fillStyle = isRestored ? '#c9623a' : '#b25937';
+      c.fillRect(0, 24, w, h - 24);
+
+      // Subtle mottled fade in extant mode
+      if (!isRestored) {
+        for (let i = 0; i < 180; i++) {
+          const rx = (i * 47) % w;
+          const ry = 28 + ((i * 29) % (h - 34));
+          c.fillStyle = i % 2 === 0 ? 'rgba(232, 185, 152, 0.14)' : 'rgba(32, 24, 20, 0.12)';
+          c.beginPath();
+          c.arc(rx, ry, 4 + (i % 7), 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+
+      const ink = isRestored ? '#1d1917' : 'rgba(54, 48, 45, 0.62)';
+      const accentStroke = isRestored ? '#1d1917' : 'rgba(54, 48, 45, 0.52)';
+      c.fillStyle = ink;
+      c.strokeStyle = accentStroke;
+
+      // 4 repeating Miaodigou units across 360° (2 on front, 2 interpolated on back)
+      const unitW = w / 4;
+
+      // UPPER TIER (y: 26..72)
+      if (state.tiers.upper) {
+        for (let u = 0; u < 4; u++) {
+          const x0 = u * unitW;
+          c.beginPath();
+          c.moveTo(x0, 70);
+          c.quadraticCurveTo(x0 + unitW * 0.32, 42, x0 + unitW * 0.5, 28);
+          c.quadraticCurveTo(x0 + unitW * 0.68, 42, x0 + unitW, 70);
+          c.lineTo(x0 + unitW, 74);
+          c.quadraticCurveTo(x0 + unitW * 0.65, 50, x0 + unitW * 0.5, 38);
+          c.quadraticCurveTo(x0 + unitW * 0.35, 50, x0, 74);
+          c.closePath();
+          c.fill();
+
+          // Round dot inside arch
+          c.beginPath();
+          c.arc(x0 + unitW * 0.5, 56, isRestored ? 7.5 : 6.5, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+
+      // MIDDLE TIER (y: 74..162): Classic sweeping curved triangles + reserved leaf/oval + inner slash
+      if (state.tiers.middle) {
+        for (let u = 0; u < 4; u++) {
+          const x0 = u * unitW;
+          // Upper-left sweeping curved triangle
+          c.beginPath();
+          c.moveTo(x0 + 2, 76);
+          c.quadraticCurveTo(x0 + unitW * 0.45, 92, x0 + unitW * 0.62, 76);
+          c.quadraticCurveTo(x0 + unitW * 0.44, 110, x0 + unitW * 0.56, 128);
+          c.quadraticCurveTo(x0 + unitW * 0.25, 114, x0 + 2, 128);
+          c.closePath();
+          c.fill();
+
+          // Lower-right staggered curved triangle
+          c.beginPath();
+          c.moveTo(x0 + unitW * 0.42, 120);
+          c.quadraticCurveTo(x0 + unitW * 0.78, 108, x0 + unitW - 2, 118);
+          c.quadraticCurveTo(x0 + unitW * 0.84, 144, x0 + unitW - 2, 160);
+          c.quadraticCurveTo(x0 + unitW * 0.62, 146, x0 + unitW * 0.42, 160);
+          c.closePath();
+          c.fill();
+
+          // Horizontal slash bisecting reserved terracotta oval (signature detail seen on real photo)
+          c.lineWidth = isRestored ? 4.2 : 3.4;
+          c.beginPath();
+          c.moveTo(x0 + unitW * 0.08, 140);
+          c.quadraticCurveTo(x0 + unitW * 0.24, 134, x0 + unitW * 0.39, 140);
+          c.stroke();
+
+          c.beginPath();
+          c.moveTo(x0 + unitW * 0.62, 95);
+          c.quadraticCurveTo(x0 + unitW * 0.78, 89, x0 + unitW * 0.94, 95);
+          c.stroke();
+        }
+      }
+
+      // LOWER TIER (y: 162..200): Diagonal sweeping bands
+      if (state.tiers.lower) {
+        for (let u = 0; u < 4; u++) {
+          const x0 = u * unitW;
+          c.beginPath();
+          c.moveTo(x0, 174);
+          c.quadraticCurveTo(x0 + unitW * 0.5, 192, x0 + unitW, 166);
+          c.lineTo(x0 + unitW, 178);
+          c.quadraticCurveTo(x0 + unitW * 0.5, 202, x0, 188);
+          c.closePath();
+          c.fill();
+        }
+      }
+
+      // Plain red terracotta bottom band (y: 200..225)
+      c.fillStyle = isRestored ? '#d4693f' : '#bc623e';
+      c.fillRect(0, 200, w, 25);
+    };
+
+    // Left of wipeX: Restored linework; Right of wipeX: Extant faded state
+    // Wait: slider 0 = extant faded, 100 = restored linework -> left side [0..wipeX] is restored!
+    c.save();
+    drawPatternPass(false); // full extant base
+    c.restore();
+
+    c.save();
+    c.beginPath();
+    c.rect(0, 24, wipeX, h - 24);
+    c.clip();
+    drawPatternPass(true); // restored pass inside [0..wipeX]
+    c.restore();
+
+    // Back 180° hypothetical zone veil & dashed border
+    c.save();
+    c.fillStyle = 'rgba(14, 12, 11, 0.34)';
+    c.fillRect(midX, 24, w - midX, h - 24);
+    c.setLineDash([5, 4]);
+    c.strokeStyle = 'rgba(233, 198, 152, 0.65)';
+    c.lineWidth = 1.4;
+    c.strokeRect(midX + 1, 25, w - midX - 2, h - 26);
+    c.setLineDash([]);
+    c.restore();
+
+    // Highlight hovered tier row
+    const unrollBands = {
+      upper:  [24, 74],
+      middle: [74, 162],
+      lower:  [162, 200]
+    };
+    if (state.hoverTier && unrollBands[state.hoverTier]) {
+      const [y0, y1] = unrollBands[state.hoverTier];
+      c.save();
+      c.fillStyle = 'rgba(255, 190, 145, 0.2)';
+      c.fillRect(0, y0, w, y1 - y0);
+      c.strokeStyle = '#ff9c69';
+      c.lineWidth = 2;
+      c.strokeRect(1, y0 + 1, w - 2, y1 - y0 - 2);
+      c.restore();
+    }
+
+    // Header strip (Front visible vs Back interpolated)
+    c.fillStyle = '#1b1815';
+    c.fillRect(0, 0, w, 24);
+    c.strokeStyle = 'rgba(214, 186, 152, 0.2)';
+    c.beginPath(); c.moveTo(0, 24); c.lineTo(w, 24); c.moveTo(midX, 0); c.lineTo(midX, h); c.stroke();
+
+    c.font = '10.5px ' + getComputedStyle(document.body).fontFamily;
+    c.fillStyle = '#cbb48e';
+    c.textAlign = 'center';
+    c.fillText('正面 180° · 实拍可见区', midX / 2, 15);
+    c.fillStyle = '#e09972';
+    c.fillText('背面 180° · 庙底沟构图推演补全（非实拍面）', midX + (w - midX) / 2, 15);
+
+    // Wipe divider line
+    c.save();
+    c.strokeStyle = '#efe6da';
+    c.lineWidth = 1.8;
+    c.beginPath(); c.moveTo(wipeX, 24); c.lineTo(wipeX, h); c.stroke();
+
+    c.fillStyle = '#d4693f';
+    c.beginPath(); c.arc(wipeX, 118, 9, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#efe6da';
+    c.lineWidth = 1.4;
+    c.stroke();
+    c.fillStyle = '#fff';
+    c.font = '10px sans-serif';
+    c.textAlign = 'center';
+    c.fillText('↔', wipeX, 121.5);
+    c.restore();
+  }
+
+  /* ================= MODULE 04: HYPOTHESIS EVIDENCE CALLOUTS ================= */
+  function drawHypothesisMarkers(c) {
+    if (state.step !== 3 || state.quietMode) return;
+    const useData = HYPOTHESES.use[state.hypoUse];
+    const idData = HYPOTHESES.identity[state.hypoId];
+    const allEv = [...useData.evidence, ...idData.evidence];
+    const pulse = 0.5 + 0.5 * Math.sin(state.time * 2.8);
+
+    // Draw support & doubt zones directly over the artifact
+    allEv.forEach((ev, idx) => {
+      const { x, y, r, label } = ev.area;
+      const isSup = ev.type === 'support';
+      c.save();
+      c.strokeStyle = isSup ? `rgba(90, 176, 148, ${0.65 + pulse * 0.25})` : `rgba(224, 94, 74, ${0.68 + pulse * 0.25})`;
+      c.fillStyle = isSup ? 'rgba(90, 176, 148, 0.08)' : 'rgba(224, 94, 74, 0.09)';
+      c.lineWidth = isSup ? 1.8 : 1.8;
+      if (!isSup) c.setLineDash([6, 4]);
+
+      c.beginPath();
+      c.arc(x, y, r, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+      c.setLineDash([]);
+
+      // Side callout label alternating left/right cleanly
+      const side = (idx % 2 === 0) ? -1 : 1;
+      const lx = side < 0 ? 18 : 582;
+      const ly = Math.max(155, Math.min(730, y + (idx - 2.5) * 14));
+      const edgeX = x + side * r;
+
+      c.strokeStyle = isSup ? 'rgba(90, 176, 148, 0.55)' : 'rgba(224, 94, 74, 0.6)';
+      c.lineWidth = 1;
+      c.beginPath();
+      c.moveTo(edgeX, y);
+      c.lineTo(side < 0 ? 128 : 472, ly);
+      c.stroke();
+
+      c.fillStyle = isSup ? '#91dfc4' : '#f7a194';
+      c.font = '11px ' + getComputedStyle(document.body).fontFamily;
+      c.textAlign = side < 0 ? 'left' : 'right';
+      c.fillText((isSup ? '● ' : '▲ ') + label, lx, ly + 4);
+      c.restore();
+    });
+  }
+
+  /* =========================================================================
+     8. MAIN ANIMATION LOOP
+     ========================================================================= */
+  let lastTs = performance.now();
+  function frame(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    state.time += dt;
+
+    const w = stageCanvas.clientWidth;
+    const h = stageCanvas.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    const flicker = 0.5 + 0.3 * Math.sin(state.time * 7.3) + 0.2 * Math.sin(state.time * 13.7 + 1.4);
+
+    // Subtle gallery ambient backdrop glow behind bottle
+    ctx.save();
+    ctx.translate(stageTransform.ox, stageTransform.oy);
+    ctx.scale(stageTransform.scale, stageTransform.scale);
+
+    const bgGlow = ctx.createRadialGradient(
+      VESSEL_CX, 430, 30,
+      VESSEL_CX, 430, state.lightMode === 'bonfire' ? (340 + flicker * 35) : 330
+    );
+    if (state.lightMode === 'bonfire') {
+      bgGlow.addColorStop(0, `rgba(255, 118, 42, ${0.18 + flicker * 0.06})`);
+      bgGlow.addColorStop(0.55, 'rgba(130, 48, 18, 0.07)');
+      bgGlow.addColorStop(1, 'rgba(12, 11, 10, 0)');
+    } else {
+      bgGlow.addColorStop(0, 'rgba(218, 196, 170, 0.085)');
+      bgGlow.addColorStop(1, 'rgba(12, 11, 10, 0)');
+    }
+    ctx.fillStyle = bgGlow;
+    ctx.fillRect(-100, 0, VIRTUAL_W + 200, VIRTUAL_H);
+
+    if (state.step === 1 && !state.quietMode) {
+      updateAndDrawWaterPhysics(ctx, dt);
+    } else {
+      AudioEngine.setLeakFlow(0, state.waterLevel);
+      drawBaseVessel(ctx);
+      drawDynamicLighting(ctx, flicker);
+      drawXrayOverlay(ctx);
+      drawStageTierHighlight(ctx);
+      drawHypothesisMarkers(ctx);
+      drawHotspots(ctx);
+      drawRulerOverlay(ctx);
+    }
+
+    ctx.restore();
+    requestAnimationFrame(frame);
+  }
+
+  /* =========================================================================
+     9. UI BINDINGS & INTERACTION HANDLERS
+     ========================================================================= */
+  function setStep(stepIdx) {
+    state.step = stepIdx;
+    AudioEngine.playClayTap(350 + stepIdx * 70);
+
+    document.querySelectorAll('.step-tab').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.step) === stepIdx);
+    });
+    for (let i = 0; i < 4; i++) {
+      document.getElementById('pane-' + i).classList.toggle('hidden', i !== stepIdx);
+    }
+
+    const inspector = document.getElementById('inspector');
+    inspector.classList.toggle('wide-mode', stepIdx === 2);
+
+    const nextBtn = document.getElementById('btnNextStep');
+    if (stepIdx < 3) {
+      nextBtn.textContent = '下一幕 →';
+    } else {
+      nextBtn.textContent = '回到第一幕 ↺';
+    }
+
+    const hints = [
+      '拖动光点调整光影 · 拖动 X 光透视镜观察内腔 · 点击微光点查看考据',
+      '拖动注水量与倾角滑块，或点击一键实验预设验证眼嘴镂空物理边界',
+      '在左侧瓶身或右侧展开带悬停/点击，可双向联动高亮三层黑彩纹饰',
+      '切换器物用途与人物身份假说，观察瓶身支持线索与存疑反证点变化'
+    ];
+    document.getElementById('stageHint').textContent = hints[stepIdx];
+
+    if (stepIdx === 2) {
+      renderUnrollBand();
+    }
+    setTimeout(resizeStage, 60);
+  }
+
+  function renderHotspotUI() {
+    const grid = document.getElementById('hotspotGrid');
+    grid.innerHTML = '';
+    HOTSPOTS.forEach(hs => {
+      const btn = document.createElement('button');
+      btn.className = 'hs-chip' + (state.activeHotspot === hs.id ? ' active' : '');
+      btn.innerHTML = `<span class="hs-num">${hs.num}</span><span>${hs.name}</span>`;
+      btn.addEventListener('click', () => {
+        state.activeHotspot = hs.id;
+        AudioEngine.playClayTap(hs.y);
+        renderHotspotUI();
+      });
+      grid.appendChild(btn);
+    });
+
+    const cur = HOTSPOTS.find(h => h.id === state.activeHotspot) || HOTSPOTS[0];
+    document.getElementById('hotspotDetail').innerHTML = `
+      <h4><span>${cur.num}. ${cur.title}</span><span class="tag tag-fact">${cur.tag}</span></h4>
+      <p>${cur.desc}</p>
+    `;
+  }
+
+  function renderHypothesisUI() {
+    const useData = HYPOTHESES.use[state.hypoUse];
+    const idData = HYPOTHESES.identity[state.hypoId];
+
+    const renderList = (elId, items) => {
+      document.getElementById(elId).innerHTML = items.map(ev => `
+        <li class="evidence-item ${ev.type}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
+            <strong>${ev.title}</strong>
+            <span class="tag ${ev.type === 'support' ? 'tag-support' : 'tag-doubt'}">${ev.type === 'support' ? '支持线索' : '存疑 / 反证'}</span>
+          </div>
+          <div>${ev.text}</div>
+        </li>
+      `).join('');
+    };
+
+    renderList('useEvidence', useData.evidence);
+    renderList('idEvidence', idData.evidence);
+  }
+
+  function toggleLightMode(forceMode) {
+    state.lightMode = forceMode || (state.lightMode === 'gallery' ? 'bonfire' : 'gallery');
+    const btn = document.getElementById('btnLightMode');
+    const lbl = document.getElementById('lblLightMode');
+    const isFire = state.lightMode === 'bonfire';
+    btn.classList.toggle('fire-active', isFire);
+    btn.classList.toggle('active', !isFire);
+    lbl.textContent = isFire ? '史前篝火' : '展厅射灯';
+    AudioEngine.playClayTap(260);
+  }
+
+  function setQuietMode(on) {
+    state.quietMode = on;
+    document.body.classList.toggle('quiet-mode', on);
+    document.getElementById('btnQuiet').classList.toggle('active', on);
+    setTimeout(resizeStage, 120);
+  }
+
+  // Stage pointer interactions (drag light, drag X-ray lens, click hotspots, hover tiers, tap clay)
+  function onStagePointerDown(e) {
+    AudioEngine.resume();
+    const pt = clientToVirtual(e.clientX, e.clientY);
+
+    // 1. Check X-ray lens handle (Module 01)
+    if (state.step === 0 && state.xrayMode === 'lens' && !state.quietMode) {
+      const distLens = Math.hypot(pt.x - state.lensPos.x, pt.y - state.lensPos.y);
+      if (distLens <= state.lensRadius) {
+        state.dragging = 'lens';
+        stageCanvas.setPointerCapture(e.pointerId);
+        return;
+      }
+    }
+
+    // 2. Check light orb handle
+    if (state.step !== 1) {
+      const distLight = Math.hypot(pt.x - state.lightPos.x, pt.y - state.lightPos.y);
+      if (distLight <= 44) {
+        state.dragging = 'light';
+        stageCanvas.setPointerCapture(e.pointerId);
+        return;
+      }
+    }
+
+    // 3. Check hotspots click (Module 01)
+    if (state.step === 0 && !state.quietMode) {
+      for (const hs of HOTSPOTS) {
+        if (Math.hypot(pt.x - hs.x, pt.y - hs.y) <= 22) {
+          state.activeHotspot = hs.id;
+          AudioEngine.playClayTap(hs.y);
+          renderHotspotUI();
+          return;
+        }
+      }
+    }
+
+    // 4. Module 03 click to lock/select tier
+    if (state.step === 2 && !state.quietMode) {
+      const hitTier = getTierAtVirtualY(pt.y);
+      if (hitTier && Math.abs(pt.x - VESSEL_CX) < getHalfWidthAtY(pt.y) + 12) {
+        state.hoverTier = hitTier;
+        AudioEngine.playClayTap(pt.y);
+        syncTierHighlightUI();
+        renderUnrollBand();
+        return;
+      }
+    }
+
+    // 5. Tap vessel anywhere for tactile clay knock, or drag anywhere in quiet mode to move light
+    if (state.quietMode || (state.step !== 1 && Math.abs(pt.x - VESSEL_CX) > getHalfWidthAtY(pt.y) + 18)) {
+      state.lightPos.x = Math.max(40, Math.min(VIRTUAL_W - 40, pt.x));
+      state.lightPos.y = Math.max(70, Math.min(VIRTUAL_H - 70, pt.y));
+      state.dragging = 'light';
+      stageCanvas.setPointerCapture(e.pointerId);
+    } else if (pt.y >= 160 && pt.y <= 745 && Math.abs(pt.x - VESSEL_CX) <= getHalfWidthAtY(pt.y) + 12) {
+      AudioEngine.playClayTap(pt.y);
+    }
+  }
+
+  function onStagePointerMove(e) {
+    const pt = clientToVirtual(e.clientX, e.clientY);
+    if (state.dragging === 'light') {
+      state.lightPos.x = Math.max(30, Math.min(VIRTUAL_W - 30, pt.x));
+      state.lightPos.y = Math.max(60, Math.min(VIRTUAL_H - 60, pt.y));
+      return;
+    }
+    if (state.dragging === 'lens') {
+      state.lensPos.x = Math.max(120, Math.min(VIRTUAL_W - 120, pt.x));
+      state.lensPos.y = Math.max(120, Math.min(VIRTUAL_H - 100, pt.y));
+      return;
+    }
+
+    if (state.step === 2 && !state.quietMode) {
+      const inBottle = pt.y >= 274 && pt.y <= 668 && Math.abs(pt.x - VESSEL_CX) <= getHalfWidthAtY(pt.y) + 8;
+      const newTier = inBottle ? getTierAtVirtualY(pt.y) : null;
+      if (newTier !== state.hoverTier) {
+        state.hoverTier = newTier;
+        syncTierHighlightUI();
+        renderUnrollBand();
+      }
+    }
+  }
+
+  function onStagePointerUp(e) {
+    if (state.dragging) {
+      state.dragging = null;
+      try { stageCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+    }
+  }
+
+  function getTierAtVirtualY(y) {
+    for (const [k, b] of Object.entries(TIER_BANDS)) {
+      if (y >= b.y0 && y <= b.y1) return k;
+    }
+    return null;
+  }
+
+  function syncTierHighlightUI() {
+    document.querySelectorAll('.tier-item').forEach(el => {
+      el.classList.toggle('highlighted', el.dataset.tier === state.hoverTier);
+    });
+  }
+
+  // Bind stage pointer events
+  stageCanvas.addEventListener('pointerdown', onStagePointerDown);
+  stageCanvas.addEventListener('pointermove', onStagePointerMove);
+  stageCanvas.addEventListener('pointerup', onStagePointerUp);
+  stageCanvas.addEventListener('pointercancel', onStagePointerUp);
+
+  // Bind Topbar controls
+  document.getElementById('btnLightMode').addEventListener('click', () => toggleLightMode());
+
+  document.getElementById('btnRuler').addEventListener('click', (e) => {
+    state.showRuler = !state.showRuler;
+    e.currentTarget.classList.toggle('active', state.showRuler);
+    AudioEngine.playClayTap(300);
+  });
+
+  document.getElementById('btnSound').addEventListener('click', (e) => {
+    state.soundEnabled = !state.soundEnabled;
+    document.getElementById('lblSound').textContent = state.soundEnabled ? '拟音开' : '已静音';
+    e.currentTarget.classList.toggle('active', state.soundEnabled);
+    if (state.soundEnabled) AudioEngine.playClayTap(360);
+    else AudioEngine.setLeakFlow(0, 0);
+  });
+  document.getElementById('btnSound').classList.add('active');
+
+  document.getElementById('btnQuiet').addEventListener('click', () => setQuietMode(true));
+  document.getElementById('btnExitQuiet').addEventListener('click', () => setQuietMode(false));
+  document.getElementById('btnQuietLight').addEventListener('click', () => toggleLightMode());
+
+  // Photo upload & source toggle
+  const fileInput = document.getElementById('fileInput');
+  document.getElementById('btnUploadPhoto').addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => attachRealPhoto(img);
+    img.src = url;
+  });
+
+  document.getElementById('pillSource').addEventListener('click', () => {
+    if (!state.photoLoaded) {
+      fileInput.click();
+    } else {
+      state.usePhoto = !state.usePhoto;
+      updateSourcePill();
+      AudioEngine.playClayTap(320);
+    }
+  });
+
+  document.getElementById('pillCleanMask').addEventListener('click', () => {
+    state.cleanMask = !state.cleanMask;
+    document.getElementById('txtCleanMask').textContent = '展厅净化遮罩：' + (state.cleanMask ? '开' : '原拍');
+    AudioEngine.playClayTap(340);
+  });
+
+  // Module 01 X-ray buttons
+  const setXrayMode = (mode) => {
+    state.xrayMode = mode;
+    document.getElementById('btnXrayLens').classList.toggle('active', mode === 'lens');
+    document.getElementById('btnXrayFull').classList.toggle('active', mode === 'full');
+    document.getElementById('btnXrayOff').classList.toggle('active', mode === 'off');
+    AudioEngine.playClayTap(290);
+  };
+  document.getElementById('btnXrayLens').addEventListener('click', () => setXrayMode('lens'));
+  document.getElementById('btnXrayFull').addEventListener('click', () => setXrayMode('full'));
+  document.getElementById('btnXrayOff').addEventListener('click', () => setXrayMode('off'));
+
+  // Module 02 Water sliders & presets
+  const rngWater = document.getElementById('rngWater');
+  const rngTilt = document.getElementById('rngTilt');
+
+  function applyWaterParams(water, tilt, presetName = null) {
+    state.waterLevel = water;
+    state.tiltDeg = tilt;
+    rngWater.value = water;
+    rngTilt.value = tilt;
+    document.getElementById('valWater').textContent = water + '%';
+    document.getElementById('valTilt').textContent = (tilt > 0 ? '+' : '') + tilt + '°';
+
+    document.querySelectorAll('[data-preset]').forEach(b => {
+      b.classList.toggle('active', b.dataset.preset === presetName);
+    });
+  }
+
+  rngWater.addEventListener('input', () => {
+    applyWaterParams(Number(rngWater.value), state.tiltDeg);
+    AudioEngine.pulseWaterResonance(state.waterLevel);
+  });
+
+  rngTilt.addEventListener('input', () => {
+    applyWaterParams(state.waterLevel, Number(rngTilt.value));
+  });
+
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      AudioEngine.playClayTap(380);
+      if (p === 'safe') applyWaterParams(62, 0, p);
+      else if (p === 'overflow') applyWaterParams(92, 0, p);
+      else if (p === 'tilt') applyWaterParams(60, 45, p);
+      AudioEngine.pulseWaterResonance(state.waterLevel);
+    });
+  });
+
+  // Module 03 Wipe slider, tier checkboxes & hover sync on unrollCanvas
+  const rngWipe = document.getElementById('rngWipe');
+  rngWipe.addEventListener('input', () => {
+    state.wipeRatio = Number(rngWipe.value) / 100;
+    document.getElementById('valWipe').textContent = rngWipe.value + '%';
+    renderUnrollBand();
+  });
+
+  document.querySelectorAll('[data-tier-toggle]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      state.tiers[cb.dataset.tierToggle] = cb.checked;
+      renderUnrollBand();
+    });
+  });
+
+  document.querySelectorAll('.tier-item').forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      state.hoverTier = item.dataset.tier;
+      syncTierHighlightUI();
+      renderUnrollBand();
+    });
+    item.addEventListener('mouseleave', () => {
+      state.hoverTier = null;
+      syncTierHighlightUI();
+      renderUnrollBand();
+    });
+  });
+
+  unrollCanvas.addEventListener('pointermove', (e) => {
+    const rect = unrollCanvas.getBoundingClientRect();
+    const y = ((e.clientY - rect.top) / rect.height) * unrollCanvas.height;
+    let tier = null;
+    if (y >= 24 && y < 74) tier = 'upper';
+    else if (y >= 74 && y < 162) tier = 'middle';
+    else if (y >= 162 && y < 200) tier = 'lower';
+    if (tier !== state.hoverTier) {
+      state.hoverTier = tier;
+      syncTierHighlightUI();
+      renderUnrollBand();
+    }
+  });
+
+  unrollCanvas.addEventListener('pointerleave', () => {
+    state.hoverTier = null;
+    syncTierHighlightUI();
+    renderUnrollBand();
+  });
+
+  // Module 04 Hypothesis switches & Bonfire Finale
+  document.querySelectorAll('#useSwitch .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.hypoUse = btn.dataset.use;
+      document.querySelectorAll('#useSwitch .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      AudioEngine.playClayTap(310);
+      renderHypothesisUI();
+    });
+  });
+
+  document.querySelectorAll('#idSwitch .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.hypoId = btn.dataset.identity;
+      document.querySelectorAll('#idSwitch .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      AudioEngine.playClayTap(260);
+      renderHypothesisUI();
+    });
+  });
+
+  document.getElementById('btnBonfireFinale').addEventListener('click', () => {
+    toggleLightMode('bonfire');
+    state.lightPos = { x: 185, y: 245 };
+    setQuietMode(true);
+  });
+
+  // Bottom navigation
+  document.querySelectorAll('.step-tab').forEach(btn => {
+    btn.addEventListener('click', () => setStep(Number(btn.dataset.step)));
+  });
+
+  document.getElementById('btnNextStep').addEventListener('click', () => {
+    setStep((state.step + 1) % 4);
+  });
+
+  // Mobile collapsible drawer
+  document.getElementById('drawerHandle').addEventListener('click', () => {
+    document.getElementById('workspace').classList.toggle('drawer-collapsed');
+    setTimeout(resizeStage, 320);
+  });
+
+  window.addEventListener('resize', resizeStage);
+
+  // Initialize
+  renderHotspotUI();
+  renderHypothesisUI();
+  renderUnrollBand();
+  tryLoadDefaultPhoto();
+  resizeStage();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
