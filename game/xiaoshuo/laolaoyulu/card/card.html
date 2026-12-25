@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>姥姥的日子辩证法 · 完整插画记忆卡片盒</title>
+<style>
+:root {
+  --paper: #FAF6EE;
+  --paper-card: #FCF9F2;
+  --paper-deep: #F1E9DC;
+  --ink: #23211F;
+  --ink-soft: #5C554D;
+  --ink-faint: #8F877D;
+  --line: rgba(35, 33, 31, 0.14);
+  --line-strong: rgba(35, 33, 31, 0.28);
+  --accent: #E86A33;
+  --accent-soft: rgba(232, 106, 51, 0.12);
+  --accent-deep: #C7511F;
+  --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 14px;
+  --shadow-card: 0 6px 20px rgba(35, 33, 31, 0.06), 0 1px 3px rgba(35, 33, 31, 0.05);
+  --shadow-float: 0 24px 60px rgba(35, 33, 31, 0.18), 0 4px 16px rgba(35, 33, 31, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100%;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.26;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+}
+
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1.5px solid var(--ink);
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.brand-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.brand-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.hero-sub {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  max-width: 580px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn {
+  appearance: none;
+  border: 1.2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  background: rgba(35, 33, 31, 0.06);
+}
+
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFDF9;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(232, 106, 51, 0.25);
+}
+
+.btn-primary:hover {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+}
+
+.btn-ink {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.btn-ink:hover { background: #3A3632; }
+
+.btn-subtle {
+  border-color: var(--line-strong);
+  color: var(--ink-soft);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab-btn {
+  border: 1px solid var(--line-strong);
+  background: var(--paper-card);
+  color: var(--ink-soft);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tab-btn .count {
+  font-family: var(--mono);
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.tab-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.tab-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.tab-btn.active .count { color: #F5B799; opacity: 1; }
+
+.toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px dashed var(--line-strong);
+  user-select: none;
+  transition: all 0.16s ease;
+}
+
+.toggle-chip.active {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.frontispiece {
+  margin-top: 22px;
+  padding: 18px 22px;
+  background: var(--paper-card);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.frontispiece-title {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.frontispiece-desc {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+}
+
+.frontispiece-stat {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+  background: var(--paper-deep);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.card-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
+  gap: 22px;
+}
+
+.quote-card {
+  aspect-ratio: 3 / 4;
+  background: var(--paper-card);
+  border: 1.2px solid rgba(35, 33, 31, 0.22);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+  overflow: hidden;
+}
+
+.quote-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(35, 33, 31, 0.08);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.quote-card:hover {
+  transform: translateY(-5px) rotate(-0.3deg);
+  box-shadow: 0 14px 32px rgba(35, 33, 31, 0.11);
+  border-color: var(--ink);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.stamp {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-deep);
+  border: 1px solid var(--accent);
+  background: rgba(232, 106, 51, 0.07);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.card-ref {
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-family: var(--mono);
+}
+
+.card-art {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: var(--paper);
+  border: 1px solid rgba(35, 33, 31, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-art svg {
+  width: 82%;
+  height: 82%;
+  display: block;
+}
+
+.art-tag {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(250, 246, 238, 0.92);
+  border: 1px solid rgba(232, 106, 51, 0.35);
+  color: var(--accent-deep);
+}
+
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px 4px 6px;
+  overflow: hidden;
+}
+
+.card-preamble {
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-bottom: 5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-quote {
+  font-family: var(--serif);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.note-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+}
+
+.note-indicator.has-note {
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.note-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.note-indicator.has-note .note-dot {
+  background: var(--accent);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 25, 22, 0.62);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.viewer-shell {
+  width: 100%;
+  max-width: 920px;
+  display: grid;
+  grid-template-columns: minmax(290px, 430px) 1fr;
+  gap: 26px;
+  align-items: center;
+  animation: modalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes drawShake {
+  0% { transform: scale(0.92) rotate(-3deg); opacity: 0.4; }
+  45% { transform: scale(1.03) rotate(1.5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.drawing-anim { animation: drawShake 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+
+.flip-stage {
+  perspective: 1400px;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  position: relative;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--paper-card);
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+}
+
+.card-face::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(35, 33, 31, 0.12);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+  background: #F8F2E6;
+}
+
+.big-art {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid rgba(35, 33, 31, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.big-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.big-art svg {
+  width: 78%;
+  height: 78%;
+}
+
+.big-text-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 4px 10px;
+  overflow-y: auto;
+}
+
+.big-preamble {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+  line-height: 1.55;
+}
+
+.big-quote {
+  font-family: var(--serif);
+  font-size: 18.5px;
+  line-height: 1.68;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+.big-quote.long { font-size: 16px; line-height: 1.62; }
+.big-quote.xlong { font-size: 14.5px; line-height: 1.58; }
+
+.big-colophon {
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-strong);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+.back-quote-mini {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: rgba(250, 246, 238, 0.85);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  max-height: 82px;
+  overflow-y: auto;
+}
+
+.back-prompt-label {
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-deep);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.note-textarea {
+  flex: 1;
+  margin-top: 8px;
+  width: 100%;
+  resize: none;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  background: rgba(255, 253, 249, 0.85);
+  padding: 14px;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.note-textarea:focus {
+  border-style: solid;
+  border-color: var(--accent);
+  background: #FFFDF9;
+}
+
+.note-textarea::placeholder {
+  color: #9A9186;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.back-meta {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+.viewer-panel {
+  background: var(--paper-card);
+  border: 1.2px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.panel-sub {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.icon-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-close:hover { background: var(--ink); color: var(--paper); }
+
+.panel-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.panel-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  letter-spacing: 0.08em;
+}
+
+.panel-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.export-box {
+  background: var(--paper-deep);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radio-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.radio-pill {
+  flex: 1;
+  min-width: 130px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-card);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-soft);
+}
+
+.radio-pill input { accent-color: var(--accent); }
+.radio-pill.selected {
+  border-color: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+  background: #FFFDF9;
+}
+
+.nav-arrows {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.dialog-card {
+  width: 100%;
+  max-width: 500px;
+  background: var(--paper-card);
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-float);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.field {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: #FFFDF9;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+}
+
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--accent);
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 56px 20px;
+  color: var(--ink-faint);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.footer-note {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 820px) {
+  .viewer-shell {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 4px;
+  }
+  .viewer-panel { padding: 16px; }
+  .card-grid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px; }
+  .quote-card { padding: 10px; }
+  .card-quote { font-size: 13px; -webkit-line-clamp: 3; }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="hero">
+    <div>
+      <div class="brand-eyebrow"><span class="brand-dot"></span>倪萍《姥姥语录》 · 全套 26 张反差萌插画记忆卡片盒</div>
+      <h1>姥姥的日子辩证法</h1>
+      <p class="hero-sub">按心境翻开找姥姥解疙瘩，翻到背面记下此刻的生活切片。与 26 张插画同目录打开即自动加载，也支持一键批量导入至本地 IndexedDB 离线缓存与高清 3:4 PNG 导出。</p>
+    </div>
+    <div class="hero-actions">
+      <button class="btn btn-primary" id="btnDraw">🎲 今天找姥姥聊一句</button>
+      <button class="btn" id="btnAddCard">＋ 新增金句卡</button>
+      <button class="btn btn-subtle" id="btnBatchImg" title="一次性全选 26 张插画，自动按文件名匹配并永久缓存到本地，方便离线导出 PNG">🖼 批量导入插画</button>
+      <button class="btn btn-subtle" id="btnBackup">💾 备份 / 恢复</button>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <div class="tabs" id="tabs"></div>
+    <div class="toolbar-right">
+      <label class="toggle-chip" id="toggleNoted">
+        <span>✎</span> 只看已写批注 (<span id="notedCount">0</span>)
+      </label>
+    </div>
+  </section>
+
+  <section class="frontispiece" id="frontispiece"></section>
+
+  <main class="card-grid" id="cardGrid"></main>
+
+  <footer class="footer-note">
+    <span>《姥姥的日子辩证法》完整版 · 26 张“酷姥姥”反差萌手绘插画 · 暖米白 / 炭黑 / 暖柿子橙单色体系</span>
+    <span>快捷键：打开卡片后 ←/→ 切换，空格翻面，ESC 关闭 · 批注存本地浏览器，插画存 IndexedDB 大容量缓存</span>
+  </footer>
+</div>
+
+<!-- Card Viewer Modal -->
+<div class="modal-backdrop" id="viewerModal">
+  <div class="viewer-shell">
+    <div class="flip-stage" id="flipStage">
+      <div class="flip-inner" id="flipInner">
+        <div class="card-face card-face-front">
+          <div class="card-head">
+            <span class="stamp" id="vStamp">解心结 · 01</span>
+            <span class="card-ref" id="vRef">原书 #11</span>
+          </div>
+          <div class="big-art" id="vArt"></div>
+          <div class="big-text-wrap">
+            <div class="big-preamble" id="vPreamble"></div>
+            <div class="big-quote" id="vQuote"></div>
+          </div>
+          <div class="big-colophon">
+            <span>《姥姥的日子辩证法》</span>
+            <span id="vNoteHint">点击右侧翻面写批注 ↻</span>
+          </div>
+        </div>
+        <div class="card-face card-face-back">
+          <div class="card-head">
+            <span class="stamp" id="vBackStamp">背面 · 我的记忆切片</span>
+            <span class="card-ref" id="vBackDate">未记录</span>
+          </div>
+          <div class="back-quote-mini" id="vBackQuote"></div>
+          <div class="back-prompt-label">✎ 10 秒回忆触发 · 写给未来的自己</div>
+          <textarea class="note-textarea" id="vNoteInput"></textarea>
+          <div class="back-meta">
+            <span id="vSaveStatus">输入即自动保存到本地</span>
+            <button class="btn btn-subtle" style="padding:4px 10px;font-size:11.5px;" id="btnClearNote">清空批注</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="viewer-panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title" id="pTitle">卡片标题</div>
+          <div class="panel-sub" id="pSection">第一辑 · 解心结</div>
+        </div>
+        <button class="icon-close" id="btnCloseViewer" title="关闭">×</button>
+      </div>
+
+      <div class="panel-group">
+        <div class="panel-label">卡片交互</div>
+        <div class="panel-row">
+          <button class="btn btn-ink" id="btnFlip">↻ 翻到背面写批注</button>
+          <button class="btn" id="btnDrawAnother">🎲 再抽一张</button>
+        </div>
+      </div>
+
+      <div class="panel-group">
+        <div class="panel-label">一键导出 3:4 高清图片 (1200×1600)</div>
+        <div class="export-box">
+          <div class="radio-group">
+            <label class="radio-pill selected" id="optPure">
+              <input type="radio" name="exportMode" value="pure" checked> 纯金句分享版
+            </label>
+            <label class="radio-pill" id="optWithNote">
+              <input type="radio" name="exportMode" value="note"> 带个人批注珍藏版
+            </label>
+          </div>
+          <button class="btn btn-primary" style="justify-content:center;" id="btnExportPng">⬇ 导出高清 PNG 卡片</button>
+        </div>
+      </div>
+
+      <div class="panel-group">
+        <div class="panel-label">插画管理（已支持大容量本地缓存）</div>
+        <div class="panel-row">
+          <button class="btn btn-subtle" id="btnUploadArt">🖼 上传 / 替换插画</button>
+          <button class="btn btn-subtle" id="btnResetArt" style="display:none;">↺ 恢复同目录原图</button>
+          <button class="btn btn-subtle" id="btnDeleteCustom" style="display:none;color:#B83B2A;border-color:#E5B2A8;">删除此自建卡</button>
+        </div>
+      </div>
+
+      <div class="nav-arrows">
+        <button class="btn btn-subtle" id="btnPrev">← 上一张</button>
+        <span style="font-family:var(--mono);font-size:12px;color:var(--ink-faint);" id="vIndexText">1 / 26</span>
+        <button class="btn btn-subtle" id="btnNext">下一张 →</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- Add Card Dialog -->
+<div class="modal-backdrop" id="addModal">
+  <div class="dialog-card">
+    <div class="panel-head">
+      <div>
+        <div class="panel-title">新增一张金句卡</div>
+        <div class="panel-sub">边读边攒，随时把新打动你的句子装进盒子</div>
+      </div>
+      <button class="icon-close" id="btnCloseAdd">×</button>
+    </div>
+    <div class="field">
+      <label>归属心境分辑</label>
+      <select id="newSection">
+        <option value="jie">第一辑 · 解心结</option>
+        <option value="tian">第二辑 · 攒小甜</option>
+        <option value="ti">第三辑 · 留体面</option>
+        <option value="zi">第四辑 · 得滋养</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>卡片短标题</label>
+      <input type="text" id="newTitle" placeholder="例如：把日子过出响动来">
+    </div>
+    <div class="field">
+      <label>极简前情提示（可选）</label>
+      <input type="text" id="newPreamble" placeholder="交代一两句语境，可留空">
+    </div>
+    <div class="field">
+      <label>姥姥金句正文 *</label>
+      <textarea id="newQuote" rows="3" placeholder="输入打动你的原书句子..."></textarea>
+    </div>
+    <div class="field">
+      <label>10 秒回忆触发问句（可选）</label>
+      <input type="text" id="newPrompt" placeholder="例如：哪一件事让你突然想起这句话？">
+    </div>
+    <div class="field">
+      <label>配图（可选，不传则使用手绘风线稿图腾）</label>
+      <input type="file" id="newImageFile" accept="image/*">
+    </div>
+    <div style="margin-top:20px;display:flex;justify-content:flex-end;gap:10px;">
+      <button class="btn btn-subtle" id="btnCancelAdd">取消</button>
+      <button class="btn btn-primary" id="btnSaveNewCard">存入卡片盒</button>
+    </div>
+  </div>
+</div>
+
+<!-- Backup / Restore Dialog -->
+<div class="modal-backdrop" id="backupModal">
+  <div class="dialog-card">
+    <div class="panel-head">
+      <div>
+        <div class="panel-title">数据备份与恢复</div>
+        <div class="panel-sub">个人批注与自建卡片存于本地存储，已导入插画存于大容量 IndexedDB</div>
+      </div>
+      <button class="icon-close" id="btnCloseBackup">×</button>
+    </div>
+    <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px;">
+      <p style="font-size:13.5px;color:var(--ink-soft);">换设备或清理浏览器缓存前，导出 <code>.json</code> 备份即可完整带走全部个人记忆切片与自建金句（不含大图时体积轻量、秒级导出）。</p>
+      <button class="btn btn-primary" style="justify-content:center;" id="btnExportJson">⬇ 导出批注与自建卡 JSON 备份</button>
+      <button class="btn" style="justify-content:center;" id="btnExportJsonWithArt">📦 导出完整备份（含已导入插画）</button>
+      <button class="btn btn-subtle" style="justify-content:center;" id="btnImportJson">⬆ 从 JSON 备份恢复数据</button>
+      <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none;">
+    </div>
+  </div>
+</div>
+
+<input type="file" id="singleArtInput" accept="image/*" style="display:none;">
+<input type="file" id="batchArtInput" accept="image/*" multiple style="display:none;">
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "laolao_dialectics_box_v1";
+const IDB_NAME = "laolao_dialectics_arts_db";
+const IDB_STORE = "arts";
+const BASE_CARDS = [{"id": "cover", "section": "meta", "badge": "卷首 · 题记", "bookRef": "《姥姥语录》", "title": "日子辩证法", "preamble": "找个合适的说法，就让你信以为真，且心里舒舒坦坦。", "quote": "这就是姥姥一辈子的日子辩证法，啥死疙瘩到了她那儿都能顺利地解开。", "prompt": "最近让你心里拧巴的一个“死疙瘩”是什么？如果姥姥坐在对面，她会怎么笑着帮你解开？", "localImage": "00_卷首_日子辩证法.jpg", "matchKeys": ["00_", "卷首", "日子辩证法"], "svgKey": "knot"}, {"id": "jie-01", "section": "jie", "badge": "解心结 · 01", "bookRef": "原书 #11", "title": "多黑的天到头也得亮", "preamble": "姥姥说：", "quote": "天黑了，谁能拉着太阳不让它下山？你就得躺下。孩子，不怕，多黑的天到头了也得亮。", "prompt": "上一次熬过一段“怎么也拉不住太阳”的低谷，天亮后回头看是什么感觉？", "localImage": "解心结01_多黑的天到头也得亮.jpg", "matchKeys": ["解心结01", "多黑的天", "到头也得亮"], "svgKey": "sunset"}, {"id": "jie-02", "section": "jie", "badge": "解心结 · 02", "bookRef": "首发插画卡", "title": "一碗饺子换个小外甥", "preamble": "小时候打翻饺子吓得直哭，姥姥却笑嘻嘻地安慰：好哇，鬼也馋啊，她吃了饺子就不吃你了。", "quote": "拿一碗饺子换个小外甥，上算！", "prompt": "你最近有没有一件搞砸的小事，其实换个算法根本“上算”？", "localImage": "01_解心结_一碗饺子换个小外甥.jpg", "matchKeys": ["01_解心结", "饺子", "小外甥"], "svgKey": "dumpling"}, {"id": "jie-03", "section": "jie", "badge": "解心结 · 03", "bookRef": "原书 #29", "title": "欢喜是乘法，忧伤是除法", "preamble": "姥姥的欢喜都是乘法，忧伤都是除法。", "quote": "糖稀越沾越厚，苦菜越洗苦水越少。", "prompt": "此刻有什么让你泛苦的烦心事，洗掉第一遍苦水之后其实没那么重了？", "localImage": "解心结03_欢喜是乘法，忧伤是除法.jpg", "matchKeys": ["解心结03", "乘法", "除法", "糖稀"], "svgKey": "syrup"}, {"id": "jie-04", "section": "jie", "badge": "解心结 · 04", "bookRef": "原书 #47", "title": "有气别留在身体里", "preamble": "心里堵得慌时，姥姥教的泄压法：", "quote": "心里有气、有怨说出来就好了，不管真对真错，别留着，留日子长了，就长在身体里了。", "prompt": "现在心里还憋着哪句没倒出去的话？就在这里先痛快写出来吧。", "localImage": "解心结04_有气别留在身体里.jpg", "matchKeys": ["解心结04", "有气别留", "身体里"], "svgKey": "kettle"}, {"id": "jie-05", "section": "jie", "badge": "解心结 · 05", "bookRef": "原书 #51", "title": "罪遭够数了，福又回来了", "preamble": "日子起起伏伏，总有它的守恒：", "quote": "享多大的福就得遭多大的罪，罪遭够数了，福又回来了。", "prompt": "眼下正在“遭罪”的某件事，有没有可能正是在给后面的福气攒进度条？", "localImage": "解心结05_罪遭够数了，福又回来了.jpg", "matchKeys": ["解心结05", "罪遭够数", "福又回来"], "svgKey": "scale"}, {"id": "tian-01", "section": "tian", "badge": "攒小甜 · 01", "bookRef": "原书 #04", "title": "这样的日子活着还有个够啊", "preamble": "姥姥总夸今天的好生活：", "quote": "这样的日子活着还有个够啊？", "prompt": "今天哪一个微小的瞬间，让你觉得“其实这日子挺好”？", "localImage": "攒小甜01_这样的日子活着还有个够啊.jpg", "matchKeys": ["攒小甜01", "活着还有个够"], "svgKey": "tea"}, {"id": "tian-02", "section": "tian", "badge": "攒小甜 · 02", "bookRef": "原书 #25", "title": "节给咱多少欢乐呀", "preamble": "日子紧巴的时候，盼头都在节气和烟火里。", "quote": "穷的时候，节给咱多少欢乐呀。", "prompt": "记忆里最热闹、或者最让你心里一暖的一个节日场景是什么？", "localImage": "攒小甜02_节给咱多少欢乐呀.jpg", "matchKeys": ["攒小甜02", "节给咱多少欢乐"], "svgKey": "lantern"}, {"id": "tian-03", "section": "tian", "badge": "攒小甜 · 03", "bookRef": "原书 #30", "title": "管多么富裕都没有年轻富裕", "preamble": "姥姥看透了世上最值钱的家当：", "quote": "孩子，管多么富裕都没有年轻富裕啊。", "prompt": "此刻的你，拥有哪些“十年后再回头会无比羡慕”的本钱与精力？", "localImage": "攒小甜03_管多么富裕都没有年轻富裕.jpg", "matchKeys": ["攒小甜03", "年轻富裕"], "svgKey": "sprout"}, {"id": "tian-04", "section": "tian", "badge": "攒小甜 · 04", "bookRef": "原书 #31 · 首发插画卡", "title": "太阳搂着我睡了一天", "preamble": "这就是太阳的好哇，不偏不向，不歪不斜，对谁都一样公平。", "quote": "太阳，它搂着我睡了一天。", "prompt": "上次毫无愧疚地晒太阳、发呆或者睡个好觉是什么时候？", "localImage": "02_攒小甜_太阳搂着我睡了一天.jpg", "matchKeys": ["02_攒小甜", "太阳搂着我"], "svgKey": "sunhug"}, {"id": "tian-05", "section": "tian", "badge": "攒小甜 · 05", "bookRef": "日常之甜", "title": "什么是甜", "preamble": "姥姥给“甜”下的定义，门槛极低却最踏实：", "quote": "什么是甜？没病没灾是个甜，不缺胳膊少腿是个甜，不认字的人认了个字也是甜。", "prompt": "如果把“甜”的门槛降到姥姥这个标准，你今天已经攒到几颗糖了？", "localImage": "攒小甜05_什么是甜.jpg", "matchKeys": ["攒小甜05", "什么是甜"], "svgKey": "candy"}, {"id": "tian-06", "section": "tian", "badge": "攒小甜 · 06", "bookRef": "原书 #59", "title": "快乐你别嫌小", "preamble": "你不能老想着一天一百个快乐，这一辈子能碰上几个一百的快乐？", "quote": "快乐你别嫌小，一个小，两个加起来，三个加起来，你加到一百试试？快乐就大了。", "prompt": "记下一件今天让你嘴角扬起三秒钟的“一分钱小快乐”。", "localImage": "攒小甜06_快乐你别嫌小.jpg", "matchKeys": ["攒小甜06", "快乐你别嫌"], "svgKey": "jar"}, {"id": "ti-01", "section": "ti", "badge": "留体面 · 01", "bookRef": "原书 #12", "title": "用嘴说的话倒着听", "preamble": "听懂人心，姥姥只用一句话点破：", "quote": "孩子你记住，人说话，一半儿是用嘴说，一半儿是用心说。用嘴说的话你倒着听就行了，用心说的话才是真的。", "prompt": "最近谁说的一句客套话或气话，如果“倒着听”，其实藏着另一层意思？", "localImage": "留体面01_用嘴说的话倒着听.jpg", "matchKeys": ["留体面01", "倒着听"], "svgKey": "hearttalk"}, {"id": "ti-02", "section": "ti", "badge": "留体面 · 02", "bookRef": "原书 #13 · 首发插画卡", "title": "先说自己脸上也有黑点", "preamble": "打人不打脸，揭人不揭短。", "quote": "看见人家脸上有个黑点，你不用直说。人家自己的脸，不比你更清楚吗？你要真想说，你就先说自己脸上也有个黑点，人家听了心里就好受些了。", "prompt": "有没有哪次别人替你留了体面、或者你帮别人递过台阶，至今记在心里？", "localImage": "03_留体面_先说自己脸上也有黑点.jpg", "matchKeys": ["03_留体面", "黑点"], "svgKey": "smudge"}, {"id": "ti-03", "section": "ti", "badge": "留体面 · 03", "bookRef": "原书 #23", "title": "实在的志气", "preamble": "姥姥评莫言的书就两个字“实在”——连想吃好饭的志气都没有的人还能干啥大事？", "quote": "人哪，不敢穷；社会啊，不敢乱。社会一乱人就穷了，人一穷社会就更乱。", "prompt": "你心里那股最实在、最不虚荣的“想吃好饭的志气”是什么？", "localImage": "留体面03_实在的志气.jpg", "matchKeys": ["留体面03", "实在的志气"], "svgKey": "ricebowl"}, {"id": "ti-04", "section": "ti", "badge": "留体面 · 04", "bookRef": "原书 #32", "title": "想帮衬人的热心肠", "preamble": "自己省吃俭用，心里却总惦记着拉一把身边人：", "quote": "她多想用她的钱帮帮我，她多想用她的钱帮帮她要帮的那些人呀。", "prompt": "有没有哪位长辈或朋友，曾用笨拙却倾尽全力的方式想帮衬你？", "localImage": "留体面04_想帮衬人的热心肠.jpg", "matchKeys": ["留体面04", "热心肠", "帮衬"], "svgKey": "pouch"}, {"id": "ti-05", "section": "ti", "badge": "留体面 · 05", "bookRef": "原书 #46", "title": "爱是个银行", "preamble": "爱不怕分，越分越多。姥姥说：", "quote": "爱是个银行，不怕花钱，就怕不存。", "prompt": "这周你往身边哪位重要的人的“爱之银行”里，存进了一笔小额存款？", "localImage": "留体面05_爱是个银行.jpg", "matchKeys": ["留体面05", "爱是个银行"], "svgKey": "bank"}, {"id": "ti-06", "section": "ti", "badge": "留体面 · 06", "bookRef": "原书 #58", "title": "只有救命的事儿才轻易伸手", "preamble": "骨气与分寸，姥姥划得清清楚楚：", "quote": "人的手不能轻易伸，只有一件事可以把手伸出来，救命的事儿！", "prompt": "哪条关于边界和骨气的底线，是你一直守得稳稳的？", "localImage": "留体面06_只有救命的事儿才轻易伸手.jpg", "matchKeys": ["留体面06", "救命的事儿", "伸手"], "svgKey": "hand"}, {"id": "ti-07", "section": "ti", "badge": "留体面 · 07", "bookRef": "原书 #65", "title": "给予的体面", "preamble": "姥姥给比她穷的人吃的、送东西时，总先把自己的姿态放低：", "quote": "“我吃不了，你帮乎着我吃吧。”\n“你要不嫌弃，你就拿着吧。”", "prompt": "送出善意时，你学过哪种最不让人有心理负担的高情商表达？", "localImage": "留体面07_给予的体面.jpg", "matchKeys": ["留体面07", "给予的体面", "帮乎"], "svgKey": "basket"}, {"id": "ti-08", "section": "ti", "badge": "留体面 · 08", "bookRef": "原书 #69", "title": "接纳的体面", "preamble": "收下亲人的心意，不是欠人情，是接住对方的惦记：", "quote": "这不是钱，这是福呀。傻孩子，哪有不接福的理儿，快拿着。", "prompt": "最近一次大大方方接住别人的好意，没有扭捏推辞是什么时候？", "localImage": "留体面08_接纳的体面.jpg", "matchKeys": ["留体面08", "接纳的体面", "接福"], "svgKey": "fu"}, {"id": "zi-01", "section": "zi", "badge": "得滋养 · 01", "bookRef": "原书 #10", "title": "在夸奖与赞美中长大的自信", "preamble": "每天都有赞美，每天都有夸奖，这样的孩子能不自信吗？", "quote": "我就是在你的夸奖下长大的，我如今真的什么都行，姥姥，你说对了。", "prompt": "从小到大，哪一句真心的夸奖曾像种子一样在你心里发了芽？", "localImage": "得滋养01_在夸奖与赞美中长大的自信.jpg", "matchKeys": ["得滋养01", "夸奖", "赞美"], "svgKey": "star"}, {"id": "zi-02", "section": "zi", "badge": "得滋养 · 02", "bookRef": "创作心法", "title": "画画可以不像，但得有生命", "preamble": "于是，我定下了画画的原则：", "quote": "画画的原则是可以不像，但得有生命。", "prompt": "你做过的哪件作品或事情，虽不完美，却让你觉得“它是活的”？", "localImage": "得滋养02_画画可以不像，但得有生命.jpg", "matchKeys": ["得滋养02", "画画可以不像", "有生命"], "svgKey": "brush"}, {"id": "zi-03", "section": "zi", "badge": "得滋养 · 03", "bookRef": "原书 #35", "title": "吃了向日葵就成有数的人", "preamble": "庄稼和人一样，长出来都有它的去处：", "quote": "这就是向日葵的本事，它就是让你吃的，你吃了它，你就成有数的人了。", "prompt": "最近学到的哪个道理或本事，让你心里一下子踏实、变成了“有数的人”？", "localImage": "得滋养03_吃了向日葵就成有数的人.jpg", "matchKeys": ["得滋养03", "向日葵", "有数的人"], "svgKey": "sunflower"}, {"id": "zi-04", "section": "zi", "badge": "得滋养 · 04", "bookRef": "原书 #64", "title": "耐住性子等花开", "preamble": "姥姥说：", "quote": "别小看那些不起眼儿的东西，有时候办大事的说不定就是它。养孩子也一样，你别催着他长，催着他学。有人早长，有人开窍晚，你耐住性子等着他就不白等。", "prompt": "关于自己或身边人的成长，哪件事值得你再多给它一点耐心，不急着催？", "localImage": "得滋养04_耐住性子等花开.jpg", "matchKeys": ["得滋养04", "耐住性子", "等花开", "不起眼"], "svgKey": "hourglass"}, {"id": "zi-05", "section": "zi", "badge": "得滋养 · 05", "bookRef": "原书 #70 · 首发插画卡", "title": "眼睛可不能饿着", "preamble": "人的肚子不怕饿，没有稠的喝稀的，没有稀的喝水也死不了。", "quote": "眼睛可不能饿着，眼要是见不着好东西，慢慢地心就瞎了，心瞎了，人就没用了。眼要是吃不饱，人就像个傻子。", "prompt": "最近一次让你的眼睛“吃饱了好东西”（一场好展、好风景、好书或好作品）是什么？", "localImage": "04_得滋养_眼睛可不能饿着.jpg", "matchKeys": ["04_得滋养", "眼睛可不能饿着"], "svgKey": "eye"}, {"id": "epilogue", "section": "meta", "badge": "尾声 · 根与土地", "bookRef": "原书 #75 / #78", "title": "根与土地", "preamble": "人走得再远，心里总有一块田埂和一位等你回家的老人。", "quote": "四十天的乡下生活，孩子学会了感恩，学会了坚持，学会了勇敢，也学会了珍惜。我感谢母亲把我的童年交给了大自然，交给了姥姥。", "prompt": "回望自己的成长，最想感谢哪片土地、哪段日子，或者哪位陪你长大的人？", "localImage": "99_尾声_根与土地.jpg", "matchKeys": ["99_", "尾声", "根与土地"], "svgKey": "field"}];
+const SECTIONS = [{"id": "all", "name": "全部卡片（全套 26 张插画已配齐）", "short": "全部", "subtitle": "1 张卷首题记 + 4 辑心境处方（24 张）+ 1 张根土尾声，全部配备“酷姥姥”反差萌手绘插画。"}, {"id": "jie", "name": "第一辑 · 解心结", "short": "解心结", "subtitle": "心堵、焦虑、搞砸了事或受挫想不开时翻开——啥死疙瘩到了姥姥那儿都能笑着解开。"}, {"id": "tian", "name": "第二辑 · 攒小甜", "short": "攒小甜", "subtitle": "日子平淡、疲惫提不起劲时翻开——把甜的门槛放低，一分钱的小快乐加到一百就大了。"}, {"id": "ti", "name": "第三辑 · 留体面", "short": "留体面", "subtitle": "人际拿捏、委屈或纠结分寸时翻开——看透世事却不拆穿，给别人留台阶，也守住自己的骨气。"}, {"id": "zi", "name": "第四辑 · 得滋养", "short": "得滋养", "subtitle": "自我怀疑、急于求成或需要精神充电时翻开——夸奖长出底气，耐心等开窍，眼睛绝不能饿着。"}, {"id": "meta", "name": "卷首与尾声", "short": "卷首 / 尾声", "subtitle": "整套《姥姥的日子辩证法》的开篇题记与根土尾声。"}];
+
+// Fallback minimalist Risograph-style SVGs (shown only if local JPG is missing and not yet imported)
+const SVG_ART = {
+  knot: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M42 128 C78 128, 86 72, 126 72 C158 72, 152 132, 124 132 C98 132, 108 82, 154 88 C192 93, 198 124, 238 112" stroke="#23211F" stroke-width="3" stroke-linecap="round"/><circle cx="138" cy="102" r="14" stroke="#E86A33" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="238" cy="112" r="4" fill="#E86A33"/></svg>`,
+  sunset: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M44 146 H236" stroke="#23211F" stroke-width="2.6" stroke-linecap="round"/><path d="M96 146 A44 44 0 0 1 184 146" fill="#E86A33" fill-opacity="0.18" stroke="#E86A33" stroke-width="2.8"/><path d="M188 60 C180 60 175 68 179 75 C183 82 192 82 197 77 C190 78 186 70 188 60 Z" stroke="#23211F" stroke-width="2.4"/></svg>`,
+  dumpling: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M74 120 H206 C202 152 178 168 140 168 C102 168 78 152 74 120 Z" stroke="#23211F" stroke-width="2.8" fill="#FCF9F2"/><path d="M84 134 Q140 144 196 134" stroke="#E86A33" stroke-width="3" stroke-linecap="round"/></svg>`,
+  syrup: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="96" cy="112" r="32" stroke="#23211F" stroke-width="2.6"/><path d="M76 112 Q96 98 116 112" stroke="#E86A33" stroke-width="3"/><path d="M168 132 C164 108 178 86 198 74 C202 98 192 122 168 132 Z" stroke="#23211F" stroke-width="2.5"/></svg>`,
+  kettle: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M96 106 C96 86 114 78 140 78 C166 78 184 86 184 106 L188 148 C188 158 174 164 140 164 C106 164 92 158 92 148 Z" stroke="#23211F" stroke-width="2.8"/><circle cx="140" cy="64" r="4" fill="#E86A33"/></svg>`,
+  scale: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M140 62 V160 M112 160 H168 M72 88 L208 74" stroke="#23211F" stroke-width="2.8" stroke-linecap="round"/><circle cx="208" cy="100" r="9" fill="#E86A33" fill-opacity="0.24" stroke="#E86A33" stroke-width="2.2"/></svg>`,
+  tea: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M94 94 H182 V136 C182 154 166 164 138 164 C110 164 94 154 94 136 Z" stroke="#23211F" stroke-width="2.8"/><path d="M108 118 Q138 126 168 118" stroke="#E86A33" stroke-width="2.4"/></svg>`,
+  lantern: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="140" cy="108" rx="44" ry="42" fill="#E86A33" fill-opacity="0.16" stroke="#23211F" stroke-width="2.8"/></svg>`,
+  sprout: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M140 153 V82" stroke="#23211F" stroke-width="2.8"/><path d="M140 112 C110 110 96 86 106 68 C126 70 140 86 140 112 Z" fill="#E86A33" fill-opacity="0.18" stroke="#23211F" stroke-width="2.6"/></svg>`,
+  sunhug: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="140" cy="96" r="36" fill="#E86A33" fill-opacity="0.16" stroke="#E86A33" stroke-width="2.8"/></svg>`,
+  candy: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="104" y="84" width="72" height="44" rx="22" fill="#E86A33" fill-opacity="0.18" stroke="#23211F" stroke-width="2.8"/></svg>`,
+  jar: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M112 62 H168 L178 82 V154 C178 164 170 170 158 170 H122 C110 170 102 164 102 154 V82 Z" stroke="#23211F" stroke-width="2.8"/><circle cx="140" cy="134" r="10" fill="#E86A33" fill-opacity="0.28" stroke="#E86A33" stroke-width="2"/></svg>`,
+  hearttalk: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="54" y="64" width="84" height="54" rx="14" stroke="#23211F" stroke-width="2.6"/><rect x="142" y="88" width="86" height="58" rx="14" fill="#E86A33" fill-opacity="0.12" stroke="#E86A33" stroke-width="2.6"/></svg>`,
+  smudge: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="102" cy="108" r="34" stroke="#23211F" stroke-width="2.8"/><circle cx="120" cy="114" r="4.5" fill="#E86A33"/></svg>`,
+  ricebowl: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M76 114 H204 C200 148 176 164 140 164 C104 164 80 148 76 114 Z" stroke="#23211F" stroke-width="2.8"/><path d="M88 130 H192" stroke="#E86A33" stroke-width="3"/></svg>`,
+  pouch: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M124 84 C94 98 92 158 140 162 C188 158 186 98 156 84" stroke="#23211F" stroke-width="2.8"/><path d="M118 86 H162" stroke="#E86A33" stroke-width="3.2"/></svg>`,
+  bank: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="142" cy="120" rx="52" ry="38" stroke="#23211F" stroke-width="2.8"/><circle cx="142" cy="64" r="10" fill="#E86A33"/></svg>`,
+  hand: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="140" cy="108" r="36" stroke="#E86A33" stroke-width="10"/><circle cx="140" cy="108" r="36" stroke="#23211F" stroke-width="2.2"/></svg>`,
+  basket: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M78 108 H202 L188 160 H92 Z" stroke="#23211F" stroke-width="2.8"/><circle cx="122" cy="98" r="12" fill="#E86A33" fill-opacity="0.22" stroke="#E86A33" stroke-width="2.4"/></svg>`,
+  fu: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="98" y="64" width="84" height="84" rx="6" transform="rotate(45 140 106)" fill="#E86A33" fill-opacity="0.14" stroke="#E86A33" stroke-width="2.8"/><text x="140" y="119" text-anchor="middle" fill="#23211F" font-size="38" font-weight="700" font-family="Songti SC, serif">福</text></svg>`,
+  star: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M140 48 L154 88 L196 90 L162 114 L174 156 L140 132 L106 156 L118 114 L84 90 L126 88 Z" fill="#E86A33" fill-opacity="0.18" stroke="#23211F" stroke-width="2.8"/></svg>`,
+  brush: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M76 154 C96 122 124 148 148 118 C170 92 192 126 212 104" stroke="#E86A33" stroke-width="4" stroke-linecap="round"/></svg>`,
+  sunflower: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="140" cy="88" r="24" fill="#E86A33" fill-opacity="0.22" stroke="#E86A33" stroke-width="2.6"/><path d="M140 112 V174" stroke="#23211F" stroke-width="3"/></svg>`,
+  hourglass: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M102 52 H178 M102 162 H178 M112 52 C112 92 134 98 134 107 C134 116 112 122 112 162 M168 52 C168 92 146 98 146 107 C146 116 168 122 168 162" stroke="#23211F" stroke-width="2.6"/></svg>`,
+  eye: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M64 108 C88 72 192 72 216 108 C192 144 88 144 64 108 Z" stroke="#23211F" stroke-width="2.8"/><circle cx="140" cy="108" r="12" fill="#E86A33"/></svg>`,
+  field: `<svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M44 150 Q108 118 164 144 Q202 126 238 146" stroke="#23211F" stroke-width="2.6"/><circle cx="192" cy="76" r="18" fill="#E86A33" fill-opacity="0.22" stroke="#E86A33" stroke-width="2.6"/></svg>`
+};
+
+// IndexedDB helper for large illustration storage (no 5MB localStorage limit!)
+const ArtDB = {
+  dbPromise: null,
+  open() {
+    if (this.dbPromise) return this.dbPromise;
+    this.dbPromise = new Promise((resolve, reject) => {
+      if (!window.indexedDB) return resolve(null);
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    });
+    return this.dbPromise;
+  },
+  async getAll() {
+    const db = await this.open();
+    if (!db) return {};
+    return new Promise((resolve) => {
+      const tx = db.transaction(IDB_STORE, "readonly");
+      const store = tx.objectStore(IDB_STORE);
+      const out = {};
+      const cursorReq = store.openCursor();
+      cursorReq.onsuccess = (e) => {
+        const cursor = e.target.result;
+        if (cursor) {
+          out[cursor.key] = cursor.value;
+          cursor.continue();
+        } else {
+          resolve(out);
+        }
+      };
+      cursorReq.onerror = () => resolve(out);
+    });
+  },
+  async set(key, value) {
+    const db = await this.open();
+    if (!db) return;
+    return new Promise((resolve) => {
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).put(value, key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    });
+  },
+  async del(key) {
+    const db = await this.open();
+    if (!db) return;
+    return new Promise((resolve) => {
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).delete(key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    });
+  }
+};
+
+let state = {
+  notes: {},
+  customArts: {},
+  customCards: [],
+  activeSection: "all",
+  onlyNoted: false,
+  currentCardId: null,
+  isFlipped: false,
+  exportMode: "pure"
+};
+
+async function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state.notes = parsed.notes || {};
+      state.customCards = Array.isArray(parsed.customCards) ? parsed.customCards : [];
+      // Migrate any legacy customArts from localStorage into IndexedDB
+      if (parsed.customArts && Object.keys(parsed.customArts).length > 0) {
+        for (const [k, v] of Object.entries(parsed.customArts)) {
+          await ArtDB.set(k, v);
+        }
+        saveMetaState();
+      }
+    }
+  } catch (e) {
+    console.warn("Failed to load localStorage:", e);
+  }
+  state.customArts = await ArtDB.getAll();
+}
+
+function saveMetaState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      notes: state.notes,
+      customCards: state.customCards
+    }));
+  } catch (e) {
+    showToast("本地存储异常，建议先导出 JSON 备份");
+  }
+}
+
+function getAllCards() {
+  return [...BASE_CARDS, ...state.customCards];
+}
+
+function getFilteredCards() {
+  return getAllCards().filter(card => {
+    if (state.activeSection !== "all" && card.section !== state.activeSection) return false;
+    if (state.onlyNoted) {
+      const n = state.notes[card.id];
+      return n && n.text && n.text.trim().length > 0;
+    }
+    return true;
+  });
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
+}
+
+function formatDate(d = new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}.${m}.${day}`;
+}
+
+function getSectionName(secId) {
+  const s = SECTIONS.find(x => x.id === secId);
+  return s ? s.name : "自定义金句";
+}
+
+function normalizeName(s) {
+  return (s || "").toLowerCase().replace(/[\s_，,。！？!?.·\-()（）]/g, "");
+}
+
+function renderArtInto(container, card, showBadge = false) {
+  container.innerHTML = "";
+  const customSrc = state.customArts[card.id];
+  const fallbackSvg = SVG_ART[card.svgKey] || SVG_ART.knot;
+
+  if (customSrc) {
+    const img = document.createElement("img");
+    img.src = customSrc;
+    img.alt = card.title;
+    container.appendChild(img);
+    if (showBadge) {
+      const tag = document.createElement("span");
+      tag.className = "art-tag";
+      tag.textContent = "已缓存插画";
+      container.appendChild(tag);
+    }
+    return;
+  }
+
+  if (card.localImage) {
+    const img = document.createElement("img");
+    img.alt = card.title;
+    img.onerror = () => {
+      container.innerHTML = fallbackSvg;
+      if (showBadge) {
+        const tag = document.createElement("span");
+        tag.className = "art-tag";
+        tag.textContent = "待导入同目录图";
+        container.appendChild(tag);
+      }
+    };
+    img.onload = () => {
+      if (showBadge) {
+        const tag = document.createElement("span");
+        tag.className = "art-tag";
+        tag.textContent = "酷姥姥插画";
+        container.appendChild(tag);
+      }
+    };
+    img.src = "./" + card.localImage;
+    container.appendChild(img);
+    return;
+  }
+
+  container.innerHTML = fallbackSvg;
+}
+
+function renderTabs() {
+  const tabsEl = document.getElementById("tabs");
+  const all = getAllCards();
+  const notedTotal = all.filter(c => state.notes[c.id] && state.notes[c.id].text.trim()).length;
+  document.getElementById("notedCount").textContent = notedTotal;
+
+  tabsEl.innerHTML = "";
+  SECTIONS.forEach(sec => {
+    const count = sec.id === "all" ? all.length : all.filter(c => c.section === sec.id).length;
+    const btn = document.createElement("button");
+    btn.className = "tab-btn" + (state.activeSection === sec.id ? " active" : "");
+    btn.innerHTML = `<span>${sec.short}</span><span class="count">${count}</span>`;
+    btn.onclick = () => {
+      state.activeSection = sec.id;
+      renderAll();
+    };
+    tabsEl.appendChild(btn);
+  });
+
+  document.getElementById("toggleNoted").classList.toggle("active", state.onlyNoted);
+}
+
+function renderFrontispiece() {
+  const sec = SECTIONS.find(s => s.id === state.activeSection) || SECTIONS[0];
+  const filtered = getFilteredCards();
+  document.getElementById("frontispiece").innerHTML = `
+    <div>
+      <div class="frontispiece-title">${sec.name}</div>
+      <div class="frontispiece-desc">${sec.subtitle}</div>
+    </div>
+    <div class="frontispiece-stat">当前呈现 ${filtered.length} 张卡片</div>
+  `;
+}
+
+function renderGrid() {
+  const grid = document.getElementById("cardGrid");
+  const cards = getFilteredCards();
+  grid.innerHTML = "";
+
+  if (cards.length === 0) {
+    grid.innerHTML = `<div class="empty-state">这个筛选条件下还没有记录批注的卡片。<br>点开任意一张卡翻到背面，写下此刻被击中的生活切片吧。</div>`;
+    return;
+  }
+
+  cards.forEach(card => {
+    const noteObj = state.notes[card.id];
+    const hasNote = !!(noteObj && noteObj.text && noteObj.text.trim());
+    const el = document.createElement("article");
+    el.className = "quote-card";
+    el.innerHTML = `
+      <div class="card-head">
+        <span class="stamp">${card.badge}</span>
+        <span class="card-ref">${card.bookRef || ""}</span>
+      </div>
+      <div class="card-art"></div>
+      <div class="card-body">
+        ${card.preamble ? `<div class="card-preamble">${card.preamble}</div>` : ""}
+        <div class="card-quote">${card.quote}</div>
+      </div>
+      <div class="card-foot">
+        <span>${card.title}</span>
+        <span class="note-indicator ${hasNote ? "has-note" : ""}">
+          <span class="note-dot"></span>${hasNote ? "已记切片" : "待写批注"}
+        </span>
+      </div>
+    `;
+    renderArtInto(el.querySelector(".card-art"), card, true);
+    el.onclick = () => openViewer(card.id, false);
+    grid.appendChild(el);
+  });
+}
+
+function renderAll() {
+  renderTabs();
+  renderFrontispiece();
+  renderGrid();
+}
+
+function openViewer(cardId, withDrawAnim = false) {
+  const card = getAllCards().find(c => c.id === cardId);
+  if (!card) return;
+  state.currentCardId = cardId;
+  state.isFlipped = false;
+  updateViewerContent();
+  document.getElementById("viewerModal").classList.add("open");
+
+  if (withDrawAnim) {
+    const stage = document.getElementById("flipStage");
+    stage.classList.remove("drawing-anim");
+    void stage.offsetWidth;
+    stage.classList.add("drawing-anim");
+  }
+}
+
+function updateViewerContent() {
+  const list = getFilteredCards();
+  const all = getAllCards();
+  const card = all.find(c => c.id === state.currentCardId);
+  if (!card) return;
+
+  const idxInList = list.findIndex(c => c.id === card.id);
+  const displayIdx = idxInList >= 0 ? `${idxInList + 1} / ${list.length}` : `${all.findIndex(c => c.id === card.id) + 1} / ${all.length}`;
+
+  document.getElementById("vStamp").textContent = card.badge;
+  document.getElementById("vRef").textContent = card.bookRef || "";
+  document.getElementById("vPreamble").textContent = card.preamble || "";
+  document.getElementById("vPreamble").style.display = card.preamble ? "block" : "none";
+
+  const qEl = document.getElementById("vQuote");
+  qEl.textContent = card.quote;
+  qEl.className = "big-quote" + (card.quote.length > 68 ? " xlong" : card.quote.length > 42 ? " long" : "");
+
+  renderArtInto(document.getElementById("vArt"), card, false);
+
+  const noteObj = state.notes[card.id] || { text: "", updatedAt: "" };
+  const hasNote = noteObj.text && noteObj.text.trim().length > 0;
+  document.getElementById("vNoteHint").textContent = hasNote ? `已记批注 · ${noteObj.updatedAt} ↻` : "翻到背面记下此刻回忆 ↻";
+
+  document.getElementById("vBackStamp").textContent = `${card.badge} · 背面批注`;
+  document.getElementById("vBackDate").textContent = hasNote ? `更新于 ${noteObj.updatedAt}` : "尚无记录";
+  document.getElementById("vBackQuote").textContent = card.quote;
+  const textarea = document.getElementById("vNoteInput");
+  textarea.value = noteObj.text || "";
+  textarea.placeholder = `【10秒回忆触发】\n${card.prompt || "写下此刻读到这句话时，脑海里浮现的一件小事或感受..."}\n\n（当下没灵感就先留白，绝不硬凑）`;
+
+  document.getElementById("pTitle").textContent = card.title;
+  document.getElementById("pSection").textContent = getSectionName(card.section);
+  document.getElementById("vIndexText").textContent = displayIdx;
+
+  document.getElementById("flipInner").classList.toggle("flipped", state.isFlipped);
+  document.getElementById("btnFlip").textContent = state.isFlipped ? "↺ 翻回正面看插画" : "↻ 翻到背面写批注";
+
+  document.getElementById("btnResetArt").style.display = state.customArts[card.id] ? "inline-flex" : "none";
+  document.getElementById("btnDeleteCustom").style.display = card.isCustom ? "inline-flex" : "none";
+}
+
+function closeViewer() {
+  document.getElementById("viewerModal").classList.remove("open");
+  state.currentCardId = null;
+}
+
+function stepCard(delta) {
+  let list = getFilteredCards();
+  if (!list.length) list = getAllCards();
+  const idx = list.findIndex(c => c.id === state.currentCardId);
+  const nextIdx = (idx + delta + list.length) % list.length;
+  state.currentCardId = list[nextIdx].id;
+  state.isFlipped = false;
+  updateViewerContent();
+}
+
+function drawRandomCard() {
+  const pool = getAllCards().filter(c => c.section !== "meta");
+  const candidates = pool.length > 1 ? pool.filter(c => c.id !== state.currentCardId) : pool;
+  const pick = candidates[Math.floor(Math.random() * candidates.length)];
+  openViewer(pick.id, true);
+  showToast(`抽到：${pick.badge} · ${pick.title}`);
+}
+
+function compressImageFile(file, maxDim = 1080, quality = 0.86) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const ratio = Math.min(maxDim / width, maxDim / height);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#FAF6EE";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function wrapCjkText(ctx, text, maxWidth) {
+  const noLineStart = new Set(["，", "。", "！", "？", "、", "；", "：", "”", "’", "）", "》", ".", ",", "!", "?"]);
+  const paragraphs = text.split("\n");
+  const lines = [];
+  paragraphs.forEach(p => {
+    if (!p) { lines.push(""); return; }
+    let cur = "";
+    for (const ch of p) {
+      const test = cur + ch;
+      if (ctx.measureText(test).width > maxWidth && cur.length > 0) {
+        if (noLineStart.has(ch)) {
+          lines.push(test);
+          cur = "";
+        } else {
+          lines.push(cur);
+          cur = ch;
+        }
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) lines.push(cur);
+  });
+  return lines;
+}
+
+function loadSvgAsImage(svgStr) {
+  return new Promise((resolve, reject) => {
+    const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = (e) => { URL.revokeObjectURL(url); reject(e); };
+    img.src = url;
+  });
+}
+
+function loadImgSrc(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+async function exportCurrentCardPng() {
+  const card = getAllCards().find(c => c.id === state.currentCardId);
+  if (!card) return;
+  const includeNote = state.exportMode === "note";
+  const noteObj = state.notes[card.id];
+  const noteText = (includeNote && noteObj && noteObj.text) ? noteObj.text.trim() : "";
+
+  const W = 1200, H = 1600;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#FAF6EE";
+  ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 4200; i++) {
+    const x = Math.random() * W;
+    const y = Math.random() * H;
+    ctx.fillStyle = i % 2 === 0 ? "rgba(35,33,31,0.028)" : "rgba(232,106,51,0.022)";
+    ctx.fillRect(x, y, 2, 2);
+  }
+
+  ctx.strokeStyle = "#23211F";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(42, 42, W - 84, H - 84);
+  ctx.strokeStyle = "rgba(35,33,31,0.18)";
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(56, 56, W - 112, H - 112);
+
+  const padX = 96;
+  ctx.font = '600 28px "PingFang SC", "Microsoft YaHei", sans-serif';
+  const stampText = card.badge;
+  const stampW = ctx.measureText(stampText).width + 38;
+  ctx.fillStyle = "rgba(232, 106, 51, 0.09)";
+  ctx.fillRect(padX, 88, stampW, 48);
+  ctx.strokeStyle = "#E86A33";
+  ctx.lineWidth = 2.4;
+  ctx.strokeRect(padX, 88, stampW, 48);
+  ctx.fillStyle = "#C7511F";
+  ctx.textBaseline = "middle";
+  ctx.fillText(stampText, padX + 19, 113);
+
+  ctx.font = '500 24px ui-monospace, Menlo, sans-serif';
+  ctx.fillStyle = "#8F877D";
+  ctx.textAlign = "right";
+  ctx.fillText(card.bookRef || "", W - padX, 113);
+  ctx.textAlign = "left";
+
+  const artX = padX, artY = 166, artW = W - padX * 2, artH = noteText ? 640 : 756;
+  ctx.fillStyle = "#FCF9F2";
+  ctx.fillRect(artX, artY, artW, artH);
+  ctx.strokeStyle = "rgba(35,33,31,0.1)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(artX, artY, artW, artH);
+
+  let artImg = null;
+  let isVector = false;
+  if (state.customArts[card.id]) {
+    try { artImg = await loadImgSrc(state.customArts[card.id]); } catch (e) {}
+  } else if (card.localImage) {
+    try { artImg = await loadImgSrc("./" + card.localImage); } catch (e) {}
+  }
+  if (!artImg) {
+    isVector = true;
+    artImg = await loadSvgAsImage(SVG_ART[card.svgKey] || SVG_ART.knot);
+  }
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(artX + 2, artY + 2, artW - 4, artH - 4);
+  ctx.clip();
+  const imgRatio = artImg.width / artImg.height;
+  const boxRatio = artW / artH;
+  let dw, dh, dx, dy;
+  if (isVector) {
+    const scale = Math.min((artW * 0.86) / artImg.width, (artH * 0.86) / artImg.height);
+    dw = artImg.width * scale;
+    dh = artImg.height * scale;
+    dx = artX + (artW - dw) / 2;
+    dy = artY + (artH - dh) / 2;
+  } else if (imgRatio > boxRatio) {
+    dh = artH;
+    dw = dh * imgRatio;
+    dx = artX + (artW - dw) / 2;
+    dy = artY;
+  } else {
+    dw = artW;
+    dh = dw / imgRatio;
+    dx = artX;
+    dy = artY + (artH - dh) / 2;
+  }
+  ctx.drawImage(artImg, dx, dy, dw, dh);
+  ctx.restore();
+
+  let cursorY = artY + artH + 46;
+  const textW = W - padX * 2;
+  ctx.textBaseline = "top";
+
+  if (card.preamble) {
+    ctx.font = '400 28px "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillStyle = "#6F675E";
+    const preLines = wrapCjkText(ctx, card.preamble, textW);
+    preLines.slice(0, 2).forEach(line => {
+      ctx.fillText(line, padX, cursorY);
+      cursorY += 42;
+    });
+    cursorY += 12;
+  }
+
+  const qLen = card.quote.length;
+  const qSize = noteText ? (qLen > 55 ? 34 : 40) : (qLen > 65 ? 36 : qLen > 38 ? 42 : 48);
+  const qLineH = Math.round(qSize * 1.6);
+  ctx.font = `700 ${qSize}px "Songti SC", "Noto Serif SC", "STSong", Georgia, serif`;
+  ctx.fillStyle = "#23211F";
+  const qLines = wrapCjkText(ctx, card.quote, textW);
+  qLines.forEach(line => {
+    if (cursorY + qLineH < (noteText ? 1230 : 1455)) {
+      ctx.fillText(line, padX, cursorY);
+      cursorY += qLineH;
+    }
+  });
+
+  if (noteText) {
+    const noteTop = Math.max(cursorY + 26, 1185);
+    ctx.save();
+    ctx.setLineDash([8, 8]);
+    ctx.strokeStyle = "#E86A33";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(padX, noteTop);
+    ctx.lineTo(W - padX, noteTop);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.font = '600 24px "PingFang SC", sans-serif';
+    ctx.fillStyle = "#C7511F";
+    ctx.fillText(`✎ 此刻记忆切片 · ${noteObj.updatedAt || formatDate()}`, padX, noteTop + 20);
+
+    ctx.font = '400 29px "Songti SC", "Noto Serif SC", Georgia, serif';
+    ctx.fillStyle = "#3E3934";
+    const nLines = wrapCjkText(ctx, noteText, textW);
+    let ny = noteTop + 62;
+    nLines.slice(0, 4).forEach(line => {
+      if (ny < 1445) {
+        ctx.fillText(line, padX, ny);
+        ny += 44;
+      }
+    });
+  }
+
+  ctx.strokeStyle = "rgba(35,33,31,0.16)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(padX, 1476);
+  ctx.lineTo(W - padX, 1476);
+  ctx.stroke();
+
+  ctx.font = '500 24px "Songti SC", Georgia, serif';
+  ctx.fillStyle = "#8F877D";
+  ctx.fillText("《姥姥的日子辩证法》", padX, 1496);
+  ctx.textAlign = "right";
+  ctx.fillText("读倪萍《姥姥语录》留记", W - padX, 1496);
+
+  try {
+    const dataUrl = canvas.toDataURL("image/png");
+    const a = document.createElement("a");
+    a.href = dataUrl;
+    const suffix = noteText ? "_珍藏批注版" : "_纯金句版";
+    a.download = `${card.badge.replace(/\s+/g, "")}_${card.title}${suffix}.png`;
+    a.click();
+    showToast("已导出 1200×1600 高清 3:4 卡片图");
+  } catch (err) {
+    showToast("本地 file:// 打开受跨域限制，点顶部「🖼 批量导入插画」一次性导入后即可无阻导出 PNG！");
+  }
+}
+
+// Event bindings
+document.getElementById("btnDraw").onclick = drawRandomCard;
+document.getElementById("btnDrawAnother").onclick = drawRandomCard;
+document.getElementById("btnCloseViewer").onclick = closeViewer;
+document.getElementById("btnPrev").onclick = () => stepCard(-1);
+document.getElementById("btnNext").onclick = () => stepCard(1);
+
+document.getElementById("btnFlip").onclick = () => {
+  state.isFlipped = !state.isFlipped;
+  updateViewerContent();
+  if (state.isFlipped) {
+    setTimeout(() => document.getElementById("vNoteInput").focus(), 280);
+  }
+};
+
+document.getElementById("vNoteInput").addEventListener("input", (e) => {
+  if (!state.currentCardId) return;
+  const val = e.target.value;
+  const nowStr = formatDate();
+  if (val.trim()) {
+    state.notes[state.currentCardId] = { text: val, updatedAt: nowStr };
+  } else {
+    delete state.notes[state.currentCardId];
+  }
+  saveMetaState();
+  document.getElementById("vBackDate").textContent = val.trim() ? `更新于 ${nowStr}` : "尚无记录";
+  document.getElementById("vSaveStatus").textContent = `已自动保存 · ${nowStr}`;
+  renderAll();
+});
+
+document.getElementById("btnClearNote").onclick = () => {
+  if (!state.currentCardId) return;
+  delete state.notes[state.currentCardId];
+  saveMetaState();
+  updateViewerContent();
+  renderAll();
+  showToast("已清空本卡批注");
+};
+
+document.querySelectorAll('input[name="exportMode"]').forEach(radio => {
+  radio.onchange = () => {
+    state.exportMode = radio.value;
+    document.getElementById("optPure").classList.toggle("selected", state.exportMode === "pure");
+    document.getElementById("optWithNote").classList.toggle("selected", state.exportMode === "note");
+  };
+});
+
+document.getElementById("btnExportPng").onclick = exportCurrentCardPng;
+
+document.getElementById("toggleNoted").onclick = () => {
+  state.onlyNoted = !state.onlyNoted;
+  renderAll();
+};
+
+document.getElementById("btnUploadArt").onclick = () => document.getElementById("singleArtInput").click();
+document.getElementById("singleArtInput").onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file || !state.currentCardId) return;
+  try {
+    const dataUrl = await compressImageFile(file);
+    state.customArts[state.currentCardId] = dataUrl;
+    await ArtDB.set(state.currentCardId, dataUrl);
+    updateViewerContent();
+    renderAll();
+    showToast("插画已更新并存入大容量本地缓存");
+  } catch (err) {
+    showToast("图片读取失败，请重试");
+  }
+  e.target.value = "";
+};
+
+document.getElementById("btnResetArt").onclick = async () => {
+  if (!state.currentCardId) return;
+  delete state.customArts[state.currentCardId];
+  await ArtDB.del(state.currentCardId);
+  updateViewerContent();
+  renderAll();
+  showToast("已恢复同目录原图");
+};
+
+document.getElementById("btnBatchImg").onclick = () => document.getElementById("batchArtInput").click();
+document.getElementById("batchArtInput").onchange = async (e) => {
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+  showToast(`正在导入并匹配 ${files.length} 张插画...`);
+  const all = getAllCards();
+  let matched = 0;
+  for (const file of files) {
+    const fname = file.name;
+    const normFname = normalizeName(fname);
+    const target = all.find(c => {
+      if (c.localImage && (fname === c.localImage || normFname === normalizeName(c.localImage))) return true;
+      if (c.matchKeys && c.matchKeys.some(k => normFname.includes(normalizeName(k)))) return true;
+      return normFname.includes(normalizeName(c.title)) || normFname.includes(normalizeName(c.id));
+    });
+    if (target) {
+      const dataUrl = await compressImageFile(file);
+      state.customArts[target.id] = dataUrl;
+      await ArtDB.set(target.id, dataUrl);
+      matched++;
+    }
+  }
+  renderAll();
+  if (state.currentCardId) updateViewerContent();
+  showToast(matched > 0 ? `成功匹配并缓存 ${matched} 张插画（离线可用且支持 PNG 导出）` : "未自动匹配到卡片名，可点开单张卡片手动上传");
+  e.target.value = "";
+};
+
+// Add Card Dialog
+const addModal = document.getElementById("addModal");
+document.getElementById("btnAddCard").onclick = () => addModal.classList.add("open");
+document.getElementById("btnCloseAdd").onclick = () => addModal.classList.remove("open");
+document.getElementById("btnCancelAdd").onclick = () => addModal.classList.remove("open");
+
+document.getElementById("btnSaveNewCard").onclick = async () => {
+  const section = document.getElementById("newSection").value;
+  const title = document.getElementById("newTitle").value.trim();
+  const preamble = document.getElementById("newPreamble").value.trim();
+  const quote = document.getElementById("newQuote").value.trim();
+  const prompt = document.getElementById("newPrompt").value.trim();
+  const file = document.getElementById("newImageFile").files[0];
+
+  if (!quote) {
+    showToast("请先填写姥姥金句正文");
+    return;
+  }
+
+  const secShort = SECTIONS.find(s => s.id === section)?.short || "自建";
+  const countInSec = getAllCards().filter(c => c.section === section).length + 1;
+  const newId = "custom-" + Date.now();
+  const card = {
+    id: newId,
+    section,
+    badge: `${secShort} · ${String(countInSec).padStart(2, "0")}`,
+    bookRef: "自建摘录",
+    title: title || quote.slice(0, 10),
+    preamble,
+    quote,
+    prompt: prompt || "此刻为什么被这句话打动？记下一个具体的小切片。",
+    localImage: "",
+    svgKey: "sprout",
+    isCustom: true
+  };
+
+  if (file) {
+    const dataUrl = await compressImageFile(file);
+    state.customArts[newId] = dataUrl;
+    await ArtDB.set(newId, dataUrl);
+  }
+  state.customCards.push(card);
+  saveMetaState();
+
+  document.getElementById("newTitle").value = "";
+  document.getElementById("newPreamble").value = "";
+  document.getElementById("newQuote").value = "";
+  document.getElementById("newPrompt").value = "";
+  document.getElementById("newImageFile").value = "";
+  addModal.classList.remove("open");
+  renderAll();
+  openViewer(newId, false);
+  showToast("新金句卡已收入盒子");
+};
+
+document.getElementById("btnDeleteCustom").onclick = async () => {
+  if (!state.currentCardId) return;
+  state.customCards = state.customCards.filter(c => c.id !== state.currentCardId);
+  delete state.notes[state.currentCardId];
+  delete state.customArts[state.currentCardId];
+  await ArtDB.del(state.currentCardId);
+  saveMetaState();
+  closeViewer();
+  renderAll();
+  showToast("已删除该自建卡片");
+};
+
+// Backup / Restore
+const backupModal = document.getElementById("backupModal");
+document.getElementById("btnBackup").onclick = () => backupModal.classList.add("open");
+document.getElementById("btnCloseBackup").onclick = () => backupModal.classList.remove("open");
+
+function downloadJsonBackup(includeArts) {
+  const payload = {
+    app: "姥姥的日子辩证法",
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    notes: state.notes,
+    customCards: state.customCards,
+    ...(includeArts ? { customArts: state.customArts } : {})
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `姥姥的日子辩证法_${includeArts ? "含图完整备份" : "笔记备份"}_${formatDate().replace(/\./g, "")}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast(includeArts ? "已导出含图完整 JSON 备份" : "已导出轻量笔记 JSON 备份");
+}
+
+document.getElementById("btnExportJson").onclick = () => downloadJsonBackup(false);
+document.getElementById("btnExportJsonWithArt").onclick = () => downloadJsonBackup(true);
+document.getElementById("btnImportJson").onclick = () => document.getElementById("jsonFileInput").click();
+
+document.getElementById("jsonFileInput").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      state.notes = parsed.notes || {};
+      state.customCards = Array.isArray(parsed.customCards) ? parsed.customCards : [];
+      if (parsed.customArts && typeof parsed.customArts === "object") {
+        for (const [k, v] of Object.entries(parsed.customArts)) {
+          state.customArts[k] = v;
+          await ArtDB.set(k, v);
+        }
+      }
+      saveMetaState();
+      renderAll();
+      backupModal.classList.remove("open");
+      showToast("备份数据已完整恢复！");
+    } catch (err) {
+      showToast("JSON 文件格式无效，请检查");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+};
+
+[document.getElementById("viewerModal"), addModal, backupModal].forEach(modal => {
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.classList.remove("open");
+  });
+});
+
+document.addEventListener("keydown", (e) => {
+  if (!document.getElementById("viewerModal").classList.contains("open")) return;
+  const isTyping = document.activeElement && (document.activeElement.tagName === "TEXTAREA" || document.activeElement.tagName === "INPUT");
+  if (e.key === "Escape") closeViewer();
+  if (isTyping) return;
+  if (e.key === "ArrowLeft") stepCard(-1);
+  if (e.key === "ArrowRight") stepCard(1);
+  if (e.key === " ") {
+    e.preventDefault();
+    state.isFlipped = !state.isFlipped;
+    updateViewerContent();
+  }
+});
+
+(async function init() {
+  await loadState();
+  renderAll();
+})();
+</script>
+</body>
+</html>

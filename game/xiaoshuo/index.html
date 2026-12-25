@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>小说编年馆 | AI 创意实验室</title>
-  <meta name="description" content="网文编年史与金句典藏目录导览：收录《光阴之外》《完美世界》《灵境行者》交互式编年长卷与复盘档案。">
+  <meta name="description" content="书影编年与金句典藏目录导览：收录《光阴之外》《完美世界》《灵境行者》《姥姥的语录》《姥姥的日子辩证法》与《毛不易的深夜唱片酒馆》互动档案与典藏作品。">
   <style>
     :root {
       --bg-page: #090b0f;
@@ -282,6 +282,18 @@
       --work-accent: #38bdf8;
     }
 
+    .work-laolao {
+      --work-accent: #98b37e;
+    }
+
+    .work-laolao-card {
+      --work-accent: #e86a33;
+    }
+
+    .work-maobuyi {
+      --work-accent: #f2a65a;
+    }
+
     .site-footer {
       border-top: 1px solid var(--border-hairline);
       padding: 1.5rem 1.25rem;
@@ -310,8 +322,8 @@
 
   <main class="page-main">
     <div class="directory-head">
-      <h1 id="main-content" tabindex="-1">网文编年史与金句典藏</h1>
-      <p>收录长篇东方玄幻、志怪与都市异能小说的交互式时间线长卷、原著金句档案与人物羁绊复盘站，支持离线双击直接阅读。</p>
+      <h1 id="main-content" tabindex="-1">书影编年与金句典藏</h1>
+      <p>收录长篇网文交互式编年长卷、原著金句沉浸式微刊与深夜音乐故事剧场，支持离线双击直接阅读。</p>
     </div>
 
     <ul class="work-grid" role="list">
@@ -393,11 +405,92 @@
           </footer>
         </article>
       </li>
+
+      <li>
+        <article class="work-card work-laolao">
+          <img
+            src="./laolaoyulu/cover.webp"
+            alt="水彩画里的胶东老屋暖阳院落，屋檐挂着玉米与红辣椒，银发姥姥坐在门前木凳上，井边卧着花猫，向日葵与月季绽放"
+            width="1120"
+            height="630"
+            loading="lazy">
+          <hgroup>
+            <h2>
+              <a class="card-link" href="./laolaoyulu/index.html">姥姥的语录 · 拾光金句沉浸式微刊</a>
+            </h2>
+            <p class="work-author">倪萍原著增订本 · 三册全本核验</p>
+          </hgroup>
+          <p class="work-summary">棉纸水彩暖阳微刊，沿用序、五大辑与尾声脉络，内置「姥姥的两杆秤」互动装置、「今日一签」明信片工坊与五轨原声烟火音效，支持筛选收藏与离线阅读。</p>
+          <footer>
+            <dl class="work-meta">
+              <div>
+                <dt>收录规模</dt>
+                <dd>7 篇章 · 34 金句 · 11 海报 · 5 轨音效</dd>
+              </div>
+            </dl>
+            <span class="work-enter" aria-hidden="true">翻阅微刊 →</span>
+          </footer>
+        </article>
+      </li>
+
+      <li>
+        <article class="work-card work-laolao-card">
+          <img
+            src="./laolaoyulu/card/00_卷首_日子辩证法.jpg"
+            alt="暖米白纸上单线手绘的酷姥姥戴着圆框眼镜坐在小木凳上，手持柿子橙色长绳将错乱绳结轻巧理成蝴蝶结"
+            width="1152"
+            height="864"
+            loading="lazy">
+          <hgroup>
+            <h2>
+              <a class="card-link" href="./laolaoyulu/card/card.html">姥姥的日子辩证法 · 记忆卡片盒</a>
+            </h2>
+            <p class="work-author">倪萍《姥姥语录》 · 反差萌手绘插画记忆盒</p>
+          </hgroup>
+          <p class="work-summary">暖米白、炭黑与暖柿子橙三色记忆卡片盒，含卷首尾声与 4 辑心境处方（解心结、攒小甜、留体面、得滋养），支持正反翻面写批注、今日抽卡、新增卡片、IndexedDB 离线缓存及 3:4 PNG 导出。</p>
+          <footer>
+            <dl class="work-meta">
+              <div>
+                <dt>收录规模</dt>
+                <dd>4 辑 · 26 张卡 · 26 幅插画 · 可导出</dd>
+              </div>
+            </dl>
+            <span class="work-enter" aria-hidden="true">翻开卡盒 →</span>
+          </footer>
+        </article>
+      </li>
+
+      <li>
+        <article class="work-card work-maobuyi">
+          <img
+            src="./maobuyi/illustrations/00_tavern_hero.jpg"
+            alt="水彩插画风深夜木质唱片酒馆，窗外细雨夜城，毛不易戴圆框眼镜抱着木吉他立于黑胶架前，吧台上燃着八杯暖光酒烛"
+            width="1344"
+            height="756"
+            loading="lazy">
+          <hgroup>
+            <h2>
+              <a class="card-link" href="./maobuyi/index.html">毛不易的深夜唱片酒馆 · 歌单故事剧场</a>
+            </h2>
+            <p class="work-author">2017–2019 · 八张黑胶 · 原创致敬剧场</p>
+          </hgroup>
+          <p class="work-summary">16:9 四幕分镜黑胶故事动画剧场，收录 8 首经典歌单幕后故事与温柔男声旁白，支持前 3 秒 80%→18% 自动闪避混音、本地原唱替换、氛围音混音台及视频导出。</p>
+          <footer>
+            <dl class="work-meta">
+              <div>
+                <dt>收录规模</dt>
+                <dd>8 首歌 · 4 幕分镜 · 8 段旁白 · 13 幅插画</dd>
+              </div>
+            </dl>
+            <span class="work-enter" aria-hidden="true">进入酒馆 →</span>
+          </footer>
+        </article>
+      </li>
     </ul>
   </main>
 
   <footer class="site-footer">
-    共收录 3 部编年长卷 · <a href="../nav/index.html">AI 创意实验室</a>
+    共收录 6 部互动典藏 · <a href="../nav/index.html">AI 创意实验室</a>
   </footer>
 </body>
 </html>
