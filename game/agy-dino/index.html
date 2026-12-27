@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f7">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#202124">
@@ -43,7 +43,10 @@
       <ul class="error-list" id="error-list">
         <li>pressing space or tapping to jump downward</li>
         <li id="hint-gravity">double-tapping (or space ×2) to invert gravity</li>
-        <li>ducking with ↓ or s when obstacles fly low</li>
+        <li id="hint-duck">
+          <span class="hint-desktop">ducking with ↓ or s when obstacles fly low</span>
+          <span class="hint-mobile">holding ↓ duck (or swipe) when obstacles fly low</span>
+        </li>
       </ul>
       <div class="error-footer">
         <p class="error-code" id="error-code">ERR_GRAVITY_REVERSED</p>
@@ -65,6 +68,28 @@
       </div>
     </section>
   </main>
+
+  <!-- Mobile-only minimalist pixel controls (visible only while actively playing on touch / narrow screens) -->
+  <div class="mobile-controls notranslate" id="mobile-controls" translate="no" aria-label="Touch controls">
+    <button
+      type="button"
+      class="pixel-btn mobile-ctrl-btn"
+      id="touch-duck-btn"
+      aria-label="Hold to duck or fast-fall"
+    >
+      <span aria-hidden="true">↓</span>
+      <span>DUCK</span>
+    </button>
+    <button
+      type="button"
+      class="pixel-btn mobile-ctrl-btn"
+      id="touch-flip-btn"
+      aria-label="Flip gravity"
+    >
+      <span aria-hidden="true">⇅</span>
+      <span>FLIP</span>
+    </button>
+  </div>
 
   <!-- Monochrome Score Card Preview before saving / sharing -->
   <div

@@ -88,7 +88,7 @@ body {
   justify-content: center;
   min-height: 100dvh;
   min-height: 100svh;
-  padding: 24px 24px 56px;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
 }
 
 .error-page {
@@ -232,6 +232,63 @@ body {
   margin-bottom: 4px;
 }
 
+.hint-mobile {
+  display: none;
+}
+
+/* Mobile minimalist pixel touch bar (zero layout shift: fixed at bottom, shown only while playing) */
+.mobile-controls {
+  display: none;
+  position: fixed;
+  left: max(14px, env(safe-area-inset-left));
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 30;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.mobile-ctrl-btn {
+  pointer-events: auto;
+  min-width: 96px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 12px;
+  opacity: 0.9;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.mobile-ctrl-btn.is-pressed {
+  background-color: var(--ink);
+  color: var(--bg);
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--btn-border);
+}
+
+.mobile-ctrl-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 540px), (hover: none) and (pointer: coarse) {
+  .hint-desktop {
+    display: none;
+  }
+
+  .hint-mobile {
+    display: inline;
+  }
+
+  html.is-playing .mobile-controls {
+    display: flex;
+  }
+}
+
 .error-link {
   color: var(--ink-heading);
   text-decoration: underline;
@@ -298,7 +355,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   background-color: var(--backdrop);
   touch-action: manipulation;
 }
@@ -306,6 +365,8 @@ body {
 .preview-dialog {
   width: 100%;
   max-width: 540px;
+  max-height: calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto;
   background-color: var(--bg);
   color: var(--ink);
   border: 2px solid var(--btn-border);
@@ -314,6 +375,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  margin: auto;
 }
 
 .preview-header {
@@ -335,8 +397,8 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   background: transparent;
   color: var(--ink);
@@ -356,14 +418,19 @@ body {
   border: 1px solid var(--ink-subtle);
   background-color: var(--bg);
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .preview-img {
   display: block;
   width: 100%;
   height: auto;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
+  max-height: 60dvh;
+  object-fit: contain;
+  /* Use smooth downsampling so 960x504 bitmap text stays crisp on narrow mobile screens */
+  image-rendering: auto;
 }
 
 .preview-actions {
@@ -375,7 +442,7 @@ body {
 
 @media (max-width: 540px) {
   body {
-    padding: 20px 14px 48px;
+    padding: max(18px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
   }
 
   .error-title {
@@ -387,24 +454,178 @@ body {
   .error-subtitle {
     font-size: 12.25px;
     letter-spacing: -0.015em;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   .error-lead,
   .error-list {
-    font-size: 14px;
+    font-size: 13.5px;
   }
 
   .error-list {
     padding-left: 18px;
+    margin-bottom: 16px;
+  }
+
+  .mute-btn {
+    width: 40px;
+    height: 40px;
   }
 
   .pixel-btn {
-    padding: 8px 12px;
+    padding: 9px 12px;
     font-size: 11px;
   }
 
   .preview-dialog {
     padding: 12px 14px 14px;
+    gap: 10px;
+  }
+
+  .preview-close {
+    width: 40px;
+    height: 40px;
+  }
+
+  .preview-actions .pixel-btn {
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
+}
+
+/* Ultra-narrow screens (e.g. iPhone SE 1 / 320px width) — fit cleanly in one viewport without scroll */
+@media (max-width: 350px) {
+  body {
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+
+  .error-page,
+  .game-shell {
+    gap: 8px;
+  }
+
+  .error-copy {
+    line-height: 1.42;
+  }
+
+  .error-title {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .error-subtitle {
+    font-size: 11.75px;
+    margin-bottom: 10px;
+  }
+
+  .error-lead {
+    font-size: 12.5px;
+    margin-bottom: 4px;
+  }
+
+  .error-list {
+    font-size: 12.5px;
+    margin-bottom: 12px;
+    padding-left: 16px;
+  }
+
+  .error-list li {
+    margin-bottom: 2px;
+  }
+}
+
+/* Landscape phone / short viewport (e.g. 844x390) — keep entire game & copy visible in one screen */
+@media (max-height: 500px) and (orientation: landscape) {
+  body {
+    padding: max(8px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  }
+
+  .error-page {
+    max-width: 520px;
+    gap: 6px;
+  }
+
+  .game-shell {
+    gap: 6px;
+  }
+
+  .error-copy {
+    line-height: 1.32;
+  }
+
+  .error-title {
+    font-size: 17px;
+    margin-bottom: 3px;
+  }
+
+  .error-subtitle {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+
+  .error-lead {
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+
+  .error-list {
+    font-size: 12px;
+    margin-bottom: 6px;
+    padding-left: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+
+  .error-list li {
+    margin-bottom: 1px;
+  }
+
+  .error-code {
+    font-size: 11px;
+  }
+
+  .mute-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .mobile-controls {
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .mobile-ctrl-btn {
+    min-width: 88px;
+    min-height: 40px;
+  }
+
+  .preview-dialog {
+    max-width: 520px;
+    padding: 10px 12px 12px;
+    gap: 8px;
+  }
+
+  .preview-frame {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .preview-img {
+    width: auto;
+    max-width: 100%;
+    max-height: 54dvh;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .mute-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .preview-close {
+    width: 40px;
+    height: 40px;
   }
 }

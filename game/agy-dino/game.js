@@ -777,6 +777,10 @@
   const scorecardCloseBtn = document.getElementById('scorecard-close-btn');
   const scorecardCloseX = document.getElementById('scorecard-close-x');
 
+  // Mobile touch controls
+  const touchDuckBtn = document.getElementById('touch-duck-btn');
+  const touchFlipBtn = document.getElementById('touch-flip-btn');
+
   let previewOpen = false;
   let previewBlob = null;
   let previewFilename = 'antigravity-dino.png';
@@ -808,6 +812,9 @@
     } else if (state === 'playing') {
       horizonRevealWidth = Math.min(horizonRevealWidth, W);
       if (dino.x > getDinoRunX()) dino.x = getDinoRunX();
+    } else if (state === 'gameover') {
+      horizonRevealWidth = W;
+      dino.x = Math.min(dino.x, Math.max(12, W - 56));
     }
   }
 
@@ -900,6 +907,8 @@
   // Input tracking
   let jumpHeld = false;
   let duckHeld = false;
+  let duckPointerId = null;
+  let swipePointerId = null;
   let lastJumpPressRealTime = -9999;
   let lastFlipRealTime = -9999;
   let bufferedJumpUntil = 0;
@@ -984,7 +993,22 @@
   }
 
   function syncPlayingClass() {
-    document.documentElement.classList.toggle('is-playing', state === 'playing');
+    const isPlaying = state === 'playing';
+    document.documentElement.classList.toggle('is-playing', isPlaying);
+    if (!isPlaying) {
+      duckHeld = false;
+      duckPointerId = null;
+      swipePointerId = null;
+      if (touchDuckBtn) touchDuckBtn.classList.remove('is-pressed');
+      if (touchFlipBtn) touchFlipBtn.classList.remove('is-pressed');
+    }
+    syncTouchControls();
+  }
+
+  function syncTouchControls() {
+    if (touchFlipBtn) {
+      touchFlipBtn.disabled = zeroGActive;
+    }
   }
 
   function getPalette() {
@@ -1055,6 +1079,11 @@
     nextZeroGScore = ZEROG_FIRST_SCORE;
     zeroGCoolingFrames = 0;
     dustMotes = [];
+    duckHeld = false;
+    duckPointerId = null;
+    swipePointerId = null;
+    if (touchDuckBtn) touchDuckBtn.classList.remove('is-pressed');
+    if (touchFlipBtn) touchFlipBtn.classList.remove('is-pressed');
 
     driftNotified = false;
 
@@ -1546,6 +1575,7 @@
       spawnZeroGMotes();
       showBanner('0.0g ZERO-G POCKET', 'TAP OR HOLD TO FLOAT', 2000);
       sfx.zeroGEnter();
+      syncTouchControls();
       nextObstacleGap = Math.max(nextObstacleGap, 170);
     }
 
@@ -1558,6 +1588,7 @@
         gravityDir = dino.y + 22 < midY ? -1 : 1;
         showBanner('GRAVITY RESTORED', gravityDir === -1 ? '-1.0g CEILING' : '+1.0g FLOOR', 1400);
         sfx.zeroGExit();
+        syncTouchControls();
         obstacles = obstacles.filter((ob) => ob.x > dino.x + 170 || ob.x + ob.w < dino.x - 10);
         nextObstacleGap = Math.max(nextObstacleGap, 210);
       }
@@ -2233,7 +2264,48 @@
   window.addEventListener('blur', () => {
     jumpHeld = false;
     duckHeld = false;
+    duckPointerId = null;
+    swipePointerId = null;
+    if (touchDuckBtn) touchDuckBtn.classList.remove('is-pressed');
+    if (touchFlipBtn) touchFlipBtn.classList.remove('is-pressed');
   });
+
+  if (touchDuckBtn) {
+    const releaseDuck = (e) => {
+      if (e && duckPointerId !== null && e.pointerId !== undefined && e.pointerId !== duckPointerId) return;
+      duckHeld = false;
+      duckPointerId = null;
+      touchDuckBtn.classList.remove('is-pressed');
+    };
+    touchDuckBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      sfx.unlock();
+      if (state !== 'playing') return;
+      duckPointerId = e.pointerId;
+      duckHeld = true;
+      touchDuckBtn.classList.add('is-pressed');
+      try { touchDuckBtn.setPointerCapture(e.pointerId); } catch {}
+    });
+    touchDuckBtn.addEventListener('pointerup', releaseDuck);
+    touchDuckBtn.addEventListener('pointercancel', releaseDuck);
+    touchDuckBtn.addEventListener('lostpointercapture', releaseDuck);
+  }
+
+  if (touchFlipBtn) {
+    const releaseFlip = () => touchFlipBtn.classList.remove('is-pressed');
+    touchFlipBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      sfx.unlock();
+      if (state !== 'playing' || zeroGActive) return;
+      touchFlipBtn.classList.add('is-pressed');
+      triggerAntigravity();
+    });
+    touchFlipBtn.addEventListener('pointerup', releaseFlip);
+    touchFlipBtn.addEventListener('pointercancel', releaseFlip);
+    touchFlipBtn.addEventListener('lostpointercapture', releaseFlip);
+  }
 
   function isPointInReplayButton(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
@@ -2285,6 +2357,7 @@
       }
 
       e.preventDefault();
+      swipePointerId = e.pointerId;
       touchStartY = e.clientY;
       touchStartX = e.clientX;
       touchSwiped = false;
@@ -2297,6 +2370,7 @@
     'pointermove',
     (e) => {
       if (previewOpen || touchStartY === null || touchSwiped || state !== 'playing') return;
+      if (swipePointerId !== null && e.pointerId !== swipePointerId) return;
       const dy = e.clientY - touchStartY;
       const dx = e.clientX - touchStartX;
       if (Math.abs(dy) > 34 && Math.abs(dy) > Math.abs(dx) * 1.2) {
@@ -2307,7 +2381,15 @@
     { passive: true }
   );
 
-  const clearPointer = () => {
+  const clearPointer = (e) => {
+    if (e && duckPointerId !== null && e.pointerId === duckPointerId) {
+      duckHeld = false;
+      duckPointerId = null;
+      if (touchDuckBtn) touchDuckBtn.classList.remove('is-pressed');
+      return;
+    }
+    if (e && swipePointerId !== null && e.pointerId !== swipePointerId) return;
+    swipePointerId = null;
     touchStartY = null;
     touchStartX = null;
     touchSwiped = false;
